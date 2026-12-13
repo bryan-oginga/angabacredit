@@ -261,3 +261,7 @@ copperhorn-members/
 /Town Credit Reports/
 /new town credit report/
 /mint.csv
+
+# Let's Encrypt certificates and challenge files (server only)
+nginx/certs/
+logs/
