@@ -14,16 +14,16 @@ ENV_DIR  = ROOT_DIR / "env"
 ENV_TYPE = os.getenv("ENV_TYPE", "dev").lower()
 dotenv_path = ENV_DIR / f".env.{ENV_TYPE}"
 
-if os.getenv("DJANGO_RUNNING_IN_DOCKER") != "true":
-    load_dotenv(dotenv_path)
+_IN_DOCKER = os.getenv("DJANGO_RUNNING_IN_DOCKER") == "true" or os.path.exists("/.dockerenv")
 
 if dotenv_path.exists():
     # In Docker, compose's env_file has already put these variables in the
     # environment; the file itself stays 600 (owner only), which the
-    # container's django user can't read. Skip it there rather than fail.
+    # container's django user can't read. Skip it there rather than fail
+    # (celery services don't set DJANGO_RUNNING_IN_DOCKER, hence /.dockerenv).
     if os.access(dotenv_path, os.R_OK):
         load_dotenv(dotenv_path)
-    elif os.getenv("DJANGO_RUNNING_IN_DOCKER") != "true":
+    elif not _IN_DOCKER:
         raise PermissionError(f"Can't read environment file: {dotenv_path}")
 else:
     raise FileNotFoundError(f"Missing environment file: {dotenv_path}")
