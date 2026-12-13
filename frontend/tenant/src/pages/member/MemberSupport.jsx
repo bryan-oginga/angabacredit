@@ -141,14 +141,13 @@ export default function MemberSupportPage() {
   const guides = buildGuides({ orgName, canApply, hasApp, hasLoans });
 
   return (
-    <div className="min-h-screen bg-background p-6 md:p-10">
-      <div className="max-w-5xl mx-auto space-y-6">
+    <div>
+      <div className="space-y-6">
 
         {/* Header */}
         <div className="border-b border-border pb-5 flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-primary dark:text-brand-secondary mb-1">Client Portal</p>
-            <h1 className="text-2xl font-bold text-foreground">Support</h1>
+            <h1 className="sm:!text-[28px]">Support</h1>
             <p className="text-sm text-muted-foreground mt-0.5">Step-by-step guides, or reach {orgName} directly</p>
           </div>
           {email && (

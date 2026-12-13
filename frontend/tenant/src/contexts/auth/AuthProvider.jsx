@@ -13,6 +13,21 @@ import { tenantStorage } from "@/services/storage/tenant";
 
 import { isStaffRole, isMemberRole } from "@/config/roles";
 
+/* Staff sign in at admin.<domain>, clients at clients.<domain>. A login on the
+   other site is refused with the right address: each site keeps its own session
+   (localStorage), so it can't be handed across. Other hosts (localhost) allow both. */
+function wrongSiteMessage(role) {
+  const [sub, ...rest] = window.location.hostname.split(".");
+  const domain = rest.join(".");
+  if (sub === "admin" && isMemberRole(role)) {
+    return `This is the staff site. Clients log in at clients.${domain}`;
+  }
+  if (sub === "clients" && !isMemberRole(role)) {
+    return `This is the client portal. Staff log in at admin.${domain}`;
+  }
+  return null;
+}
+
 // AuthProvider component to wrap the app and provide auth context
 export function AuthProvider({ children }) {
   
@@ -48,6 +63,12 @@ export function AuthProvider({ children }) {
     // Fetch user profile
     const userData = await AuthService.fetch_user();
     const normalizedUser = normalizeUser(userData);
+
+    const wrongSite = wrongSiteMessage(normalizedUser.role);
+    if (wrongSite) {
+      tokenStorage.removeTokens();
+      return { success: false, error: wrongSite };
+    }
 
     setUser(normalizedUser);
     setIsAuthenticated(true);

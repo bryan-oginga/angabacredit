@@ -3,7 +3,12 @@ import { useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/auth/useAuth';
 import { useLogin } from '@/hooks/auth/useLogin';
 import apiClient from '@/services/api/apiClient';
-import { Building2, Mail, Lock, Eye, EyeOff, ArrowLeft, ArrowRight, ShieldCheck, Users2, BarChart3 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Building2, Mail, Lock, Eye, EyeOff, ArrowLeft, ArrowRight } from 'lucide-react';
+import AuthSidePanel, { isStaffSite } from '@/components/auth/AuthSidePanel';
+
+// Wording for the staff site (admin.) and the client portal.
+const STAFF = isStaffSite();
 import {
   AUTH_WIDTH, BUTTON, CARD, ErrorBox, FORM, HEADER, INPUT, INPUT_ICON, LABEL, LINK_BUTTON, OtpInput, SUBTITLE, TITLE,
 } from '@/components/auth/authUi';
@@ -66,7 +71,7 @@ export default function LoginPage() {
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#194335]" />
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#c81e21]" />
       </div>
     );
   }
@@ -89,76 +94,16 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex">
-      {/* Left Side - Branding */}
-       {/* Left Side - Branding */}
-<div className="hidden lg:flex lg:w-5/12 bg-gradient-to-br from-[#194335] via-[#14362b] to-[#0d241d] p-10 pl-16 xl:pl-24 flex-col items-start justify-center relative overflow-hidden">
-
-  <div className="absolute top-0 right-0 w-80 h-80 bg-[#9AD147] rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"></div>
-
-  {/* Main content — centered */}
-  <div className="relative z-10 w-full max-w-md">
-    <div className="flex items-center gap-4 mb-12">
-      <Building2 className="w-8 h-8 shrink-0 text-[#9AD147]" />
-      <div>
-        <h1 className="text-2xl font-bold text-white tracking-tight">Angaba <span className="text-[#9AD147]">Credit</span></h1>
-        <p className="text-[#9AD147] text-[10px] uppercase font-bold tracking-widest">Institutional Core</p>
-      </div>
-    </div>
-
-    <div className="space-y-6">
-      <h2 className="text-3xl lg:text-4xl font-bold text-white leading-tight">
-        Architecting
-        <span className="block text-[#9AD147]">Financial Resilience</span>
-      </h2>
-
-      <p className="text-base text-blue-50/70">
-        Professional infrastructure for credit lifecycle management and institutional scaling.
-      </p>
-
-      <div className="space-y-6 pt-6">
-        <div className="flex items-start gap-4">
-          <ShieldCheck className="w-8 h-6 shrink-0 mt-0.5 text-[#9AD147]" />
-          <div>
-            <h3 className="text-white font-semibold text-base">Fiduciary Safeguarding</h3>
-            <p className="text-blue-50/60 text-sm leading-relaxed mt-0.5">Enterprise-grade encryption protecting institutional capital reserves.</p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-4">
-          <Users2 className="w-8 h-6 shrink-0 mt-0.5 text-[#9AD147]" />
-          <div>
-            <h3 className="text-white font-semibold text-base">Equity Administration</h3>
-            <p className="text-blue-50/60 text-sm leading-relaxed mt-0.5">Centralized stakeholder management and credit risk assessment.</p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-4">
-          <BarChart3 className="w-8 h-6 shrink-0 mt-0.5 text-[#9AD147]" />
-          <div>
-            <h3 className="text-white font-semibold text-base">Operational Yields</h3>
-            <p className="text-blue-50/60 text-sm leading-relaxed mt-0.5">Real-time portfolio analytics and automated distribution logic.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  {/* Footer — pinned to bottom */}
-  <div className="absolute bottom-8 left-0 right-0 flex justify-center z-10">
-    <p className="text-blue-50/40 text-[10px] uppercase tracking-widest font-bold">
-      Authorized Personnel Only
-    </p>
-  </div>
-</div> 
+      <AuthSidePanel />
       {/* Right Side - Login Form */}
       <div className="flex-1 flex items-center justify-center px-6 py-12 bg-background">
         <div className={AUTH_WIDTH}>
           {/* Mobile Logo */}
           <div className="lg:hidden flex items-center justify-center gap-3 mb-10">
-            <Building2 className="w-8 h-8 text-[#194335] dark:text-[#9AD147]" />
+            <Building2 className="w-8 h-8 text-[#c81e21] dark:text-[#ff9a9c]" />
             <div className="text-left">
               <h1 className="text-xl font-bold text-foreground">Angaba Credit</h1>
-              <p className="text-muted-foreground text-[10px] uppercase font-bold tracking-widest">Management Suite</p>
+              <p className="text-muted-foreground text-[10px] uppercase font-bold tracking-widest">{STAFF ? "Management Suite" : "Client Portal"}</p>
             </div>
           </div>
 
@@ -168,7 +113,7 @@ export default function LoginPage() {
               {logo ? (
                 <img src={logo} alt="Organization logo" className="h-9 max-w-[130px] object-contain" />
               ) : logo === false ? (
-                <Building2 className="h-9 w-9 text-[#194335] dark:text-[#9AD147]" strokeWidth={1.6} />
+                <Building2 className="h-9 w-9 text-[#c81e21] dark:text-[#ff9a9c]" strokeWidth={1.6} />
               ) : null}
             </div>
             {otpRequired ? (
@@ -200,8 +145,8 @@ export default function LoginPage() {
             ) : (
               <>
                 <div className={HEADER}>
-                  <h2 className={TITLE}>Secure Login</h2>
-                  <p className={SUBTITLE}>Access the institutional portal.</p>
+                  <h2 className={TITLE}>{STAFF ? "Secure Login" : "Welcome back"}</h2>
+                  <p className={SUBTITLE}>{STAFF ? "Access the institutional portal." : "Log in to see your loans and payments."}</p>
                 </div>
 
                 {/* Honeypot: rendered as a SIBLING of <form>, not inside it —
@@ -246,7 +191,7 @@ export default function LoginPage() {
                           required
                           autoComplete="email"
                           className={`${INPUT} pl-10`}
-                          placeholder="name@institution.com"
+                          placeholder={STAFF ? "name@institution.com" : "you@example.com"}
                           value={email}
                           onChange={(e) => { setEmail(e.target.value); clearError(); }}
                         />
@@ -276,28 +221,37 @@ export default function LoginPage() {
                   </div>
 
                   <label className="flex items-center gap-2.5 cursor-pointer select-none">
-                    <input type="checkbox" className="h-4 w-4 rounded border-border accent-[#194335]" />
-                    <span className="text-sm text-muted-foreground">Trust device</span>
+                    <input type="checkbox" className="h-4 w-4 rounded border-border accent-[#c81e21]" />
+                    <span className="text-sm text-muted-foreground">{STAFF ? "Trust device" : "Remember this device"}</span>
                   </label>
 
                   {/* loading comes from useLogin — no local loading state needed */}
                   <button type="submit" disabled={loading} className={BUTTON}>
-                    {loading ? "Authenticating…" : (<>Initialize Session <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></>)}
+                    {loading ? (STAFF ? "Authenticating…" : "Logging in…") : (<>{STAFF ? "Initialize Session" : "Log in"} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></>)}
                   </button>
 
                   <p className="text-center text-sm text-muted-foreground">
-                    Can&apos;t sign in?{" "}
-                    <a href="/reset-password" className="font-medium text-[#194335] hover:underline dark:text-[#9AD147]">
-                      Recovery Access
+                    {STAFF ? "Can't sign in?" : "Forgot your password?"}{" "}
+                    <a href="/reset-password" className="font-medium text-[#c81e21] hover:underline dark:text-[#ff9a9c]">
+                      {STAFF ? "Recovery Access" : "Reset it"}
                     </a>
                   </p>
+                  {/* Clients sign up from the client portal; the staff site (admin.) has no sign-up. */}
+                  {!STAFF && (
+                    <p className="-mt-3 text-center text-sm text-muted-foreground">
+                      New client?{" "}
+                      <Link to="/register" className="font-medium text-[#c81e21] hover:underline dark:text-[#ff9a9c]">
+                        Create an account
+                      </Link>
+                    </p>
+                  )}
                 </form>
               </>
             )}
           </div>
 
           <p className="mt-10 text-center text-[11px] text-muted-foreground/80 font-semibold uppercase tracking-[0.18em]">
-            Encrypted · Audited · Isolated per institution
+            {STAFF ? "Encrypted · Audited · Isolated per institution" : "Your details are private and secure"}
           </p>
         </div>
       </div>

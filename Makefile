@@ -4,7 +4,7 @@ DOCKER_COMPOSE := docker compose -f docker-compose.yml -p angaba
 DOMAIN ?= angabalokolumcredit.com
 PROJECT_DIR ?= /home/brian/angabacredit
 REMOTE_USER := brian
-REMOTE_HOST ?= $(error set REMOTE_HOST=<server ip>)
+REMOTE_HOST ?= 153.75.227.113
 
 # Colors for output
 RED := \033[0;31m
@@ -434,15 +434,15 @@ init-fresh: ## Fresh initialization — only use on a genuinely empty server
 # Production Server Deployment (Remote)
 # ============================================================================
 
-deploy: ## Deploy to production server (always uses -p lp project name)
+deploy: ## Deploy to production server (always uses -p angaba project name)
 	@echo "$(BLUE)🚀 Deploying to production...$(NC)"
 	ssh $(REMOTE_USER)@$(REMOTE_HOST) "cd $(PROJECT_DIR) && \
 		git pull origin master && \
-		docker compose -f docker-compose.yml -p lp down --remove-orphans && \
+		docker compose -f docker-compose.yml -p angaba down --remove-orphans && \
 		docker rm -f angaba_certbot angaba_db angaba_redis angaba_rabbitmq \
 			angaba_web angaba_celery angaba_celery_critical angaba_celery_beat \
 			angaba_nginx angaba_pg_backup 2>/dev/null || true && \
-		docker compose -f docker-compose.yml -p lp up -d --build 2>&1 | tee deploy.log"
+		docker compose -f docker-compose.yml -p angaba up -d --build 2>&1 | tee deploy.log"
 	@echo "$(GREEN)✅ Deployment complete!$(NC)"
 
 GHCR := ghcr.io/bryan-oginga/angabacredit
@@ -473,12 +473,12 @@ deploy-ci: ## Fallback: build on the droplet (slow). GitHub Actions uses deploy-
 	# Build images while the current containers keep serving, so the site is only
 	# down for the restart below (seconds), not for the whole image build (~6 min).
 	docker compose -f docker-compose.yml -p angaba build
-	docker compose -f docker-compose.yml -p lp down --remove-orphans
+	docker compose -f docker-compose.yml -p angaba down --remove-orphans
 	@docker rm -f angaba_certbot angaba_db angaba_redis angaba_rabbitmq \
 		angaba_migrate angaba_web angaba_celery angaba_celery_critical angaba_celery_beat \
 		angaba_nginx angaba_pg_backup 2>/dev/null || true
 	# Images were built above — no --build here, or every image is rebuilt a second time.
-	docker compose -f docker-compose.yml -p lp up -d
+	docker compose -f docker-compose.yml -p angaba up -d
 
 deploy-backup: ## Backup production DB before deploy
 	@echo "$(GREEN)💾 Backing up production database...$(NC)"

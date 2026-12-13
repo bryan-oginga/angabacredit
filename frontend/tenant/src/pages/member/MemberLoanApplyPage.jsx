@@ -1,328 +1,235 @@
-import { apiErrorMessage } from "@/utils/apiError";
-import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { CheckCircle2, FilePlus2, Loader2, Info } from "lucide-react";
-import MemberPortalService from "@/services/api/MemberPortalService";
-import CustomFieldInput from "@/components/loans/CustomFieldInput";
-import { useCurrency } from "@/hooks/useCurrency";
-import { AmountInput } from "@/components/ui/amount-input";
+// Apply for a loan: choose a loan, then the amount and details. Like the
+// Coffers Credit portal's apply page, on LendPoint's /portal/loans/apply/.
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeftIcon, ArrowRightIcon, CheckCircleIcon, ClockIcon, CoinsIcon } from '@phosphor-icons/react';
+import { apiErrorMessage } from '@/utils/apiError';
+import { useCurrency } from '@/hooks/useCurrency';
+import MemberPortalService from '@/services/api/MemberPortalService';
+import CustomFieldInput from '@/components/loans/CustomFieldInput';
+import { Alert, Empty, Field, LoadError, Loading, PageTitle, useLoad } from '@/portal/ui';
+import { most, owed } from '@/portal/loans';
 
-const Skeleton = ({ className }) => (
-  <div className={`bg-muted rounded animate-pulse ${className}`} />
-);
-
-const apiError = apiErrorMessage;
+// What each loan allows, less what the limit is already used for.
+async function loadOptions() {
+  const [options, loans] = await Promise.all([MemberPortalService.getApplyOptions(), MemberPortalService.listMyLoans()]);
+  const used = owed(Array.isArray(loans) ? loans : []);
+  const limit = Number(options.loan_limit) || 0;
+  const products = (options.products || []).map((p) => ({ ...p, max_amount: most(p, limit, used) }));
+  return { ...options, used, products };
+}
 
 export default function MemberLoanApplyPage() {
-  const { fmt } = useCurrency();
-  const navigate = useNavigate();
-
-  const [options, setOptions]     = useState(null);
-  const [loading, setLoading]     = useState(true);
-  const [loadError, setLoadError] = useState(null);
-
-  const [productId, setProductId] = useState(null);
-  const [amount, setAmount]       = useState("");
-  const [term, setTerm]           = useState("");
-  const [custom, setCustom]       = useState({});
-  const [itemType, setItemType]   = useState(null);
-  const [fieldErrors, setFieldErrors] = useState({});
-  const [error, setError]         = useState(null);
-  const [submitting, setSubmitting] = useState(false);
+  const { data: options, error, load } = useLoad(loadOptions);
+  const [product, setProduct] = useState(null);
   const [submitted, setSubmitted] = useState(null);
 
-  useEffect(() => {
-    (async () => {
-      try {
-        setOptions(await MemberPortalService.getApplyOptions());
-      } catch (err) {
-        setLoadError(apiError(err, "Unable to load loan products. Please try again."));
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, []);
+  if (error) return <><PageTitle title="Apply for a loan" /><LoadError error={error} retry={load} /></>;
+  if (!options) return <><PageTitle title="Apply for a loan" /><Loading /></>;
+  if (submitted) return <Submitted loan={submitted} />;
 
-  const product = useMemo(
-    () => options?.products?.find((p) => p.id === productId) ?? null,
-    [options, productId],
+  if (!options.can_apply) {
+    return (
+      <>
+        <PageTitle title="Apply for a loan" />
+        <section className="cp-card flex flex-col items-center gap-3 !py-12 text-center">
+          <ClockIcon className="h-10 w-10 text-cp" />
+          <h2>{options.applications_open === false ? 'Applications are closed' : "Your account isn't approved yet"}</h2>
+          <p className="max-w-md text-sm text-stone-600">
+            {options.applications_open === false ? options.detail : 'We are checking your details. You can apply as soon as we finish.'}
+          </p>
+          <Link to="/member/support" className="cp-btn-light mt-2">Contact us</Link>
+        </section>
+      </>
+    );
+  }
+  if (product) return <Application product={product} onBack={() => setProduct(null)} onDone={setSubmitted} />;
+  return <Choose options={options} onChoose={setProduct} />;
+}
+
+const SHADES = [
+  'linear-gradient(135deg, #eb292c, #a3181b)',
+  'linear-gradient(135deg, #8c1215, #420709)',
+  'linear-gradient(135deg, #3b3f4d, #1a1c23)',
+  'linear-gradient(135deg, #c2410c, #7c2d12)',
+];
+
+function Choose({ options, onChoose }) {
+  const { fmt } = useCurrency();
+  const list = options.products || [];
+  return (
+    <>
+      <PageTitle title="Apply for a loan">Choose the loan that suits you.</PageTitle>
+      {!list.length && <Empty>No loans are available for you right now. Please contact us.</Empty>}
+      {list.length > 0 && list.every((p) => p.max_amount < Number(p.min_amount)) && options.used > 0 && (
+        <Alert tone="amber">You are using all of your loan limit. Pay back some of your loan to borrow again.</Alert>
+      )}
+      <ul className={`grid gap-4 sm:grid-cols-2 ${list.length % 4 === 0 ? 'xl:grid-cols-4' : 'xl:grid-cols-3'}`}>
+        {list.map((p, i) => { const ok = p.eligible && p.max_amount >= Number(p.min_amount); return (
+          <li key={p.id} style={{ background: SHADES[i % SHADES.length] }}
+            className={`group relative overflow-hidden rounded-2xl p-5 text-white transition focus-within:ring-4 focus-within:ring-cp/40 ${ok ? 'hover:-translate-y-0.5 hover:shadow-pop' : 'opacity-60'}`}>
+            <CoinsIcon aria-hidden="true" weight="fill" className="absolute -bottom-5 -right-5 h-28 w-28 text-white/10" />
+            <h2>{/* The button covers the whole card. */}
+              <button type="button" disabled={!ok} onClick={() => onChoose(p)} className="text-left outline-none after:absolute after:inset-0 disabled:cursor-not-allowed">{p.name}</button>
+            </h2>
+            {p.description && <p className="mt-1 line-clamp-2 text-xs text-white/80">{p.description}</p>}
+            <p className="mt-4 text-xs text-white/80">Borrow up to</p>
+            <p className="text-[26px] font-bold leading-tight tracking-tight tabular-nums">{fmt(p.max_amount, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
+            <p className="mt-1 text-xs text-white/80">{p.term_label} · {Number(p.interest_rate)}% {p.interest_rate_period?.toLowerCase()}</p>
+            {ok
+              ? <span aria-hidden="true" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-ink">Apply <ArrowRightIcon weight="bold" className="h-4 w-4 transition group-hover:translate-x-0.5" /></span>
+              : <p className="mt-5 text-xs text-white/90">{p.eligible ? 'Not available until you pay back more of your loan.' : `Needs a credit score of ${p.minimum_credit_score}. Yours is ${options.credit_score ?? 0}.`}</p>}
+          </li>
+        ); })}
+      </ul>
+    </>
   );
-  const flexibleTerm = product && (product.min_term != null || product.max_term != null);
-  const itemTypes = product?.categories || [];
-  // A field shows when it's for every item type or for the one chosen.
-  const loanFields = (product?.loan_fields || [])
-    .filter((f) => !(f.categories || []).length || f.categories.includes(itemType));
+}
 
-  const choose = (p) => {
-    setProductId(p.id);
-    setCustom({});
-    setItemType(null);
-    setFieldErrors({});
-    setTerm("");
-    setError(null);
-  };
+const NEXT = [
+  ['We review it', 'We check your application and may call you.'],
+  ['We confirm the cost', 'You see the full amount to repay.'],
+  ['You get the money', 'Once everything is agreed.'],
+];
+
+function Application({ product, onBack, onDone }) {
+  const { fmt, sym } = useCurrency();
+  const [amount, setAmount] = useState('');
+  const [term, setTerm] = useState('');
+  const [itemType, setItemType] = useState(null);
+  const [custom, setCustom] = useState({});
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [message, setMessage] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  const low = Math.ceil(Number(product.min_amount) || 0);
+  const high = Math.floor(Number(product.max_amount) || 0);
+  const flexibleTerm = product.min_term != null || product.max_term != null;
+  const itemTypes = product.categories || [];
+  // A field shows when it's for every item type or for the one chosen.
+  const loanFields = (product.loan_fields || []).filter((f) => !(f.categories || []).length || f.categories.includes(itemType));
+
+  // The slider moves in round steps, but always reaches the highest amount.
+  const step = high - low > 2000000 ? 50000 : high - low > 200000 ? 10000 : 1000;
+  const slide = (value) => setAmount(String(Number(value) >= high - step / 2 ? high : Math.max(low, Math.round(value / step) * step)));
+  const at = Math.min(high, Math.max(low, Number(amount) || low));
+  const percent = high > low ? ((at - low) / (high - low)) * 100 : 100;
+  const money = (v) => fmt(v, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!product) return;
+    if (busy) return;
     const value = Number(amount);
-    if (!value || value <= 0) {
-      setError("Enter the amount you'd like to borrow.");
-      return;
-    }
-    if (value < Number(product.min_amount) || value > Number(product.max_amount)) {
-      setError(`Enter an amount between ${fmt(product.min_amount)} and ${fmt(product.max_amount)}.`);
-      return;
-    }
-    if (itemTypes.length && !itemType) {
-      setError("Choose what the loan is for.");
-      return;
-    }
+    if (!value || value < low || value > high) return setMessage(`Enter an amount between ${money(low)} and ${money(high)}.`);
+    if (itemTypes.length && !itemType) return setMessage('Choose what the loan is for.');
     const keys = new Set(loanFields.map((f) => f.key));
-    setSubmitting(true);
-    setError(null);
+    setBusy(true);
+    setMessage(null);
     setFieldErrors({});
     try {
-      const res = await MemberPortalService.applyForLoan({
+      onDone(await MemberPortalService.applyForLoan({
         loan_product: product.id,
         principal_amount: value,
         term_override: flexibleTerm && term ? Number(term) : undefined,
         custom_fields: Object.fromEntries(Object.entries(custom).filter(([k]) => keys.has(k))),
         product_category: itemType || undefined,
-      });
-      setSubmitted(res);
+      }));
     } catch (err) {
       const cf = err?.response?.data?.errors?.custom_fields;
-      if (cf && typeof cf === "object" && !Array.isArray(cf)) setFieldErrors(cf);
-      setError(apiError(err, "We couldn't submit your application. Please try again."));
-    } finally {
-      setSubmitting(false);
+      if (cf && typeof cf === 'object' && !Array.isArray(cf)) setFieldErrors(cf);
+      setMessage(apiErrorMessage(err, "We couldn't send your application. Please try again."));
+      setBusy(false);
     }
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-background p-6 md:p-10">
-        <div className="max-w-3xl mx-auto space-y-6">
-          <div className="space-y-2 pb-5 border-b border-border">
-            <Skeleton className="h-3 w-24" />
-            <Skeleton className="h-7 w-48" />
-          </div>
-          <div className="flex justify-center py-16">
-            <Loader2 className="h-7 w-7 animate-spin text-brand-primary" />
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const facts = [
+    ['Loan', product.name],
+    ['Loan period', term && flexibleTerm ? `${term} ${product.term_unit}` : product.term_label],
+    ['Interest', `${Number(product.interest_rate)}% ${product.interest_rate_period?.toLowerCase() || ''}`.trim()],
+  ];
 
   return (
-    <div className="min-h-screen bg-background p-6 md:p-10">
-      <div className="max-w-3xl mx-auto space-y-6">
+    <>
+      <div>
+        <button type="button" onClick={onBack} className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 hover:text-cp"><ArrowLeftIcon className="h-4 w-4" /> All loans</button>
+        <PageTitle title={product.name}>Complete your application below.</PageTitle>
+      </div>
+      <Alert>{message}</Alert>
+      <form onSubmit={submit} className="grid gap-6 lg:grid-cols-3">
+        <div className="cp-card min-w-0 !p-0 lg:col-span-2">
+          <section className="p-5 sm:px-7 sm:py-6">
+            <h2>How much do you need?</h2>
+            <div className="mt-4">
+              <Field label="Amount" icon={({ className }) => <span aria-hidden="true" className={`${className} flex items-center text-[11px] font-bold`}>{sym}</span>}>
+                <input type="number" inputMode="numeric" required step="1" min={low} max={high} placeholder={String(low)} value={amount} onChange={(e) => setAmount(e.target.value)} />
+              </Field>
+            </div>
+            {high > low && (
+              <input type="range" aria-label="Amount slider" aria-valuetext={money(at)} className="cp-slider mt-5" min={low} max={high} step="1" value={at}
+                style={{ '--filled': `${percent}%` }} onChange={(e) => slide(e.target.value)}
+                onKeyDown={(e) => { const by = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step }[e.key]; if (by) { e.preventDefault(); slide(Math.min(high, at + by)); } }} />
+            )}
+            <div className="mt-2 flex justify-between text-xs font-medium text-stone-600"><span>{money(low)}</span><span>{money(high)}</span></div>
+          </section>
 
-        {/* Header */}
-        <div className="border-b border-border pb-5">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-primary dark:text-brand-secondary mb-1">
-            Client Portal
-          </p>
-          <h1 className="text-2xl font-bold text-foreground">Apply for a Loan</h1>
-          <p className="text-sm text-muted-foreground mt-0.5">
-            Your application goes to your lender for review before any money is paid out.
-          </p>
+          {(flexibleTerm || itemTypes.length > 0 || loanFields.length > 0) && (
+            <section className="space-y-5 border-t border-stone-100 px-5 py-5 sm:px-7 sm:py-6">
+              <h2>About the loan</h2>
+              {flexibleTerm && (
+                <Field label={`Loan period, in ${product.term_unit}`} optional hint={`If you leave it empty: ${product.term_label}.`}>
+                  <input type="number" inputMode="numeric" min={product.min_term ?? 1} max={product.max_term ?? undefined} value={term} onChange={(e) => setTerm(e.target.value)} />
+                </Field>
+              )}
+              {itemTypes.length > 0 && (
+                <div>
+                  <p className="mb-1.5 text-[13px] font-semibold">What is it for?</p>
+                  <div className="flex flex-wrap gap-2">
+                    {itemTypes.map((t) => (
+                      <button key={t.id} type="button" onClick={() => setItemType(t.id)} aria-pressed={itemType === t.id}
+                        className={`min-h-10 rounded-full border px-4 text-sm font-semibold transition ${itemType === t.id ? 'border-cp bg-cp text-white' : 'border-stone-300 hover:border-cp hover:text-cp'}`}>{t.name}</button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {loanFields.length > 0 && (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {loanFields.map((f) => (
+                    <CustomFieldInput key={f.key} field={f} value={custom[f.key]} error={fieldErrors[f.key]} onChange={(k, v) => setCustom((c) => ({ ...c, [k]: v }))} />
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
         </div>
 
-        {loadError ? (
-          <Card className="border-border bg-card shadow-sm">
-            <CardContent className="py-12 text-center space-y-4">
-              <p className="text-sm text-muted-foreground">{loadError}</p>
-              <Button variant="outline" onClick={() => navigate("/member/support")}>Contact support</Button>
-            </CardContent>
-          </Card>
-        ) : submitted ? (
-          <Card className="border-border bg-card shadow-sm">
-            <CardContent className="py-12 flex flex-col items-center text-center">
-              <CheckCircle2 className="h-10 w-10 text-brand-primary dark:text-brand-secondary mb-3" />
-              <p className="font-semibold text-foreground">Application submitted</p>
-              <p className="text-sm text-muted-foreground mt-1">
-                Reference <span className="font-mono text-foreground">{submitted.application_ref}</span>.
-                We'll let you know once it has been reviewed.
-              </p>
-              <Button
-                className="mt-6 bg-brand-primary hover:bg-brand-primary/90 text-white"
-                onClick={() => navigate("/member/loans")}
-              >
-                View My Loans
-              </Button>
-            </CardContent>
-          </Card>
-        ) : !options?.can_apply ? (
-          <Card className="border-border bg-card shadow-sm">
-            <CardContent className="py-12 flex flex-col items-center text-center">
-              <Info className="h-8 w-8 text-brand-primary dark:text-brand-secondary mb-3" />
-              <p className="text-sm text-muted-foreground max-w-sm">
-                {options?.applications_open === false
-                  ? options.detail
-                  : "Your account isn't set up for online applications yet. Please contact your lender."}
-              </p>
-              <Button variant="outline" className="mt-4" onClick={() => navigate("/member/support")}>
-                Contact support
-              </Button>
-            </CardContent>
-          </Card>
-        ) : !options.products?.length ? (
-          <Card className="border-border bg-card shadow-sm">
-            <CardContent className="py-12 flex flex-col items-center text-center">
-              <FilePlus2 className="h-8 w-8 text-brand-primary dark:text-brand-secondary mb-3" />
-              <p className="text-sm text-muted-foreground max-w-sm">
-                There are no loan products open for online applications right now. Please contact your lender.
-              </p>
-            </CardContent>
-          </Card>
-        ) : (
-          <form onSubmit={submit} className="space-y-6">
+        <aside className="flex flex-col rounded-2xl bg-[#5c0b0d] p-6 text-white sm:px-7 lg:sticky lg:top-24 lg:self-start">
+          <p className="text-sm text-white/80">You are asking for</p>
+          <p className="mt-1 text-4xl font-bold tabular-nums tracking-tight">{money(Number(amount) || 0)}</p>
+          <dl className="mt-4 text-sm">
+            {facts.map(([label, value]) => <div key={label} className="flex justify-between gap-4 py-2"><dt className="text-white/80">{label}</dt><dd className="text-right font-semibold">{value}</dd></div>)}
+          </dl>
+          <ol className="mb-6 mt-4 space-y-2 border-t border-white/15 pt-4 text-xs text-white/80">
+            {NEXT.map(([title, text], i) => <li key={title}><b className="text-white">{i + 1}. {title}.</b> {text}</li>)}
+          </ol>
+          <button className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-cp-deep transition hover:bg-cp-soft focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 disabled:opacity-60" disabled={busy}>
+            {busy ? 'Sending…' : 'Send application'}
+          </button>
+        </aside>
+      </form>
+    </>
+  );
+}
 
-            {/* Limit */}
-            <div className="flex items-center justify-between rounded-lg border border-border bg-card px-5 py-4">
-              <span className="text-sm text-muted-foreground">Your loan limit</span>
-              <span className="text-lg font-bold text-foreground">{fmt(options.loan_limit ?? 0)}</span>
-            </div>
-
-            {/* Product */}
-            <Card className="border-border bg-card shadow-sm">
-              <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-semibold text-muted-foreground">1. Choose a loan</CardTitle>
-              </CardHeader>
-              <CardContent className="pt-0 space-y-2">
-                {options.products.map((p) => {
-                  const selected = p.id === productId;
-                  return (
-                    <button
-                      type="button"
-                      key={p.id}
-                      disabled={!p.eligible}
-                      onClick={() => choose(p)}
-                      className={`w-full text-left rounded-lg border px-4 py-3 transition-colors ${
-                        selected
-                          ? "border-brand-primary ring-1 ring-brand-primary"
-                          : "border-border hover:bg-accent"
-                      } ${p.eligible ? "" : "opacity-60 cursor-not-allowed"}`}
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold text-foreground">{p.name}</p>
-                          {p.description && (
-                            <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{p.description}</p>
-                          )}
-                        </div>
-                        <p className="text-sm font-semibold text-foreground whitespace-nowrap">
-                          {p.interest_rate}% <span className="text-xs font-normal text-muted-foreground">{p.interest_rate_period?.toLowerCase()}</span>
-                        </p>
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-2">
-                        {fmt(p.min_amount)} – {fmt(p.max_amount)} · {p.term_label}
-                      </p>
-                      {!p.eligible && (
-                        <p className="text-xs text-muted-foreground mt-1">
-                          Needs a credit score of {p.minimum_credit_score} (yours is {options.credit_score}).
-                        </p>
-                      )}
-                    </button>
-                  );
-                })}
-              </CardContent>
-            </Card>
-
-            {/* Details */}
-            {product && (
-              <Card className="border-border bg-card shadow-sm">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm font-semibold text-muted-foreground">2. Loan details</CardTitle>
-                </CardHeader>
-                <CardContent className="pt-0 space-y-4">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="amount" className="text-xs font-semibold text-muted-foreground">Amount</Label>
-                    <AmountInput
-                      id="amount"
-                     
-                      inputMode="decimal"
-                      min={product.min_amount}
-                      max={product.max_amount}
-                      step="any"
-                      placeholder={`${fmt(product.min_amount)} – ${fmt(product.max_amount)}`}
-                      value={amount}
-                      onChange={(e) => setAmount(e.target.value)}
-                    />
-                  </div>
-
-                  {flexibleTerm && (
-                    <div className="space-y-1.5">
-                      <Label htmlFor="term" className="text-xs font-semibold text-muted-foreground">
-                        Term ({product.term_unit}) — optional
-                      </Label>
-                      <Input
-                        id="term"
-                        type="number"
-                        inputMode="numeric"
-                        min={product.min_term ?? 1}
-                        max={product.max_term ?? undefined}
-                        placeholder={`Default: ${product.term_label}`}
-                        value={term}
-                        onChange={(e) => setTerm(e.target.value)}
-                      />
-                    </div>
-                  )}
-
-                  {itemTypes.length > 0 && (
-                    <div className="space-y-1.5">
-                      <Label className="text-xs font-semibold text-muted-foreground">What is it for?</Label>
-                      <div className="flex flex-wrap gap-2">
-                        {itemTypes.map((t) => (
-                          <button key={t.id} type="button" onClick={() => setItemType(t.id)}
-                            className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${itemType === t.id
-                              ? "border-brand-primary bg-brand-primary text-white"
-                              : "border-border hover:border-brand-primary"}`}>
-                            {t.name}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {loanFields.map((f) => (
-                    <CustomFieldInput
-                      key={f.key}
-                      field={f}
-                      value={custom[f.key]}
-                      error={fieldErrors[f.key]}
-                      onChange={(k, v) => setCustom((c) => ({ ...c, [k]: v }))}
-                    />
-                  ))}
-
-                  {error && <p className="text-sm text-destructive">{error}</p>}
-
-                  <div className="flex gap-3 justify-end pt-2">
-                    <Button type="button" variant="outline" onClick={() => navigate("/member/loans")}>
-                      Cancel
-                    </Button>
-                    <Button
-                      type="submit"
-                      disabled={submitting || !amount}
-                      className="bg-brand-primary hover:bg-brand-primary/90 text-white gap-2"
-                    >
-                      {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                      Submit Application
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-          </form>
-        )}
-      </div>
-    </div>
+function Submitted({ loan }) {
+  return (
+    <>
+      <PageTitle title="Apply for a loan" />
+      <section className="cp-card flex flex-col items-center gap-3 !py-12 text-center">
+        <CheckCircleIcon weight="fill" className="h-12 w-12 text-green-700" />
+        <h2 className="!text-lg">Application sent</h2>
+        <p className="max-w-md text-sm text-stone-600">Your reference is <b className="text-ink">{loan.application_ref}</b>. We will let you know once we have reviewed it.</p>
+        <Link to={`/member/loans/${loan.application_ref}/detail`} className="cp-btn mt-2">See your application</Link>
+      </section>
+    </>
   );
 }

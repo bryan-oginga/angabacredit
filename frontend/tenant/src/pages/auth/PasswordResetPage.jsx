@@ -16,7 +16,7 @@ export default function PasswordResetPage() {
     <div className="min-h-screen flex items-center justify-center px-6 py-12 bg-background">
       <div className={AUTH_WIDTH}>
         <div className="flex items-center justify-center gap-3 mb-10">
-          <Building2 className="w-8 h-8 text-[#194335] dark:text-[#9AD147]" />
+          <Building2 className="w-8 h-8 text-[#c81e21] dark:text-[#ff9a9c]" />
           <div className="text-left">
             <h1 className="text-xl font-bold text-foreground">Angaba Credit</h1>
             <p className="text-muted-foreground text-[10px] uppercase font-bold tracking-widest">Management Suite</p>

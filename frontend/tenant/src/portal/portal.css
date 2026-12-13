@@ -1,0 +1,56 @@
+/* Client portal (member pages, login, sign-up): the Coffers Credit portal's
+   look, in Angaba's red. Scoped to .client-portal so the staff side keeps
+   LendPoint's styles. Imported by src/portal/*.jsx. */
+
+/* The staff app shrinks everything to 80% (index.css); the client portal is
+   full size, like Coffers. The layouts add this class to <html>. */
+html.client-portal-root { font-size: 100%; }
+
+.client-portal {
+  /* Anything still using the org brand tokens (shadcn pieces inside pages)
+     picks up the red too. */
+  --brand-primary: #eb292c;
+  --brand-primary-rgb: 235 41 44;
+  --brand-secondary: #eb292c;
+  --brand-secondary-rgb: 235 41 44;
+  --brand-accent: #8c1215;
+  --brand-accent-rgb: 140 18 21;
+  color-scheme: light;
+  @apply bg-[#faf8f8] font-sans text-ink antialiased;
+}
+
+/* Headings: in index.css's @layer base, so they come after Tailwind's reset. */
+
+.cp-card { @apply overflow-hidden rounded-2xl bg-white p-5 shadow-soft sm:p-6; }
+.cp-btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-cp to-cp-dark px-5 text-sm font-semibold text-white transition hover:to-cp-deep focus:outline-none focus-visible:ring-4 focus-visible:ring-cp/30 active:scale-[0.99] disabled:opacity-60; }
+.cp-btn-light { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-4 text-sm font-semibold text-ink transition hover:border-cp hover:text-cp; }
+.cp-input { @apply h-12 w-full rounded-xl border border-stone-300 bg-white px-3.5 text-base text-ink outline-none transition placeholder:text-stone-400 hover:border-stone-400 focus:border-cp focus:ring-4 focus:ring-cp/10 aria-[invalid=true]:border-cp data-[open]:border-cp data-[open]:ring-4 data-[open]:ring-cp/10 sm:text-sm; }
+input.cp-input[readonly] { @apply bg-stone-100; }
+.cp-check { @apply h-5 w-5 shrink-0 cursor-pointer appearance-none rounded-md border-2 border-stone-300 bg-white bg-center bg-no-repeat transition checked:border-cp checked:bg-cp hover:border-cp focus:outline-none focus-visible:ring-4 focus-visible:ring-cp/20; }
+.cp-check:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+.cp-link { @apply font-semibold text-cp hover:underline; }
+
+.cp-table { @apply w-full text-left text-sm tabular-nums; }
+.cp-table th { @apply whitespace-nowrap bg-cp px-2.5 py-3 text-[13px] font-semibold text-white first:pl-5 last:pr-5 sm:px-6 sm:first:pl-6 sm:last:pr-6; }
+.cp-table td { @apply px-2.5 py-3.5 first:pl-5 last:pr-5 sm:px-6 sm:first:pl-6 sm:last:pr-6; }
+.cp-table tbody tr + tr { @apply border-t border-stone-100; }
+.cp-table .num { @apply whitespace-nowrap text-right; }
+
+.cp-slider { @apply h-2 w-full cursor-pointer appearance-none rounded-full outline-none focus-visible:ring-4 focus-visible:ring-cp/20; background: linear-gradient(to right, #eb292c var(--filled), #e7e5e4 var(--filled)); }
+.cp-slider::-webkit-slider-thumb { @apply h-6 w-6 appearance-none rounded-full border-4 border-solid border-cp bg-white shadow; }
+.cp-slider::-moz-range-thumb { @apply h-4 w-4 rounded-full border-4 border-solid border-cp bg-white shadow; }
+
+/* Chrome autofill: keep inputs white. */
+.cp-input:-webkit-autofill,
+.cp-input:-webkit-autofill:hover,
+.cp-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  -webkit-text-fill-color: #1a1c23;
+  transition: background-color 9999s ease-out 0s;
+}
+
+@media print {
+  .client-portal { background: #fff; }
+  .cp-card { box-shadow: none; overflow: visible; }
+  .cp-table th { background: #fff; color: #1a1c23; border-bottom: 1px solid #1a1c23; }
+}

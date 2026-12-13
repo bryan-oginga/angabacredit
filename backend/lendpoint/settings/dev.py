@@ -31,7 +31,9 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 CORS_ALLOWED_ORIGIN_REGEXES = [
-    r"^http://[\w-]+\.localhost:\d+$",            
+    # The portal's dev server on any port (Angaba's runs on 5180, clear of other stacks).
+    r"^http://(localhost|127\.0\.0\.1):\d+$",
+    r"^http://[\w-]+\.localhost:\d+$",
     r"^http://[\w-]+\.127\.0\.0\.1\.nip\.io(:\d+)?$",
 ]
 

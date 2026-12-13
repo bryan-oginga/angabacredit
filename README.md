@@ -1,6 +1,6 @@
 # Angaba Credit
 
-Loan management for **Angaba Microfinance** (Uganda): an Enterprise deployment of the
+Loan management for **Angaba Credit** (Uganda): an Enterprise deployment of the
 LendPoint engine on Angaba's own domain and server.
 
 | Host | What | Code |
@@ -29,7 +29,8 @@ What is different from LendPoint:
 - **No SaaS lifecycle.** No self-serve signup, super-admin API, blog or leads API (`backend/api/urls.py`);
   no trial/non-payment suspension, platform invoicing or sales-email beat jobs (`CELERY_BEAT_SCHEDULE`);
   no Billing link in the portal. The workspace sits on Enterprise with no billing date.
-- **Own landing site** in place of LendPoint's marketing pages; contact details come from `ANGABA_*` env vars.
+- **Own landing site** in place of LendPoint's marketing pages: the MetroBank HTML template
+  (`backend/templates/angaba/`, assets in `backend/staticfiles/angaba/`).
 - **No platform admin app** (`frontend/admin`) and no LendPoint `frontend/landing`. Operations are
   `manage.py` commands over SSH.
 - **Mobile app:** not yet. It will start from LendPoint's `mobile/` template.

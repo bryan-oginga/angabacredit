@@ -21,9 +21,12 @@ def registration_url(ref=None):
     from clients.models import Domain
 
     schema = connection.schema_name
+    domains = Domain.objects.filter(tenant__schema_name=schema)
+    # Angaba: clients sign up on clients.<BASE_DOMAIN>, not the staff (admin.) primary domain.
+    client_host = f"clients.{settings.BASE_DOMAIN}"
     host = (
-        Domain.objects.filter(tenant__schema_name=schema)
-        .order_by("-is_primary").values_list("domain", flat=True).first()
+        client_host if domains.filter(domain=client_host).exists()
+        else domains.order_by("-is_primary").values_list("domain", flat=True).first()
     ) or f"{schema.replace('_', '-')}.{settings.BASE_DOMAIN}"
     url = f"https://{host}/register"
     return f"{url}?ref={quote(ref)}" if ref else url

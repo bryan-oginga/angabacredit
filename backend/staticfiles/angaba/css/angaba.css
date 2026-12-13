@@ -1,0 +1,72 @@
+/* Angaba overrides to the MetroBank template, loaded last on every page.
+   The template's own CSS stays as supplied. */
+
+/* ---- 80% zoom on desktop (1200px+) -----------------------------------
+   The template's containers have fixed max-widths (.auto-container 1320px,
+   .large-container 1710px), so this matches the browser at 80%. */
+@media (min-width: 1200px) {
+  html { zoom: 0.8; }
+}
+
+/* ---- Hero: header + hero fit on one screen ----------------------------
+   Template: 180px top / 225px bottom. The bottom keeps room for the
+   feature cards that overlap the hero (.feature-section, margin-top -38px). */
+.banner-carousel .slide-item { padding: 90px 0px 130px 0px; }
+.banner-style-two .banner-carousel .slide-item { padding: 150px 0px 70px 0px; }
+.banner-style-three .banner-carousel .slide-item { padding: 70px 0px 120px 0px; }
+
+/* ---- Shorter sections -------------------------------------------------
+   Template spacing classes (elpath.css), about 60%. */
+.pt_120 { padding-top: 70px; }
+.pb_120 { padding-bottom: 70px; }
+.pb_90 { padding-bottom: 45px; }
+.pt_95 { padding-top: 60px; }
+.pb_100 { padding-bottom: 60px; }
+.pb_75 { padding-bottom: 45px; }
+
+/* Inner-page title band (template: 137px / 90px). */
+.page-title { padding: 80px 0px; }
+
+/* Video band (template: 100px / 215px; the fun-facts overlap its bottom). */
+.video-section { padding: 70px 0px 150px 0px; }
+.video-section.alternat-2 { padding-bottom: 100px; }
+
+/* ---- Slimmer header ---------------------------------------------------- */
+/* Top bar (template: 16px padding, 16px text). */
+.header-top { padding: 6px 0px; font-size: 14px; }
+.header-top .info-list li i { top: 3px; font-size: 15px; }
+/* Main menu bar (template: links 37px top/bottom, buttons 13px 30px). */
+.main-menu .navigation > li > a { padding-top: 20px; padding-bottom: 20px; }
+.main-menu .navigation > li.dropdown > a:before { top: 20px; }
+.main-header .menu-right-content .theme-btn { padding: 8px 24px; }
+.sticky-header .main-menu .navigation > li > a { padding-top: 16px; padding-bottom: 16px; }
+.sticky-header .main-menu .navigation > li.dropdown > a:before { top: 16px; }
+
+/* Home: the video band is removed, so the fun-fact cards no longer overlap
+   it (template: margin-top -95px). */
+.service-section + .funfact-section { padding-top: 70px; }
+.service-section + .funfact-section .inner-container { margin-top: 0px; }
+
+/* Top bar links removed: the remaining contact info goes to the right
+   (template: padding-left 350px for the logo, space-between). */
+.header-top .top-inner { padding-left: 0px; justify-content: flex-end; }
+
+/* Login / Open Account at the right end of the menu bar (template: right
+   after the menu links). */
+.main-header .outer-box .menu-area { flex: 1; }
+.main-header .menu-area .menu-right-content { margin-left: auto; }
+
+/* Company name as a text logo (footer and mobile menu), in place of the
+   template's MetroBank logo images. */
+.logo-text {
+  display: inline-block;
+  font-family: var(--title-font);
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #fff;
+}
+.logo-text:hover { color: #fff; }
+
+/* Footer "Get in Touch": the contact lines are not all links. */
+.main-footer .contact-widget .links-list li { color: #fff; }

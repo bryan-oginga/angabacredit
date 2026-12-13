@@ -291,4 +291,4 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SECURE_REDIRECT_EXEMPT = [r'^health/$']
 
 # The droplet's own public IP — never auto-banned (publicaudit.services.ip_ban).
-SERVER_PUBLIC_IPS = [ip.strip() for ip in os.getenv("SERVER_PUBLIC_IPS", "170.64.173.178").split(",") if ip.strip()]
+SERVER_PUBLIC_IPS = [ip.strip() for ip in os.getenv("SERVER_PUBLIC_IPS", "153.75.227.113").split(",") if ip.strip()]

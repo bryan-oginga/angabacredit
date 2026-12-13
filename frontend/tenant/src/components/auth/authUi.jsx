@@ -16,20 +16,20 @@ export const LABEL = "block text-[13px] font-medium text-foreground mb-1.5";
 export const INPUT =
   "auth-input block w-full h-12 px-3.5 rounded-xl border border-border bg-card text-sm text-foreground outline-none transition " +
   "shadow-[0_1px_2px_rgba(16,24,40,0.05)] placeholder:text-muted-foreground/60 hover:border-foreground/25 " +
-  "focus:border-[#194335] focus:ring-4 focus:ring-[#194335]/10 dark:focus:border-[#9AD147] dark:focus:ring-[#9AD147]/15";
+  "focus:border-[#c81e21] focus:ring-4 focus:ring-[#c81e21]/10 dark:focus:border-[#ff9a9c] dark:focus:ring-[#ff9a9c]/15";
 /* An icon inside an input (wrap the two in a "group relative" div): turns brand green while the field has focus. */
 export const INPUT_ICON =
   "pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-muted-foreground/70 transition-colors " +
-  "group-focus-within:text-[#194335] dark:group-focus-within:text-[#9AD147]";
+  "group-focus-within:text-[#c81e21] dark:group-focus-within:text-[#ff9a9c]";
 export const BUTTON =
   "group w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-white " +
-  "bg-gradient-to-b from-[#215a47] to-[#194335] shadow-[0_1px_2px_rgba(16,24,40,0.1),0_6px_16px_-6px_rgba(25,67,53,0.55)] " +
-  "transition hover:from-[#1d513f] hover:to-[#14362b] active:scale-[0.99] " +
-  "focus:outline-none focus-visible:ring-4 focus-visible:ring-[#194335]/20 " +
+  "bg-gradient-to-b from-[#eb292c] to-[#c81e21] shadow-[0_1px_2px_rgba(16,24,40,0.1),0_6px_16px_-6px_rgba(200,30,33,0.45)] " +
+  "transition hover:from-[#d42326] hover:to-[#a5181b] active:scale-[0.99] " +
+  "focus:outline-none focus-visible:ring-4 focus-visible:ring-[#c81e21]/20 " +
   "disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100";
 export const LINK_BUTTON =
   "w-full inline-flex items-center justify-center gap-1.5 text-sm font-medium text-muted-foreground " +
-  "hover:text-[#194335] dark:hover:text-[#9AD147] transition";
+  "hover:text-[#c81e21] dark:hover:text-[#ff9a9c] transition";
 export const ERROR_BOX =
   "flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-800 " +
   "dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300";
@@ -100,7 +100,7 @@ export function OtpInput({ value, onChange, length = 6, autoFocus = false, disab
               className={cn(
                 "flex h-14 items-center justify-center rounded-xl border bg-card text-2xl font-semibold tabular-nums text-foreground transition",
                 isActive
-                  ? "border-[#194335] ring-4 ring-[#194335]/10 dark:border-[#9AD147] dark:ring-[#9AD147]/15"
+                  ? "border-[#c81e21] ring-4 ring-[#c81e21]/10 dark:border-[#ff9a9c] dark:ring-[#ff9a9c]/15"
                   : digit ? "border-foreground/25" : "border-border",
               )}
             >

@@ -118,7 +118,7 @@ export default function MemberProfilePage() {
   // ── Loading / error states ────────────────────────────────────────────────
   if (loading) {
     return (
-      <div className="flex flex-col justify-center items-center min-h-screen bg-background">
+      <div className="flex flex-col justify-center items-center py-16">
         <Loader2 className="animate-spin h-8 w-8 text-brand-primary mb-3" />
         <span className="text-sm text-muted-foreground">Loading profile…</span>
       </div>
@@ -127,7 +127,7 @@ export default function MemberProfilePage() {
 
   if (!profileData) {
     return (
-      <div className="min-h-screen bg-background p-6">
+      <div>
         <Alert variant="destructive" className="max-w-2xl mx-auto">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>Failed to load profile data. Please refresh.</AlertDescription>
@@ -146,7 +146,7 @@ export default function MemberProfilePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background p-6">
+    <div>
 
       {/* ── Toast ──────────────────────────────────────────────────────────── */}
       {toast && (
@@ -168,17 +168,12 @@ export default function MemberProfilePage() {
         </div>
       )}
 
-      <div className="max-w-6xl mx-auto space-y-6">
+      <div className="space-y-6">
 
         {/* ── Page title ─────────────────────────────────────────────────── */}
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold text-brand-primary flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-primary">
-              <User className="h-5 w-5 text-white" />
-            </div>
-            My Profile
-          </h1>
-          <p className="text-sm text-muted-foreground pl-1">
+          <h1 className="sm:!text-[28px]">My profile</h1>
+          <p className="text-sm text-stone-600">
             View your account information and manage your password
           </p>
         </div>

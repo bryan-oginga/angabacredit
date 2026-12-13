@@ -32,7 +32,7 @@ class Command(BaseCommand):
     help = "Create the public site and the single Angaba workspace."
 
     def add_arguments(self, parser):
-        parser.add_argument("--org-name", default="Angaba Microfinance")
+        parser.add_argument("--org-name", default="Angaba Credit")
         parser.add_argument("--admin-phone", required=True, help="International format, e.g. +256700000000")
         parser.add_argument("--admin-email", required=True)
         parser.add_argument("--admin-first", default="Angaba")

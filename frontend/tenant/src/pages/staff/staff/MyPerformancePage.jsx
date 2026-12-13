@@ -19,7 +19,7 @@ function formatMoney(amount, sym = "KSh") {
   if (amount === null || amount === undefined) return "—";
   const n = Number(amount);
   if (Number.isNaN(n)) return "—";
-  return `${sym} ${n.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+  return `${sym} ${n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 }
 
 function fmtDate(dt, opts) {

@@ -11,6 +11,9 @@ export default {
   			sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
   		},
   		boxShadow: {
+  			// Client portal (Coffers Credit look)
+  			soft: '0 1px 2px rgba(16,24,40,.04), 0 12px 32px -12px rgba(16,24,40,.10)',
+  			pop: '0 4px 8px -2px rgba(16,24,40,.06), 0 20px 40px -12px rgba(16,24,40,.22)',
   			brand: 'var(--shadow-brand)',
   			'brand-lg': 'var(--shadow-brand-lg)',
   		},
@@ -70,6 +73,9 @@ export default {
   				border: 'hsl(var(--sidebar-border))',
   				ring: 'hsl(var(--sidebar-ring))'
   			},
+  			// Client portal: the landing site's red (staticfiles/angaba/css/style.css --theme-color).
+  			cp: { DEFAULT: '#eb292c', dark: '#c81e21', deep: '#8c1215', soft: '#fdf1f1', tint: '#fad4d5' },
+  			ink: '#1a1c23',
   			brand: {
   				// Per-tenant brand colors — ThemeProvider writes the
   				// "R G B" channel variables onto :root from Organization

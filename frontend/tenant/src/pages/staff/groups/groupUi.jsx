@@ -22,7 +22,7 @@ export const today = () => new Date().toISOString().slice(0, 10);
 export function useMoney() {
   const localization = useLocalization();
   const currency = localization?.currencySymbol || "KES";
-  return (n) => `${currency} ${Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
+  return (n) => `${currency} ${Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 }
 
 export const ROLES = [

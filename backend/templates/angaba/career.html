@@ -1,0 +1,572 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+
+<title>Careers | {{ org_name }}</title>
+
+<!-- Fav Icon -->
+<link rel="icon" href="https://bayguzin.ru/demo2023/metrobank/assets/images/favicon.ico" type="image/x-icon">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Stylesheets -->
+<link href="{% static 'angaba/css/font-awesome-all.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/flaticon.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/owl.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/bootstrap.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/jquery.fancybox.min.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/animate.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/nice-select.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/elpath.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/color/theme-color.css' %}" id="jssDefault" rel="stylesheet">
+<link href="{% static 'angaba/css/switcher-style.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/rtl.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/style.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/module-css/page-title.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/module-css/about.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/module-css/career.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/module-css/subscribe.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/responsive.css' %}" rel="stylesheet">
+<link href="{% static 'angaba/css/angaba.css' %}" rel="stylesheet">
+
+</head>
+
+
+<!-- page wrapper -->
+<body>
+
+    <div class="boxed_wrapper ltr">
+
+
+        <!-- preloader -->
+        <div class="loader-wrap">
+            <div class="preloader">
+                <div class="preloader-close">close</div>
+                <div id="handle-preloader" class="handle-preloader">
+                    <div class="animation-preloader">
+                        <div class="spinner"></div>
+                        <div class="txt-loading">
+                            <span data-text-preloader="m" class="letters-loading">
+                                m
+                            </span>
+                            <span data-text-preloader="e" class="letters-loading">
+                                e
+                            </span>
+                            <span data-text-preloader="t" class="letters-loading">
+                                t
+                            </span>
+                            <span data-text-preloader="r" class="letters-loading">
+                                r
+                            </span>
+                            <span data-text-preloader="o" class="letters-loading">
+                                o
+                            </span>
+                            <span data-text-preloader="b" class="letters-loading">
+                                b
+                            </span>
+                            <span data-text-preloader="a" class="letters-loading">
+                                a
+                            </span>
+                            <span data-text-preloader="n" class="letters-loading">
+                                n
+                            </span>
+                            <span data-text-preloader="k" class="letters-loading">
+                                k
+                            </span>
+                        </div>
+                    </div>  
+                </div>
+            </div>
+        </div>
+        <!-- preloader end -->
+
+
+
+
+
+
+        <!-- main header -->
+        <header class="main-header">
+            <!-- header-top -->
+            <div class="header-top">
+                <div class="large-container">
+                    <div class="top-inner">
+                        <ul class="info-list clearfix"> 
+                            <li>
+                                <i class="icon-1"></i>
+                                <a href="mailto:info@example.com">info@example.com</a>
+                            </li>
+                            <li>
+                                <i class="icon-2"></i>
+                                Find Nearest Branch
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- header-lower -->
+            <div class="header-lower">
+                <div class="large-container">
+                    <div class="outer-box">
+                        <div class="menu-area">
+                            <!--Mobile Navigation Toggler-->
+                            <div class="mobile-nav-toggler">
+                                <i class="icon-bar"></i>
+                                <i class="icon-bar"></i>
+                                <i class="icon-bar"></i>
+                            </div>
+                            <nav class="main-menu navbar-expand-md navbar-light clearfix">
+                                <div class="collapse navbar-collapse show clearfix" id="navbarSupportedContent">
+                                    <ul class="navigation clearfix">
+                                        <li class="dropdown"><a href="{% url 'home:home' %}">Home</a>
+                                            <ul>
+                                                <li><a href="{% url 'home:home' %}">Home Page One</a></li>
+                                                <li><a href="{% url 'home:page' 'index-2' %}">Home Page Two</a></li>
+                                                <li><a href="{% url 'home:page' 'index-3' %}">Home Page Three</a></li>
+                                                <li><a href="{% url 'home:page' 'index-onepage' %}">OnePage Home</a></li>
+                                            </ul>
+                                        </li> 
+                                        <li><a href="{% url 'home:page' 'about' %}">About</a></li>
+                                        <li class="dropdown"><a href="{% url 'home:home' %}">Services</a>
+                                            <ul>
+                                                <li><a href="{% url 'home:page' 'service' %}">Our Services</a></li>
+                                                <li><a href="{% url 'home:page' 'service-2' %}">Our Services 2</a></li>
+                                                <li><a href="{% url 'home:page' 'service-details' %}">Digital Banking</a></li>
+                                                <li><a href="{% url 'home:page' 'service-details-2' %}">Mobile & Web Banking</a></li>
+                                                <li><a href="{% url 'home:page' 'service-details-3' %}">Insurance Policies</a></li>
+                                                <li><a href="{% url 'home:page' 'service-details-4' %}">Home & Property Loan</a></li>
+                                                <li><a href="{% url 'home:page' 'service-details-5' %}">All Bank Account</a></li>
+                                                <li><a href="{% url 'home:page' 'service-details-6' %}">Borrowing Accounts</a></li>
+                                                <li><a href="{% url 'home:page' 'service-details-7' %}">Private Banking</a></li>
+                                                <li><a href="{% url 'home:page' 'service-details-8' %}">Fixed Term Account</a></li>
+                                            </ul>
+                                        </li> 
+                                        <li class="current dropdown"><a href="{% url 'home:home' %}">Pages</a>
+                                            <ul>
+                                                <li class="dropdown"><a href="{% url 'home:home' %}">Directors</a>
+                                                    <ul>
+                                                        <li><a href="{% url 'home:page' 'team' %}">Board of Directors</a></li>
+                                                        <li><a href="{% url 'home:page' 'team-details' %}">Director Details</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="dropdown"><a href="{% url 'home:home' %}">Career</a>
+                                                    <ul>
+                                                        <li><a href="{% url 'home:page' 'career' %}">Career Page</a></li>
+                                                        <li><a href="{% url 'home:page' 'career-details' %}">Career Details</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="dropdown"><a href="{% url 'home:home' %}">Blog</a>
+                                                    <ul>
+                                                        <li><a href="{% url 'home:page' 'blog' %}">Blog Grid</a></li>
+                                                        <li><a href="{% url 'home:page' 'blog-2' %}">Blog Image</a></li>
+                                                        <li><a href="{% url 'home:page' 'blog-3' %}">Blog Standard</a></li>
+                                                        <li><a href="{% url 'home:page' 'blog-details' %}">Blog Details</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li><a href="{% url 'home:page' 'currency' %}">Currency Exchange</a></li>
+                                                <li><a href="{% url 'home:page' 'credit-cards' %}">Credit Cards</a></li>
+                                                <li><a href="{% url 'home:page' 'faq' %}">General FAQ’s</a></li>
+                                                <li><a href="{% url 'home:page' 'error' %}">404 Error</a></li>
+                                            </ul>
+                                        </li> 
+                                        <li><a href="{% url 'home:page' 'contact' %}">Contact</a></li> 
+                                    </ul>
+                                </div>
+                            </nav>
+                            <div class="menu-right-content ml_70">
+                                <a href="{% url 'home:home' %}" class="theme-btn btn-two mr_20">Login</a>
+                                <a href="{% url 'home:home' %}" class="theme-btn btn-one">Open Account</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--sticky Header-->
+            <div class="sticky-header">
+                <div class="large-container">
+                    <div class="outer-box">
+                        <div class="menu-area">
+                            <nav class="main-menu clearfix">
+                                <!--Keep This Empty / Menu will come through Javascript-->
+                            </nav>
+                            <div class="menu-right-content ml_70">
+                                <a href="{% url 'home:home' %}" class="theme-btn btn-two mr_20">Login</a>
+                                <a href="{% url 'home:home' %}" class="theme-btn btn-one">Open Account</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- main-header end -->
+
+
+        <!-- Mobile Menu  -->
+        <div class="mobile-menu">
+            <div class="menu-backdrop"></div>
+            <div class="close-btn"><i class="fas fa-times"></i></div>
+            
+            <nav class="menu-box">
+                <div class="nav-logo"><a href="{% url 'home:home' %}"><img src="{% static 'angaba/images/logo.png' %}" alt="" title=""></a></div>
+                <div class="menu-outer"><!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header--></div>
+                <div class="contact-info">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>Chicago 12, Melborne City, USA</li>
+                        <li><a href="tel:+8801682648101">+88 01682648101</a></li>
+                        <li><a href="mailto:info@example.com">info@example.com</a></li>
+                    </ul>
+                </div>
+                <div class="social-links">
+                    <ul class="clearfix">
+                        <li><a href="{% url 'home:home' %}"><span class="fab fa-twitter"></span></a></li>
+                        <li><a href="{% url 'home:home' %}"><span class="fab fa-facebook-square"></span></a></li>
+                        <li><a href="{% url 'home:home' %}"><span class="fab fa-pinterest-p"></span></a></li>
+                        <li><a href="{% url 'home:home' %}"><span class="fab fa-instagram"></span></a></li>
+                        <li><a href="{% url 'home:home' %}"><span class="fab fa-youtube"></span></a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div><!-- End Mobile Menu -->
+
+
+        <!-- page-title -->
+        <section class="page-title centred">
+            <div class="bg-layer" style="background-image: url({% static 'angaba/images/background/page-title.jpg' %});"></div>
+            <div class="pattern-layer">
+                <div class="pattern-1" style="background-image: url(https://bayguzin.ru/demo2023/metrobank/assets/images/shape/shape-18.png);"></div>
+                <div class="pattern-2" style="background-image: url(https://bayguzin.ru/demo2023/metrobank/assets/images/shape/shape-17.png);"></div>
+            </div>
+            <div class="auto-container">
+                <div class="content-box">
+                    <h1>Career Page</h1>
+                    <ul class="bread-crumb clearfix">
+                        <li><a href="{% url 'home:home' %}">Home</a></li>
+                        <li>Career</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!-- page-title end -->
+
+
+        <!-- about-style-two -->
+        <section class="about-style-two pt_120 pb_120">
+            <div class="auto-container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 col-md-12 col-sm-12 content-column">
+                        <div class="content_block_three">
+                            <div class="content-box mr_110">
+                                <div class="sec-title mb_20">
+                                    <h6>About US</h6>
+                                    <h2>The Finance Guide on All Stage of Life.</h2>
+                                </div>
+                                <div class="text-box mb_40">
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec felis, suscipit you take action against fraud. See it the Security Center for and Mobile and Online Banking.</p>
+                                    <ul class="list-style-one clearfix">
+                                        <li>Improving all types of opportunities</li>
+                                        <li>Quick solutions for daily problems</li>
+                                        <li>Community that grows larger</li>
+                                    </ul>
+                                </div>
+                                <div class="btn-box">
+                                    <a href="{% url 'home:page' 'index-2' %}" class="theme-btn btn-one">Discover More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12 col-sm-12 image-column">
+                        <div class="image_block_two">
+                            <div class="image-box">
+                                <div class="image-shape">
+                                    <div class="shape-1" style="background-image: url({% static 'angaba/images/shape/shape-11.png' %});"></div>
+                                    <div class="shape-2" style="background-image: url({% static 'angaba/images/shape/shape-11.png' %});"></div>
+                                </div>
+                                <div class="row clearfix">
+                                    <div class="col-lg-6 col-md-6 col-sm-12 single-column">
+                                        <div class="image-inner">
+                                            <figure class="image mb_30"><img src="{% static 'angaba/images/resource/about-2.jpg' %}" alt=""></figure>
+                                            <div class="experience-box">
+                                                <h2>25<span>Years</span></h2>
+                                                <h5>of Experience in the Finance Service</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-12 single-column">
+                                        <div class="image-inner">
+                                            <figure class="image pt_115"><img src="{% static 'angaba/images/resource/about-3.jpg' %}" alt=""></figure>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- about-style-two end -->
+
+
+        <!-- career-section -->
+        <section class="career-section pt_120 pb_90">
+            <div class="bg-layer" style="background-image: url(https://bayguzin.ru/demo2023/metrobank/assets/images/background/career-bg.jpg);"></div>
+            <div class="auto-container">
+                <div class="sec-title centred mb_70">
+                    <h6>Current JObs</h6>
+                    <h2>Current Job Positions</h2>
+                </div>
+                <div class="inner-container">
+                    <div class="career-block-one">
+                        <div class="inner-box">
+                            <div class="author-box">
+                                <figure class="thumb-box"><img src="{% static 'angaba/images/resource/career-1.jpg' %}" alt=""></figure>
+                                <div class="text-box">
+                                    <h3>Application Technical Analyst</h3>
+                                    <span class="designation">Marketing Department</span>
+                                </div>
+                            </div>
+                            <ul class="info-box clearfix">
+                                <li><i class="icon-34"></i>Manhattan, New York</li>
+                                <li><i class="icon-35"></i>22th July, 2023</li>
+                            </ul>
+                            <div class="btn-box">
+                                <a href="{% url 'home:page' 'career-details' %}">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="career-block-one">
+                        <div class="inner-box">
+                            <div class="author-box">
+                                <figure class="thumb-box"><img src="{% static 'angaba/images/resource/career-2.jpg' %}" alt=""></figure>
+                                <div class="text-box">
+                                    <h3>Marketing Coordinator</h3>
+                                    <span class="designation">Marketing Department</span>
+                                </div>
+                            </div>
+                            <ul class="info-box clearfix">
+                                <li><i class="icon-34"></i>Manhattan, New York</li>
+                                <li><i class="icon-35"></i>21th July, 2023</li>
+                            </ul>
+                            <div class="btn-box">
+                                <a href="{% url 'home:page' 'career-details' %}">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="career-block-one">
+                        <div class="inner-box">
+                            <div class="author-box">
+                                <figure class="thumb-box"><img src="{% static 'angaba/images/resource/career-3.jpg' %}" alt=""></figure>
+                                <div class="text-box">
+                                    <h3>Software Development Manager</h3>
+                                    <span class="designation">Marketing Department</span>
+                                </div>
+                            </div>
+                            <ul class="info-box clearfix">
+                                <li><i class="icon-34"></i>Manhattan, New York</li>
+                                <li><i class="icon-35"></i>20th July, 2023</li>
+                            </ul>
+                            <div class="btn-box">
+                                <a href="{% url 'home:page' 'career-details' %}">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="career-block-one">
+                        <div class="inner-box">
+                            <div class="author-box">
+                                <figure class="thumb-box"><img src="{% static 'angaba/images/resource/career-4.jpg' %}" alt=""></figure>
+                                <div class="text-box">
+                                    <h3>Shell  -  Cardamon - DC-01</h3>
+                                    <span class="designation">Marketing Department</span>
+                                </div>
+                            </div>
+                            <ul class="info-box clearfix">
+                                <li><i class="icon-34"></i>Manhattan, New York</li>
+                                <li><i class="icon-35"></i>19th July, 2023</li>
+                            </ul>
+                            <div class="btn-box">
+                                <a href="{% url 'home:page' 'career-details' %}">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="career-block-one">
+                        <div class="inner-box">
+                            <div class="author-box">
+                                <figure class="thumb-box"><img src="{% static 'angaba/images/resource/career-5.jpg' %}" alt=""></figure>
+                                <div class="text-box">
+                                    <h3>Office Manager</h3>
+                                    <span class="designation">Marketing Department</span>
+                                </div>
+                            </div>
+                            <ul class="info-box clearfix">
+                                <li><i class="icon-34"></i>Manhattan, New York</li>
+                                <li><i class="icon-35"></i>18th July, 2023</li>
+                            </ul>
+                            <div class="btn-box">
+                                <a href="{% url 'home:page' 'career-details' %}">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- career-section end -->
+
+
+        <!-- subscribe-section -->
+        <section class="subscribe-section">
+            <div class="pattern-layer" style="background-image: url({% static 'angaba/images/shape/shape-5.png' %});"></div>
+            <div class="auto-container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 col-md-12 col-sm-12 text-column">
+                        <div class="text-box">
+                            <h2>Subscribe us to Recieve Latest Updates</h2>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12 col-sm-12 form-column">
+                        <div class="form-inner ml_40">
+                            <form method="post" action="{% url 'home:page' 'contact' %}">
+                                <div class="form-group">
+                                    <input type="email" name="email" placeholder="Your email" required>
+                                    <button type="submit" class="theme-btn btn-two">Subscribe Now</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- subscribe-section end -->
+
+
+        <!-- main-footer -->
+        <footer class="main-footer">
+            <div class="widget-section">
+                <div class="pattern-layer">
+                    <div class="pattern-1" style="background-image: url({% static 'angaba/images/shape/shape-8.png' %});"></div>
+                    <div class="pattern-2" style="background-image: url({% static 'angaba/images/shape/shape-9.png' %});"></div>
+                </div>
+                <div class="auto-container">
+                    <div class="row clearfix">
+                        <div class="col-lg-3 col-md-6 col-sm-12 footer-column">
+                            <div class="footer-widget logo-widget">
+                                <figure class="footer-logo"><a href="{% url 'home:home' %}"><img src="{% static 'angaba/images/logo-2.png' %}" alt=""></a></figure>
+                                <p>Tincidunt neque pretium lectus donec risus. Mauris mi tempor nunc orc leo consequat vitae erat gravida lobortis nec et sagittis.</p>
+                                <ul class="social-links">
+                                    <li><a href="{% url 'home:home' %}"><i class="fab fa-facebook-f"></i></a></li>
+                                    <li><a href="{% url 'home:home' %}"><i class="fab fa-twitter"></i></a></li>
+                                    <li><a href="{% url 'home:home' %}"><i class="fab fa-instagram"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-12 footer-column">
+                            <div class="footer-widget links-widget ml_40">
+                                <div class="widget-title">
+                                    <h4>Explore</h4>
+                                </div>
+                                <div class="widget-content">
+                                    <ul class="links-list clearfix">
+                                        <li><a href="{% url 'home:page' 'about' %}">About Us</a></li>
+                                        <li><a href="{% url 'home:home' %}">Testimonials</a></li>
+                                        <li><a href="{% url 'home:page' 'career' %}">Careers</a></li>
+                                        <li><a href="{% url 'home:page' 'career-details' %}">Career Detail</a></li>
+                                        <li><a href="{% url 'home:page' 'faq' %}">Faq’s</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-12 footer-column">
+                            <div class="footer-widget links-widget">
+                                <div class="widget-title">
+                                    <h4>Usefull Links</h4>
+                                </div>
+                                <div class="widget-content">
+                                    <ul class="links-list clearfix">
+                                        <li><a href="{% url 'home:home' %}">Credit Card</a></li>
+                                        <li><a href="{% url 'home:home' %}">Saving Account</a></li>
+                                        <li><a href="{% url 'home:home' %}">Digital Gift Cards</a></li>
+                                        <li><a href="{% url 'home:home' %}">Apply for Loans</a></li>
+                                        <li><a href="{% url 'home:home' %}">Mobile Application</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-12 footer-column">
+                            <div class="footer-widget contact-widget">
+                                <div class="widget-title">
+                                    <h4>Find Our Branch & ATM</h4>
+                                </div>
+                                <div class="form-inner">
+                                    <form method="post" action="{% url 'home:home' %}">
+                                        <div class="form-group">
+                                            <div class="select-box">
+                                                <select class="wide">
+                                                   <option data-display="Branch">Branch</option>
+                                                   <option value="1">California</option>
+                                                   <option value="2">Man City</option>
+                                                   <option value="3">New York</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" name="location" placeholder="Location">
+                                        </div>
+                                        <div class="form-group">
+                                            <button type="submit" class="theme-btn btn-one">Find on Map</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom centred">
+                <div class="auto-container">
+                    <div class="copyright"><p>Copyright 2023 by <a href="{% url 'home:home' %}">MertoBank</a>. All Right Reserved.</p></div>
+                </div>
+            </div>
+        </footer>
+        <!-- main-footer end -->
+
+
+
+        <!--Scroll to top-->
+        <div class="scroll-to-top">
+            <div>
+                <div class="scroll-top-inner">
+                    <div class="scroll-bar">
+                        <div class="bar-inner"></div>
+                    </div>
+                    <div class="scroll-bar-text">Go To Top</div>
+                </div>
+            </div>
+        </div>
+        <!-- Scroll to top end -->
+        
+    </div>
+
+
+    <!-- jequery plugins -->
+    <script src="{% static 'angaba/js/jquery.js' %}"></script>
+    <script src="{% static 'angaba/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'angaba/js/owl.js' %}"></script>
+    <script src="{% static 'angaba/js/wow.js' %}"></script>
+    <script src="{% static 'angaba/js/validation.js' %}"></script>
+    <script src="{% static 'angaba/js/jquery.fancybox.js' %}"></script>
+    <script src="{% static 'angaba/js/appear.js' %}"></script>
+    <script src="{% static 'angaba/js/isotope.js' %}"></script>
+    <script src="{% static 'angaba/js/parallax-scroll.js' %}"></script>
+    <script src="{% static 'angaba/js/jquery.nice-select.min.js' %}"></script>
+    <script src="{% static 'angaba/js/jQuery.style.switcher.min.js' %}"></script>
+
+    <!-- main-js -->
+    <script src="{% static 'angaba/js/script.js' %}"></script>
+
+</body><!-- End of .page_wrapper -->
+</html>
