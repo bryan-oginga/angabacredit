@@ -212,6 +212,8 @@ TEMPLATES = [
         "APP_DIRS": False,  # Must be False if using loaders
         "OPTIONS": {
             "context_processors": [
+                # Landing pages' portal links and contact details (portal_url, org_*).
+                "home.angaba_urls.angaba_site",
                 "django.template.context_processors.debug",
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
