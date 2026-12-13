@@ -77,7 +77,8 @@ RUN mkdir -p /app/lendpoint/media /app/lendpoint/static_collected /app/staticfil
 
 # Copy and set entrypoint
 COPY --chown=django:django docker/entrypoint.prod.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+# Strip CRLF in case the file was checked out on Windows (env: 'bash\r' otherwise).
+RUN sed -i 's/\r$//' /entrypoint.sh && chmod +x /entrypoint.sh
 
 # Switch to non-root user
 USER django

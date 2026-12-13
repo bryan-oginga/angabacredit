@@ -18,7 +18,13 @@ if os.getenv("DJANGO_RUNNING_IN_DOCKER") != "true":
     load_dotenv(dotenv_path)
 
 if dotenv_path.exists():
-    load_dotenv(dotenv_path)
+    # In Docker, compose's env_file has already put these variables in the
+    # environment; the file itself stays 600 (owner only), which the
+    # container's django user can't read. Skip it there rather than fail.
+    if os.access(dotenv_path, os.R_OK):
+        load_dotenv(dotenv_path)
+    elif os.getenv("DJANGO_RUNNING_IN_DOCKER") != "true":
+        raise PermissionError(f"Can't read environment file: {dotenv_path}")
 else:
     raise FileNotFoundError(f"Missing environment file: {dotenv_path}")
 
