@@ -624,7 +624,10 @@ services:
   # Postgres Backup
   # ----------------------
   postgres-backup:
+    # Built on the server by `make deploy-images` (CI doesn't push this image).
     build: ./backend/docker/backup
+    image: angaba/pg-backup:latest
+    pull_policy: never
     container_name: angaba_pg_backup
     depends_on:
       db:

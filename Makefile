@@ -454,6 +454,8 @@ deploy-images: ## Deploy images built by GitHub Actions: make deploy-images TAG=
 	docker tag $(GHCR)-backend:$(TAG) angaba/backend:latest
 	docker tag $(GHCR)-nginx:$(TAG) angaba/nginx:latest
 	docker rmi $(GHCR)-backend:$(TAG) $(GHCR)-nginx:$(TAG)
+	@# The backup image isn't built by CI: build it here the first time (small, ~1 min).
+	docker image inspect angaba/pg-backup:latest >/dev/null 2>&1 || $(DOCKER_COMPOSE) build postgres-backup
 	@# Data services keep running; Compose only touches them if their config changed.
 	$(DOCKER_COMPOSE) up -d --no-build db redis rabbitmq certbot postgres-backup
 	@# Migrate while the old containers still serve. Migrations must therefore work
