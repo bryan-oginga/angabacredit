@@ -104,19 +104,8 @@ def send_welcome_client_async(self, client_id, admin_email, raw_password, tenant
 
         logger.info(f"[NOTIFY_TASK] Welcome notification sent for client={client.subdomain}")
 
-        try:
-            from subscriptions.presets import display_name_for_slug
-            plan_name = display_name_for_slug(client.plan_slug)
-            NotificationDispatcher().trigger(
-                event="admin_trial_signup_alert",
-                recipient={"email": None, "phone_number": "0799043853", "name": "Admin"},
-                context={
-                    "organization_name": client.organization_name,
-                    "plan_name": plan_name,
-                },
-            )
-        except Exception:
-            logger.exception(f"[NOTIFY_TASK] Failed to send admin_trial_signup_alert for client={client.subdomain}")
+        # (LendPoint's "new trial signup" SMS to the platform owner is not sent:
+        # Angaba has one workspace, created by setup_angaba.)
 
     except Exception as e:
         logger.error(

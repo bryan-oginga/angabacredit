@@ -14,7 +14,7 @@ services:
       - ./backups:/backups
       - ./backend/env:/app/env:ro
     ports:
-      - "5435:5432"
+      - "127.0.0.1:5446:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-angaba}"]
       interval: 10s
@@ -42,7 +42,7 @@ services:
       PGADMIN_CONFIG_SERVER_MODE: 'False'
       PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
     ports:
-      - "127.0.0.1:8081:80"
+      - "127.0.0.1:8082:80"
     depends_on:
       db:
         condition: service_healthy
@@ -99,7 +99,7 @@ services:
     ports:
       # 0.0.0.0 (dev only) so a phone on the same Wi-Fi can reach the API
       # when testing the mobile app in Expo Go. Don't do this on public Wi-Fi.
-      - "0.0.0.0:8000:8000"
+      - "0.0.0.0:8030:8000"
     env_file:
       - ./backend/env/.env.dev
     environment:
@@ -222,8 +222,8 @@ services:
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-angaba_dev}
       RABBITMQ_DEFAULT_VHOST: /
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "5674:5672"
+      - "15674:15672"
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
     healthcheck:
