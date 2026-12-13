@@ -12,11 +12,13 @@ urlpatterns = [
         TemplateView.as_view(template_name="angaba/robots.txt", content_type="text/plain"),
         name="robots_txt",
     ),
-    path("", include(("home.angaba_urls", "home"), namespace="home")),
     path("health/", include(("health.urls", "health"), namespace="health")),
     path("integrations/", include("integrations.urls")),
     path("banking/", include("banking.urls")),
     path("api/", include("api.urls")),
+    # Last: the landing site's /<page>/ matches any one-segment path
+    # (it once swallowed /health/, failing the web container's health check).
+    path("", include(("home.angaba_urls", "home"), namespace="home")),
 ]
 
 if settings.DEBUG:

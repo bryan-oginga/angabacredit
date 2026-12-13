@@ -34,6 +34,13 @@ class LandingPageTests(SimpleTestCase):
                 self.assertIsNone(re.search(r'(?:href|action|src)="[\w-]+\.html', html))
                 self.assertIsNone(re.search(r'["\'(]assets/', html))
 
+    def test_other_routes_win_over_landing_pages(self):
+        # The web container's health check curls /health/; the landing site's
+        # /<page>/ pattern must not catch it.
+        from django.urls import resolve
+        self.assertEqual(resolve("/health/").namespace, "health")
+        self.assertEqual(resolve("/about/").namespace, "home")
+
     def test_unknown_page_404(self):
         for name in ("nope", "index"):
             with self.assertRaises(Http404):
