@@ -454,6 +454,9 @@ deploy-images: ## Deploy images built by GitHub Actions: make deploy-images TAG=
 	docker tag $(GHCR)-backend:$(TAG) angaba/backend:latest
 	docker tag $(GHCR)-nginx:$(TAG) angaba/nginx:latest
 	docker rmi $(GHCR)-backend:$(TAG) $(GHCR)-nginx:$(TAG)
+	@# media_data is a bind-backed named volume: Docker won't create its folder.
+	@# volumes/ may already be root-owned (Docker made it for postgres/redis): mkdir via Docker then.
+	test -d volumes/media || mkdir -p volumes/media 2>/dev/null || docker run --rm -v "$(CURDIR)/volumes:/v" postgres:15-alpine sh -c "mkdir -p /v/media && chown 999:999 /v/media"
 	@# The backup image isn't built by CI: build it here the first time (small, ~1 min).
 	docker image inspect angaba/pg-backup:latest >/dev/null 2>&1 || $(DOCKER_COMPOSE) build postgres-backup
 	@# Data services keep running; Compose only touches them if their config changed.
