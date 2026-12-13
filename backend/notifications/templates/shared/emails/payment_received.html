@@ -1,0 +1,11 @@
+{% extends "shared/emails/_branded_layout.html" %}
+{% block body %}
+<h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">Payment confirmed</h1>
+<p style="margin:0 0 16px;">Thank you, {{ client_name }}. We've received your payment for <strong style="color:#0f1f1a;">{{ organization_name }}</strong>'s LendPoint subscription{% if paid_in_parts %} and invoice {{ invoice_number }} is now paid in full{% endif %}. Your workspace is fully active{% if paid_until %} until {{ paid_until }}{% endif %}. Your receipt is attached.</p>
+{% include "shared/emails/_field.html" with label="Amount paid" value=amount money=1 %}
+{% if paid_in_parts %}{% include "shared/emails/_field.html" with label="Total paid" value=total_paid money=1 %}
+{% include "shared/emails/_field.html" with label="Balance" value=balance money=1 %}{% endif %}
+{% include "shared/emails/_field.html" with label="Invoice number" value=invoice_number %}
+{% include "shared/emails/_field.html" with label="Receipt" value=mpesa_receipt %}
+{% include "shared/emails/_field.html" with label="Payment date" value=payment_date %}
+{% endblock %}

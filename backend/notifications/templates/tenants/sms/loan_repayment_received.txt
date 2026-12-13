@@ -1,0 +1,1 @@
+Dear {{ member_name }}, we have received a payment of {{ currency|default:"KES" }} {{ amount_paid }}. Loan balance: {{ currency|default:"KES" }} {{ outstanding_balance }}. Contact {{ contact_phone }} for more info. {{ brand_signature }}

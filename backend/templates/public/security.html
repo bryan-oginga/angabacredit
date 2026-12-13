@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Security and Data Protection | LendPoint{% endblock %}
+{% block description %}How LendPoint protects lender and borrower data: ODPC registered, isolated databases, encrypted credentials, role-based access, audit trails, off-site backups.{% endblock %}
+{% block og_title %}Security and Data Protection at LendPoint{% endblock %}
+{% block og_description %}Isolated databases, encrypted credentials, HTTPS, sign-in protection, role-based access, audit trails and off-site backups.{% endblock %}
+{% block twitter_title %}Security and Data Protection at LendPoint{% endblock %}
+{% block twitter_description %}Isolated databases, encrypted credentials, HTTPS, sign-in protection, role-based access, audit trails and off-site backups.{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">{{ faq_schema|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<article class="post">
+  <header class="post__header">
+    <nav class="post__crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'home:home' %}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Security</span>
+    </nav>
+    <h1 class="post__title">Security and Data Protection at LendPoint</h1>
+  </header>
+
+  <div class="post__content">
+    <p>Lenders trust LendPoint with their loan books and their borrowers' personal data. This page explains, in plain terms, how that data is protected. It's written for the directors, auditors and IT staff of SACCOs, microfinance institutions and lenders evaluating LendPoint.</p>
+    <p><strong>LendPoint is registered with the Office of the Data Protection Commissioner (ODPC)</strong> under Kenya's Data Protection Act, 2019.</p>
+
+    <h2>Each lender's data is kept separate</h2>
+    <p>Every institution on LendPoint has its <strong>own isolated database schema</strong>. Your members, loans, payments and reports are stored separately from every other lender's. Each request is tied to one institution, and sign-in tokens are bound to that institution, so a session for one lender can't be used to read another's data.</p>
+
+    <h2>Encrypted in transit and where it matters most</h2>
+    <ul>
+      <li><strong>HTTPS everywhere.</strong> All traffic is encrypted in transit. Browsers are told to use HTTPS only (HSTS), and cookies are only ever sent over secure connections.</li>
+      <li><strong>Encrypted credentials.</strong> The keys you connect to LendPoint, such as M-Pesa (Daraja) credentials, SMS gateway, bank and USSD settings, are stored encrypted in the database, not as plain text.</li>
+      <li><strong>Hashed passwords.</strong> Passwords are stored as one-way hashes, never in readable form.</li>
+    </ul>
+
+    <h2>Protecting sign-in</h2>
+    <ul>
+      <li><strong>One-time passcodes:</strong> sign-in can require a one-time passcode sent to the user's phone or email.</li>
+      <li><strong>Lockout:</strong> after <strong>5 failed sign-in attempts</strong>, the account is locked for one hour, which stops password-guessing attacks.</li>
+      <li><strong>Short-lived sessions:</strong> sign-in tokens expire after an hour and are refreshed securely. Tokens are revoked when a user signs out.</li>
+      <li><strong>Bot protection:</strong> the public sign-up form is protected against automated sign-ups.</li>
+    </ul>
+
+    <h2>Staff see only what their job needs</h2>
+    <p>Access is <strong>role-based</strong>. Each staff member has permissions per module, such as viewing loans, approving loans or managing members. On the Professional plan, staff can be restricted to their own branch. Sensitive areas, including staff management, settings, integrations and billing, are reserved for administrators.</p>
+
+    <h2>Every action is recorded</h2>
+    <p>LendPoint keeps an <strong>audit trail</strong> of the actions that matter: approvals, disbursements, repayments, penalties, waivers, rollovers and changes to records, with who did them and when. Every money movement posts to a general ledger with the balance before and after. That gives your auditors, your board and regulators a complete history, and it helps prevent internal fraud.</p>
+
+    <h2>Backups and recovery</h2>
+    <p>Production databases are <strong>backed up automatically every eight hours</strong>, and backups are <strong>copied off the server to separate cloud storage</strong>, so a problem with one server doesn't mean lost data.</p>
+
+    <h2>What we don't do</h2>
+    <ul>
+      <li><strong>We don't access borrowers' phone contacts,</strong> SMS messages, call logs, photos or location. The LendPoint app requests none of these.</li>
+      <li><strong>We don't lend, hold your money or make credit decisions.</strong> Repayments go straight from the borrower's M-Pesa to your institution's own Paybill.</li>
+      <li><strong>We don't sell your information or use it for advertising.</strong></li>
+    </ul>
+
+    <h2>Your obligations as a lender</h2>
+    <p>Under Kenya's Data Protection Act, your institution is the data controller for your borrowers' data, and LendPoint, itself registered with the ODPC, processes it on your behalf. Lenders must also register with the Office of the Data Protection Commissioner and, under CBK's 2026 rules, obtain separate, express consent from borrowers. See our guide to <a href="{% url 'blog:detail' 'data-protection-act-lenders-kenya' %}">data protection for lenders in Kenya</a>.</p>
+    <p>Read our <a href="{% url 'home:privacy' %}">Privacy Policy</a> and <a href="{% url 'home:terms' %}">Terms of Service</a>, or <a href="{% url 'home:contact' %}">contact us</a> with security questions or to ask how we process data on your behalf.</p>
+
+    <h2>Frequently asked questions</h2>
+    {% for question, answer in faqs %}
+    <h3>{{ question }}</h3>
+    <p>{{ answer }}</p>
+    {% endfor %}
+  </div>
+
+  <aside class="post__cta" aria-labelledby="security-cta-heading">
+    <h2 id="security-cta-heading">See it for yourself</h2>
+    <p>Set up your loan products and test LendPoint with your own data in a 7-day free trial, or talk to our team about security and data protection.</p>
+    <div class="post__cta-actions">
+      <a class="post__btn post__btn--primary" href="{% url 'home:trial_registration' %}">Start free trial</a>
+      <a class="post__btn post__btn--ghost" href="{% url 'home:contact' %}">Talk to our team</a>
+    </div>
+  </aside>
+</article>
+{% endblock %}

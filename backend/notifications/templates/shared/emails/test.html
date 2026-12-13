@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to WorkspaceCloud</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+</head>
+<body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f8fafc; line-height: 1.6;">
+  
+  <!-- Email Container -->
+  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color: #f8fafc; min-height: 100vh;">
+    <tr>
+      <td align="center" style="padding: 40px 20px;">
+        
+        <!-- Main Content Table -->
+        <table cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width: 600px; background-color: #ffffff; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); overflow: hidden;">
+          
+          <!-- Header with Gradient -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #6366f1 100%); padding: 0;">
+              <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                <tr>
+                  <td style="padding: 40px 40px 30px; text-align: center;">
+                    <!-- Logo Placeholder -->
+                    <div style="width: 60px; height: 60px; background-color: rgba(255, 255, 255, 0.2); border-radius: 12px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255, 255, 255, 0.3);">
+                      <span style="color: #ffffff; font-size: 24px; font-weight: 700;">W</span>
+                    </div>
+                    <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 700; letter-spacing: -0.5px;">Welcome to LendPoint</h1>
+                    <p style="margin: 8px 0 0; color: rgba(255, 255, 255, 0.9); font-size: 16px; font-weight: 400;">Your account is ready to use</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          
+          <!-- Main Content -->
+          <tr>
+            <td style="padding: 40px;">
+              
+              <!-- Greeting -->
+              <h2 style="margin: 0 0 16px; color: #1f2937; font-size: 20px; font-weight: 600;">Hello ,{{ admin_user }}</h2>
+              
+              <!-- Welcome Message -->
+              <p style="margin: 0 0 24px; color: #374151; font-size: 16px; line-height: 1.6;">
+                Your account for <strong style="color: #1f2937;">{{client_name}}</strong> has been successfully created on <strong style="color: #1e40af;">LendPoint</strong>.
+              </p>
+              
+              <!-- CTA Buttons Section -->
+              <div style="background-color: #f8fafc; border-radius: 12px; padding: 24px; margin: 24px 0;">
+                <p style="margin: 0 0 20px; color: #374151; font-size: 16px; font-weight: 500;">You can now access your workspace:</p>
+                
+                <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                  <tr>
+                    <td style="padding: 0 8px 12px 0;" width="50%">
+                      <a href="{{tenant_dashboard_link}}" style="display: block; background-color: #1e40af; color: #ffffff; text-decoration: none; padding: 14px 20px; border-radius: 8px; font-weight: 600; font-size: 14px; text-align: center; transition: background-color 0.2s;">
+                       Dashboard
+                      </a>
+                    </td>
+                    <td style="padding: 0 0 12px 8px;" width="50%">
+                      <a href="{{tenant_admin_link}}" style="display: block; background-color: #374151; color: #ffffff; text-decoration: none; padding: 14px 20px; border-radius: 8px; font-weight: 600; font-size: 14px; text-align: center; transition: background-color 0.2s;">
+                        ⚙️ Admin Access
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+              
+              <!-- Login Details -->
+              <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%); border: 1px solid #e0f2fe; border-radius: 12px; padding: 24px; margin: 24px 0;">
+                <h3 style="margin: 0 0 16px; color: #1e40af; font-size: 18px; font-weight: 600;">Your Login Details</h3>
+                
+                <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                 
+                  <tr>
+                    <td style="padding: 8px 0; color: #374151; font-weight: 500; font-size: 14px; width: 140px; vertical-align: top;">Admin Email:</td>
+                    <td style="padding: 8px 0; color: #1f2937; font-weight: 600; font-size: 14px; word-break: break-all;">{{ admin_email }}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 8px 0; color: #374151; font-weight: 500; font-size: 14px; width: 140px; vertical-align: top;">Temporary Password:</td>
+                    <td style="padding: 8px 0; color: #dc2626; font-weight: 700; font-size: 14px; font-family: 'Courier New', monospace; background-color: #fef2f2; padding: 4px 8px; border-radius: 4px; display: inline-block;">{{ temporary_password }}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 8px 0; color: #374151; font-weight: 500; font-size: 14px; width: 140px; vertical-align: top;">Plan:</td>
+                    <td style="padding: 8px 0; color: #059669; font-weight: 600; font-size: 14px;">{{ subscription_plan }}</td>
+                  </tr>
+                </table>
+              </div>
+          
+              <!-- Support Section -->
+              <p style="margin: 24px 0 16px; color: #374151; font-size: 16px; line-height: 1.6;">
+                We've set up some defaults to help you get started quickly. If you need help, check out our 
+                <a href="{{help_center_link}}" style="color: #1e40af; text-decoration: none; font-weight: 500;">Help Center</a> 
+                or contact us anytime at 
+                <a href="mailto:support@workspacecloud.com" style="color: #1e40af; text-decoration: none; font-weight: 500;">{{support_email}}</a>.
+              </p>
+              
+              <!-- Closing -->
+              <p style="margin: 32px 0 16px; color: #374151; font-size: 16px; line-height: 1.6;">
+                We're excited to have you on board!
+              </p>
+              
+              <p style="margin: 0; color: #374151; font-size: 16px; font-weight: 500;">
+                Best regards,<br>
+                <span style="color: #1e40af; font-weight: 600;">{{platform_name}} Team</span>
+              </p>
+              
+            </td>
+          </tr>
+          
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: #f8fafc; border-top: 1px solid #e5e7eb; padding: 32px 40px; text-align: center;">
+              
+              <!-- Social Media -->
+              <p style="margin: 0 0 16px; color: #6b7280; font-size: 14px;">
+                Follow us on 
+                <a href="#social" style="color: #1e40af; text-decoration: none; font-weight: 500;">social media</a> 
+                for tips and updates.
+              </p>
+              
+              <!-- Copyright -->
+              <p style="margin: 0; color: #9ca3af; font-size: 12px;">
+                © 2025 {{platform_name}}. All rights reserved.
+              </p>
+              
+              <!-- Unsubscribe -->
+              <p style="margin: 8px 0 0; color: #9ca3af; font-size: 11px;">
+                This email was sent to {{ admin_email }}. 
+                <a href="#" style="color: #6b7280; text-decoration: underline;">Manage preferences</a>
+              </p>
+              
+            </td>
+          </tr>
+          
+        </table>
+        
+      </td>
+    </tr>
+  </table>
+  
+</body>
+</html>

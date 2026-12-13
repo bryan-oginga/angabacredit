@@ -1,0 +1,1 @@
+Payment received: {{ currency|default:'KES' }} {{ amount }} from {{ organization_name }} (invoice {{ invoice_number }}) on {{ payment_date }}. Ref: {{ payment_reference }}.

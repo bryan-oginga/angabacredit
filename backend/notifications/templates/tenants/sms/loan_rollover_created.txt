@@ -1,0 +1,1 @@
+Dear {{ member_name }}, loan {{ old_loan_ref }} has been restructured. New loan {{ new_loan_ref }}: {{ currency }} {{ new_principal }} rolled over for 1-month to {{ new_due_date }}. Repayment due: {{ currency }} {{ new_outstanding_balance }}. Ensure timely settlement to maintain a good credit record.

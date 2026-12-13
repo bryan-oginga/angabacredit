@@ -1,0 +1,438 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load image_tags %}
+
+{% block title %}Best Loan Management System for SACCOs in Kenya | LendPoint{% endblock %}
+{% block description %}LendPoint is Kenya's best loan management system for SACCOs and MFIs. Automate loan applications, M-Pesa disbursement and repayment tracking. Free demo.{% endblock %}
+{% block og_title %}Best Loan Management System for SACCOs in Kenya | LendPoint{% endblock %}
+{% block og_description %}LendPoint is Kenya's best loan management system for SACCOs and MFIs. Automate loan applications, M-Pesa disbursement and repayment tracking. Free demo.{% endblock %}
+{% block twitter_title %}Best Loan Management System for SACCOs in Kenya | LendPoint{% endblock %}
+{% block twitter_description %}LendPoint is Kenya's best loan management system for SACCOs and MFIs. Automate loan applications, M-Pesa disbursement and repayment tracking. Free demo.{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "LendPoint",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web, USSD",
+  "description": "Cloud-based loan management system built in Kenya for SACCOs, microfinance institutions, money lenders and digital lenders across Africa. Automate loan applications, M-Pesa and mobile money collection, repayment tracking and credit scoring.",
+  "areaServed": ["KE", "UG", "TZ", "RW", "ZM", "BW", "NA", "MW", "GH", "NG", "CM", "ZA", "ET"],
+  "url": "https://www.lendpoint.africa",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "KES",
+    "priceValidUntil": "2027-12-31"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+254799043853",
+    "email": "info@briliotechnologies.com",
+    "contactType": "customer support"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Mombasa",
+    "addressCountry": "KE"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "LendPoint",
+  "alternateName": "Lendpoint",
+  "url": "https://www.lendpoint.africa",
+  "telephone": "+254799043853",
+  "email": "info@briliotechnologies.com",
+  "logo": "https://www.lendpoint.africa/static/lassets/images/logo/logo.png",
+  "sameAs": [
+    "https://play.google.com/store/apps/details?id=com.lendpoint.mobile"
+  ],
+  "contactPoint": [{
+    "@type": "ContactPoint",
+    "telephone": "+254799043853",
+    "contactType": "sales",
+    "areaServed": ["KE", "UG", "TZ", "RW", "ZM", "BW", "NA", "MW", "GH", "NG", "CM", "ZA", "ET"],
+    "availableLanguage": ["English", "Swahili"],
+    "url": "https://wa.me/254799043853"
+  }],
+  "parentOrganization": {
+    "@type": "Organization",
+    "name": "Brilio Technologies",
+    "email": "info@briliotechnologies.com",
+    "sameAs": [
+      "https://www.linkedin.com/company/brilio-technologies",
+      "https://www.facebook.com/briliotechnologies",
+      "https://www.youtube.com/@brilio-technologies"
+    ]
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Mombasa",
+    "addressCountry": "KE"
+  }
+}
+</script>
+<script type="application/ld+json">{{ home_faq_schema|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section Start -->
+<section class="hero-section hero-1">
+  <div class="hero-image wow img-custom-anim-right">
+    <img
+      src="{% static 'lassets/images/home-1/hero/hero-devices.webp' %}"
+      alt="LendPoint staff dashboard on a desktop monitor and the LendPoint mobile app on an Android phone"
+      width="1400"
+      height="1032"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="auto-container">
+    <div class="row g-4">
+      <div class="col-xl-6 col-lg-12">
+        <div class="hero-content">
+          <h6 class="wow fadeInUp lp-hero-tag">
+            Scale Lending Operations with Confidence
+          </h6>
+          <h1 class="wow fadeInUp" data-wow-delay=".2s">
+            Loan Management System Built for Kenyan SACCOs and MFIs
+          </h1>
+          <p class="wow fadeInUp" data-wow-delay=".4s">
+            LendPoint is a smart, AI-powered loan management platform that helps
+            teams streamline lending and scale with confidence.
+          </p>
+          <div class="hero-button lp-hero-actions wow fadeInUp" data-wow-delay=".6s">
+            <a href="{% url 'home:trial_registration' %}" class="theme-btn btn-style-one">
+              Start Free Trial
+              <span class="icon">
+                <i class="flaticon-finance-fi_3385625"></i>
+              </span>
+            </a>
+            <!-- Official Google Play badge artwork (Google's badge guidelines) -->
+            <a href="https://play.google.com/store/apps/details?id=com.lendpoint.mobile" class="lp-hero-play" target="_blank" rel="noopener noreferrer">
+              <img src="{% static 'lassets/images/email/badge-google-play.png' %}"
+                   alt="Get it on Google Play" width="181" height="54" loading="eager" decoding="async">
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6"></div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section Start -->
+<section class="about-section section-padding">
+  <div class="star-shape bounce-y">
+    <img
+      src="{% static 'lassets/images/home-1/about/star-shape.png' %}"
+      alt="Star Shape"
+    />
+  </div>
+  <div class="arrow-shape-1 bounce-x">
+    <img
+      src="{% static 'lassets/images/home-1/about/arrow-1.png' %}"
+      alt="Arrow"
+    />
+  </div>
+  <div class="arrow-shape-2 bounce-y">
+    <img
+      src="{% static 'lassets/images/home-1/about/arrow-2.png' %}"
+      alt="Arrow"
+    />
+  </div>
+  <div class="auto-container">
+    <div class="row g-4 align-items-center">
+      <div class="col-xl-6">
+        <div class="about-image-1 lp-about-image">
+          <img
+            src="{% static 'lassets/images/home-1/about/accountant.webp' %}"
+            alt="LendPoint Accounting"
+            width="740"
+            height="530"
+            decoding="async"
+          />
+        </div>
+      </div>
+      <div class="col-xl-6">
+        <div class="about-content-1">
+          <div class="sec-title mb-0">
+            <p class="sub-title wow fadeInUp">
+              <span class="triangle triangle1"></span>
+              <span class="triangle triangle2"></span>
+              SERVICES
+            </p>
+            <h2 class="wow fadeInUp" data-wow-delay=".2s">What We Offer</h2>
+          </div>
+          <div class="icon-items wow fadeInUp" data-wow-delay=".4s">
+            <div class="icon">
+              <i class="lnr-icon-briefcase"></i>
+            </div>
+            <p style="text-decoration: none">
+              LendPoint combines smart automation to simplify lending operations
+            </p>
+          </div>
+          <p class="about-text wow fadeInUp" data-wow-delay=".6s">
+            End-to-end loan management, member tracking, accounting, and AI
+            insights — built to help you automate, grow, and stay compliant.
+          </p>
+          <div class="about-list-items">
+            <ul class="about-list wow fadeInUp" data-wow-delay=".8s">
+              <li>
+                <span class="icon"> <i class="fa-solid fa-check"></i> </span>
+                Loan Management
+              </li>
+              <li>
+                <span class="icon"> <i class="fa-solid fa-check"></i> </span>
+                Accounting & Reporting
+              </li>
+              <li>
+                <span class="icon"> <i class="fa-solid fa-check"></i> </span> AI
+                Powered Insights
+              </li>
+              <li>
+                <span class="icon"> <i class="fa-solid fa-check"></i> </span>
+                Web, Mobile and USSD Platform
+              </li>
+            </ul>
+            <div class="counter-box bg-cover wow fadeInUp" data-wow-delay=".8s">
+              <div class="butterfly-shape">
+                <img
+                  src="{% static 'lassets/images/home-1/about/butterfly.png' %}"
+                  alt="Butterfly"
+                />
+              </div>
+              <div class="count-box">
+                <h2>
+                  <span class="count-text" data-speed="3000" data-stop="5"
+                    >5</span
+                  >
+                  +
+                </h2>
+              </div>
+              <div class="counter-bottom">
+                <p>Years of Experience</p>
+                <div class="icon">
+                  <i class="flaticon-business-006-target"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "includes/pricing-plans.html" %}
+
+{% if latest_posts %}
+<!-- Latest from the blog -->
+<section class="news-section fix section-padding">
+  <div class="auto-container">
+    <div class="sec-title text-center">
+      <p class="sub-title wow fadeInUp">
+        <span class="triangle triangle1"></span>
+        <span class="triangle triangle2"></span>
+        FROM THE BLOG
+      </p>
+      <h2 class="wow fadeInUp" data-wow-delay=".3s">Loan Management Guides for Kenyan Lenders</h2>
+    </div>
+    <div class="row g-4">
+      {% for post in latest_posts %}
+      <div class="col-xl-4 col-lg-6 col-md-6">
+        <div class="news-box-items">
+          <a href="{% url 'blog:detail' post.slug %}" class="news-image">
+            {% if post.featured_image %}
+            <img src="{{ post.featured_image|cld_thumb:640 }}" width="640" height="360" alt="{{ post.featured_image_alt|default:post.title }}" loading="lazy" decoding="async">
+            {% else %}
+            <img src="{% static 'lassets/images/blog/blog1.png' %}" alt="{{ post.title }}" loading="lazy">
+            {% endif %}
+          </a>
+          <div class="news-content">
+            <ul class="comments-list">
+              <li><i class="fa-solid fa-calendar"></i>{{ post.published_at|date:"M d, Y" }}</li>
+              <li><i class="fa-solid fa-clock"></i>{{ post.read_time_minutes }} min read</li>
+            </ul>
+            <h3><a href="{% url 'blog:detail' post.slug %}" title="{{ post.title }}">{{ post.title|truncatewords:8 }}</a></h3>
+            <p>{{ post.excerpt }}</p>
+            <a href="{% url 'blog:detail' post.slug %}" class="link-btn">
+              Read More<span class="visually-hidden"> about {{ post.title }}</span>
+              <span class="icon"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-40">
+      <a href="{% url 'blog:list' %}" class="theme-btn btn-style-one">View all articles</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Testimonial Section Start -->
+<section class="testimonial-section fix section-padding">
+  <div class="auto-container">
+    <div
+      class="testimonial-wrapper bg-cover"
+      style="
+        background-image: url({% static 'lassets/images/home-1/testimonial/testimonial-bg.png' %});
+      "
+    >
+      <div class="sec-title text-center">
+        <p class="sub-title wow fadeInUp">
+          <span class="triangle triangle1"></span>
+          <span class="triangle triangle2"></span>
+          Testimonials
+        </p>
+        <h2 class="wow fadeInUp" data-wow-delay=".3s">client's Feedback</h2>
+      </div>
+      <div class="swiper testimonial-slider fix">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="testimonial-box-items">
+              <div class="client-info-items">
+                <div class="client-image client-logo">
+                  <img src="{% static 'lassets/images/home-1/testimonial/sycamore-liquidity-logo.webp' %}" alt="Sycamore Liquidity" width="320" height="320" loading="lazy" decoding="async">
+                </div>
+                <div class="client-content">
+                  <h5 aria-level="3">Zack Mutua</h5>
+                  <span>Director, Sycamore Liquidity</span>
+                </div>
+              </div>
+              <div class="testimonial-content">
+                <div class="star">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <p>
+                  LendPoint gave us full visibility into our loan portfolio —
+                  disbursements, repayments, and records all in one place.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="testimonial-box-items">
+              <div class="client-info-items">
+                <div class="client-image client-logo">
+                  <img src="{% static 'lassets/images/home-1/testimonial/blessmarked-investments-logo.webp' %}" alt="Blessmarked Investments" width="320" height="311" loading="lazy" decoding="async">
+                </div>
+                <div class="client-content">
+                  <h5 aria-level="3">Anthony Muiruri</h5>
+                  <span>Founder, Blessmarked Investments</span>
+                </div>
+              </div>
+              <div class="testimonial-content">
+                <div class="star">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <p>
+                  LendPoint simplified how we track loans and reconcile our
+                  books. The reporting alone saves us hours every week.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="testimonial-box-items">
+              <div class="client-info-items">
+                <div class="client-image client-logo">
+                  <img src="{% static 'lassets/images/home-1/testimonial/mmic-logo.webp' %}" alt="MMIC" width="320" height="320" loading="lazy" decoding="async">
+                </div>
+                <div class="client-content">
+                  <h5 aria-level="3">Judy Wairimu</h5>
+                  <span>Founder, MMIC</span>
+                </div>
+              </div>
+              <div class="testimonial-content">
+                <div class="star">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <p>
+                  LendPoint replaced our spreadsheets and paper files — every
+                  loan is now tracked in one system our whole team trusts.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="testimonial-box-items">
+              <div class="client-info-items">
+                <div class="client-image client-logo">
+                  <img src="{% static 'lassets/images/home-1/testimonial/copperhorn-logo.webp' %}" alt="Copperhorn Capital" width="320" height="320" loading="lazy" decoding="async">
+                </div>
+                <div class="client-content">
+                  <h5 aria-level="3">Sidney Wakonyo</h5>
+                  <span>Director, Copperhorn Capital</span>
+                </div>
+              </div>
+              <div class="testimonial-content">
+                <div class="star">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <p>
+                  M-Pesa repayments now match to each loan automatically, so we
+                  know who has paid the same day, not at month end.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-dot mt-5 mb-0">
+          <div class="dot2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Faq Section Start -->
+<section class="faq-section faq-grid fix section-padding">
+  <div class="auto-container">
+    <div class="sec-title text-center mb-50">
+      <p class="sub-title wow fadeInUp">
+        <span class="triangle triangle1"></span>
+        <span class="triangle triangle2"></span>
+        FAQ’S
+      </p>
+      <h2 class="wow fadeInUp" data-wow-delay=".2s">Questions lenders ask before switching</h2>
+      <p class="wow fadeInUp" data-wow-delay=".3s">Pricing, M-Pesa, USSD, migration and security. Still unsure? <a href="{% url 'home:contact' %}">Talk to our team</a> or read the <a href="{% url 'home:faq' %}">full FAQ</a>.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="faq-content-1">
+          {% include 'includes/faq-accordion.html' with faqs=home_faqs|slice:":4" collapsed=True %}
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="faq-content-1">
+          {% include 'includes/faq-accordion.html' with faqs=home_faqs|slice:"4:" collapsed=True %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Faq Section End -->
+{% endblock %}

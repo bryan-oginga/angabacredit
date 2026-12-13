@@ -1,0 +1,11 @@
+{% extends "angaba/base.html" %}
+{% block title %}Page not found — {{ org_name }}{% endblock %}
+{% block content %}
+<section>
+  <div class="wrap prose">
+    <p class="eyebrow">404</p>
+    <h1 style="color:var(--primary)">We couldn't find that page.</h1>
+    <p class="lead">It may have moved. Go back to the <a href="/">home page</a> or <a href="{{ portal_url }}/login">log in to the portal</a>.</p>
+  </div>
+</section>
+{% endblock %}

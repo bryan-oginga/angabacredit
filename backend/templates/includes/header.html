@@ -1,0 +1,181 @@
+{% load static %}
+
+<!-- Main Header-->
+<header class="main-header header-style-one header-1">
+  <!-- Header Lower -->
+  <div class="header-lower">
+    <!-- Main box -->
+    <div class="main-box">
+      <!--Nav Box-->
+      <div class="nav-outer">
+        <div class="logo-box">
+          <div class="logo">
+            <a href="{% url 'home:home' %}" style="display: inline-flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 700; color: var(--theme-color2); text-decoration: none; letter-spacing: -0.5px; line-height: 1;">
+              <img src="{% static 'lassets/images/lendpoint-mark.png' %}" alt="" width="34" height="34" style="width: 34px; height: 34px; display: block;">
+              LendPoint
+            </a>
+          </div>
+        </div>
+
+        <div class="outer-box">
+          <nav class="nav main-menu">
+            <ul class="navigation">
+              <li class="{% if request.resolver_match.url_name == 'home' %}current{% endif %}">
+                <a href="{% url 'home:home' %}">Home</a>
+              </li>
+              <li class="{% if request.resolver_match.url_name == 'pricing' %}current{% endif %}">
+                <a href="{% url 'home:pricing' %}">Pricing</a>
+              </li>
+
+              <li class="dropdown">
+                <a href="{% url 'home:features' %}">Products</a>
+                <ul>
+                  <li><a href="{% url 'home:sacco_loan_management' %}">For SACCOs</a></li>
+                  <li><a href="{% url 'home:microfinance_software' %}">For Microfinance</a></li>
+                  <li><a href="{% url 'home:digital_lending_software' %}">For Digital Lenders</a></li>
+                  <li><a href="{% url 'home:mpesa_loan_management' %}">M-Pesa Integration</a></li>
+                  <li><a href="https://chamapoint.com" target="_blank" rel="noopener">ChamaPoint</a></li>
+                  <li>
+                    <a aria-disabled="true" style="opacity: .55; cursor: default; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                      SaccoPoint
+                      <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; background: var(--theme-color1); color: var(--theme-color2); padding: 2px 8px; border-radius: 20px;">Soon</span>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="dropdown {% if request.resolver_match.url_name in 'about,features,faq' or request.resolver_match.namespace == 'blog' %}current{% endif %}">
+                <a href="{% url 'blog:list' %}">Resources</a>
+                <ul>
+                  <li><a href="{% url 'home:about' %}">About</a></li>
+                  <li><a href="{% url 'home:features' %}">Features</a></li>
+                  <li><a href="{% url 'home:resources' %}">Lending Guides</a></li>
+                  <li><a href="{% url 'blog:list' %}">Blog</a></li>
+                </ul>
+              </li> <li class="{% if request.resolver_match.url_name == 'faq' %}current{% endif %}">
+                <a href="{% url 'home:faq' %}">FAQ</a>
+              </li>
+              <li class="{% if request.resolver_match.url_name == 'contact' %}current{% endif %}">
+                <a href="{% url 'home:contact' %}">Contact</a>
+              </li>
+            </ul>
+          </nav>
+          <!-- Main Menu End-->
+
+          <div class="lp-header-actions">
+            {% include 'includes/country-picker.html' %}
+            <a href="{% url 'home:trial_registration' %}" class="theme-btn btn-style-one">Start Free Trial</a>
+          </div>
+
+          <!-- Mobile Nav toggler -->
+          <div class="mobile-nav-toggler">
+            <span class="icon lnr-icon-bars"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Header Lower -->
+
+  <!-- Mobile Menu  -->
+  <div class="mobile-menu">
+    <div class="menu-backdrop"></div>
+
+    <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header-->
+    <nav class="menu-box">
+      <div class="upper-box">
+        <div class="nav-logo">
+          <a href="{% url 'home:home' %}" style="display: inline-flex; align-items: center; gap: 9px; font-size: 24px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: -0.5px; line-height: 1;">
+            <img src="{% static 'lassets/images/lendpoint-mark-white.png' %}" alt="" width="30" height="30" style="width: 30px; height: 30px; display: block;">
+            LendPoint
+          </a>
+        </div>
+        <div class="close-btn">
+          <i class="icon fa fa-times"></i>
+        </div>
+      </div>
+
+      <ul class="navigation clearfix">
+        <!--Keep This Empty / Menu will come through Javascript-->
+      </ul>
+      
+      <ul class="contact-list-one">
+        <li>
+          <!-- Contact Info Box -->
+          <div class="contact-info-box">
+            <i class="icon lnr-icon-phone-handset"></i>
+            <span class="title">Call Now</span>
+            <a href="tel:+254799043853">(254) 799 043 853</a>
+          </div>
+        </li>
+        <li>
+          <!-- Contact Info Box -->
+          <div class="contact-info-box">
+            <span class="icon lnr-icon-envelope1"></span>
+            <span class="title">Send Email</span>
+            <a href="mailto:info@briliotechnologies.com">info@briliotechnologies.com</a>
+          </div>
+        </li>
+        <li>
+          <!-- Contact Info Box -->
+          <div class="contact-info-box">
+            <span class="icon lnr-icon-clock"></span>
+            <span class="title">Working Hours</span>
+            Mon - Sat 8:00 - 6:30, Sunday - CLOSED
+          </div>
+        </li>
+      </ul>
+
+      <ul class="social-links">
+        <li>
+          <a href="https://www.facebook.com/briliotechnologies" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/company/brilio-technologies" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@brilio-technologies" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <!-- End Mobile Menu -->
+
+  <!-- Sticky Header  -->
+  <div class="sticky-header">
+    <div class="auto-container">
+      <div class="inner-container">
+        <!--Logo-->
+        <div class="logo">
+          <a href="{% url 'home:home' %}" style="display: inline-flex; align-items: center; gap: 9px; font-size: 22px; font-weight: 700; color: var(--theme-color2); text-decoration: none; letter-spacing: -0.5px; line-height: 1;">
+            <img src="{% static 'lassets/images/lendpoint-mark.png' %}" alt="" width="28" height="28" style="width: 28px; height: 28px; display: block;">
+            LendPoint
+          </a>
+        </div>
+
+        <!--Right Col-->
+        <div class="nav-outer">
+          <!-- Main Menu -->
+          <nav class="main-menu">
+            <div class="navbar-collapse show collapse clearfix">
+              <ul class="navigation clearfix">
+                <!--Keep This Empty / Menu will come through Javascript-->
+              </ul>
+            </div>
+          </nav>
+          <!-- Main Menu End-->
+
+          {% include 'includes/country-picker.html' %}
+          <a href="{% url 'home:trial_registration' %}" class="theme-btn btn-style-one sticky-cta">Start Free Trial</a>
+
+          <!--Mobile Navigation Toggler-->
+          <div class="mobile-nav-toggler">
+            <span class="icon lnr-icon-bars"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Sticky Menu -->
+</header>
+<!--End Main Header -->

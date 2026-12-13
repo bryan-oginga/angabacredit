@@ -1,0 +1,1 @@
+Hi {{ first_name }}, your Lendpoint trial for {{ organization_name }} ended today. Log in to choose a plan  to restore access. Ref: {{ account_number }}.

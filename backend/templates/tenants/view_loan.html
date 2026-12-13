@@ -1,0 +1,1376 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{tenant.organization_name}}</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="{% static 'dassets/images/favicon.png' %}"
+      sizes="16x16"
+    />
+    <!-- remix icon font css  -->
+    <link rel="stylesheet" href="{% static 'dassets/css/remixicon.css' %}" />
+    <!-- BootStrap css -->
+    <link
+      rel="stylesheet"
+      href="{% static 'dassets/css/lib/bootstrap.min.css' %}"
+    />
+    <!-- Apex Chart css -->
+    <link
+      rel="stylesheet"
+      href="{% static 'dassets/css/lib/apexcharts.css' %}"
+    />
+    <!-- Data Table css -->
+    <link
+      rel="stylesheet"
+      href="{% static 'dassets/css/lib/dataTables.min.css' %}"
+    />
+    <!-- Text Editor css -->
+    <link
+      rel="stylesheet"
+      href="{% static 'dassets/css/lib/editor-katex.min.css' %}"
+    />
+    <link
+      rel="stylesheet"
+      href="{% static 'dassets/css/lib/editor.atom-one-dark.min.css' %}"
+    />
+    <link
+      rel="stylesheet"
+      href="{% static 'dassets/css/lib/editor.quill.snow.css' %}"
+    />
+    <!-- Date picker css -->
+    <link
+      rel="stylesheet"
+      href="{% static 'dassets/css/lib/flatpickr.min.css' %}"
+    />
+    <!-- Calendar css -->
+    <link
+      rel="stylesheet"
+      href="{% static 'dassets/css/lib/full-calendar.css' %}"
+    />
+    <!-- Vector Map css -->
+    <link
+      rel="stylesheet"
+      href="{% static 'dassets/css/lib/jquery-jvectormap-2.0.5.css' %}"
+    />
+    <!-- Popup css -->
+    <link
+      rel="stylesheet"
+      href="{% static 'dassets/css/lib/magnific-popup.css' %}"
+    />
+    <!-- Slick Slider css -->
+    <link rel="stylesheet" href="{% static 'dassets/css/lib/slick.css' %}" />
+    <!-- prism css -->
+    <link rel="stylesheet" href="{% static 'dassets/css/lib/prism.css' %}" />
+    <!-- file upload css -->
+    <link
+      rel="stylesheet"
+      href="{% static 'dassets/css/lib/file-upload.css' %}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{% static 'dassets/css/lib/audioplayer.css' %}"
+    />
+    <!-- main css -->
+    <link rel="stylesheet" href="{% static 'dassets/css/style.css' %}" />
+  </head>
+
+  <body>
+    <aside class="sidebar">
+      <button type="button" class="sidebar-close-btn">
+        <iconify-icon icon="radix-icons:cross-2"></iconify-icon>
+      </button>
+      <div>
+        <a href="index.html" class="sidebar-logo">
+        <a href="{% url 'dashboard:dashboard' %}" class="sidebar-logo">
+          <img
+            src="{% static 'dassets/images/logo.png' %}"
+            alt="site logo"
+            class="light-logo"
+          />
+          <img
+            src="{% static 'dassets/images/logo-light.png' %}"
+            alt="site logo"
+            class="dark-logo"
+          />
+          <img
+            src="{% static 'dassets/images/logo-icon.png' %}"
+            alt="site logo"
+            class="logo-icon"
+          />
+        </a>
+        </a>
+      </div>
+      <div class="sidebar-menu-area">
+        <ul class="sidebar-menu" id="sidebar-menu">
+          <li class="sidebar-menu-group-title">Application</li>
+
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="hugeicons:invoice-03"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>Invoice</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="invoice-list.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  List</a
+                >
+              </li>
+              <li>
+                <a href="invoice-preview.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Preview</a
+                >
+              </li>
+              <li>
+                <a href="invoice-add.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-info-main w-auto"
+                  ></i>
+                  Add new</a
+                >
+              </li>
+             
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <i class="ri-robot-2-line text-xl me-14 d-flex w-auto"></i>
+              <span>AI Insights</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="text-generator.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Text Generator</a
+                >
+              </li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="mingcute:storage-line"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>Audit Trail</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="table-basic.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Basic Table</a
+                >
+              </li>
+              <li>
+                <a href="table-data.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Data Table</a
+                >
+              </li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="mingcute:storage-line"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>Payments</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="table-basic.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Basic Table</a
+                >
+              </li>
+              <li>
+                <a href="table-data.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Data Table</a
+                >
+              </li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="mingcute:storage-line"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>Savings</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="table-basic.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Basic Table</a
+                >
+              </li>
+              <li>
+                <a href="table-data.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Data Table</a
+                >
+              </li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="solar:pie-chart-outline"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>Analytics</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="line-chart.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-danger-main w-auto"
+                  ></i>
+                  Line Chart</a
+                >
+              </li>
+              <li>
+                <a href="column-chart.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Column Chart</a
+                >
+              </li>
+              <li>
+                <a href="pie-chart.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-success-main w-auto"
+                  ></i>
+                  Pie Chart</a
+                >
+              </li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="mingcute:storage-line"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>Expense Management</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="table-basic.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Basic Table</a
+                >
+              </li>
+              <li>
+                <a href="table-data.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Data Table</a
+                >
+              </li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="mingcute:storage-line"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>Billing</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="table-basic.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Basic Table</a
+                >
+              </li>
+              <li>
+                <a href="table-data.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Data Table</a
+                >
+              </li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="flowbite:users-group-outline"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>Loan Management</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="users-list.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Users List</a
+                >
+              </li>
+              <li>
+                <a href="users-grid.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Users Grid</a
+                >
+              </li>
+              <li>
+                <a href="add-user.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-info-main w-auto"
+                  ></i>
+                  Add User</a
+                >
+              </li>
+              <li>
+                <a href="view-profile.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-danger-main w-auto"
+                  ></i>
+                  View Profile</a
+                >
+              </li>
+              <li>
+                <a href="users-role-permission.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-info-main w-auto"
+                  ></i>
+                  User Role & Permission</a
+                >
+              </li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="flowbite:users-group-outline"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>Member Management</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="users-list.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Users List</a
+                >
+              </li>
+              <li>
+                <a href="users-grid.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Users Grid</a
+                >
+              </li>
+              <li>
+                <a href="add-user.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-info-main w-auto"
+                  ></i>
+                  Add User</a
+                >
+              </li>
+              <li>
+                <a href="view-profile.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-danger-main w-auto"
+                  ></i>
+                  View Profile</a
+                >
+              </li>
+              <li>
+                <a href="users-role-permission.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-info-main w-auto"
+                  ></i>
+                  User Role & Permission</a
+                >
+              </li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="flowbite:users-group-outline"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>Staff Management</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="users-list.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Users List</a
+                >
+              </li>
+              <li>
+                <a href="users-grid.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Users Grid</a
+                >
+              </li>
+              <li>
+                <a href="add-user.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-info-main w-auto"
+                  ></i>
+                  Add User</a
+                >
+              </li>
+              <li>
+                <a href="view-profile.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-danger-main w-auto"
+                  ></i>
+                  View Profile</a
+                >
+              </li>
+              <li>
+                <a href="users-role-permission.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-info-main w-auto"
+                  ></i>
+                  User Role & Permission</a
+                >
+              </li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="flowbite:users-group-outline"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>Branches</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="users-list.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Users List</a
+                >
+              </li>
+              <li>
+                <a href="users-grid.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Users Grid</a
+                >
+              </li>
+              <li>
+                <a href="add-user.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-info-main w-auto"
+                  ></i>
+                  Add User</a
+                >
+              </li>
+              <li>
+                <a href="view-profile.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-danger-main w-auto"
+                  ></i>
+                  View Profile</a
+                >
+              </li>
+              <li>
+                <a href="users-role-permission.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-info-main w-auto"
+                  ></i>
+                  User Role & Permission</a
+                >
+              </li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="mingcute:storage-line"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>E-signatures</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="table-basic.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Basic Table</a
+                >
+              </li>
+              <li>
+                <a href="table-data.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Data Table</a
+                >
+              </li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="flowbite:users-group-outline"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>Accounting</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="users-list.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Users List</a
+                >
+              </li>
+              <li>
+                <a href="users-grid.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Users Grid</a
+                >
+              </li>
+              <li>
+                <a href="add-user.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-info-main w-auto"
+                  ></i>
+                  Add User</a
+                >
+              </li>
+              <li>
+                <a href="view-profile.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-danger-main w-auto"
+                  ></i>
+                  View Profile</a
+                >
+              </li>
+              <li>
+                <a href="users-role-permission.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-info-main w-auto"
+                  ></i>
+                  User Role & Permission</a
+                >
+              </li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="flowbite:users-group-outline"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>Reports</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="users-list.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Users List</a
+                >
+              </li>
+              <li>
+                <a href="users-grid.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Users Grid</a
+                >
+              </li>
+              <li>
+                <a href="add-user.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-info-main w-auto"
+                  ></i>
+                  Add User</a
+                >
+              </li>
+              <li>
+                <a href="view-profile.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-danger-main w-auto"
+                  ></i>
+                  View Profile</a
+                >
+              </li>
+              <li>
+                <a href="users-role-permission.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-info-main w-auto"
+                  ></i>
+                  User Role & Permission</a
+                >
+              </li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <i class="ri-user-settings-line text-xl me-14 d-flex w-auto"></i>
+              <span>Role & Access</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="role-access.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Role & Access</a
+                >
+              </li>
+              <li>
+                <a href="assign-role.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Assign Role</a
+                >
+              </li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a href="javascript:void(0)">
+              <iconify-icon
+                icon="icon-park-outline:setting-two"
+                class="menu-icon"
+              ></iconify-icon>
+              <span>Settings</span>
+            </a>
+            <ul class="sidebar-submenu">
+              <li>
+                <a href="company.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-primary-600 w-auto"
+                  ></i>
+                  Company</a
+                >
+              </li>
+              <li>
+                <a href="notification.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-warning-main w-auto"
+                  ></i>
+                  Notification</a
+                >
+              </li>
+              <li>
+                <a href="notification-alert.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-info-main w-auto"
+                  ></i>
+                  Notification Alert</a
+                >
+              </li>
+              <li>
+                <a href="theme.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-danger-main w-auto"
+                  ></i>
+                  Theme</a
+                >
+              </li>
+              <li>
+                <a href="currencies.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-danger-main w-auto"
+                  ></i>
+                  Currencies</a
+                >
+              </li>
+              <li>
+                <a href="language.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-danger-main w-auto"
+                  ></i>
+                  Languages</a
+                >
+              </li>
+              <li>
+                <a href="payment-gateway.html"
+                  ><i
+                    class="ri-circle-fill circle-icon text-danger-main w-auto"
+                  ></i>
+                  Payment Gateway</a
+                >
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="navbar-header">
+        <div class="row align-items-center justify-content-between">
+          <div class="col-auto">
+            <div class="d-flex flex-wrap align-items-center gap-4"></div>
+          </div>
+          <div class="col-auto">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <button
+                type="button"
+                data-theme-toggle
+                class="w-40-px h-40-px bg-neutral-200 rounded-circle d-flex justify-content-center align-items-center"
+              ></button>
+              <div class="dropdown d-none d-sm-inline-block">
+                <button
+                  class="has-indicator w-40-px h-40-px bg-neutral-200 rounded-circle d-flex justify-content-center align-items-center"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                >
+                  <img
+                    src="{% static 'dassets/images/lang-flag.png' %}"
+                    alt="image"
+                    class="w-24 h-24 object-fit-cover rounded-circle"
+                  />
+                </button>
+                <div class="dropdown-menu to-top dropdown-menu-sm">
+                  <div
+                    class="py-12 px-16 radius-8 bg-primary-50 mb-16 d-flex align-items-center justify-content-between gap-2"
+                  >
+                    <div>
+                      <h6 class="text-lg text-primary-light fw-semibold mb-0">
+                        Choose Your Language
+                      </h6>
+                    </div>
+                  </div>
+
+                  <div class="max-h-400-px overflow-y-auto scroll-sm pe-8">
+                    <div
+                      class="form-check style-check d-flex align-items-center justify-content-between mb-16"
+                    >
+                      <label
+                        class="form-check-label line-height-1 fw-medium text-secondary-light"
+                        for="english"
+                      >
+                        <span
+                          class="text-black hover-bg-transparent hover-text-primary d-flex align-items-center gap-3"
+                        >
+                          <img
+                            src="{% static 'dassets/images/flags/flag1.png' %}"
+                            alt=""
+                            class="w-36-px h-36-px bg-success-subtle text-success-main rounded-circle flex-shrink-0"
+                          />
+                          <span class="text-md fw-semibold mb-0">English</span>
+                        </span>
+                      </label>
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="crypto"
+                        id="english"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Language dropdown end -->
+
+              <div class="dropdown">
+                <button
+                  class="has-indicator w-40-px h-40-px bg-neutral-200 rounded-circle d-flex justify-content-center align-items-center"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                >
+                  <iconify-icon
+                    icon="mage:email"
+                    class="text-primary-light text-xl"
+                  ></iconify-icon>
+                </button>
+                <div class="dropdown-menu to-top dropdown-menu-lg p-0">
+                  <div
+                    class="m-16 py-12 px-16 radius-8 bg-primary-50 mb-16 d-flex align-items-center justify-content-between gap-2"
+                  >
+                    <div>
+                      <h6 class="text-lg text-primary-light fw-semibold mb-0">
+                        Message
+                      </h6>
+                    </div>
+                    <span
+                      class="text-primary-600 fw-semibold text-lg w-40-px h-40-px rounded-circle bg-base d-flex justify-content-center align-items-center"
+                      >0</span
+                    >
+                  </div>
+
+                  <div
+                    class="max-h-400-px overflow-y-auto scroll-sm pe-4"
+                  ></div>
+                  <div class="text-center py-12 px-16">
+                    <a
+                      href="javascript:void(0)"
+                      class="text-primary-600 fw-semibold text-md"
+                      >See All Message</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Message dropdown end -->
+
+              <div class="dropdown">
+                <button
+                  class="has-indicator w-40-px h-40-px bg-neutral-200 rounded-circle d-flex justify-content-center align-items-center"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                >
+                  <iconify-icon
+                    icon="iconoir:bell"
+                    class="text-primary-light text-xl"
+                  ></iconify-icon>
+                </button>
+                <div class="dropdown-menu to-top dropdown-menu-lg p-0">
+                  <div
+                    class="m-16 py-12 px-16 radius-8 bg-primary-50 mb-16 d-flex align-items-center justify-content-between gap-2"
+                  >
+                    <div>
+                      <h6 class="text-lg text-primary-light fw-semibold mb-0">
+                        Notifications
+                      </h6>
+                    </div>
+                    <span
+                      class="text-primary-600 fw-semibold text-lg w-40-px h-40-px rounded-circle bg-base d-flex justify-content-center align-items-center"
+                      >0</span
+                    >
+                  </div>
+
+                  <div
+                    class="max-h-400-px overflow-y-auto scroll-sm pe-4"
+                  ></div>
+
+                  <div class="text-center py-12 px-16">
+                    <a
+                      href="javascript:void(0)"
+                      class="text-primary-600 fw-semibold text-md"
+                      >See All Notification</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Notification dropdown end -->
+
+              <div class="dropdown">
+                <button
+                  class="d-flex justify-content-center align-items-center rounded-circle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                >
+                  <img
+                    src="{% static 'dassets/images/user.png' %}"
+                    alt="image"
+                    class="w-40-px h-40-px object-fit-cover rounded-circle"
+                  />
+                </button>
+                <div class="dropdown-menu to-top dropdown-menu-sm">
+                  <div
+                    class="py-12 px-16 radius-8 bg-primary-50 mb-16 d-flex align-items-center justify-content-between gap-2"
+                  >
+                    <div>
+                      <h6 class="text-lg text-primary-light fw-semibold mb-2">
+                        {{user.first_name}} {{user.last_name}}
+                      </h6>
+                      <span class="text-secondary-light fw-medium text-sm"
+                        >Admin</span
+                      >
+                    </div>
+                    <button type="button" class="hover-text-danger">
+                      <iconify-icon
+                        icon="radix-icons:cross-1"
+                        class="icon text-xl"
+                      ></iconify-icon>
+                    </button>
+                  </div>
+                  <ul class="to-top-list">
+                    <li>
+                      <a
+                        class="dropdown-item text-black px-0 py-8 hover-bg-transparent hover-text-primary d-flex align-items-center gap-3"
+                        href="view-profile.html"
+                      >
+                        <iconify-icon
+                          icon="solar:user-linear"
+                          class="icon text-xl"
+                        ></iconify-icon>
+                        My Profile</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        class="dropdown-item text-black px-0 py-8 hover-bg-transparent hover-text-primary d-flex align-items-center gap-3"
+                        href="email.html"
+                      >
+                        <iconify-icon
+                          icon="tabler:message-check"
+                          class="icon text-xl"
+                        ></iconify-icon>
+                        Inbox</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        class="dropdown-item text-black px-0 py-8 hover-bg-transparent hover-text-primary d-flex align-items-center gap-3"
+                        href="company.html"
+                      >
+                        <iconify-icon
+                          icon="icon-park-outline:setting-two"
+                          class="icon text-xl"
+                        ></iconify-icon>
+                        Setting</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        class="dropdown-item text-black px-0 py-8 hover-bg-transparent hover-text-danger d-flex align-items-center gap-3"
+                        href="{% url 'client:logout' %}"
+                      >
+                        <iconify-icon
+                          icon="lucide:power"
+                          class="icon text-xl"
+                        ></iconify-icon>
+                        Log Out</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <!-- Profile dropdown end -->
+            </div>
+          </div>
+        </div>
+      </div>
+  <div class="dashboard-main-body">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-24">
+  <ul class="d-flex align-items-center gap-2">
+    
+    </li>
+  </ul>
+</div>
+    
+    <div class="card">
+      <div class="card-header">
+        <div class="d-flex flex-wrap align-items-center justify-content-center gap-2">
+          <a href="javascript:void(0)" class="btn btn-sm btn-primary-600 radius-8 d-inline-flex align-items-center gap-1">
+            <iconify-icon icon="pepicons-pencil:paper-plane" class="text-xl"></iconify-icon>
+            Send Invoice
+          </a>
+          <a href="javascript:void(0)" class="btn btn-sm btn-warning radius-8 d-inline-flex align-items-center gap-1">
+            <iconify-icon icon="solar:download-linear" class="text-xl"></iconify-icon>
+            Download
+          </a>
+         
+          <button type="button" class="btn btn-sm btn-danger radius-8 d-inline-flex align-items-center gap-1" onclick="printInvoice()">
+            <iconify-icon icon="basil:printer-outline" class="text-xl"></iconify-icon>
+            Print
+          </button>
+        </div>
+      </div>
+      <div class="card-body py-40">
+        <div class="row justify-content-center" id="invoice">
+          <div class="col-lg-8">
+            <div class="shadow-4 border radius-8">
+              <div class="p-20 d-flex flex-wrap justify-content-between gap-3 border-bottom">
+                <div>
+                <img 
+                src="{% if member.profile_picture %}{{ member.profile_picture.url }}{% else %}/static/img/default-profile.png{% endif %}" 
+                alt="Profile Picture"
+                class="border border-white border-width-2-px w-100-px h-100-px rounded-circle object-fit-cover">
+
+                  <h3 class="text-xl">{{member.full_name}}</h3>
+                  <p class="mb-1 text-sm">Member ID  : {{member.membership_number}} </p>
+                  <p class="mb-0 text-sm">Branch     : {{member.branch}}</p>
+                </div>
+                <div>
+                  <img src="data:image/png;base64,{{tenant.logo}}" alt="image" class="mb-8">
+                  <p class="mb-1 text-sm">{{tenant.organization_name}}<br>
+                   {{tenant.billing_address}}</p>
+                  <p class="mb-0 text-sm">{{tenant.organization_email}}</p>  
+                </div>
+              </div>
+              <div class="py-28 px-20">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+                  <div>
+                    <h6 class="text-md">Loan Details : </h6>
+                    <table class="text-sm text-secondary-light">
+                      <tbody>
+                        <tr>
+                          <td>Loan Type</td>
+                          <td class="ps-8"> : {{loan.loan_product}}</td>
+                        </tr>
+                        <tr>
+                          <td>Loan Amount</td>
+                          <td class="ps-8"> : {{loan.principal_amount}}</td>
+                        </tr>
+                        <tr>
+                          <td>Loan Ref</td>
+                          <td class="ps-8"> : {{loan.application_ref}}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div>
+                    <table class="text-sm text-secondary-light">
+                     <tbody>
+                        <tr>
+                          <td>Application Date</td>
+                          <td class="ps-8"> : {{loan.application_date|date:"d M Y"}}</td>
+                        </tr>
+                        <tr>
+                          <td>Due Date</td>
+                          <td class="ps-8"> : {{loan.due_date|date:"d M Y"}}</td>
+                        </tr>
+                        <tr>
+                          <td>Loan Status</td>
+                          <td class="ps-8"> : {{loan.loan_status}}</td>
+                        </tr>
+                      </tbody>
+
+                    </table>
+                  </div>
+                </div>
+
+                <div class="mt-24">
+                  <div class="table-responsive scroll-sm">
+                    <table class="table bordered-table text-sm">
+                      <thead>
+                        <tr>
+                          <th scope="col" class="text-sm">NO.</th>
+                          <th scope="col" class="text-sm">Loan</th>
+                          <th scope="col" class="text-sm">Due Date</th>
+                          <th scope="col" class="text-sm">Amount Due</th>
+                          <th scope="col" class="text-sm">Penalty Amount</th>
+                          <th scope="col" class="text-sm"> Amount Paid</th>
+                          <th scope="col" class="text-sm">Paid On</th>
+                          <th scope="col" class="text-sm"> Is Paid</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      {% for schedule in loan.repayment_schedule.all %}
+                        <tr>
+                          <td>Week {{schedule.installment_number}}</td>
+                          <td>{{schedule.loan.application_ref}}</td>
+                          <td>{{schedule.due_date|date:"d M Y"}}</td>
+                          <td>{{schedule.amount_due}}</td>
+                          <td>{{schedule.penalty_amount}}</td>
+                          <td>{{schedule.amount_paid}}</td>
+                          <td>{{schedule.paid_on|date:"d M Y"}}</td>
+                          <td>{{schedule.is_paid}}</td>
+                        </tr>
+                      {% endfor %}
+
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="d-flex flex-wrap justify-content-between gap-3">
+                    <div>
+                      <p class="text-sm mb-0"><span class="text-primary-light fw-semibold">Approved By</p>
+                      <p class="text-sm mb-0">Brian Oginga</p>
+                      <p class="text-sm mb-0">Branch Manager</p>
+                    </div>
+                    <div>
+                      <table class="text-sm">
+                        <tbody>
+                          <tr>
+                            <td class="pe-64">Total Paid:</td>
+                            <td class="pe-16">
+                              <span class="text-primary-light fw-semibold">KES 4000.00</span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="pe-64">Total Penalties</td>
+                            <td class="pe-16">
+                              <span class="text-primary-light fw-semibold">KES 0.00</span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="pe-64">Loan Balance</td>
+                            <td class="pe-16">
+                              <span class="text-primary-light fw-semibold">KES 0.00</span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="pe-64 pt-4">
+                              <span class="text-primary-light fw-semibold">Total:</span>
+                            </td>
+                            <td class="pe-16 pt-4">
+                              <span class="text-primary-light fw-semibold">KES 1690</span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-64">
+                  <p class="text-center text-secondary-light text-sm fw-semibold">{{tenant.organization_name}}</p>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-end mt-64">
+                  <div class="text-sm border-top d-inline-block px-12">Signature of Customer</div>
+                  <div class="text-sm border-top d-inline-block px-12">Signature of Authorized</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+      
+
+
+      <footer class="d-footer">
+        <div class="row align-items-center justify-content-between">
+          <div class="col-auto">
+            <p class="mb-0">© 2025 Lendpoint. All Rights Reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <!-- jQuery library js -->
+    <script src="{% static 'dassets/js/lib/jquery-3.7.1.min.js' %}"></script>
+    <!-- Bootstrap js -->
+    <script src="{% static 'dassets/js/lib/bootstrap.bundle.min.js' %}"></script>
+    <!-- Apex Chart js -->
+    <script src="{% static 'dassets/js/lib/apexcharts.min.js' %}"></script>
+    <!-- Data Table js -->
+    <script src="{% static 'dassets/js/lib/dataTables.min.js' %}"></script>
+    <!-- Iconify Font js -->
+    <script src="{% static 'dassets/js/lib/iconify-icon.min.js' %}"></script>
+    <!-- jQuery UI js -->
+    <script src="{% static 'dassets/js/lib/jquery-ui.min.js' %}"></script>
+    <!-- Vector Map js -->
+    <script src="{% static 'dassets/js/lib/jquery-jvectormap-2.0.5.min.js' %}"></script>
+    <script src="{% static 'dassets/js/lib/jquery-jvectormap-world-mill-en.js' %}"></script>
+    <!-- Popup js -->
+    <script src="{% static 'dassets/js/lib/magnifc-popup.min.js' %}"></script>
+    <!-- Slick Slider js -->
+    <script src="{% static 'dassets/js/lib/slick.min.js' %}"></script>
+    <!-- prism js -->
+    <script src="{% static 'dassets/js/lib/prism.js' %}"></script>
+    <!-- file upload js -->
+    <script src="{% static 'dassets/js/lib/file-upload.js' %}"></script>
+    <!-- audioplayer -->
+    <script src="{% static 'dassets/js/lib/audioplayer.js' %}"></script>
+
+    <!-- main js -->
+    <script src="{% static 'dassets/js/app.js' %}"></script>
+
+    <script>
+      // ================================ Balance Statistics Chart Start ================================
+      var options = {
+        series: [
+          {
+            name: "Net Profit",
+            data: [
+              20000, 16000, 14000, 25000, 45000, 18000, 28000, 11000, 26000,
+              48000, 18000, 22000,
+            ],
+          },
+          {
+            name: "Revenue",
+            data: [
+              15000, 18000, 19000, 20000, 35000, 20000, 18000, 13000, 18000,
+              38000, 14000, 16000,
+            ],
+          },
+        ],
+        colors: ["#487FFF", "#FF9F29"],
+        labels: ["Active", "New", "Total"],
+        legend: {
+          show: false,
+        },
+        chart: {
+          type: "bar",
+          height: 250,
+          toolbar: {
+            show: false,
+          },
+        },
+        grid: {
+          show: true,
+          borderColor: "#D1D5DB",
+          strokeDashArray: 4, // Use a number for dashed style
+          position: "back",
+        },
+        plotOptions: {
+          bar: {
+            borderRadius: 4,
+            columnWidth: 10,
+          },
+        },
+        dataLabels: {
+          enabled: false,
+        },
+        stroke: {
+          show: true,
+          width: 2,
+          colors: ["transparent"],
+        },
+        xaxis: {
+          categories: [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
+          ],
+        },
+        yaxis: {
+          categories: [
+            "0",
+            "5000",
+            "10,000",
+            "20,000",
+            "30,000",
+            "50,000",
+            "60,000",
+            "60,000",
+            "70,000",
+            "80,000",
+            "90,000",
+            "100,000",
+          ],
+        },
+        fill: {
+          opacity: 1,
+          width: 18,
+        },
+      };
+
+      var chart = new ApexCharts(
+        document.querySelector("#balanceStatistics"),
+        options
+      );
+      chart.render();
+      // ================================ Balance Statistics Chart End ================================
+
+      // ================================ Expense Statistics Chart start ================================
+      var options = {
+        series: [30, 30, 30, 30],
+        chart: {
+          height: 240,
+          type: "pie",
+        },
+        labels: ["Entertainment", "Bill Expense", "Others", "Investment"],
+        colors: ["#02BCAF", "#F0437D", "#1C52F6", "#43DCFF"],
+        legend: {
+          show: true,
+        },
+        responsive: [
+          {
+            breakpoint: 480,
+            options: {
+              chart: {
+                width: 200,
+              },
+              legend: {
+                position: "bottom",
+              },
+            },
+          },
+        ],
+      };
+
+      var chart = new ApexCharts(
+        document.querySelector("#expenseStatistics"),
+        options
+      );
+      chart.render();
+      // ================================ Expense Statistics Chart End ================================
+
+      // ================================ Expense Statistics Chart start ================================
+      $(".officer-slider").slick({
+        slidesToShow: 5,
+        slidesToScroll: 1,
+        arrows: false,
+        dots: false,
+        speed: 800,
+        centerPadding: "20px",
+        infinite: true,
+        autoplaySpeed: 2000,
+        centerMode: true,
+        autoplay: true,
+        rtl: $("html").attr("dir") === "rtl" ? true : false,
+      });
+      // ================================ Expense Statistics Chart End ================================
+    </script>
+  </body>
+</html>

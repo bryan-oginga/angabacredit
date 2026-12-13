@@ -1,0 +1,155 @@
+{% extends "pdf/base.html" %}
+{% block title %}{{ brand_name }} {% if is_paid %}Receipt{% else %}Invoice{% endif %} {{ invoice_number }}{% endblock %}
+
+{% block doc_title %}{% if is_paid %}Receipt{% else %}Invoice{% endif %}{% endblock %}
+{% block doc_meta %}
+  <div class="mono">{{ invoice_number }}</div>
+  <div style="margin-top:2.5mm;">
+    {% if is_paid %}<span class="pill paid">Paid</span>
+    {% elif is_overdue %}<span class="pill overdue">Overdue</span>
+    {% elif is_part_paid %}<span class="pill unpaid">Part paid</span>{% else %}<span class="pill unpaid">Not paid</span>{% endif %}
+  </div>
+{% endblock %}
+
+{% block footer_note %}{% if is_paid %}Thank you for your payment.{% else %}Thank you for choosing {{ brand_name }}.{% endif %} Questions? {{ support_email }}{% endblock %}
+
+{% block content %}
+  <table class="two-col">
+    <tr>
+      <td style="width:52%; padding-right:10mm;">
+        <div class="label">{% if is_paid %}Received from{% else %}Billed to{% endif %}</div>
+        <div class="party-name">{{ client_organization }}</div>
+        <div>{{ client_name }}</div>
+        <div class="muted">{{ client_email }}</div>
+        <div class="muted">{{ client_phone }}</div>
+        <div style="margin-top:1.5mm;"><span class="muted">Account no.</span> <b>{{ account }}</b></div>
+      </td>
+      <td>
+        <div class="label">Details</div>
+        <table class="kv">
+          <tr><td class="k">Issue date</td><td class="v">{{ invoice_date }}</td></tr>
+          <tr><td class="k">Due date</td><td class="v">{{ due_date }}</td></tr>
+          <tr><td class="k">Plan</td><td class="v">{{ subscription_plan }}</td></tr>
+          <tr><td class="k">Billing period</td><td class="v">{{ start_date }} – {{ end_date }}</td></tr>
+          {% if is_paid %}<tr><td class="k">Paid on</td><td class="v">{{ payment_date }}</td></tr>{% endif %}
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <table class="data">
+    <thead>
+      <tr><th style="width:50%;">Description</th><th>Period</th><th class="num">Amount ({{ currency|default:'KES' }})</th></tr>
+    </thead>
+    <tbody>
+      {% if line_items %}
+        {% for li in line_items %}
+        <tr>
+          <td><b>{{ li.description }}</b>{% if li.detail %}<span class="sub">{{ li.detail }}</span>{% endif %}</td>
+          <td>{% if forloop.first %}{{ start_date }} – {{ end_date }}{% endif %}</td>
+          <td class="num"><b>{% if li.negative %}({{ li.amount|cut:"-" }}){% else %}{{ li.amount }}{% endif %}</b></td>
+        </tr>
+        {% endfor %}
+      {% else %}
+      <tr>
+        <td><b>{{ description }}</b><span class="sub">{{ subscription_plan }} plan · {{ months }} month{{ months|pluralize }}</span></td>
+        <td>{{ start_date }} – {{ end_date }}</td>
+        <td class="num"><b>{{ amount_due }}</b></td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+
+  <table class="totals">
+    <tr><td>Subtotal</td><td class="v">{{ currency|default:'KES' }} {% if line_items %}{{ subtotal }}{% else %}{{ amount_due }}{% endif %}</td></tr>
+    {% for li in line_items %}{% if li.negative %}<tr><td>{{ li.description }}</td><td class="v">− {{ currency|default:'KES' }} {{ li.amount|cut:"-" }}</td></tr>{% endif %}{% endfor %}
+    {% if is_paid %}
+      <tr><td>Paid</td><td class="v">{{ currency|default:'KES' }} {{ amount_due }}</td></tr>
+      <tr class="grand"><td>Balance due</td><td class="v">{{ currency|default:'KES' }} 0.00</td></tr>
+    {% elif is_part_paid %}
+      <tr><td>Invoice total</td><td class="v">{{ currency|default:'KES' }} {{ amount_due }}</td></tr>
+      <tr><td>Paid so far</td><td class="v">− {{ currency|default:'KES' }} {{ amount_paid }}</td></tr>
+      <tr class="grand"><td>Balance due</td><td class="v">{{ currency|default:'KES' }} {{ balance_due }}</td></tr>
+    {% else %}
+      <tr class="grand"><td>Amount due</td><td class="v">{{ currency|default:'KES' }} {{ amount_due }}</td></tr>
+    {% endif %}
+  </table>
+
+  {% if is_paid %}
+    <div class="section">Payment received</div>
+    <table class="cards"><tr>
+      <td class="card">
+        <div>
+          <div class="card-title">Payment details <span class="tag">Paid</span></div>
+          <table>
+            <tr><td class="k">Amount</td><td class="v">{{ currency|default:'KES' }} {% if is_part_paid %}{{ balance_due }}{% else %}{{ amount_due }}{% endif %}</td></tr>
+            <tr><td class="k">Method</td><td class="v">{{ payment_method }}</td></tr>
+            {% if payment_reference %}<tr><td class="k">Reference</td><td class="v">{{ payment_reference }}</td></tr>{% endif %}
+            <tr><td class="k">Paid on</td><td class="v">{{ payment_date }}</td></tr>
+          </table>
+        </div>
+      </td>
+      <td class="gap"></td>
+      <td class="card">
+        <div>
+          <div class="card-title">Your subscription</div>
+          <table>
+            <tr><td class="k">Plan</td><td class="v">{{ subscription_plan }}</td></tr>
+            <tr><td class="k">Covers</td><td class="v">{{ start_date }} – {{ end_date }}</td></tr>
+          </table>
+          <div class="note">Your workspace stays active for the period above.</div>
+        </div>
+      </td>
+    </tr></table>
+  {% else %}
+    <div class="section">How to pay</div>
+    <table class="cards"><tr>
+      {% if paybill %}
+      <td class="card">
+        <div>
+          <div class="card-title">Pay with M-Pesa <span class="tag">Paybill</span></div>
+          <table>
+            <tr><td class="k">Paybill no.</td><td class="v big">{{ paybill }}</td></tr>
+            <tr><td class="k">Account no.</td><td class="v big">{{ account }}</td></tr>
+            <tr><td class="k">Amount</td><td class="v">{{ currency|default:'KES' }} {% if is_part_paid %}{{ balance_due }}{% else %}{{ amount_due }}{% endif %}</td></tr>
+          </table>
+          <div class="note">M-Pesa → Lipa na M-Pesa → Paybill. Use your account number exactly as shown.</div>
+        </div>
+      </td>
+      <td class="gap"></td>
+      {% endif %}
+      <td class="card">
+        <div>
+          <div class="card-title">Pay online <span class="tag">Card · M-Pesa</span></div>
+          <table>
+            <tr><td class="k">Accepted</td><td class="v">Visa · Mastercard · M-Pesa</td></tr>
+            <tr><td class="k">Amount</td><td class="v">{{ currency|default:'KES' }} {% if is_part_paid %}{{ balance_due }}{% else %}{{ amount_due }}{% endif %}</td></tr>
+            <tr><td class="k">Pay link</td><td class="v"><a href="{{ pay_url }}">Pay this invoice</a></td></tr>
+          </table>
+          <div class="note">Or log in to your dashboard and open <b>Billing</b>. Secure checkout by Paystack.</div>
+        </div>
+      </td>
+    </tr></table>
+  {% endif %}
+
+  <table class="qr-block">
+    <tr>
+      <td class="qr"><img src="{{ qr_code }}" alt="" /></td>
+      <td>
+        {% if is_paid %}
+          <div class="qr-head">Scan to view this receipt</div>
+          <div class="qr-text">Opens this payment in your {{ brand_name }} dashboard.</div>
+        {% else %}
+          <div class="qr-head">Scan to pay online</div>
+          <div class="qr-text">Opens this invoice's checkout in your {{ brand_name }} dashboard.</div>
+        {% endif %}
+        <div class="qr-url">{{ qr_url }}</div>
+      </td>
+      <td class="code">
+        <div class="label" style="text-align:right;">{% if is_paid %}Amount paid{% elif is_part_paid %}Balance due{% else %}Amount due{% endif %}</div>
+        <div style="font-size:15pt; font-weight:700; color:#194335; white-space:nowrap;">{{ currency|default:'KES' }} {% if is_part_paid %}{{ balance_due }}{% else %}{{ amount_due }}{% endif %}</div>
+        {% if not is_paid %}<div class="muted" style="font-size:8pt;">by {{ due_date }}</div>{% endif %}
+      </td>
+    </tr>
+  </table>
+{% endblock %}

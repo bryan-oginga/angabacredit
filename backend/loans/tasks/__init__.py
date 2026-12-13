@@ -1,0 +1,12 @@
+from .disburse_loan import loan_disbursement_task
+from .disbursement_notification import send_disbursement_sms_task
+from .guarantor_notification import send_guarantor_notice_task
+from .repayment_notification import send_repayment_confirmation_task
+from .loan_completion_notification import send_loan_completion_notification_task
+from .penalties import recalculate_loan_penalties
+from .repayment_reminders import send_loan_repayment_reminders
+from .mark_overdue import mark_overdue_loans_task
+from .recalculate_loans import recalculate_loans  # add this line
+from .collection_reminders import send_collection_sheet_reminders_task
+from .maturity import run_maturity_actions  # the worker only registers tasks imported here
+from .guarantor_recovery import run_guarantor_recovery, send_guarantor_recovery_notice_task

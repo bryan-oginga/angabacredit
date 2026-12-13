@@ -1,0 +1,1857 @@
+/* Self-hosted text fonts (latin subset, from Google Fonts / SIL OFL) — replaces the two render-blocking
+   fonts.googleapis.com stylesheets. Files live in lassets/fonts/text/.
+   (The theme references these families only via CSS variables, so build config keeps all @font-face.) */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url(../fonts/text/dm-sans-100-1000-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(../fonts/text/poppins-300-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/text/poppins-400-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/text/poppins-500-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/text/poppins-600-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/text/poppins-700-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fonts/text/poppins-800-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Lendpoint compactness overrides — loaded after style.css/responsive.css.
+   Rescales the theme's type scale + section spacing, applies a real 75%
+   zoom sitewide so more fits in one screen, and trims card/hero padding
+   that was still generous even after the type-scale rescale. */
+
+html {
+  zoom: 75%;
+}
+
+/* wow.js hides every ".wow"-classed element (visibility: hidden) until its
+   own scroll-position math decides the element has entered the viewport.
+   That math mixes element.offsetTop/clientHeight with window.innerHeight,
+   and under CSS zoom those aren't in the same coordinate space in Chromium
+   — so the check silently fails and content (e.g. the footer) can stay
+   permanently invisible. Force everything visible regardless of what
+   wow.js's calculation decides; !important is required since wow.js sets
+   visibility via inline style, which would otherwise win. */
+.wow {
+  visibility: visible !important;
+}
+
+:root {
+  --h1-font-size: 46px;
+  --h2-font-size: 34px;
+  --h3-font-size: 20px;
+  --h4-font-size: 17px;
+  --h5-font-size: 16px;
+  --h6-font-size: 13px;
+  --body-font-size: 14px;
+  --body-line-height: 1.7;
+}
+
+.section-padding {
+  padding: 60px 0;
+}
+
+/* Hero: was padding: 170px 0 170px — that's what made it fill the screen */
+.hero-1 {
+  padding: 70px 0;
+}
+.hero-1 .hero-content h1 {
+  font-size: 46px;
+}
+@media (max-width: 991.98px) {
+  .hero-1 .hero-content h1 {
+    font-size: 38px;
+  }
+}
+@media (max-width: 767.98px) {
+  .hero-1 {
+    padding: 50px 0;
+  }
+  .hero-1 .hero-content h1 {
+    font-size: 32px;
+  }
+}
+@media (max-width: 575.98px) {
+  .hero-1 .hero-content h1 {
+    font-size: 26px;
+  }
+}
+
+/* Hero image: the theme's rule (.hero-1 .hero-image { max-width: 905px })
+   only constrains width, but the box is also pinned top:0/bottom:0 to the
+   section's (now much shorter) height. The image kept scaling to fill that
+   905px width, ending up taller than the box, then getting sliced off by
+   .hero-1's overflow:hidden. Fit it by height instead so it's never taller
+   than the space available, and center it in that space.
+
+   IMPORTANT: the theme already hides .hero-image below 1200px
+   (@media max-width:1199.98px { display:none }) because there's no room
+   for a side-by-side layout there — the text column goes full-width
+   instead. Scope this override to desktop only so it doesn't fight that
+   and force the image back on top of the text on mobile. */
+@media (min-width: 1200px) {
+  .hero-1 .hero-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px 24px 0;
+    right: 8%;
+  }
+  .hero-1 .hero-image img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+  }
+}
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .hero-1 .hero-image {
+    right: 4%;
+    padding-right: 10px;
+  }
+}
+
+/* Testimonials: client-image is styled for a cropped circular photo
+   (object-fit: cover), which mangles a rectangular company logo. Use this
+   on a .client-image once its real <img> is uncommented in index.html so
+   the whole logo shows on a white disc instead of getting cropped. */
+.client-image.client-logo img {
+  object-fit: contain !important;
+  background: #fff;
+  padding: 8px;
+}
+
+/* Pricing cards: was 60px side padding + 40px top + 20px between list
+   items — way more air than the card needs, and it's what made 3 cards
+   force a scroll to see them all. */
+.pricing-box-items {
+  margin-top: 10px;
+}
+.pricing-box-items .pricing-header {
+  padding: 24px 28px 16px;
+}
+.pricing-box-items .pricing-list {
+  margin: 0 28px;
+  padding-top: 14px;
+}
+.pricing-box-items .pricing-list li {
+  font-size: 14px;
+}
+.pricing-box-items .pricing-list li:not(:last-child) {
+  margin-bottom: 10px;
+}
+.pricing-box-items .pricing-button {
+  padding: 20px 28px;
+  margin-top: auto;
+}
+/* Same-height cards: every plan lists 10 one-line items, and the price
+   buttons sit on one line across the row whatever the header wraps to. */
+.pricing-section .row > [class*="col-"] {
+  display: flex;
+}
+.pricing-section .pricing-box-items {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.pricing-box-items .pricing-list li .icon {
+  flex-shrink: 0;
+}
+.sec-title.mb-40,
+.sec-title.mb-50 {
+  margin-bottom: 20px !important;
+}
+
+/* Header: .outer-box holds the nav links + "Start Free Trial" button with
+   only a 60px gap between them, and .nav-outer's space-between then pushes
+   that whole tight cluster flush against the right edge — the nav links
+   end up jammed right next to the button instead of spreading across the
+   header. Let .outer-box use the row's remaining space itself (logo stays
+   pinned left via .nav-outer's space-between) so the nav sits away from
+   the button instead of stuck beside it. */
+/* The theme's 30px side padding (under 1700px) left the logo and the
+   "Start Free Trial" button hugging the viewport edges on the full-width
+   header — scale the gutter with the viewport instead. */
+@media (min-width: 1200px) {
+  .header-style-one .main-box {
+    padding-left: clamp(40px, 6vw, 140px);
+    padding-right: clamp(40px, 6vw, 140px);
+  }
+  .header-style-one .main-box .outer-box {
+    flex: 1;
+    justify-content: space-between;
+    margin-left: 80px;
+  }
+}
+
+/* Top-level dropdown items (Products, Resources) had zero visual indicator
+   that they open a submenu on desktop — the theme only adds a caret to
+   *nested* dropdown items, not top-level ones. Small down-caret, matching
+   the reference header's arrangement. */
+.main-menu .navigation > li.dropdown > a {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+.main-menu .navigation > li.dropdown > a::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -4px;
+  opacity: 0.6;
+}
+
+/* Sticky (scrolled) header: the theme's markup/CSS never included a CTA
+   button here at all (style.css even force-hides `.outer-box` inside
+   `.sticky-header`) — the button would just vanish once you scrolled.
+   Added the button under its own `.sticky-cta` class (sidesteps that
+   hide rule) and give it the same breathing room from the edge and from
+   the nav that the static header has. */
+@media (min-width: 1200px) {
+  .sticky-header .auto-container {
+    padding: 0 40px;
+  }
+  .sticky-header .nav-outer {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .sticky-header .sticky-cta {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 991.98px) {
+  .sticky-header .sticky-cta {
+    display: none;
+  }
+}
+
+/* Footer "Head Office" phone/email — the theme boxes these in a faint
+   rectangle by default; just plain text/links instead. */
+.footer-widget-wrapper.style-2 .footer-content .contact-list-2 li {
+  background: none;
+  padding: 0;
+  display: block;
+}
+.footer-widget-wrapper.style-2 .footer-content .contact-list-2 li:not(:last-child) {
+  margin-bottom: 8px;
+}
+
+/* Blog/news cards: the theme's .news-image is built for TWO stacked <img>s
+   (a blurred/hidden one that fades in over the visible one on :hover, a
+   crossfade gimmick). Our blog templates only render one <img>, which
+   matches the theme's ":nth-child(1)" selector — so it inherits
+   opacity:0/blur/scale and stays invisible until you hover the card. Force
+   it visible on load since there's no second image to crossfade with. */
+.news-box-items .news-image img:nth-child(1) {
+  opacity: 1;
+  -webkit-transform: none;
+  transform: none;
+  -webkit-filter: none;
+  filter: none;
+}
+
+/* Blog cards: equal-height layout. Bootstrap already stretches each column
+   to the row height, so let the card fill it (the theme's 30px margin-top
+   would overflow that; the row gutter handles spacing) and pin "Read More"
+   to the bottom so short excerpts don't leave a ragged card edge. */
+.news-box-items {
+  margin-top: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.news-box-items .news-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.news-box-items .news-content .link-btn {
+  margin-top: auto;
+}
+
+/* Same thumbnail box on every card regardless of the source image's shape. */
+.news-box-items .news-image {
+  display: block;
+  flex-shrink: 0;
+  aspect-ratio: 16 / 9;
+}
+.news-box-items .news-image img {
+  object-fit: cover;
+}
+
+/* Titles: 2 lines max, always reserving 2 lines of height. The theme gives
+   the heading a bottom border plus 18px bottom padding — with a line-clamp
+   that padding area shows the clipped 3rd line under the divider — so drop
+   both (and the animated hover underline). Titles are also trimmed to a
+   fixed length in the templates so ellipses land at a consistent point. */
+.news-box-items .news-content h3 {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 10px;
+  line-height: 1.3;
+  min-height: 2.6em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.news-box-items .news-content h3 a:hover {
+  background-image: none;
+  background-size: 0;
+}
+
+/* Excerpts vary too — clamp to 3 lines so card bodies stay level. */
+.news-box-items .news-content p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Date / read-time: two separate chips with icons instead of the theme's
+   single gray pill. Brand teal text + icons, same tint on both chips. */
+.news-box-items .news-content .comments-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: none;
+  padding: 0;
+  margin-bottom: 14px;
+}
+.news-box-items .news-content .comments-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: rgba(20, 68, 67, 0.07);
+  color: var(--theme-color2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  line-height: 1;
+}
+.news-box-items .news-content .comments-list li i {
+  margin: 0;
+  font-size: 11px;
+  color: var(--theme-color7);
+}
+
+/* Accessibility: section labels ("SERVICES", "PRICING PLAN"...) were #9f9f9f on white — 2.6:1, under the
+   4.5:1 WCAG AA minimum for text this size. */
+:root {
+  --sec-title-subtitle-color: #5a6b6a;
+}
+
+/* Accessibility: under the sitewide 75% zoom the 15px slider dots sat ~19px apart, below the 24px
+   minimum target spacing. 18px gap keeps them >24px apart on screen. */
+.swiper-dot .swiper-pagination-bullet:not(:last-child) {
+  margin-right: 18px;
+}
+
+/* Accessibility: sign-up consent note was #a2a2a2-ish via opacity (2.5:1) with links that only differed by
+   colour. Solid colour + underlined links. */
+.terms-note {
+  margin-top: 16px;
+  font-size: 12px;
+  text-align: center;
+  color: #5a6b6a;
+}
+.terms-note a {
+  color: var(--theme-color2);
+  text-decoration: underline;
+}
+
+/* Accessibility: blog post meta links (author/date/category) were #777 on white — 4.47:1, just under 4.5:1. */
+.blog-details__meta li a {
+  color: #666;
+}
+
+/* ── Blog post page ─────────────────────────────────────────────────────────
+   Centered reading column, generous type (the site renders at 75% zoom, so
+   sizes here are ~1.33x their on-screen size) and styling for everything the
+   admin's rich-text editor can produce: headings, lists, quotes, images,
+   YouTube embeds, links and call-to-action buttons (a.post-cta). */
+.post {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 56px 24px 24px;
+  color: #24302f;
+}
+.post__crumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+  font-size: 15px;
+  color: #5a6b6a;
+}
+.post__crumbs a {
+  color: #5a6b6a;
+  text-decoration: none;
+}
+.post__crumbs a:hover {
+  color: var(--theme-color2);
+}
+.post__category {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #026e71;
+  text-decoration: none;
+}
+.post__title {
+  margin: 0 0 24px;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--theme-color2);
+}
+.post__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  color: #5a6b6a;
+}
+.post__author {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--theme-color2);
+}
+.post__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--theme-color2);
+  color: var(--theme-color1);
+  font-weight: 700;
+}
+.post__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #b8c2c1;
+}
+.post__hero {
+  margin: 36px 0 44px;
+}
+.post__hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.post__content {
+  font-size: 21px;
+  line-height: 1.85;
+  color: #24302f;
+  overflow-wrap: anywhere;
+}
+.post__content > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.post__content > * + * {
+  margin-top: 1.5em;
+}
+.post__content h2,
+.post__content h3 {
+  color: var(--theme-color2);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.post__content h2 {
+  margin-top: 2.2em;
+  font-size: 36px;
+  line-height: 1.25;
+}
+.post__content h3 {
+  margin-top: 1.9em;
+  font-size: 28px;
+  line-height: 1.3;
+}
+.post__content h2 + *,
+.post__content h3 + * {
+  margin-top: 0.8em;
+}
+.post__content a {
+  color: #026e71;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.post__content a:hover {
+  color: var(--theme-color2);
+}
+.post__content ul,
+.post__content ol {
+  padding-left: 1.4em;
+}
+.post__content ul {
+  list-style: disc;
+}
+.post__content ol {
+  list-style: decimal;
+}
+.post__content li {
+  padding-left: 0.3em;
+}
+/* The theme resets list-style on every <li>, and sets its own <p> colour. */
+.post__content ul > li {
+  list-style: disc;
+}
+.post__content ol > li {
+  list-style: decimal;
+}
+.post__content p,
+.post__content li {
+  color: #2b3b3a;
+}
+.post__content li + li {
+  margin-top: 0.5em;
+}
+.post__content li::marker {
+  color: #026e71;
+  font-weight: 600;
+}
+.post__content li > p {
+  margin: 0;
+}
+.post__content strong {
+  color: var(--theme-color2);
+}
+.post__content blockquote {
+  padding: 1em 1.5em;
+  border-left: 4px solid var(--theme-color1);
+  border-radius: 0 12px 12px 0;
+  background: #f4f9e8;
+  font-size: 1.08em;
+  color: var(--theme-color2);
+}
+.post__content blockquote p {
+  margin: 0;
+  color: var(--theme-color2);
+}
+.post__content blockquote p + p {
+  margin-top: 0.8em;
+}
+.post__content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 14px;
+}
+.post__content figure {
+  margin-left: 0;
+  margin-right: 0;
+}
+.post__content figcaption {
+  margin-top: 0.6em;
+  font-size: 15px;
+  text-align: center;
+  color: #5a6b6a;
+}
+.post__content iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 14px;
+}
+.post__content hr {
+  margin: 2.5em 0;
+  border: 0;
+  border-top: 1px solid #dfe6e5;
+}
+.post__content pre {
+  padding: 1.1em 1.3em;
+  border-radius: 12px;
+  background: #0f2b2a;
+  color: #e6f5d0;
+  font-size: 0.8em;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+.post__content code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: #eef3f2;
+  color: var(--theme-color2);
+  font-size: 0.88em;
+}
+.post__content pre code {
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+.post__content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+.post__content th,
+.post__content td {
+  padding: 0.6em 0.9em;
+  border: 1px solid #dfe6e5;
+  text-align: left;
+}
+.post__content th {
+  background: #f4f7f6;
+}
+
+/* Call-to-action button: in the editor, select text -> "Button" toolbar item. */
+.post__content a.post-cta {
+  display: inline-block;
+  padding: 16px 36px;
+  border-radius: 999px;
+  background: var(--theme-color2);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.post__content a.post-cta:hover {
+  background: var(--theme-color1);
+  color: var(--theme-color2);
+  transform: translateY(-2px);
+}
+.post__content p:has(> a.post-cta:only-child) {
+  margin-top: 2em;
+  margin-bottom: 2em;
+  text-align: center;
+}
+
+.post__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.post__tags a {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #eef3f2;
+  font-size: 15px;
+  color: var(--theme-color2);
+  text-decoration: none;
+}
+.post__tags a:hover {
+  background: var(--theme-color1);
+}
+
+/* ── Trial signup (/get-started/): button, success panel, success modal ───── */
+.trial-submit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--theme-color2);
+  box-shadow: 0 6px 18px rgba(13, 48, 47, 0.22);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--theme-color1);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s, opacity 0.15s;
+}
+.trial-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(13, 48, 47, 0.28);
+  color: var(--theme-color1);
+}
+.trial-submit:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(13, 48, 47, 0.22);
+}
+.trial-submit:focus-visible {
+  outline: 3px solid var(--theme-color1);
+  outline-offset: 3px;
+}
+.trial-submit:disabled,
+.trial-submit.is-waiting {
+  cursor: not-allowed;
+  opacity: 0.75;
+  transform: none;
+  box-shadow: none;
+}
+.trial-submit__icon {
+  transition: transform 0.15s;
+}
+.trial-submit:hover .trial-submit__icon {
+  transform: translateX(3px);
+}
+.trial-submit__spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: var(--theme-color1);
+  border-radius: 50%;
+  animation: trial-spin 0.8s linear infinite;
+}
+.trial-submit.is-loading .trial-submit__spinner {
+  display: inline-block;
+}
+.trial-submit.is-loading .trial-submit__icon {
+  display: none;
+}
+@keyframes trial-spin {
+  to { transform: rotate(360deg); }
+}
+.trial-done {
+  text-align: center;
+}
+.trial-done[hidden] {
+  display: none;
+}
+.trial-done__icon,
+.signup-modal__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #eef5f4;
+  font-size: 26px;
+  color: var(--theme-color2);
+}
+.trial-done h3 {
+  margin-bottom: 12px;
+}
+.trial-done p {
+  color: #4a5b5a;
+}
+.trial-done__workspace {
+  margin-top: 10px;
+}
+.signup-modal[hidden] {
+  display: none;
+}
+.signup-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.signup-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 28, 27, 0.55);
+}
+.signup-modal__dialog {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 40px 36px 32px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(8, 28, 27, 0.35);
+  text-align: center;
+  animation: signup-modal-in 0.22s ease-out;
+}
+.signup-modal__dialog:focus {
+  outline: none;
+}
+@keyframes signup-modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.signup-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f5f4;
+  font-size: 18px;
+  color: #4a5b5a;
+  cursor: pointer;
+}
+.signup-modal__close:hover {
+  background: #e3ecea;
+}
+.signup-modal__icon {
+  background: var(--theme-color1);
+}
+.signup-modal h3 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  color: var(--theme-color2);
+}
+.signup-modal p {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #4a5b5a;
+}
+.signup-modal__list {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.signup-modal__list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #f6faf9;
+  font-size: 16px;
+  color: #24302f;
+  word-break: break-word;
+}
+.signup-modal__list li + li {
+  margin-top: 8px;
+}
+.signup-modal__list i {
+  flex: none;
+  width: 20px;
+  text-align: center;
+  color: #026e71;
+}
+.signup-modal .signup-modal__note {
+  font-size: 14px;
+}
+.signup-modal__note a {
+  color: #026e71;
+  font-weight: 600;
+}
+.signup-modal__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.signup-modal__secondary {
+  padding: 12px;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: #4a5b5a;
+  cursor: pointer;
+}
+.signup-modal__secondary:hover {
+  color: var(--theme-color2);
+}
+body.is-modal-open {
+  overflow: hidden;
+}
+@media (max-width: 575px) {
+  .signup-modal__dialog {
+    padding: 34px 20px 24px;
+  }
+  .signup-modal h3 {
+    font-size: 22px;
+  }
+}
+
+/* ── Two-column FAQ (homepage) ───────────────────────────────────────────────
+   Each question is a card; columns stack below 992px (col-lg-6). */
+.faq-grid .sec-title p a {
+  color: #026e71;
+  font-weight: 600;
+}
+.faq-grid .faq-content-1 .accordion-box .block {
+  margin-bottom: 18px;
+  padding: 24px 28px;
+  border: 1px solid #e3ecea;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(13, 48, 47, 0.05);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.faq-grid .faq-content-1 .accordion-box .block:last-child {
+  margin-bottom: 0;
+}
+.faq-grid .faq-content-1 .accordion-box .block.active-block {
+  border-color: #026e71;
+  box-shadow: 0 8px 26px rgba(13, 48, 47, 0.1);
+}
+/* Every closed card is the same height (room for a two-line question), with the
+   title and icon centred, so long and short questions line up across columns. */
+.faq-grid .faq-content-1 .accordion-box .block .acc-btn {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding-right: 44px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+.faq-grid .faq-content-1 .accordion-box .block .acc-btn .icon {
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #eef5f4;
+  font-size: 13px;
+  line-height: 1;
+}
+.faq-grid .faq-content-1 .accordion-box .block .acc-btn.active .icon {
+  background: var(--theme-color1);
+}
+.faq-grid .faq-content-1 .accordion-box .block .acc-content {
+  margin-top: 14px;
+  padding-right: 0;
+}
+.faq-grid .faq-content-1 .accordion-box .block .acc-content .content .text {
+  font-size: 17px;
+  line-height: 1.75;
+  color: #4a5b5a;
+}
+@media (max-width: 575px) {
+  .faq-grid .faq-content-1 .accordion-box .block {
+    padding: 20px 18px;
+  }
+  .faq-grid .faq-content-1 .accordion-box .block .acc-btn {
+    font-size: 18px;
+  }
+}
+
+/* ── Loan calculator (/loan-calculator/) ─────────────────────────────────────
+   Wide page: the calculator spans 1240px; intro/prose/CTA stay at a readable
+   860px. Inputs sit beside the results; the schedule table runs full width. */
+.post--wide {
+  max-width: 1240px;
+}
+.post--wide > .post__header,
+.post--wide > .post__content,
+.post--wide > .post__cta {
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.calc {
+  margin: 36px 0 56px;
+  padding: 32px;
+  border: 1px solid #e3ecea;
+  border-radius: 22px;
+  background: #f6faf9;
+}
+.calc__layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.calc__inputs {
+  padding: 26px 24px;
+  border: 1px solid #e3ecea;
+  border-radius: 18px;
+  background: #fff;
+}
+.calc__heading {
+  margin: 0 0 20px;
+  font-size: 26px;
+  color: var(--theme-color2);
+}
+.calc__subheading {
+  margin: 0;
+  font-size: 24px;
+  color: var(--theme-color2);
+}
+.calc__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 14px;
+}
+.calc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #24302f;
+}
+.calc__field--full {
+  grid-column: 1 / -1;
+}
+.calc__field input,
+.calc__field select {
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  border: 1px solid #cfdcda;
+  border-radius: 12px;
+  background-color: #fff;
+  font-size: 17px;
+  font-weight: 500;
+  color: #24302f;
+}
+.calc__field select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23144443' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+.calc__field input:focus,
+.calc__field select:focus {
+  outline: 2px solid #026e71;
+  outline-offset: 1px;
+  border-color: #026e71;
+}
+.calc__error {
+  margin: 16px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #b42318;
+}
+.calc__output .calc__heading {
+  margin-top: 4px;
+}
+.calc__results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.calc__card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px 18px;
+  border: 1px solid #e3ecea;
+  border-radius: 16px;
+  background: #fff;
+}
+.calc__card.is-best {
+  border: 2px solid #026e71;
+  box-shadow: 0 8px 24px rgba(2, 110, 113, 0.1);
+}
+.calc__card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  margin-bottom: 14px;
+}
+.calc__card-head h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--theme-color2);
+}
+.calc__badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--theme-color1);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--theme-color2);
+}
+.calc__metric-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5a6b6a;
+}
+.calc__metric-main {
+  margin: 2px 0 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: #0d302f;
+}
+.calc__metric-sub {
+  margin: 2px 0 16px;
+  font-size: 13px;
+  color: #5a6b6a;
+  white-space: nowrap;
+}
+.calc__metrics {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid #eef3f2;
+}
+.calc__metrics div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0;
+}
+.calc__metrics dt {
+  font-size: 14px;
+  font-weight: 500;
+  color: #5a6b6a;
+}
+.calc__metrics dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: #24302f;
+}
+.calc__summary {
+  margin: 18px 0 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #e7f3f1;
+  font-size: 16px;
+  font-weight: 600;
+  color: #026e71;
+}
+.calc__summary:empty {
+  display: none;
+}
+.calc__schedule-wrap {
+  margin-top: 32px;
+  padding: 24px;
+  border: 1px solid #e3ecea;
+  border-radius: 18px;
+  background: #fff;
+}
+.calc__schedule-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.calc__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.calc__tab {
+  padding: 10px 18px;
+  border: 1px solid #cfdcda;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  color: #24302f;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.calc__tab:hover {
+  border-color: var(--theme-color2);
+}
+.calc__tab.is-active {
+  border-color: var(--theme-color2);
+  background: var(--theme-color2);
+  color: #fff;
+}
+/* Scrolls both ways inside its own box; header and totals stay visible. */
+.calc__schedule {
+  max-height: 560px;
+  overflow: auto;
+  border: 1px solid #e3ecea;
+  border-radius: 12px;
+}
+.calc__schedule:focus-visible {
+  outline: 2px solid #026e71;
+  outline-offset: 2px;
+}
+.calc__table {
+  width: 100%;
+  min-width: 680px;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.calc__table th,
+.calc__table td {
+  padding: 12px 18px;
+  border: 0;
+  border-bottom: 1px solid #eef3f2;
+  text-align: right;
+  white-space: nowrap;
+  color: #24302f;
+}
+.calc__table th:first-child,
+.calc__table td:first-child {
+  width: 64px;
+  text-align: left;
+  color: #5a6b6a;
+}
+.calc__table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--theme-color2);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.calc__table thead th:first-child {
+  color: #fff;
+}
+.calc__table tbody tr:nth-child(even) td {
+  background: #f8fbfa;
+}
+.calc__table tbody tr:hover td {
+  background: #eef6f4;
+}
+.calc__table tfoot th,
+.calc__table tfoot td {
+  position: sticky;
+  bottom: 0;
+  background: #eef6f4;
+  border-top: 2px solid #cfdcda;
+  border-bottom: 0;
+  font-weight: 800;
+  color: #0d302f;
+}
+@media (max-width: 1199px) {
+  .calc__layout {
+    grid-template-columns: 1fr;
+  }
+  .calc__form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .calc__field--full {
+    grid-column: auto;
+  }
+}
+@media (max-width: 991px) {
+  .calc__results {
+    grid-template-columns: 1fr 1fr;
+  }
+  .calc__form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 575px) {
+  .calc {
+    padding: 16px;
+  }
+  .calc__inputs,
+  .calc__schedule-wrap {
+    padding: 18px 14px;
+  }
+  .calc__results,
+  .calc__form {
+    grid-template-columns: 1fr;
+  }
+  .calc__metric-main {
+    font-size: 24px;
+  }
+}
+
+/* Author headshot in the round avatar slot (falls back to the initial). */
+.post__avatar--photo {
+  overflow: hidden;
+  padding: 0;
+  background: #eef5f4;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px #d4e3e0;
+}
+.post__avatar--photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.post__author-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin: 48px 0 0;
+  padding: 26px 28px;
+  border: 1px solid #e3ecea;
+  border-radius: 18px;
+  background: #f6faf9;
+}
+.post__avatar--lg {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  margin-right: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--theme-color2);
+}
+.post__author-name {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--theme-color2);
+}
+.post__author-bio {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #4a5b5a;
+}
+.post__author-bio a {
+  color: #026e71;
+  font-weight: 600;
+}
+
+.post__cta {
+  margin: 56px 0 40px;
+  padding: 48px 40px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #144443 0%, #0d302f 100%);
+  text-align: center;
+  color: #d9e6e5;
+}
+.post__cta h2 {
+  margin: 0 0 14px;
+  font-size: 34px;
+  line-height: 1.25;
+  color: #fff;
+}
+.post__cta p {
+  color: #d9e6e5;
+  max-width: 560px;
+  margin: 0 auto 26px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.post__cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.post__btn {
+  display: inline-block;
+  padding: 15px 34px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.post__btn--primary {
+  background: var(--theme-color1);
+  color: var(--theme-color2);
+}
+.post__btn--primary:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+.post__btn--ghost {
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+.post__btn--ghost:hover {
+  background: #fff;
+  color: var(--theme-color2);
+}
+
+.post__share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0 8px;
+  border-top: 1px solid #dfe6e5;
+}
+.post__share [hidden] {
+  display: none !important;
+}
+.post__share-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--theme-color2);
+}
+.post__share-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.post__share-list a,
+.post__share-list button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #eef3f2;
+  font-size: 16px;
+  color: var(--theme-color2);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.post__share-list a:hover,
+.post__share-list button:hover {
+  background: var(--theme-color2);
+  color: var(--theme-color1);
+  transform: translateY(-2px);
+}
+.post__copy-text {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.post-related {
+  padding: 40px 0 70px;
+}
+.post-related__title {
+  margin: 0 0 8px;
+  font-size: 34px;
+  color: var(--theme-color2);
+}
+
+@media (max-width: 767.98px) {
+  .post {
+    padding: 32px 18px 16px;
+  }
+  .post__title {
+    font-size: 36px;
+  }
+  .post__content {
+    font-size: 19px;
+  }
+  .post__content h2 {
+    font-size: 30px;
+  }
+  .post__content h3 {
+    font-size: 24px;
+  }
+  .post__cta {
+    padding: 34px 22px;
+  }
+  .post__cta h2 {
+    font-size: 28px;
+  }
+  .post__share {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Pricing billing toggle (Monthly / Yearly) — shared by the homepage and the pricing page.
+   The theme capped .nav at max-width:225px (fits "Monthly | Yearly" only), so the longer
+   "Yearly + save" label wrapped and stacked. Segmented control with a savings badge instead. */
+.pricing-section .nav.pricing-toggle {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 28px auto 36px;
+  padding: 6px;
+  gap: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: #eef3f2;
+  box-shadow: inset 0 0 0 1px rgba(20, 68, 67, 0.1);
+}
+.pricing-section .pricing-toggle .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  color: #4d5f5e;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.pricing-section .pricing-toggle .nav-link:hover {
+  color: var(--theme-color2);
+}
+.pricing-section .pricing-toggle .nav-link.active {
+  background: var(--theme-color2);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(20, 68, 67, 0.28);
+}
+.pricing-toggle__badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--theme-color1);
+  color: var(--theme-color2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+@media (max-width: 575.98px) {
+  .pricing-section .pricing-toggle .nav-link {
+    padding: 12px 18px;
+    font-size: 15px;
+    gap: 8px;
+  }
+  .pricing-toggle__badge {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
+
+/* Blog list category filters: one row. Scrolls sideways instead of
+   wrapping if the categories ever outgrow the column. */
+.blog-category-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.blog-category-filters::-webkit-scrollbar {
+  display: none;
+}
+.blog-category-filters .theme-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 6px 16px;
+  font-size: 13px;
+}
+@media (min-width: 992px) {
+  .blog-category-filters {
+    justify-content: flex-end;
+  }
+}
+
+
+/* ── Footer: Google Play + USSD badges under Head Office (ChamaPoint style) ── */
+.lp-store-badges { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.lp-store-badge {
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 8px;
+  text-decoration: none; transition: border-color 0.2s ease, background 0.2s ease;
+}
+.lp-store-badge:hover { border-color: #fff; background: rgba(255, 255, 255, 0.06); }
+.lp-store-badge__icon { font-size: 19px; line-height: 1; width: 20px; text-align: center; color: #fff; }
+.lp-store-badge__text { display: flex; flex-direction: column; line-height: 1.2; }
+.lp-store-badge__label { font-size: 9px; letter-spacing: 0.4px; text-transform: uppercase; color: rgba(255, 255, 255, 0.65); }
+.lp-store-badge__value { font-size: 13px; font-weight: 700; color: #fff; }
+
+/* Home hero: Start Free Trial + the Google Play badge side by side,
+   wrapping under each other on narrow screens. */
+.hero-1 .lp-hero-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.hero-1 .lp-hero-play { display: inline-block; line-height: 0; border-radius: 8px;
+  transition: transform 0.2s ease; }
+.hero-1 .lp-hero-play:hover { transform: translateY(-2px); }
+/* Quieter hero buttons: the theme's 70px Start Free Trial pill slimmed to
+   52px, and the Play badge the same height. */
+.hero-1 .hero-content .lp-hero-actions .theme-btn.btn-style-one {
+  height: 52px; padding: 0 62px 0 28px; font-size: 15px; display: inline-flex; align-items: center;
+}
+.hero-1 .hero-content .lp-hero-actions .theme-btn.btn-style-one .icon {
+  width: 38px; height: 38px; line-height: 38px; top: 7px; right: 7px;
+}
+.hero-1 .lp-hero-play img { height: 52px; width: auto; max-width: none; display: block; }
+/* The devices image is a large transparent PNG — cap it so it balances the
+   text column instead of filling the whole right half. */
+@media (min-width: 1200px) {
+  .hero-1 .hero-image img { max-width: min(100%, 560px); }
+}
+/* Wide screens: line the image up with the 1320px content container's right
+   edge instead of the viewport's, so it doesn't drift away from the text. */
+@media (min-width: 1400px) {
+  .hero-1 .hero-image { right: max(8%, calc((100vw - 1320px) / 2 + 15px)); }
+}
+
+/* Home hero tag: text only, no icon bubble */
+.hero-1 .hero-content h6.lp-hero-tag { padding: 0 18px; height: 40px; line-height: 38px;
+  font-size: 14px; margin-bottom: 10px; }
+
+/* Home "What We Offer" image: shown straight away (no lazy load / scroll
+   reveal), as a plain circle instead of the theme's star mask */
+.about-image-1.lp-about-image { margin: 0 auto; max-width: 340px; aspect-ratio: 1;
+  -webkit-mask: none; mask: none; border-radius: 50%; overflow: hidden; }
+.about-image-1.lp-about-image img { height: 100%; object-fit: cover; object-position: 50% 30%; }
+@media (max-width: 767.98px) {
+  .about-image-1.lp-about-image { max-width: 260px; }
+}
+
+/* Page H1s that sit in a .sec-title block (sign-up, support) look exactly
+   like the theme's section H2s, so a page can have a real H1 for SEO
+   without changing its design. Mirrors .sec-title h2 in style.css. */
+.sec-title h1 {
+  font-size: var(--h2-font-size);
+  font-weight: var(--h2-font-weight);
+  line-height: var(--line-height-heading);
+}
+@media (max-width: 1199.98px) { .sec-title h1 { font-size: 50px; } }
+@media (max-width: 767.98px)  { .sec-title h1 { font-size: 44px; } }
+@media (max-width: 575.98px)  { .sec-title h1 { font-size: 38px; } }
+@media (max-width: 469.98px)  { .sec-title h1 { font-size: 30px; } }
+
+/* "In short" answer box at the top of a blog post (written into the body as
+   <p class="post__summary">): a
+   quotable one-paragraph answer for readers and for AI search summaries. */
+.post__summary {
+  border-left: 4px solid #194335;
+  background: #f3f8f5;
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin: 0 0 28px;
+}
+
+/* Country / currency picker in the header (includes/country-picker.html,
+   lassets/js/country-pricing.js). Flag + currency code; opens a list of
+   countries. Bare flags, no icon backgrounds. */
+.lp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.lp-country {
+  position: relative;
+  flex-shrink: 0;
+}
+.lp-country__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--theme-color2);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lp-country__btn:hover,
+.lp-country.is-open .lp-country__btn {
+  opacity: 0.8;
+}
+.lp-country__btn .lp-country__code {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.lp-country__btn::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin: -3px 2px 0 0;
+  opacity: 0.6;
+}
+.lp-country__flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  flex-shrink: 0;
+  color: var(--theme-color2);
+  font-size: 20px;
+}
+.lp-country__flag img {
+  width: 22px;
+  height: 22px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  display: block;
+}
+.lp-country__menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1000;
+  width: 250px;
+  max-height: min(420px, 70vh);
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+.lp-country.is-open .lp-country__menu {
+  display: block;
+}
+.lp-country__menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #222;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.lp-country__menu button:hover,
+.lp-country__menu button:focus-visible {
+  background: rgba(20, 68, 67, 0.07);
+}
+.lp-country__menu button[aria-checked="true"] {
+  color: var(--theme-color2);
+  font-weight: 700;
+}
+.lp-country__name {
+  flex: 1;
+}
+.lp-country__cur {
+  font-size: 12px;
+  color: #777;
+}
+.sticky-header .lp-country {
+  margin-left: auto;
+}
+/* Sticky header below 1200px: .nav-outer was a plain block, so the
+   country picker and the menu toggler stacked on top of each other.
+   Lay them out on one centred row, same as the static header. */
+.sticky-header .nav-outer {
+  display: flex;
+  align-items: center;
+}
+.sticky-header .mobile-nav-toggler {
+  display: none;
+  align-items: center;
+}
+@media (max-width: 1199.98px) {
+  .sticky-header .mobile-nav-toggler {
+    display: flex;
+  }
+}
+
+/* Footer: the "LendPoint" wordmark and the "Brilio Technologies" link
+   were picking up the theme's dark link colour on the dark footer. */
+.footer-top-wrapper .footer-logo,
+.footer-top-wrapper .footer-logo:hover,
+.footer-text a,
+.footer-text a:hover {
+  color: #fff !important;
+  opacity: 1;
+}
+.footer-text a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 1199.98px) {
+  .header-style-one .outer-box .lp-header-actions {
+    margin-left: auto;
+  }
+}
+@media (max-width: 575.98px) {
+  .lp-country__code {
+    display: none;
+  }
+  .lp-header-actions {
+    gap: 10px;
+  }
+  .lp-country__menu {
+    position: fixed;
+    top: 70px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+}

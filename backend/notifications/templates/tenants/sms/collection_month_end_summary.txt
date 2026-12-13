@@ -1,0 +1,1 @@
+Hi {{ officer_name }}, {{ month_label }} wrap-up: you collected {{ currency }} {{ collected_amount }} of your {{ currency }} {{ target_amount }} target ({{ collection_rate }}%). Full report under My Performance.

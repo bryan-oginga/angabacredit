@@ -1,0 +1,82 @@
+<p>A <strong>loan management system in Kenya</strong> is software that runs a lender's whole loan book: applications and approvals, M-Pesa disbursement, repayment schedules, collections, penalties, accounting and the records CBK, SASRA and the ODPC expect. It replaces spreadsheets for SACCOs, microfinance institutions, digital lenders and private lenders.</p>
+
+<p>LendPoint is a loan management system built in Kenya and used by 100+ organisations, from Nairobi and Mombasa to Kisumu, Nakuru and Eldoret. This page covers the features a Kenyan lender needs, who regulates you, what a typical loan looks like in KES, and how LendPoint fits.</p>
+
+<h2>Core features a loan management system needs in Kenya</h2>
+<ul>
+  <li><strong>M-Pesa integration through Safaricom Daraja:</strong> B2C disbursement, C2B Paybill repayments matched to the right loan, and STK push for the exact installment. Bank payments should post to the same ledger.</li>
+  <li><strong>Loan origination and approvals:</strong> borrower KYC, guarantors and collateral, credit scores, loan limits and an approval workflow by role.</li>
+  <li><strong>Flexible loan products:</strong> flat rate or reducing balance interest, daily to monthly installments, bullet loans, fees and grace periods.</li>
+  <li><strong>Collections and portfolio risk:</strong> SMS reminders before and after due dates, days-past-due tracking, collection sheets per officer, and capped penalties.</li>
+  <li><strong>Compliance with CBK's 2026 rules:</strong> total cost disclosed before lending, the in duplum cap on non-performing loans, fair collection practices and CRB reporting.</li>
+  <li><strong>Accounting and controls:</strong> a double-entry general ledger, per-staff permissions, branch restrictions and an audit trail of every action.</li>
+  <li><strong>Data protection:</strong> ODPC registration and secure handling of borrower data, with no access to borrowers' phone contacts.</li>
+  <li><strong>Channels for every borrower:</strong> USSD for feature phones, SMS, a web portal and a mobile app.</li>
+</ul>
+
+<h2>Who regulates lending in Kenya (November 2026)</h2>
+<p>Kenyan lending is regulated by type of institution. The biggest recent change came on <strong>29 September 2026</strong>, when CBK's Non-Deposit Taking Credit Providers Regulations (Legal Notice 191) replaced the 2022 Digital Credit Providers Regulations. Every lender that takes no deposits, online or offline, now needs CBK approval.</p>
+<table>
+  <thead>
+    <tr><th>Institution</th><th>Regulator</th><th>Main law</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Banks</td><td><a href="https://www.centralbank.go.ke/" target="_blank" rel="noopener">Central Bank of Kenya</a></td><td>Banking Act</td></tr>
+    <tr><td>Microfinance banks (deposit-taking)</td><td>Central Bank of Kenya</td><td>Microfinance Act, 2006</td></tr>
+    <tr><td>Digital lenders, micro lenders, logbook and asset lenders, BNPL (no deposits)</td><td>Central Bank of Kenya: licence from KES 20 million capital, registration below that</td><td>CBK Act (as amended in 2024) and the Non-Deposit Taking Credit Providers Regulations, 2026 (Legal Notice 191)</td></tr>
+    <tr><td>Deposit-taking SACCOs</td><td><a href="https://www.sasra.go.ke/" target="_blank" rel="noopener">SASRA</a></td><td>Sacco Societies Act, 2008</td></tr>
+    <tr><td>Other SACCOs</td><td>Commissioner for Co-operative Development</td><td>Co-operative Societies Act</td></tr>
+    <tr><td>All lenders, for personal data</td><td><a href="https://www.odpc.go.ke/" target="_blank" rel="noopener">Office of the Data Protection Commissioner</a></td><td>Data Protection Act, 2019. Lenders must register whatever their size.</td></tr>
+    <tr><td>Credit reference bureaus</td><td>Central Bank of Kenya</td><td>Licensed bureaus (TransUnion, Metropol and Creditinfo) receive and share credit data</td></tr>
+  </tbody>
+</table>
+<p>This is a summary, last checked against the regulations in November 2026, and not legal advice. For detail, see:</p>
+<ul>
+  <li><a href="{% url 'blog:detail' 'cbk-digital-credit-provider-licence-kenya' %}">how to get a CBK lending licence</a></li>
+  <li><a href="{% url 'blog:detail' 'debt-collection-rules-lenders-kenya' %}">debt collection rules</a></li>
+  <li><a href="{% url 'blog:detail' 'sasra-reporting-requirements-saccos-kenya' %}">SASRA reporting</a></li>
+  <li><a href="{% url 'blog:detail' 'data-protection-act-lenders-kenya' %}">data protection for lenders</a></li>
+</ul>
+
+<h2>What a KES 50,000 loan looks like</h2>
+<p>A borrower takes <strong>KES 50,000</strong> over <strong>six monthly installments</strong> at <strong>3% a month</strong>. The interest method makes a big difference:</p>
+<table>
+  <thead>
+    <tr><th>Method</th><th>Installments</th><th>Total interest</th><th>Total repaid</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Flat rate</td><td>6 × KES 9,833.33</td><td>KES 9,000.00</td><td>KES 59,000.00</td></tr>
+    <tr><td>Reducing balance, equal principal</td><td>KES 9,833.33, falling to KES 8,583.35</td><td>KES 5,250.00</td><td>KES 55,250.00</td></tr>
+    <tr><td>Reducing balance, equal installments</td><td>6 × KES 9,229.88</td><td>KES 5,379.25</td><td>KES 55,379.25</td></tr>
+  </tbody>
+</table>
+<p>LendPoint supports flat and reducing-balance interest and fixes the full schedule at approval. The borrower gets an SMS confirming the amount sent, the total repayment and the due date. Credit-only lenders must disclose the total cost and APR before lending. See <a href="{% url 'blog:detail' 'flat-rate-vs-reducing-balance-interest-kenya' %}">flat rate vs reducing balance</a>.</p>
+
+<h2>How lenders across Kenya use LendPoint</h2>
+<ul>
+  <li><strong>M-Pesa in and out:</strong> disburse through B2C, match Paybill repayments automatically, and send STK push requests for the exact installment.</li>
+  <li><strong>Bank payments:</strong> integrations with Equity, KCB and Absa, with other bank and cash payments recorded to the same ledger.</li>
+  <li><strong>Any phone:</strong> borrowers can use USSD on a feature phone, the web portal, or the <a href="{% url 'blog:detail' 'lendpoint-app-saccos-lenders-kenya' %}">LendPoint app</a>.</li>
+  <li><strong>Collections:</strong> SMS reminders before and on due dates, overdue flags from day one, and penalties applied by your policy.</li>
+  <li><strong>Branches:</strong> unlimited branches with branch-restricted staff, plus consolidated reporting.</li>
+  <li><strong>Records:</strong> a general ledger behind every shilling, and an audit trail of every action.</li>
+</ul>
+
+<h2>LendPoint in your town</h2>
+<p>LendPoint runs in the cloud and is built in Mombasa, with remote onboarding and support for lenders everywhere in Kenya. Lenders already running their loans on LendPoint include <strong>Sycamore Liquidity</strong> in Mombasa, <strong>Blessmarked Investments</strong> in Nairobi, <strong>MMIC</strong> in Kisumu and <strong>Copperhorn Capital</strong> in Narok. See how it fits lenders in each region:</p>
+<ul>
+  <li><a href="{% url 'home:loan_management_nairobi' %}">Loan management system in Nairobi</a>: check-off, digital lending and multi-branch lenders</li>
+  <li><a href="{% url 'home:loan_management_mombasa' %}">Loan management system in Mombasa</a>: our home town, for coast lenders and traders</li>
+  <li><a href="{% url 'home:loan_management_kisumu' %}">Loan management system in Kisumu</a>: western Kenya, weekly loans and feature-phone borrowers</li>
+  <li><a href="{% url 'home:loan_management_nakuru' %}">Loan management system in Nakuru</a>: SACCOs, salaried and seasonal borrowers</li>
+  <li><a href="{% url 'home:loan_management_eldoret' %}">Loan management system in Eldoret</a>: North Rift SACCOs and farm-season lending</li>
+  <li><a href="{% url 'home:loan_management_narok' %}">Loan management system in Narok</a>: seasonal lending for farming, livestock and tourism</li>
+</ul>
+
+<h2>Going live</h2>
+<ol>
+  <li><strong>Start a 7-day free trial</strong> and set up your loan products, fees and penalty policy.</li>
+  <li><strong>Bring your borrowers</strong> by bulk upload. The onboarding team helps migrate active loans and balances.</li>
+  <li><strong>Connect your Paybill</strong> through Safaricom Daraja.</li>
+  <li><strong>Train your staff</strong> remotely, and open the portal, app and USSD to clients.</li>
+</ol>

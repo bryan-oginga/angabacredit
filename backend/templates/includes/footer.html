@@ -1,0 +1,114 @@
+{% load static %}
+
+<!-- Footer Section Start -->
+<footer
+  class="footer-section-2 footer-section-4 fix footer-bg bg-cover"
+  style="
+    background-image: url({% static 'lassets/images/home-1/footer-shape.png' %});
+  "
+>
+  <div class="footer-left-shape">
+    <img src="{% static 'lassets/images/home-4/footer-left-shape.png' %}" alt="">
+  </div>
+  <div class="footer-right-shape">
+    <img src="{% static 'lassets/images/home-4/footer-right-shape.png' %}" alt="">
+  </div>
+
+  <div class="auto-container">
+    <div class="footer-top-wrapper">
+      <a href="{% url 'home:home' %}" class="footer-logo wow fadeInUp" data-wow-delay=".3s" style="font-size: 24px; font-weight: 700; color: #fff; text-decoration: none;">
+        LendPoint
+      </a>
+      <div class="social-icon wow fadeInUp" data-wow-delay=".5s">
+        <a href="https://www.facebook.com/briliotechnologies" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.linkedin.com/company/brilio-technologies" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@brilio-technologies" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-widget-wrapper style-2">
+      <div class="row justify-content-between">
+        <!-- Head Office + app download -->
+        <div class="col-xl-3 col-lg-3 col-md-6 wow fadeInUp" data-wow-delay=".3s">
+          <div class="footer-widget-items mt-30">
+            <div class="widget-title mb-25">
+              <h3 class="font-size-24 text-white font-weight-500">Head Office</h3>
+            </div>
+            <div class="footer-content">
+              <p class="text-white">Mombasa, Bamburi, Kenya</p>
+              <ul class="contact-list-2">
+                <li><a href="tel:+254799043853">+254 799 043 853</a></li>
+                <li><a href="https://wa.me/254799043853" target="_blank" rel="noopener noreferrer">WhatsApp: +254 799 043 853</a></li>
+                <li><a href="mailto:info@briliotechnologies.com">info@briliotechnologies.com</a></li>
+              </ul>
+              <div class="lp-store-badges">
+                <a href="https://play.google.com/store/apps/details?id=com.lendpoint.mobile" class="lp-store-badge"
+                   target="_blank" rel="noopener noreferrer" aria-label="Get LendPoint on Google Play">
+                  <span class="lp-store-badge__icon"><i class="fa-brands fa-google-play" aria-hidden="true"></i></span>
+                  <span class="lp-store-badge__text">
+                    <span class="lp-store-badge__label">Android app on</span>
+                    <span class="lp-store-badge__value">Google Play</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-xl-3 col-lg-3 col-md-6 wow fadeInUp" data-wow-delay=".4s">
+          <div class="footer-widget-items mt-30">
+            <div class="widget-title mb-25">
+              <h3 class="font-size-24 text-white font-weight-500">Quick Links</h3>
+            </div>
+            <ul class="user-links">
+              <li><a href="{% url 'home:about' %}">About Us</a></li>
+              <li><a href="{% url 'home:services' %}">Services</a></li>
+              <li><a href="{% url 'home:features' %}">Features</a></li>
+              <li><a href="{% url 'home:pricing' %}">Pricing</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Solutions -->
+        <div class="col-xl-3 col-lg-3 col-md-6 wow fadeInUp" data-wow-delay=".5s">
+          <div class="footer-widget-items mt-30">
+            <div class="widget-title mb-25">
+              <h3 class="font-size-24 text-white font-weight-500">Solutions</h3>
+            </div>
+            <ul class="user-links">
+              <li><a href="{% url 'home:sacco_loan_management' %}">SACCO Loan Management</a></li>
+              <li><a href="{% url 'home:microfinance_software' %}">Microfinance Software</a></li>
+              <li><a href="{% url 'home:digital_lending_software' %}">Digital Lending Software</a></li>
+              <li><a href="{% url 'home:mpesa_loan_management' %}">M-Pesa Loan Management</a></li>
+              <li><a href="{% url 'home:loan_management_kenya' %}">Loan Management System in Kenya</a></li>
+              <li><a href="{% url 'home:loan_management_africa' %}">Lenders Across Africa</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Privacy & Legal -->
+        <div class="col-xl-3 col-lg-3 col-md-6 wow fadeInUp" data-wow-delay=".6s">
+          <div class="footer-widget-items mt-30">
+            <div class="widget-title mb-25">
+              <h3 class="font-size-24 text-white font-weight-500">Privacy &amp; Legal</h3>
+            </div>
+            <ul class="user-links">
+              <li><a href="{% url 'home:privacy' %}">Privacy Policy</a></li>
+              <li><a href="{% url 'home:terms' %}">Terms &amp; Conditions</a></li>
+              <li><a href="{% url 'home:security' %}">Security</a></li>
+              <li><a href="{% url 'home:support' %}">Support</a></li>
+              <li><a href="{% url 'home:mobile_app' %}">Mobile App</a></li>
+              <li><a href="{% url 'home:delete_account' %}">Delete Your Account</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-text wow fadeInUp" data-wow-delay=".3s">
+      Copyright © {% now "Y" %} LendPoint. All Rights Reserved. A
+      <a href="https://briliotechnologies.com/" target="_blank" rel="noopener">Brilio Technologies</a> product.
+    </p>
+  </div>
+</footer>

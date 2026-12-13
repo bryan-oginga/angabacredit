@@ -1,0 +1,7 @@
+{% load static %}{% comment %}
+  Author headshot, or their initial when no photo is registered in blog.models.AUTHOR_PHOTOS.
+  Params: post, size (px), extra_class.
+{% endcomment %}{% if post.author_photo %}<picture class="post__avatar post__avatar--photo {{ extra_class }}">
+  <source srcset="{% static post.author_photo|add:'.webp' %}" type="image/webp">
+  <img src="{% static post.author_photo|add:'.jpg' %}" alt="{{ post.author_name }}" width="{{ size }}" height="{{ size }}" loading="lazy" decoding="async">
+</picture>{% else %}<span class="post__avatar {{ extra_class }}" aria-hidden="true">{{ post.author_name|first }}</span>{% endif %}

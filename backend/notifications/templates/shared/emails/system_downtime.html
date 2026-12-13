@@ -1,0 +1,7 @@
+{% extends "shared/emails/_branded_layout.html" %}
+{% block body %}
+<h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">Scheduled maintenance</h1>
+<p style="margin:0 0 16px;">Hi {{ first_name }}, {{ message }}</p>
+{% include "shared/emails/_field.html" with label="Starts" value=downtime_start %}
+{% include "shared/emails/_field.html" with label="Ends" value=downtime_end %}
+{% endblock %}

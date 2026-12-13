@@ -1,0 +1,429 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Start Your Free Trial - LendPoint{% endblock %}
+{% block description %}Start a 7-day free trial of LendPoint loan management software. Set up your loan products, add borrowers and test repayments. No credit card required.{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Country + phone field. Page-local (not in site.min.css) so the purge never
+     drops the JS-toggled states. #trial_form beats the theme's .type-feild rules. */
+  #trial_form .phone-field { position: relative; margin-bottom: 24px; }
+  #trial_form .phone-field__row {
+    display: flex; align-items: stretch;
+    border: 1px solid rgba(92, 92, 91, 0.25); border-radius: 12px; background: #fff;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  #trial_form .phone-field__row:focus-within {
+    border-color: var(--theme-color2);
+    box-shadow: 0 0 0 3px rgba(13, 48, 47, 0.10);
+  }
+  #trial_form .phone-field__country {
+    display: inline-flex; align-items: center; gap: 8px; flex: none;
+    padding: 0 12px 0 14px; border: 0; border-right: 1px solid rgba(92, 92, 91, 0.2);
+    border-radius: 12px 0 0 12px; background: #f6f8f7; color: var(--theme-color2);
+    font: inherit; font-weight: 600; cursor: pointer; transition: background .15s;
+  }
+  #trial_form .phone-field__country:hover,
+  #trial_form .phone-field__country[aria-expanded="true"] { background: #edf2f1; }
+  #trial_form .phone-field__country:focus-visible { outline: 2px solid var(--theme-color2); outline-offset: -2px; }
+  #trial_form .phone-field__flag,
+  #trial_form .phone-field__list img {
+    width: 24px; height: 16px; flex: none; object-fit: cover; border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  }
+  #trial_form .phone-field__chev { width: 16px; height: 16px; opacity: .6; transition: transform .15s; }
+  #trial_form .phone-field__country[aria-expanded="true"] .phone-field__chev { transform: rotate(180deg); }
+  #trial_form .phone-field__row input {
+    flex: 1; min-width: 0; height: 54px; padding: 0 16px; border: 0; border-radius: 0 12px 12px 0;
+    background: transparent; font: inherit; color: inherit; outline: none; letter-spacing: .02em;
+  }
+  #trial_form .phone-field__menu {
+    position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; right: 0;
+    background: #fff; border: 1px solid rgba(92, 92, 91, 0.18); border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(11, 49, 48, 0.16); overflow: hidden;
+  }
+  #trial_form .phone-field__search {
+    display: flex; align-items: center; gap: 8px; padding: 0 14px;
+    border-bottom: 1px solid rgba(92, 92, 91, 0.15); color: #7a8584;
+  }
+  #trial_form .phone-field__search svg { width: 18px; height: 18px; flex: none; }
+  #trial_form .phone-field__search input {
+    flex: 1; height: 46px; padding: 0; border: 0; background: transparent; font: inherit; color: #1d2b2a; outline: none;
+  }
+  #trial_form .phone-field__list { max-height: 264px; overflow-y: auto; margin: 0; padding: 6px; list-style: none; overscroll-behavior: contain; }
+  #trial_form .phone-field__list li[role="option"] {
+    display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 8px;
+    cursor: pointer; color: #1d2b2a; line-height: 1.3; outline: none;
+  }
+  #trial_form .phone-field__list li[role="option"]:hover,
+  #trial_form .phone-field__list li.is-active { background: #f1f5f4; }
+  #trial_form .phone-field__list li[aria-selected="true"] { background: #e6efed; font-weight: 600; }
+  #trial_form .phone-field__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #trial_form .phone-field__code { color: #7a8584; font-variant-numeric: tabular-nums; }
+  #trial_form .phone-field__empty { padding: 14px 10px; color: #7a8584; text-align: center; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Trial Registration Start -->
+<section class="contact-details fix section-padding" style="background: #F5F5F5;">
+  <div class="auto-container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-9">
+        <div class="sec-title text-center mb-20">
+          <p class="sub-title wow fadeInUp">
+            <span class="triangle triangle1"></span>
+            <span class="triangle triangle2"></span>
+            7-DAY FREE TRIAL
+          </p>
+          <h1 class="wow fadeInUp" data-wow-delay=".2s">Create your account</h1>
+          <p class="wow fadeInUp" data-wow-delay=".4s">No credit card required. Cancel any time.</p>
+        </div>
+
+        <div class="content-column">
+          <div class="inner-column" style="background: #fff; border-radius: 12px; padding: 36px 32px; box-shadow: 0 10px 40px rgba(11, 49, 48, 0.08); max-width: 100%;">
+            <form id="trial_form" class="wow fadeInUp" data-wow-delay=".5s">
+              <input type="hidden" name="plan_slug" value="{{ plan_slug }}">
+              {% if ref %}<input type="hidden" name="ref" value="{{ ref }}">{% endif %}
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="type-feild">
+                    <i class="fa-light fa-user"></i>
+                    <input name="first_name" class="required" type="text" placeholder="First Name*" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="type-feild">
+                    <i class="fa-light fa-user"></i>
+                    <input name="last_name" class="required" type="text" placeholder="Last Name*" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="type-feild">
+                <i class="fa-light fa-building"></i>
+                <input name="org_name" class="required" type="text" placeholder="Organization Name*" required>
+              </div>
+              <div class="type-feild">
+                <i class="fa-light fa-envelope"></i>
+                <input name="email" class="required" type="email" placeholder="Email Address*" required>
+              </div>
+              <!-- Typed twice: the login details go to this address, and a typo
+                   means the owner can never get in (2026-12-05). -->
+              <div class="type-feild">
+                <i class="fa-light fa-envelope"></i>
+                <input name="email_confirm" class="required" type="email" placeholder="Confirm Email Address*" required autocomplete="off">
+              </div>
+              <!-- Country + phone in one field: the flag button picks the market
+                   (currency, timezone, phone format); the number can be local (07…). -->
+              <div class="phone-field" id="phone_field">
+                <input type="hidden" name="country" id="trial_country" value="KE">
+                <div class="phone-field__row">
+                  <button type="button" class="phone-field__country" id="phone_country_btn"
+                          aria-haspopup="listbox" aria-expanded="false" aria-controls="phone_country_list"
+                          aria-label="Country: Kenya (+254). Change country">
+                    <img class="phone-field__flag" id="phone_country_flag" src="{% static 'lassets/images/flags/ke.png' %}" alt="" width="24" height="16">
+                    <span class="phone-field__dial" id="phone_country_dial">+254</span>
+                    <svg class="phone-field__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <input name="phone" id="trial_phone" type="tel" inputmode="tel" autocomplete="tel-national"
+                         placeholder="Phone number*" aria-label="Phone number" required>
+                </div>
+                <div class="phone-field__menu" id="phone_country_menu" hidden>
+                  <div class="phone-field__search">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <input type="text" id="phone_country_search" placeholder="Search country or code" aria-label="Search countries" autocomplete="off" spellcheck="false">
+                  </div>
+                  <ul class="phone-field__list" id="phone_country_list" role="listbox" aria-label="Country">
+                    {% for c in countries %}<li role="option" tabindex="-1" data-iso="{{ c.iso }}" data-dial="{{ c.phone_code }}" data-tz="{{ c.timezone }}" data-name="{{ c.name }}" aria-selected="{% if c.iso == 'KE' %}true{% else %}false{% endif %}">
+                      <img src="{% static 'lassets/images/flags/' %}{{ c.iso|lower }}.png" alt="" width="24" height="16" loading="lazy">
+                      <span class="phone-field__name">{{ c.name }}</span>
+                      <span class="phone-field__code">{{ c.phone_code }}</span>
+                    </li>
+                    {% endfor %}
+                    <li class="phone-field__empty" hidden>No country matches</li>
+                  </ul>
+                </div>
+              </div>
+
+              <button type="submit" id="trial_form_submit" class="trial-submit">
+                <span class="trial-submit__spinner" aria-hidden="true"></span>
+                <span class="trial-submit__label">Start Free Trial</span>
+                <i class="trial-submit__icon fa-light fa-arrow-right" aria-hidden="true"></i>
+              </button>
+              <p id="trial_form_status" style="margin-top: 14px; padding: 10px 14px; border-radius: 6px; font-size: 14px; text-align: center; display: none;"></p>
+              <p class="terms-note">
+                By signing up you agree to our <a href="{% url 'home:terms' %}">Terms</a> and <a href="{% url 'home:privacy' %}">Privacy Policy</a>.
+              </p>
+            </form>
+
+            <div id="trial_form_success" class="trial-done" hidden>
+              <div class="trial-done__icon"><i class="fa-light fa-envelope" aria-hidden="true"></i></div>
+              <h3>Check your email and SMS</h3>
+              <p>Your login link, email and temporary password are on their way to <strong class="js-success-email"></strong> and by SMS to <strong class="js-success-phone"></strong>. They usually arrive within a minute.</p>
+              <p class="trial-done__workspace">Your workspace: <strong class="js-success-workspace"></strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Trial Registration End -->
+
+<!-- Signup success modal -->
+<div class="signup-modal" id="signup_modal" role="dialog" aria-modal="true" aria-labelledby="signup_modal_title" aria-describedby="signup_modal_desc" hidden>
+  <div class="signup-modal__backdrop" data-close-modal></div>
+  <div class="signup-modal__dialog" tabindex="-1">
+    <button type="button" class="signup-modal__close" data-close-modal aria-label="Close"><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
+    <div class="signup-modal__icon"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
+    <h3 id="signup_modal_title">Your login details are on the way</h3>
+    <p id="signup_modal_desc">We're setting up your workspace. Your login link, email and temporary password are being sent to:</p>
+    <ul class="signup-modal__list">
+      <li><i class="fa-light fa-envelope" aria-hidden="true"></i><span>Email: <strong class="js-success-email"></strong></span></li>
+      <li><i class="fa-light fa-message" aria-hidden="true"></i><span>SMS: <strong class="js-success-phone"></strong></span></li>
+      <li><i class="fa-light fa-globe" aria-hidden="true"></i><span>Workspace: <strong class="js-success-workspace"></strong></span></li>
+    </ul>
+    <p class="signup-modal__note">They usually arrive within a minute. Not there after 5 minutes? Check your spam folder or <a href="{% url 'home:contact' %}">contact support</a>.</p>
+    <div class="signup-modal__actions">
+      <a class="trial-submit signup-modal__open is-waiting" id="signup_modal_open" href="#" aria-disabled="true">Setting up your workspace…</a>
+      <button type="button" class="signup-modal__secondary" data-close-modal>Close</button>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  var form = document.getElementById("trial_form");
+  var status = document.getElementById("trial_form_status");
+  var button = document.getElementById("trial_form_submit");
+  var label = button.querySelector(".trial-submit__label");
+
+  // Single-use token the signup must carry: a script that POSTs straight to
+  // the API has none (backend lendpoint/common/abuse_guard.py).
+  var formToken = "";
+  function loadFormToken() {
+    fetch("/api/v1/onboarding/signup/", { headers: { "Accept": "application/json" } })
+      .then(function (res) { return res.ok ? res.json() : {}; })
+      .then(function (data) { formToken = (data && data.form_token) || ""; })
+      .catch(function () {});
+  }
+  loadFormToken();
+  var modal = document.getElementById("signup_modal");
+  var lastFocus = null;
+
+  function showError(message) {
+    status.style.display = "block";
+    status.style.color = "#a3241c";
+    status.style.background = "#fdecea";
+    status.textContent = message;
+  }
+
+  function setLoading(on) {
+    button.disabled = on;
+    button.classList.toggle("is-loading", on);
+    label.textContent = on ? "Creating your workspace…" : "Start Free Trial";
+  }
+
+  // +254712345678 -> +254 *** 678: recognisable without exposing the full number.
+  function maskPhone(phone) {
+    var p = (phone || "").replace(/\s+/g, "");
+    return p.length > 7 ? p.slice(0, 4) + " *** " + p.slice(-3) : p;
+  }
+
+  function fill(selector, text) {
+    Array.prototype.forEach.call(document.querySelectorAll(selector), function (el) { el.textContent = text; });
+  }
+
+  function openModal(workspaceUrl) {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("is-modal-open");
+    modal.querySelector(".signup-modal__dialog").focus();
+
+    // The workspace is provisioned in the background (usually under a minute),
+    // so keep the "open" button locked until it is likely ready.
+    var open = document.getElementById("signup_modal_open");
+    var remaining = 45;
+    open.textContent = "Setting up your workspace… " + remaining + "s";
+    var timer = setInterval(function () {
+      remaining -= 1;
+      if (remaining > 0) {
+        open.textContent = "Setting up your workspace… " + remaining + "s";
+        return;
+      }
+      clearInterval(timer);
+      open.textContent = "Open my workspace";
+      open.href = workspaceUrl;
+      open.classList.remove("is-waiting");
+      open.removeAttribute("aria-disabled");
+    }, 1000);
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove("is-modal-open");
+    if (lastFocus) lastFocus.focus();
+  }
+
+  Array.prototype.forEach.call(modal.querySelectorAll("[data-close-modal]"), function (el) {
+    el.addEventListener("click", closeModal);
+  });
+  document.getElementById("signup_modal_open").addEventListener("click", function (e) {
+    if (this.classList.contains("is-waiting")) e.preventDefault();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+
+  // Country + phone picker: Kenya by default, or the country of the browser's
+  // timezone. Searchable by name, dial code or ISO; arrow keys, Enter, Escape.
+  var country = document.getElementById("trial_country");
+  var phoneInput = document.getElementById("trial_phone");
+  var picker = document.getElementById("phone_field");
+  var countryBtn = document.getElementById("phone_country_btn");
+  var menu = document.getElementById("phone_country_menu");
+  var search = document.getElementById("phone_country_search");
+  var options = Array.prototype.slice.call(menu.querySelectorAll('li[role="option"]'));
+  var emptyRow = menu.querySelector(".phone-field__empty");
+  var active = null;
+
+  function visibleOptions() {
+    return options.filter(function (o) { return !o.hidden; });
+  }
+  function setActive(opt) {
+    if (active) active.classList.remove("is-active");
+    active = opt;
+    if (opt) { opt.classList.add("is-active"); opt.scrollIntoView({ block: "nearest" }); }
+  }
+  function selectCountry(opt) {
+    var dial = opt.getAttribute("data-dial"), name = opt.getAttribute("data-name");
+    country.value = opt.getAttribute("data-iso");
+    options.forEach(function (o) { o.setAttribute("aria-selected", o === opt ? "true" : "false"); });
+    document.getElementById("phone_country_flag").src = opt.querySelector("img").src;
+    document.getElementById("phone_country_dial").textContent = dial;
+    countryBtn.setAttribute("aria-label", "Country: " + name + " (" + dial + "). Change country");
+  }
+  function openMenu() {
+    menu.hidden = false;
+    countryBtn.setAttribute("aria-expanded", "true");
+    search.value = "";
+    filter("");
+    var current = options.filter(function (o) { return o.getAttribute("aria-selected") === "true"; })[0];
+    setActive(current || options[0]);
+    search.focus();
+  }
+  function closeMenu(refocus) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    countryBtn.setAttribute("aria-expanded", "false");
+    if (refocus) countryBtn.focus();
+  }
+  function filter(q) {
+    q = q.trim().toLowerCase().replace(/^\+/, "");
+    options.forEach(function (o) {
+      var hay = (o.getAttribute("data-name") + " " + o.getAttribute("data-dial") + " " + o.getAttribute("data-iso")).toLowerCase();
+      o.hidden = q !== "" && hay.indexOf(q) === -1;
+    });
+    var vis = visibleOptions();
+    emptyRow.hidden = vis.length > 0;
+    setActive(vis[0] || null);
+  }
+
+  countryBtn.addEventListener("click", function () {
+    if (menu.hidden) openMenu(); else closeMenu(true);
+  });
+  search.addEventListener("input", function () { filter(search.value); });
+  search.addEventListener("keydown", function (e) {
+    var vis = visibleOptions(), i = vis.indexOf(active);
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive(vis[Math.min(i + 1, vis.length - 1)] || null); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive(vis[Math.max(i - 1, 0)] || null); }
+    else if (e.key === "Enter") { e.preventDefault(); if (active) { selectCountry(active); closeMenu(); phoneInput.focus(); } }
+    else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+    else if (e.key === "Tab") { closeMenu(); }
+  });
+  options.forEach(function (o) {
+    o.addEventListener("mousemove", function () { if (active !== o) setActive(o); });
+    o.addEventListener("click", function () { selectCountry(o); closeMenu(); phoneInput.focus(); });
+  });
+  document.addEventListener("mousedown", function (e) {
+    if (!picker.contains(e.target)) closeMenu();
+  });
+
+  try {
+    // The country picked in the site header (lp_country cookie) wins, then
+    // the device timezone.
+    var picked = (document.cookie.match(/(?:^|;\s*)lp_country=([A-Za-z]{2})/) || [])[1];
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    var match = (picked && options.filter(function (o) { return o.getAttribute("data-iso") === picked.toUpperCase(); })[0]) ||
+                options.filter(function (o) { return o.getAttribute("data-tz") === tz; })[0];
+    if (match) selectCountry(match);
+  } catch (err) { /* no Intl timezone: stay on Kenya */ }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    if (form.email.value.trim().toLowerCase() !== form.email_confirm.value.trim().toLowerCase()) {
+      showError("The two email addresses don't match. Please check them.");
+      form.email_confirm.focus();
+      return;
+    }
+
+    var payload = {
+      org_name: form.org_name.value,
+      first_name: form.first_name.value,
+      last_name: form.last_name.value,
+      email: form.email.value,
+      email_confirm: form.email_confirm.value,
+      phone: form.phone.value,
+      country: form.country.value,
+      plan_slug: form.plan_slug.value,
+      form_token: formToken,
+    };
+    if (form.ref) payload.ref = form.ref.value;
+
+    setLoading(true);
+    status.style.display = "none";
+
+    fetch("/api/v1/onboarding/signup/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    })
+      .then(function (res) {
+        return res.json().then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      })
+      .then(function (result) {
+        if (!result.ok) {
+          showError(result.data.error || "Something went wrong. Please try again.");
+          // Expired/missing token: get a fresh one so the next try works.
+          if (!result.data.field) loadFormToken();
+          return;
+        }
+        var subdomain = result.data.subdomain;
+        var workspace = subdomain ? subdomain + ".lendpoint.africa" : "";
+        fill(".js-success-email", result.data.email || payload.email);
+        fill(".js-success-phone", maskPhone(payload.phone));
+        fill(".js-success-workspace", workspace || "being set up");
+        form.style.display = "none";
+        document.getElementById("trial_form_success").hidden = false;
+        openModal(workspace ? "https://" + workspace + "/login" : "/");
+      })
+      .catch(function () {
+        showError("Something went wrong. Please try again.");
+      })
+      .finally(function () {
+        setLoading(false);
+      });
+  });
+})();
+</script>
+{% endblock %}

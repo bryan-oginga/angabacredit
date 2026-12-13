@@ -1,0 +1,1 @@
+{% autoescape off %}Payout code {{ otp_code }}: send {{ summary }} for loan {{ loan_ref }}. Expires in 10 min. Never share it. Not you? Don't enter it, and change your password now.{% endautoescape %}

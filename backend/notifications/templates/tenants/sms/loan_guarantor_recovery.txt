@@ -1,0 +1,1 @@
+Dear {{ guarantor_name }}, {{ member_name }}'s loan (Ref: {{ loan_ref }}) is {{ days_late }} days overdue. As their guarantor, {{ currency }} {{ amount }} has been paid from your {{ account_label }} toward it. For enquiries, contact us{% if contact_phone %} on {{ contact_phone }}{% endif %}. {{ brand_signature }}

@@ -1,0 +1,18 @@
+{% load static %}
+<div class="lp-country" data-lp-country>
+  <button type="button" class="lp-country__btn" aria-haspopup="true" aria-expanded="false" aria-label="Country: {{ lp_market.name }} ({{ lp_market.currency }}). Change country">
+    <span class="lp-country__flag">{% if lp_market.flag %}<img src="{% static 'lassets/images/flags/' %}{{ lp_market.flag }}.png" alt="" width="22" height="22">{% else %}<i class="fa-solid fa-globe" aria-hidden="true"></i>{% endif %}</span>
+    <span class="lp-country__code">{{ lp_market.currency }}</span>
+  </button>
+  <ul class="lp-country__menu" role="menu">
+    {% for m in lp_markets %}
+    <li role="none">
+      <button type="button" role="menuitemradio" data-lp-set="{{ m.code }}" aria-checked="{% if m.code == lp_market.code %}true{% else %}false{% endif %}">
+        <span class="lp-country__flag">{% if m.flag %}<img src="{% static 'lassets/images/flags/' %}{{ m.flag }}.png" alt="" width="22" height="22">{% else %}<i class="fa-solid fa-globe" aria-hidden="true"></i>{% endif %}</span>
+        <span class="lp-country__name">{{ m.name }}</span>
+        <span class="lp-country__cur">{{ m.currency }}</span>
+      </button>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

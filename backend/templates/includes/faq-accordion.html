@@ -1,0 +1,19 @@
+{% comment %}
+  faqs: list of (question, answer). collapsed=True starts with every item closed
+  (e.g. the second column of a two-column FAQ); otherwise the first item is open.
+{% endcomment %}
+<ul class="accordion-box">
+  {% for question, answer in faqs %}
+  <li class="accordion block{% if forloop.first and not collapsed %} active-block{% endif %}">
+    <div class="acc-btn{% if forloop.first and not collapsed %} active{% endif %}">
+      {{ question }}
+      <div class="icon fa fa-plus"></div>
+    </div>
+    <div class="acc-content{% if forloop.first and not collapsed %} current{% endif %}">
+      <div class="content">
+        <div class="text">{{ answer }}</div>
+      </div>
+    </div>
+  </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,262 @@
+services:
+  # ----------------------
+  # PostgreSQL Database
+  # ----------------------
+  db:
+    # Pinned: the 15.18-alpine build segfaults while planning ordinary FK joins
+    # (e.g. Celery Beat's schedule query) — 15.20 doesn't. Same data format.
+    image: postgres:15.20-alpine
+    container_name: angaba_db_dev
+    env_file:
+      - ./backend/env/.env.dev
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backups:/backups
+      - ./backend/env:/app/env:ro
+    ports:
+      - "5435:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-angaba}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - angaba_network
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ----------------------
+  # pgAdmin (Development Only)
+  # ----------------------
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: angaba_pgadmin_dev
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@angaba.local
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - angaba_network
+    restart: unless-stopped
+
+  # ----------------------
+  # Redis (for Celery & Cache)
+  # ----------------------
+  redis:
+    image: redis:7-alpine
+    container_name: angaba_redis_dev
+    environment:
+      - SERVICE_ROLE=redis
+    command: >
+      redis-server
+      --maxmemory 128mb
+      --maxmemory-policy allkeys-lru
+      --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    networks:
+      - angaba_network
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ----------------------
+  # Django Backend (Development)
+  # ----------------------
+  web:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: angaba_web_dev
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend:/app                    # Live code reload
+      - media_data:/app/lendpoint/media   # Match production path
+      - static_data:/app/lendpoint/static_collected  # Match production path
+      - ./logs:/app/logs
+    ports:
+      # 0.0.0.0 (dev only) so a phone on the same Wi-Fi can reach the API
+      # when testing the mobile app in Expo Go. Don't do this on public Wi-Fi.
+      - "0.0.0.0:8000:8000"
+    env_file:
+      - ./backend/env/.env.dev
+    environment:
+      - DJANGO_SETTINGS_MODULE=lendpoint.settings.dev
+      - DJANGO_RUNNING_IN_DOCKER=true
+      # Without this the cache falls back to 127.0.0.1 (this container) and
+      # IGNORE_EXCEPTIONS hides it — throttles, locks and cached sessions no-op.
+      - REDIS_URL=redis://redis:6379/0
+      - SERVICE_ROLE=web
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - angaba_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ----------------------
+  # Celery Worker
+  # ----------------------
+  celery:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: angaba_celery_dev
+    command: celery -A lendpoint worker -l info -E --concurrency=3
+    volumes:
+      - ./backend:/app
+      - media_data:/app/lendpoint/media
+      - ./logs:/app/logs
+    env_file:
+      - ./backend/env/.env.dev
+    environment:
+      - DJANGO_SETTINGS_MODULE=lendpoint.settings.dev
+      - DJANGO_RUNNING_IN_DOCKER=true
+      # Without this the cache falls back to 127.0.0.1 (this container) and
+      # IGNORE_EXCEPTIONS hides it — throttles, locks and cached sessions no-op.
+      - REDIS_URL=redis://redis:6379/0
+      - SERVICE_ROLE=celery
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+    
+    networks:
+      - angaba_network
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A lendpoint status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      
+  # ----------------------
+  # Celery Beat (Scheduler)
+  # ----------------------
+  celery-beat:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: angaba_celery_beat_dev
+    command: celery -A lendpoint beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    volumes:
+      - ./backend:/app
+      - ./logs:/app/logs
+    env_file:
+      - ./backend/env/.env.dev
+    environment:
+      - DJANGO_SETTINGS_MODULE=lendpoint.settings.dev
+      - DJANGO_RUNNING_IN_DOCKER=true
+      # Without this the cache falls back to 127.0.0.1 (this container) and
+      # IGNORE_EXCEPTIONS hides it — throttles, locks and cached sessions no-op.
+      - REDIS_URL=redis://redis:6379/0
+      - SERVICE_ROLE=celery-beat
+
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f 'celery beat' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+     
+    networks:
+      - angaba_network
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: angaba_rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-angaba}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-angaba_dev}
+      RABBITMQ_DEFAULT_VHOST: /
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    networks:
+      - angaba_network
+    restart: unless-stopped
+
+
+# ----------------------
+# Networks
+# ----------------------
+networks:
+  angaba_network:
+    driver: bridge
+
+# ----------------------
+# Volumes
+# ----------------------
+volumes:
+  postgres_data:
+    driver: local
+  rabbitmq_data:
+    driver: local
+  redis_data:
+    driver: local
+  media_data:
+    driver: local
+  static_data:
+    driver: local
+  pgadmin_data:
+    driver: local

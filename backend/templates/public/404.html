@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Page Not Found - LendPoint{% endblock %}
+{% block description %}The page you're looking for doesn't exist.{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+
+{% block content %}
+<!-- 404 Section -->
+<section class="">
+  <div class="auto-container pt-120 pb-70">
+    <div class="row">
+      <div class="col-xl-12">
+        <div class="error-page__inner">
+          <div class="error-page__title-box">
+            <img src="{% static 'lassets/images/inner/404.jpg' %}" alt="Page not found">
+            <h3 class="error-page__sub-title">Page not found!</h3>
+          </div>
+          <p class="error-page__text">Sorry, we can't find that page! The page you are looking <br> for doesn't exist.</p>
+          <a href="{% url 'home:home' %}" class="theme-btn btn-style-one">
+            Back to Home
+            <span class="icon"><i class="flaticon-finance-arrow-right-svgrepo-com1-2"></i></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!--End 404 Section -->
+{% endblock %}

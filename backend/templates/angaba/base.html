@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ org_name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ org_name }} — loans for businesses, salaried workers and groups in Uganda. Apply, track and repay through our client portal.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Same palette as the portal (frontend/tenant/src/index.css). */
+    :root {
+      --primary: #194335;
+      --secondary: #9AD147;
+      --accent: #042C22;
+      --ink: #1d2b26;
+      --muted: #5d6b66;
+      --line: #e3e9e6;
+      --soft: #f4f8f5;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); line-height: 1.6; background: #fff; }
+    a { color: var(--primary); }
+    img { max-width: 100%; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand { font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--primary); letter-spacing: -.01em; }
+    .brand span { color: var(--secondary); }
+    .nav { display: flex; align-items: center; gap: 22px; }
+    .nav a { text-decoration: none; color: var(--ink); font-weight: 500; font-size: .95rem; }
+    .nav a:hover { color: var(--primary); }
+    @media (max-width: 760px) { .nav .nav-link { display: none; } }
+
+    /* Buttons */
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: .95rem; border: 2px solid transparent; transition: transform .1s ease, background .15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-lime { background: var(--secondary); color: var(--accent); }
+    .btn-outline { border-color: currentColor; color: #fff; }
+    .btn-ghost { border-color: var(--primary); color: var(--primary); }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 700; color: var(--secondary); }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; margin: 0 0 14px; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--primary); }
+    h3 { font-size: 1.15rem; color: var(--primary); }
+    p.lead { font-size: 1.12rem; color: var(--muted); max-width: 620px; }
+
+    .hero { background: linear-gradient(135deg, var(--accent), var(--primary)); color: #fff; padding: 96px 0 88px; }
+    .hero p.lead { color: rgba(255,255,255,.85); }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+    .grid { display: grid; gap: 20px; }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; background: #fff; }
+    .card p { color: var(--muted); margin: 0; }
+    .card .icon { color: var(--primary); width: 30px; height: 30px; margin-bottom: 14px; }
+    .soft { background: var(--soft); }
+    .step-no { font-weight: 700; color: var(--secondary); font-size: 1.6rem; }
+
+    .portal-band { background: var(--primary); color: #fff; border-radius: 20px; padding: 40px; display: grid; gap: 24px; grid-template-columns: 1.4fr 1fr; align-items: center; }
+    .portal-band h2 { color: #fff; }
+    .portal-band p { color: rgba(255,255,255,.85); }
+    .portal-band .actions { display: flex; flex-direction: column; gap: 12px; }
+    @media (max-width: 760px) { .portal-band { grid-template-columns: 1fr; padding: 28px; } }
+
+    .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+    .contact-list li { display: flex; gap: 12px; align-items: flex-start; }
+    .contact-list svg { color: var(--primary); flex: none; margin-top: 3px; }
+
+    .site-footer { background: var(--accent); color: rgba(255,255,255,.75); padding: 36px 0; font-size: .9rem; }
+    .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    .site-footer a { color: #fff; text-decoration: none; }
+
+    .prose { max-width: 760px; }
+    .prose h2 { margin-top: 32px; font-size: 1.35rem; }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">{{ org_short|default:"Angaba Credit" }}<span>.</span></a>
+      <nav class="nav" aria-label="Main">
+        <a class="nav-link" href="/#loans">Loans</a>
+        <a class="nav-link" href="/#how">How it works</a>
+        <a class="nav-link" href="/#contact">Contact</a>
+        <a class="btn btn-primary" href="{{ portal_url }}/login">Log in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; {% now "Y" %} {{ org_name }}. All rights reserved.</span>
+      <span><a href="/privacy/">Privacy</a> &nbsp;·&nbsp; <a href="{{ portal_url }}/login">Client portal</a> &nbsp;·&nbsp; <a href="{{ staff_url }}/login">Staff login</a></span>
+    </div>
+  </footer>
+</body>
+</html>

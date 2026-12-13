@@ -1,0 +1,3 @@
+Hi {{ member_full_name }}, welcome to {{ organization_name }}!
+{% if raw_password %}Your password is {{ raw_password }}. {% endif %}{% if sign_in_url %}Sign in at {{ sign_in_url }} with your phone number{% if not raw_password %} and password{% endif %}.{% else %}Download the LendPoint app and sign in with your phone number{% if not raw_password %} and password{% endif %}: {{ app_download_link }}{% endif %}
+{{ brand_signature }}

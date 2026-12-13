@@ -1,0 +1,7 @@
+{% extends "shared/emails/_branded_layout.html" %}
+{% block body %}
+<h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">Your payment hasn't arrived yet</h1>
+<p style="margin:0 0 16px;">Hi {{ first_name }}, your LendPoint subscription payment for <strong style="color:#0f1f1a;">{{ organization_name }}</strong> ({{ subdomain }}) was due on {{ due_date }} and hasn't been received yet. You have a {{ grace_days }}-day grace period to settle it before your workspace is automatically paused.</p>
+<p style="margin:0 0 16px;">Please pay by card or M&#8209;Pesa from your dashboard as soon as possible.</p>
+{% include "shared/emails/_field.html" with label="Account reference" value=account_number %}
+{% endblock %}

@@ -1,0 +1,1 @@
+Dear {{ guarantor_name }}, you are a guarantor for {{ member_name }}'s loan of {{ currency }} {{ principal_amount }} (Ref: {{ loan_ref }}). If this is not correct, please contact us{% if contact_phone %} on {{ contact_phone }}{% endif %}. {{ brand_signature }}

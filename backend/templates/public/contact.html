@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact LendPoint — Loan Management System Support Kenya{% endblock %}
+
+{% block description %}Get in touch with the LendPoint team. Request a free demo, ask about pricing, or get support for your SACCO or MFI loan management system in Kenya.{% endblock %}
+{% block og_title %}Contact LendPoint — Loan Management System Support Kenya{% endblock %}
+{% block og_description %}Get in touch with the LendPoint team. Request a free demo, ask about pricing, or get support for your SACCO or MFI loan management system in Kenya.{% endblock %}
+{% block twitter_title %}Contact LendPoint — Loan Management System Support Kenya{% endblock %}
+{% block twitter_description %}Get in touch with the LendPoint team. Request a free demo, ask about pricing, or get support for your SACCO or MFI loan management system in Kenya.{% endblock %}
+
+{% block content %}
+<!-- Start main-content -->
+
+<!-- Page Title Start -->
+<section class="page-title" style="background-color: var(--theme-color2);">
+  <div class="auto-container">
+    <div class="title-outer">
+      <ul class="page-breadcrumb wow fadeInUp" data-wow-delay=".3s">
+        <li><a href="{% url 'home:home' %}">Home</a></li>
+        <li>Contact</li>
+      </ul>
+      <h1 class="title wow fadeInUp" data-wow-delay=".5s">Contact LendPoint — Loan Management System Support</h1>
+    </div>
+  </div>
+</section>
+<!-- Page Title End -->
+
+	 <!-- Page Contact area start here -->
+    <section class="contact-details fix section-padding">
+      <div class="auto-container">
+        <div class="row g-5">
+          <div class="col-md-6 col-lg-4 wow fadeInLeft" data-wow-delay="00ms" data-wow-duration="1500ms">
+            <div class="contact-details-block">
+              <div class="inner-box">
+                <div class="icon"><i class="lnr-icon-map-marker"></i></div>
+                <h4 class="title" aria-level="2">Address line</h4>
+                <p class="text">Mombasa , Bamburi
+                  KE</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 wow fadeInLeft" data-wow-delay="200ms" data-wow-duration="1500ms">
+            <div class="contact-details-block">
+              <div class="inner-box">
+                <div class="icon">
+                   <i class="lnr-icon-phone-handset"></i>
+
+                </div>
+                <h4 class="title" aria-level="2">Office line</h4>
+                <p class="text"><a href="tel:+254799043853">+254 799 043 853</a><br><a href="https://wa.me/254799043853" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 wow fadeInLeft" data-wow-delay="400ms" data-wow-duration="1500ms">
+            <div class="contact-details-block">
+              <div class="inner-box">
+                <div class="icon">
+                  <i class="lnr-icon-envelope"></i>
+                </div>
+                <h4 class="title" aria-level="2">Mail Address</h4>
+                <p class="text"> <a href="mailto:info@briliotechnologies.com">info@briliotechnologies.com</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 40px;">
+          <div class="row g-4">
+            <div class="col-lg-6 content-column">
+              <div class="inner-column">
+                <div class="sec-title mb-20">
+                  <h2 class="title wow splt-txt" data-splitting>Get in touch</h2>
+                  <p class="text wow fadeInUp" data-wow-delay="200ms" data-wow-duration="1500ms">Get in touch with us for any inquiries or support and we will get back to you as soon as possible.</p>
+                </div>
+                <div class="google-map">
+                  <iframe title="Map showing the LendPoint office in Bamburi, Mombasa" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.075399117957!2d39.69684359111373!3d-4.00492218557477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x18400da4ecb87901%3A0x7059cd65331961ad!2sLake%20View%20Estate%20Phase%20-%201!5e0!3m2!1sen!2ske!4v1754485641243!5m2!1sen!2ske" style="border:0; width:100%; height:280px; border-radius: 8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6 content-column">
+              <div class="inner-column right-column">
+                <div class="sec-title mb-20">
+                  <h2 class="title wow splt-txt" data-splitting>Fill Up The Form</h2>
+                  <p class="text wow fadeInUp" data-wow-delay="200ms" data-wow-duration="1500ms">Your email address will not be published. Required fields are marked *</p>
+                </div>
+                <form id="contact_form" name="contact_form" method="post">
+                  {% csrf_token %}
+                  <div class="type-feild">
+                    <i class="fa-light fa-user"></i>
+                    <input name="form_name" class="required" type="text" placeholder="Your Name*">
+                  </div>
+                  <div class="type-feild">
+                    <i class="fa-light fa-envelope"></i>
+                    <input name="form_email" class="required" type="email" placeholder="Email Address*">
+                  </div>
+                  <div class="type-feild">
+                    <i class="fa-light fa-pen-to-square"></i>
+                    <textarea name="form_message" class="required" placeholder="Enter Your Messege here" rows="4"></textarea>
+                  </div>
+                  <button type="submit" class="theme-btn btn-style-one rounded-0"><i class="me-2 fa-light fa-paper-plane"></i> Get In Touch</button>
+                  <p id="contact_form_status" style="margin-top: 14px; padding: 10px 14px; border-radius: 6px; font-size: 14px; display: none;"></p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Page Contact area end here -->
+
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.getElementById("contact_form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var form = e.target;
+    var status = document.getElementById("contact_form_status");
+    var button = form.querySelector("button[type=submit]");
+    var payload = {
+      form_name: form.form_name.value,
+      form_email: form.form_email.value,
+      form_message: form.form_message.value,
+    };
+
+    button.disabled = true;
+    status.style.display = "none";
+
+    fetch("{% url 'home:contact_submit' %}", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": form.querySelector("[name=csrfmiddlewaretoken]").value,
+      },
+      body: JSON.stringify(payload),
+    })
+      .then(function (res) {
+        return res.json().then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      })
+      .then(function (result) {
+        status.style.display = "block";
+        if (result.ok) {
+          status.style.color = "#1e6b34";
+          status.style.background = "#e9f7ee";
+          status.textContent = result.data.message;
+          form.reset();
+        } else {
+          status.style.color = "#a3241c";
+          status.style.background = "#fdecea";
+          status.textContent = result.data.error || "Something went wrong. Please try again.";
+        }
+      })
+      .catch(function () {
+        status.style.display = "block";
+        status.style.color = "#a3241c";
+        status.style.background = "#fdecea";
+        status.textContent = "Something went wrong. Please try again.";
+      })
+      .finally(function () {
+        button.disabled = false;
+      });
+  });
+</script>
+{% endblock %}

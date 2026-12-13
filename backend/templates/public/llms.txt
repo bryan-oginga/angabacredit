@@ -1,0 +1,71 @@
+# LendPoint
+
+(Also written "Lendpoint". The official spelling is LendPoint.)
+
+> LendPoint is a cloud-based loan management system (loan management software) built in Kenya for SACCOs, microfinance institutions (MFIs), money lenders, digital credit providers and independent lenders in Kenya and across Africa. It runs the loan lifecycle in one system: borrower onboarding, loan products, approvals, M-Pesa disbursement (B2C), automatic Paybill (C2B) and STK push repayment matching, SMS reminders, arrears and penalties, accounting and reporting. LendPoint is built by Brilio Technologies, Mombasa, Kenya.
+
+## Key facts
+
+- Who it is for: SACCOs (loan side), microfinance institutions, money lenders, digital lenders and small or independent lenders in Kenya and across Africa. 100+ organisations connected (SACCOs, MFIs and lenders).
+- Pricing (published, in KES): Starter KES 5,000/month (KES 50,000/year); Professional KES 8,000/month (KES 80,000/year) for multi-branch lenders; Enterprise by quote. One-time KES 10,000 onboarding and migration fee. 7-day free trial, no credit card required.
+- M-Pesa: disbursement through the B2C API, Paybill repayments matched to loans automatically (C2B), STK push for the exact installment. KCB bank integration.
+- Loan products: weekly, bi-weekly or monthly installments or single bullet repayments; flat-rate or reducing-balance interest; processing and legal fees; early repayment discounts; rollovers recorded as linked loans.
+- Credit control: credit scores and loan limits per borrower, minimum score per product, guarantors and collateral.
+- Collections: SMS reminders before and on due dates, overdue flags from day one, configurable penalties (one-off or recurring, with caps), per-loan penalty waivers, full audit trail.
+- Channels: staff web app, branded client portal, USSD on any phone, and the LendPoint mobile app on Google Play.
+- Branches: unlimited branches, branch-restricted staff access and approvals, consolidated and per-branch reporting (Professional plan).
+- Data: registered with the Office of the Data Protection Commissioner (ODPC). Each lender's data in its own isolated database schema, role-based access, one-time passcode sign-in, automated backups. LendPoint does not access borrowers' phone contacts.
+- What it is not: LendPoint is software, not a lender. It does not run SACCO savings, shares or dividends (see ChamaPoint for chamas; SaccoPoint for full SACCO operations is planned).
+- Countries: built in Kenya (most clients). Set up for lenders in Uganda, Tanzania, Rwanda, Zambia, Botswana, Namibia, Malawi, Ghana, Nigeria, Cameroon, South Africa and Ethiopia: own currency, phone format and time zone; mobile money (MTN MoMo, Airtel Money) collection connected during onboarding. Outside Kenya: USD 39/month (Starter), USD 62/month (Professional), USD 78 one-time onboarding.
+- Contact: info@lendpoint.africa, +254 799 043 853 (phone and WhatsApp: https://wa.me/254799043853).
+- Author of the LendPoint guides: Brian Oginga, background in software engineering and in digital banking and fintech ecosystems.
+
+## Product pages
+
+- [Home](https://www.lendpoint.africa/): Product overview and free trial
+- [Pricing](https://www.lendpoint.africa/pricing/): Plans priced in KES
+- [SACCO loan management system](https://www.lendpoint.africa/sacco-loan-management-system/): LendPoint for Kenyan SACCOs
+- [Microfinance management system](https://www.lendpoint.africa/microfinance-software-kenya/): LendPoint for MFIs and micro lenders
+- [Digital lending software](https://www.lendpoint.africa/digital-lending-software-kenya/): LendPoint for digital credit providers
+- [M-Pesa loan management system](https://www.lendpoint.africa/mpesa-loan-management-system/): M-Pesa disbursement and repayment matching
+- [Loan tracking software](https://www.lendpoint.africa/loan-tracking-software/): daily, missed and past-maturity collection sheets; live balances from M-Pesa
+- [Loan repayment software](https://www.lendpoint.africa/loan-repayment-software/): schedules, M-Pesa collection, reminders, penalties, early settlement quotes
+- [Lending guides](https://www.lendpoint.africa/resources/): every guide by topic and by country, including how to start a lending business in 13 African countries
+- [Loan management software](https://www.lendpoint.africa/loan-management-software/): what loan management software does, LMS vs loan origination system, how to choose one
+- [Loan management system for lenders in Africa](https://www.lendpoint.africa/loan-management-system-africa/): countries, currencies, regulators and mobile money
+- Country pages: [Uganda](https://www.lendpoint.africa/loan-management-system-uganda/), [Tanzania](https://www.lendpoint.africa/loan-management-system-tanzania/), [Rwanda](https://www.lendpoint.africa/loan-management-system-rwanda/), [Zambia](https://www.lendpoint.africa/loan-management-system-zambia/), [Nigeria](https://www.lendpoint.africa/loan-management-system-nigeria/), [Ghana](https://www.lendpoint.africa/loan-management-system-ghana/)
+- [Loan management system in Kenya](https://www.lendpoint.africa/loan-management-system-kenya/): Regulator table (Legal Notice 191, SASRA, ODPC), KES loan example, lenders in every region
+- LendPoint by city: [Nairobi](https://www.lendpoint.africa/loan-management-system-nairobi/), [Mombasa](https://www.lendpoint.africa/loan-management-system-mombasa/) (home town), [Kisumu](https://www.lendpoint.africa/loan-management-system-kisumu/), [Nakuru](https://www.lendpoint.africa/loan-management-system-nakuru/), [Eldoret](https://www.lendpoint.africa/loan-management-system-eldoret/), [Narok](https://www.lendpoint.africa/loan-management-system-narok/)
+- [LendPoint mobile app](https://www.lendpoint.africa/mobile-app/): Record-keeping app for clients and staff of institutions using LendPoint (account viewing and repayments; not a lending app)
+- [FAQ](https://www.lendpoint.africa/faq/): Common questions
+- [About](https://www.lendpoint.africa/about/) and [Contact](https://www.lendpoint.africa/contact/)
+
+## Guides for Kenyan lenders
+
+- [Loan management system in Kenya: complete guide](https://www.lendpoint.africa/blog/loan-management-system-in-kenya-complete-guide-for-saccos-mfis-2026/)
+- [10 best loan management systems in Kenya, compared with pricing](https://www.lendpoint.africa/blog/best-loan-management-systems-in-kenya-2026-guide-why-lendpoint-leads-the-pack/)
+- [Loan management software cost in Kenya](https://www.lendpoint.africa/blog/loan-management-software-cost-kenya/)
+- [Best microfinance software in Kenya](https://www.lendpoint.africa/blog/best-microfinance-software-kenya/)
+- [Micro loan software: how to choose](https://www.lendpoint.africa/blog/micro-loan-software-kenya/)
+- [Loan collection software in Kenya](https://www.lendpoint.africa/blog/loan-collection-software-kenya/)
+- [Loandisk in Kenya: pricing, M-Pesa and an alternative](https://www.lendpoint.africa/blog/loandisk-alternative-kenya/)
+- [LendPoint vs LoanTabs for Kenyan lenders](https://www.lendpoint.africa/blog/lendpoint-vs-loantabs/)
+- [How to get a CBK lending licence (2026 rules, Legal Notice 191)](https://www.lendpoint.africa/blog/cbk-digital-credit-provider-licence-kenya/)
+- [Debt collection rules for lenders in Kenya (2026)](https://www.lendpoint.africa/blog/debt-collection-rules-lenders-kenya/)
+- [The in duplum rule in Kenya](https://www.lendpoint.africa/blog/in-duplum-rule-kenya/)
+- [CRB reporting rules for lenders](https://www.lendpoint.africa/blog/crb-reporting-lenders-kenya/)
+- [Data protection for lenders (ODPC registration and consent)](https://www.lendpoint.africa/blog/data-protection-act-lenders-kenya/)
+- [SASRA reporting requirements for SACCOs](https://www.lendpoint.africa/blog/sasra-reporting-requirements-saccos-kenya/)
+- [Check-off loans and the two-thirds rule](https://www.lendpoint.africa/blog/check-off-loans-kenya/)
+- [Flat rate vs reducing balance interest](https://www.lendpoint.africa/blog/flat-rate-vs-reducing-balance-interest-kenya/)
+- [How to start a micro lending business in Kenya](https://www.lendpoint.africa/blog/how-to-start-micro-lending-business-kenya/)
+- [Automating M-Pesa loan repayments](https://www.lendpoint.africa/blog/automate-mpesa-loan-repayments-kenya/)
+- [Loan arrears: penalties, grace periods and rollovers](https://www.lendpoint.africa/blog/loan-arrears-management-kenya-penalties-grace-periods/)
+- [Lending glossary: 36 terms for Kenyan lenders](https://www.lendpoint.africa/blog/lending-glossary-kenya/)
+
+## Optional
+
+- [Blog](https://www.lendpoint.africa/blog/)
+- [Privacy Policy](https://www.lendpoint.africa/privacy/)
+- [Security and data protection](https://www.lendpoint.africa/security/): registered with the ODPC (Office of the Data Protection Commissioner); isolated database schema per lender, encrypted integration credentials, OTP sign-in, role permissions, audit trail, off-server backups every 8 hours
+- [Terms of Service](https://www.lendpoint.africa/terms/)

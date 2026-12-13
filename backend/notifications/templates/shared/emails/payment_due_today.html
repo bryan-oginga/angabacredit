@@ -1,0 +1,10 @@
+{% extends "shared/emails/_branded_layout.html" %}
+{% block body %}
+<h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">Your payment is due today</h1>
+<p style="margin:0 0 16px;">Hi {{ first_name }}, a friendly reminder that the monthly LendPoint payment for <strong style="color:#0f1f1a;">{{ organization_name }}</strong> is due today. Your workspace keeps running as normal for the next {{ grace_days }} days, so you have until {{ pay_by }} to pay.</p>
+{% include "shared/emails/_field.html" with label="Amount" value=amount_due money=1 %}
+{% include "shared/emails/_field.html" with label="Pay by" value=pay_by %}
+{% include "shared/emails/_field.html" with label="Invoice number" value=invoice_number %}
+{% if paybill_number %}<p style="margin:0 0 16px;">Pay with M&#8209;Pesa: Paybill <strong>{{ paybill_number }}</strong>, account no. <strong>{{ account_number }}</strong>, or from Billing in your dashboard. It only takes a minute.</p>{% else %}<p style="margin:0 0 16px;">Pay by card from Billing in your dashboard. It only takes a minute.</p>{% endif %}
+<p style="margin:0 0 16px; font-size:13px; line-height:1.5; color:#6b8c7a;">If you've already paid, thank you, and please ignore this message.</p>
+{% endblock %}

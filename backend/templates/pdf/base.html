@@ -1,0 +1,159 @@
+{% comment %}
+  Base for every WeasyPrint PDF (see lendpoint/pdf/__init__.py).
+  Context: lh = brand.platform_letterhead() or brand.tenant_letterhead().
+  Blocks: title, doc_title, doc_meta (number / status under the title),
+          content, footer_note, extra_css. `page_size` overrides "A4".
+{% endcomment %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>{% block title %}{{ lh.name }}{% endblock %}</title>
+<style>
+  @page {
+    size: {{ page_size|default:"A4" }};
+    margin: 15mm 16mm 24mm 16mm;
+    @bottom-center { content: element(foot); vertical-align: top; width: 100%; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+    font-size: 9pt; line-height: 1.45; color: #0f2b22;
+  }
+  p { margin: 0; }
+  b, strong { font-weight: 700; }
+
+  /* ── Running footer: brand rule, then two lines at each margin ── */
+  #foot { position: running(foot); width: 100%; }
+  .foot-rule { height: 1pt; background: linear-gradient(to right, #9AD147 0, #9AD147 30mm, #194335 30mm); }
+  .foot-table { width: 100%; border-collapse: collapse; font-size: 7pt; color: #6b8578; line-height: 1.6; }
+  .foot-table td { padding: 2.6mm 0 0; vertical-align: top; }
+  .foot-table td.r { text-align: right; }
+  .foot-table b { color: #194335; }
+  .pageno::after { content: "Page " counter(page) " of " counter(pages); font-weight: 700; color: #194335; }
+
+  /* ── Letterhead ── */
+  .letterhead { width: 100%; border-collapse: collapse; }
+  .letterhead td { vertical-align: top; padding: 0; }
+  .lh-brand { display: table; }
+  .lh-mark { display: table-cell; vertical-align: middle; padding-right: 3mm; }
+  .lh-mark img { height: 12mm; width: auto; max-width: 34mm; display: block; }
+  .lh-name { display: table-cell; vertical-align: middle; font-size: 19pt; font-weight: 700; color: #194335; letter-spacing: -0.3pt; line-height: 1.1; }
+  .lh-lines { margin-top: 2.2mm; font-size: 8pt; color: #6b8578; line-height: 1.55; }
+  .doc-title { text-align: right; font-size: 22pt; font-weight: 700; color: #194335; letter-spacing: 1.5pt; line-height: 1; text-transform: uppercase; }
+  .doc-meta { text-align: right; margin-top: 2mm; font-size: 9pt; color: #6b8578; }
+  .doc-meta .mono { font-family: "DejaVu Sans Mono", "Courier New", monospace; color: #0f2b22; font-weight: 700; letter-spacing: 0.4pt; }
+
+  .brand-rule { height: 2.6pt; margin: 5mm 0 7mm; background: linear-gradient(to right, #9AD147 0, #9AD147 30mm, #194335 30mm); }
+
+  /* ── Pills ── */
+  .pill { display: inline-block; font-size: 10pt; font-weight: 700; letter-spacing: 1.2pt; text-transform: uppercase; }
+  .pill.paid    { color: #194335; }
+  .pill.unpaid  { color: #8a4b0f; }
+  .pill.overdue { color: #b42318; }
+  .pill.neutral { color: #6b8578; }
+
+  /* ── Small caps label + key/value ── */
+  .label { font-size: 7pt; font-weight: 700; color: #6b8578; text-transform: uppercase; letter-spacing: 1.1pt; margin-bottom: 1.8mm; }
+  .party-name { font-size: 11pt; font-weight: 700; color: #194335; margin-bottom: 0.8mm; }
+  .muted { color: #6b8578; }
+  .two-col { width: 100%; border-collapse: collapse; margin-bottom: 7mm; }
+  .two-col > tbody > tr > td { vertical-align: top; padding: 0; }
+  .kv { width: 100%; border-collapse: collapse; }
+  .kv td { padding: 1.2mm 0; border-bottom: 0.5pt solid #dde6e0; font-size: 8.5pt; }
+  .kv tr:last-child td { border-bottom: none; }
+  .kv td.k { color: #6b8578; }
+  .kv td.v { text-align: right; font-weight: 700; color: #0f2b22; }
+
+  /* ── Section heading ── */
+  .section { margin: 7mm 0 2.5mm; font-size: 8pt; font-weight: 700; color: #194335; text-transform: uppercase; letter-spacing: 1.3pt; }
+  .section::before { content: ""; display: inline-block; width: 2.2mm; height: 2.2mm; background: #9AD147; margin-right: 2mm; vertical-align: 0.2mm; }
+
+  /* ── Data tables: dark green head, white text ── */
+  table.data { width: 100%; border-collapse: collapse; }
+  table.data thead { display: table-header-group; }
+  table.data tr { page-break-inside: avoid; }
+  table.data th { background: #194335; color: #ffffff; font-size: 7.5pt; font-weight: 700; text-align: left; padding: 2.4mm 3mm; letter-spacing: 0.3pt; }
+  table.data td { padding: 2.6mm 3mm; border-bottom: 0.5pt solid #dde6e0; font-size: 8.5pt; vertical-align: top; }
+  table.data.zebra tbody tr:nth-child(even) td { background: #f6f9f7; }
+  table.data .num { text-align: right; white-space: nowrap; }
+  table.data .sub { display: block; font-size: 7.5pt; color: #6b8578; margin-top: 0.5mm; }
+  table.data tr.total td { background: #194335; color: #ffffff; font-weight: 700; border-bottom: none; }
+
+  /* ── Totals block (right aligned, lime-topped grand total) ── */
+  .totals { width: 82mm; margin: 4mm 0 0 auto; border-collapse: collapse; }
+  .totals td { padding: 2mm 3mm; font-size: 9pt; }
+  .totals td.v { text-align: right; font-weight: 700; white-space: nowrap; }
+  .totals tr.grand td { background: #f3f8ee; border-top: 2.4pt solid #9AD147; font-size: 12pt; font-weight: 700; color: #194335; padding: 3mm; }
+
+  /* ── Cards (payment options, summaries) ── */
+  /* Cards are table cells, so cards in one row share a height. Put <td class="gap"></td> between them. */
+  .cards { width: 100%; border-collapse: collapse; page-break-inside: avoid; }
+  .cards > tbody > tr > td.gap, .stats > tbody > tr > td.gap { width: 4mm; padding: 0; border: none; background: none; }
+  td.card { width: 48%; vertical-align: top; padding: 0; border: 0.6pt solid #dde6e0; background: #f3f8ee; }
+  .card-title { background: #194335; color: #ffffff; font-weight: 700; font-size: 9pt; padding: 2.4mm 3.5mm; }
+  .card-title .tag { float: right; font-size: 7pt; font-weight: 700; color: #9AD147; letter-spacing: 0.8pt; text-transform: uppercase; padding-top: 0.6mm; }
+  .card table { width: 100%; border-collapse: collapse; }
+  .card td { padding: 2mm 3.5mm; border-bottom: 0.5pt solid #dde6e0; font-size: 8.5pt; }
+  .card td.k { color: #6b8578; }
+  .card td.v { text-align: right; font-weight: 700; color: #194335; }
+  .card td.v.big { font-size: 11pt; letter-spacing: 0.6pt; }
+  .card .note { padding: 2mm 3.5mm; font-size: 7.5pt; color: #6b8578; }
+  .card a { color: #194335; }
+
+  /* ── Stat tiles ── */
+  .stats { width: 100%; border-collapse: collapse; margin-bottom: 2mm; page-break-inside: avoid; }
+  .stats td { border: 0.6pt solid #dde6e0; border-top: 2.4pt solid #194335; padding: 3mm 3.5mm; vertical-align: top; }
+  .stats td.accent { border-top-color: #9AD147; }
+  .stats td.solid { background: #194335; border-color: #194335; }
+  .stats .s-label { font-size: 7pt; font-weight: 700; color: #6b8578; text-transform: uppercase; letter-spacing: 0.9pt; }
+  .stats .s-value { font-size: 13pt; font-weight: 700; color: #194335; margin-top: 1mm; white-space: nowrap; }
+  .stats .s-unit { font-size: 7pt; color: #6b8578; }
+  .stats td.solid .s-label, .stats td.solid .s-unit { color: #b9d6c6; }
+  .stats td.solid .s-value { color: #ffffff; }
+
+  /* ── QR verify / pay block ── */
+  .qr-block { width: 100%; border-collapse: collapse; margin-top: 8mm; border-top: 0.5pt solid #dde6e0; page-break-inside: avoid; }
+  .qr-block td { padding-top: 4mm; vertical-align: middle; }
+  .qr-block td.qr { width: 30mm; }
+  .qr-block img { width: 26mm; height: 26mm; display: block; border: 0.6pt solid #dde6e0; padding: 1mm; }
+  .qr-block .qr-head { font-size: 9.5pt; font-weight: 700; color: #194335; margin-bottom: 1mm; }
+  .qr-block .qr-text { font-size: 8pt; color: #6b8578; }
+  .qr-block .qr-url { font-size: 7.5pt; color: #194335; word-break: break-all; margin-top: 1mm; }
+  .qr-block td.code { text-align: right; width: 48mm; }
+  .qr-block .code-value { font-family: "DejaVu Sans Mono", "Courier New", monospace; font-size: 16pt; font-weight: 700; color: #194335; letter-spacing: 2.5pt; }
+
+  .notice { margin-top: 6mm; padding: 3mm 3.5mm; background: #f3f8ee; border-left: 2.4pt solid #9AD147; font-size: 8pt; color: #0f2b22; page-break-inside: avoid; }
+  .fine { margin-top: 5mm; font-size: 7pt; color: #6b8578; line-height: 1.6; }
+  {% block extra_css %}{% endblock %}
+</style>
+</head>
+<body>
+  <div id="foot">
+    <div class="foot-rule"></div>
+    <table class="foot-table"><tr>
+      <td><b>{{ lh.footer_name }}</b><br />{% block footer_note %}This is a system-generated document.{% endblock %}</td>
+      <td class="r">{{ lh.footer_contact }}<br /><span class="pageno"></span></td>
+    </tr></table>
+  </div>
+
+  <table class="letterhead">
+    <tr>
+      <td>
+        <div class="lh-brand">
+          {% if lh.mark %}<div class="lh-mark"><img src="{{ lh.mark }}" alt="" /></div>{% endif %}
+          <div class="lh-name">{{ lh.name }}</div>
+        </div>
+        {% if lh.lines %}<div class="lh-lines">{% for line in lh.lines %}{{ line }}{% if not forloop.last %}<br />{% endif %}{% endfor %}</div>{% endif %}
+      </td>
+      <td style="text-align:right; width:72mm;">
+        <div class="doc-title">{% block doc_title %}{% endblock %}</div>
+        <div class="doc-meta">{% block doc_meta %}{% endblock %}</div>
+      </td>
+    </tr>
+  </table>
+  <div class="brand-rule"><span class="accent"></span><span class="line"></span></div>
+
+  {% block content %}{% endblock %}
+</body>
+</html>

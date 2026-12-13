@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load image_tags %}
+
+{% block title %}{% with t=post.seo_title_display %}{% if 'lendpoint' in t|lower %}{{ t }}{% else %}{{ t }} | LendPoint{% endif %}{% endwith %}{% endblock %}
+{% block description %}{{ post.seo_description_display }}{% endblock %}
+{% block keywords %}{{ post.seo_keywords }}{% endblock %}
+{% block canonical_url %}{% if post.canonical_url %}{{ post.canonical_url }}{% else %}https://www.lendpoint.africa{% url 'blog:detail' post.slug %}{% endif %}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_url %}https://www.lendpoint.africa{% url 'blog:detail' post.slug %}{% endblock %}
+{% block og_title %}{{ post.og_title_display }}{% endblock %}
+{% block og_description %}{{ post.og_description_display }}{% endblock %}
+{% block og_image %}
+{% if post.og_image %}<meta property="og:image" content="{{ post.og_image.url }}" />
+{% elif post.featured_image %}<meta property="og:image" content="{{ post.featured_image.url }}" />{% else %}{{ block.super }}{% endif %}
+{% endblock %}
+{% block twitter_image %}{% if post.og_image %}{{ post.og_image.url }}{% elif post.featured_image %}{{ post.featured_image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block twitter_title %}{{ post.og_title_display }}{% endblock %}
+{% block twitter_description %}{{ post.og_description_display }}{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "{{ post.title|escapejs }}",
+  "description": "{{ post.excerpt|escapejs }}",
+  "image": "{% if post.featured_image %}{{ post.featured_image.url }}{% endif %}",
+  "datePublished": "{{ post.published_at|date:'c' }}",
+  "dateModified": "{{ post.updated_at|date:'c' }}",
+  "author": {"@type": "Person", "name": "{{ post.author_name|escapejs }}", {% if post.author_photo %}"image": "https://www.lendpoint.africa{% static post.author_photo|add:'.jpg' %}", {% endif %}{% if post.author_bio %}"description": "{{ post.author_bio|escapejs }}", "knowsAbout": [{% for k in post.author_knows_about %}"{{ k|escapejs }}"{% if not forloop.last %}, {% endif %}{% endfor %}], {% endif %}"worksFor": {"@type": "Organization", "name": "LendPoint", "url": "https://www.lendpoint.africa"}},
+  "publisher": {
+    "@type": "Organization",
+    "name": "LendPoint",
+    "url": "https://www.lendpoint.africa"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.lendpoint.africa{% url 'blog:detail' post.slug %}"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lendpoint.africa{% url 'home:home' %}"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.lendpoint.africa{% url 'blog:list' %}"},
+    {"@type": "ListItem", "position": 3, "name": "{{ post.title|escapejs }}"}
+  ]
+}
+</script>
+{% if faq_schema %}
+<script type="application/ld+json">{{ faq_schema|safe }}</script>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% url 'blog:detail' post.slug as post_path %}
+{% with share_url="https://www.lendpoint.africa"|add:post_path %}
+<article class="post">
+  <header class="post__header">
+    <nav class="post__crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'home:home' %}">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="{% url 'blog:list' %}">Blog</a>
+    </nav>
+    {% if post.category %}
+    <a class="post__category" href="{% url 'blog:list' %}?category={{ post.category.slug }}">{{ post.category.name }}</a>
+    {% endif %}
+    <h1 class="post__title">{{ post.title }}</h1>
+    <div class="post__meta">
+      <span class="post__author">{% include "includes/author-avatar.html" with post=post size=34 extra_class="" %}{{ post.author_name }}</span>
+      <span class="post__dot" aria-hidden="true"></span>
+      <time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"F j, Y" }}</time>
+      {% if show_updated %}
+      <span class="post__dot" aria-hidden="true"></span>
+      <span>Updated <time datetime="{{ post.updated_at|date:'c' }}">{{ post.updated_at|date:"F j, Y" }}</time></span>
+      {% endif %}
+      <span class="post__dot" aria-hidden="true"></span>
+      <span>{{ post.read_time_minutes }} min read</span>
+    </div>
+  </header>
+
+  {% if post.featured_image %}
+  <figure class="post__hero">
+    <img src="{{ post.featured_image|cld_thumb:1400 }}" alt="{{ post.featured_image_alt|default:post.title }}" fetchpriority="high" decoding="async">
+  </figure>
+  {% endif %}
+
+  <div class="post__content">
+    {{ post.body_html|safe }}
+  </div>
+
+  {% if post.tags.all %}
+  <ul class="post__tags" aria-label="Tags">
+    {% for tag in post.tags.all %}
+    <li><a href="{% url 'blog:list' %}?tag={{ tag.slug }}">{{ tag.name }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <aside class="post__author-box" aria-label="About the author">
+    {% include "includes/author-avatar.html" with post=post size=52 extra_class="post__avatar--lg" %}
+    <div>
+      <p class="post__author-name">{{ post.author_name }}</p>
+      {% if post.author_bio %}<p class="post__author-bio">{{ post.author_bio }} <a href="{% url 'home:about' %}">About LendPoint</a></p>{% else %}<p class="post__author-bio">Written for the LendPoint team. LendPoint builds loan management software for Kenyan SACCOs, microfinance institutions and digital lenders, with M-Pesa and USSD built in. <a href="{% url 'home:about' %}">About LendPoint</a></p>{% endif %}
+    </div>
+  </aside>
+
+  <aside class="post__cta" aria-labelledby="post-cta-heading">
+    <h2 id="post-cta-heading">Ready to run your lending on LendPoint?</h2>
+    <p>Automate applications, M-Pesa disbursement and repayment tracking for your SACCO or MFI. Start a free trial — no credit card required.</p>
+    <div class="post__cta-actions">
+      <a class="post__btn post__btn--primary" href="{% url 'home:trial_registration' %}">Start free trial</a>
+      <a class="post__btn post__btn--ghost" href="{% url 'home:contact' %}">Talk to our team</a>
+    </div>
+  </aside>
+
+  <div class="post__share" data-url="{{ share_url }}" data-title="{{ post.title }}">
+    <span class="post__share-label">Share this article</span>
+    <ul class="post__share-list">
+      <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode:'' }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+      <li><a href="https://twitter.com/intent/tweet?url={{ share_url|urlencode:'' }}&amp;text={{ post.title|urlencode:'' }}" target="_blank" rel="noopener noreferrer" aria-label="Share on X"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url|urlencode:'' }}" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+      <li><a href="https://wa.me/?text={{ post.title|urlencode:'' }}%20{{ share_url|urlencode:'' }}" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></li>
+      <li><button type="button" data-copy aria-label="Copy link"><i class="fa-solid fa-link" aria-hidden="true"></i><span class="post__copy-text">Copy link</span></button></li>
+      <li><button type="button" data-native-share hidden aria-label="Share"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i><span class="post__copy-text">Share</span></button></li>
+    </ul>
+  </div>
+</article>
+{% endwith %}
+
+{% if related_posts %}
+<section class="post-related">
+  <div class="auto-container">
+    <h2 class="post-related__title">Keep reading</h2>
+    <div class="row g-4">
+      {% for rp in related_posts %}
+      <div class="col-xl-4 col-lg-6 col-md-6">
+        <div class="news-box-items">
+          <a href="{% url 'blog:detail' rp.slug %}" class="news-image">
+            {% if rp.featured_image %}
+            <img src="{{ rp.featured_image|cld_thumb:640 }}" width="640" height="360" alt="{{ rp.featured_image_alt|default:rp.title }}" loading="lazy" decoding="async">
+            {% else %}
+            <img src="{% static 'lassets/images/blog/blog1.png' %}" alt="{{ rp.title }}" loading="lazy">
+            {% endif %}
+          </a>
+          <div class="news-content">
+            <h3><a href="{% url 'blog:detail' rp.slug %}" title="{{ rp.title }}">{{ rp.title|truncatewords:8 }}</a></h3>
+            <p>{{ rp.excerpt }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    var box = document.querySelector('.post__share');
+    if (!box) return;
+    var url = box.getAttribute('data-url');
+    var title = box.getAttribute('data-title');
+    var copy = box.querySelector('[data-copy]');
+    var nativeBtn = box.querySelector('[data-native-share]');
+
+    if (copy) {
+      var label = copy.querySelector('.post__copy-text');
+      copy.addEventListener('click', function () {
+        var done = function () {
+          label.textContent = 'Copied!';
+          setTimeout(function () { label.textContent = 'Copy link'; }, 2000);
+        };
+        // Older browsers / unfocused pages: copy through a temporary textarea; only if that also
+        // fails, show the link in a prompt so it can still be copied by hand.
+        var fallback = function () {
+          var ta = document.createElement('textarea');
+          ta.value = url;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          if (ok) { done(); } else { window.prompt('Copy this link', url); }
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    }
+    if (nativeBtn && navigator.share) {
+      nativeBtn.hidden = false;
+      nativeBtn.addEventListener('click', function () {
+        navigator.share({ title: title, url: url }).catch(function () {});
+      });
+    }
+  })();
+</script>
+{% endblock %}

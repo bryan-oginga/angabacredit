@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}LendPoint Pricing — Loan Management System Kenya{% endblock %}
+{% block description %}Simple, affordable pricing for LendPoint loan management system. Built for Kenyan SACCOs and MFIs. Request a free demo to get started today.{% endblock %}
+{% block og_title %}LendPoint Pricing — Loan Management System Kenya{% endblock %}
+{% block og_description %}Simple, affordable pricing for LendPoint loan management system. Built for Kenyan SACCOs and MFIs. Request a free demo to get started today.{% endblock %}
+{% block twitter_title %}LendPoint Pricing — Loan Management System Kenya{% endblock %}
+{% block twitter_description %}Simple, affordable pricing for LendPoint loan management system. Built for Kenyan SACCOs and MFIs. Request a free demo to get started today.{% endblock %}
+{% block content %}
+
+<!-- Page Title Start -->
+<section class="page-title" style="background-color: var(--theme-color2);">
+  <div class="auto-container">
+    <div class="title-outer">
+      <ul class="page-breadcrumb wow fadeInUp" data-wow-delay=".3s">
+        <li><a href="{% url 'home:home' %}">Home</a></li>
+        <li>Pricing</li>
+      </ul>
+      <h1 class="title wow fadeInUp" data-wow-delay=".5s">Loan Management System Pricing for Kenyan SACCOs & MFIs</h1>
+    </div>
+  </div>
+</section>
+<!-- Page Title End -->
+
+{% include 'includes/pricing-plans.html' %}
+{% endblock %}

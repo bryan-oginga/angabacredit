@@ -1,0 +1,1 @@
+from .activation_notification import send_activation_notifications

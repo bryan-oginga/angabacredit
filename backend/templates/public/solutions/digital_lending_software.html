@@ -1,0 +1,56 @@
+<p>LendPoint is <strong>digital lending software</strong> for Kenyan credit providers. Borrowers apply over USSD or the web portal. Your rules score them and set their limits, and approved loans go straight to M-Pesa. Repayments are matched automatically, and your team runs approvals, collections and accounting from the same back office.</p>
+
+<p>You get a complete lending stack without building one, so you can spend your time on credit policy and customers.</p>
+
+<h2>What a digital lender needs from its software</h2>
+<p>Kenya's digital credit market is crowded and closely regulated. CBK's directory listed 281 licensed digital credit providers by September 2026, and new rules published that month bring every non-deposit-taking lender under CBK registration or licensing. To compete, a lender needs:</p>
+<ul>
+  <li><strong>Reach.</strong> Customers on feature phones as well as smartphones.</li>
+  <li><strong>Speed.</strong> A decision and the money on the borrower's phone in minutes, not days.</li>
+  <li><strong>Control.</strong> Credit rules that are applied the same way every time, with limits that grow as customers repay.</li>
+  <li><strong>Collections.</strong> Reminders, penalties and rollovers that run automatically and transparently.</li>
+  <li><strong>Evidence.</strong> A record of every decision and every shilling, for the regulator, auditors and disputes.</li>
+</ul>
+
+<h2>How LendPoint covers the full digital lending cycle</h2>
+
+<h3>1. Borrower channels: USSD, web portal and app</h3>
+<p>Borrowers can register, set a PIN, check their limit, apply, repay and get a mini-statement over USSD on any phone. Smartphone users also get a self-service web portal, and the LendPoint app for account viewing and repayments.</p>
+
+<h3>2. Credit scoring and limits</h3>
+<p>Each borrower has a credit score and a loan limit. Each product sets a minimum score and minimum and maximum amounts, and allows or blocks multiple active loans. Good repayment history feeds back into what a customer can borrow next.</p>
+
+<h3>3. Instant M-Pesa disbursement</h3>
+<p>Approved loans are paid to the borrower's M-Pesa through the B2C API and recorded against the loan and in the general ledger. You decide per product whether fees are withheld at disbursement or repaid with the loan.</p>
+
+<h3>4. Automatic repayments and reconciliation</h3>
+<p>Paybill repayments arrive through the C2B API and are matched to the right loan. STK push lets borrowers pay the exact amount due with their PIN. Overpayments are credited to the borrower's wallet, and nothing is lost in a suspense account. <a href="{% url 'home:mpesa_loan_management' %}">More on the M-Pesa integration</a>.</p>
+
+<h3>5. Collections, penalties and rollovers</h3>
+<p>Borrowers receive SMS reminders before and on the due date and when they are overdue. Penalties follow your configured policy, and loans that need review are flagged to staff. Rollovers close the original loan and open a linked new one, and early full repayment can earn a product-defined discount.</p>
+
+<h3>6. Back office and reporting</h3>
+<p>Staff roles, approvals, collection targets, expense tracking and accounting reports are built in. Live dashboards and AI insights show disbursements, collections and arrears as they happen.</p>
+
+<p><a class="post-cta" href="{% url 'home:trial_registration' %}">Launch a test loan product in a 7-day free trial</a></p>
+
+<h2>Compliance: what software can and can't do</h2>
+<p>Software does not make you compliant. Your licence, policies and conduct do. But your system decides how easy compliance is.</p>
+<table>
+  <thead>
+    <tr><th>Requirement</th><th>Where it comes from</th><th>How LendPoint helps</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Licence or registration to lend</td><td>CBK Act (as amended in 2024) and the Non-Deposit-Taking Credit Providers Regulations, 2026</td><td>Not software. See <a href="/blog/cbk-digital-credit-provider-licence-kenya/">how to get a CBK lending licence</a>. Google Play only lists Kenyan loan apps from lenders in the CBK directory.</td></tr>
+    <tr><td>Transparent pricing to borrowers</td><td>CBK consumer protection expectations</td><td>Interest, fees and the repayment schedule are calculated and fixed at approval. The borrower gets the amount sent, total repayment and due date by SMS.</td></tr>
+    <tr><td>Fair, consistent collections</td><td>CBK rules on debt collection conduct</td><td>Automated reminders and policy-driven penalties, with every action logged.</td></tr>
+    <tr><td>Protection of borrower data</td><td><a href="https://www.odpc.go.ke/" target="_blank" rel="noopener">Data Protection Act, 2019</a></td><td>Isolated database per lender and role-based staff access.</td></tr>
+    <tr><td>Records for audit and disputes</td><td>CBK and your auditors</td><td>A complete loan audit log and a general ledger with balances before and after each transaction.</td></tr>
+  </tbody>
+</table>
+<p>This table is a summary, not legal advice. Confirm current requirements with CBK and your advisers.</p>
+
+<h2>Build vs buy</h2>
+<p>Many new lenders start by commissioning a custom app. That means months of development, then the ongoing cost of maintaining M-Pesa integrations, USSD sessions, SMS, ledgers and security yourself. With LendPoint you can start on proven infrastructure from KES 5,000 a month, test your credit model with real customers, and spend your capital on lending. If you outgrow the standard plans, Enterprise covers custom integrations.</p>
+
+<p>Running a branch-based MFI as well? See our <a href="{% url 'home:microfinance_software' %}">microfinance management system</a>.</p>

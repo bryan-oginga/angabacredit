@@ -1,0 +1,1 @@
+New trial signup: {{ organization_name }} signed up for the {{ plan_name }} plan.

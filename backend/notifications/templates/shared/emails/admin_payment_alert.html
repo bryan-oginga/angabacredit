@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Received</title>
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #0f1f1a;">
+  <p>Payment received: {{ currency|default:'KES' }} {{ amount }} from {{ organization_name }} (invoice {{ invoice_number }}) on {{ payment_date }}.</p>
+  <p>Reference: {{ payment_reference }}</p>
+</body>
+</html>

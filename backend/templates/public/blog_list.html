@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load image_tags %}
+
+{% block title %}LendPoint Blog — Loan Management Guides for Kenyan Lenders{% if page_obj.number > 1 %} (Page {{ page_obj.number }}){% endif %}{% endblock %}
+{# Plain pages 2+ are canonical to themselves so Google crawls the posts they list;
+   filtered views (category/tag/search) are duplicates of the blog, so noindex but follow. #}
+{% block canonical_url %}{% if active_category or active_tag or search_query %}https://www.lendpoint.africa{{ request.get_full_path }}{% else %}https://www.lendpoint.africa{% url 'blog:list' %}{% if page_obj.number > 1 %}?page={{ page_obj.number }}{% endif %}{% endif %}{% endblock %}
+{% block og_url %}{% if active_category or active_tag or search_query %}https://www.lendpoint.africa{{ request.get_full_path }}{% else %}https://www.lendpoint.africa{% url 'blog:list' %}{% if page_obj.number > 1 %}?page={{ page_obj.number }}{% endif %}{% endif %}{% endblock %}
+{% block robots %}{% if active_category or active_tag or search_query %}noindex, follow{% else %}index, follow{% endif %}{% endblock %}
+{% block description %}Read LendPoint's blog for practical guides on loan management, SACCO software, microfinance Kenya, M-Pesa lending and digital lending platforms in Kenya.{% endblock %}
+{% block og_type %}website{% endblock %}
+{% block og_title %}LendPoint Blog — Loan Management Guides for Kenyan Lenders{% endblock %}
+{% block og_description %}Read LendPoint's blog for practical guides on loan management, SACCO software, microfinance Kenya, M-Pesa lending and digital lending platforms in Kenya.{% endblock %}
+{% block twitter_title %}LendPoint Blog — Loan Management Guides for Kenyan Lenders{% endblock %}
+{% block twitter_description %}Read LendPoint's blog for practical guides on loan management, SACCO software, microfinance Kenya, M-Pesa lending and digital lending platforms in Kenya.{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "LendPoint Blog",
+  "url": "https://www.lendpoint.africa{% url 'blog:list' %}",
+  "description": "Guides, product updates and best practices on loan management, microfinance operations and digital lending in Africa.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "LendPoint",
+    "url": "https://www.lendpoint.africa"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lendpoint.africa{% url 'home:home' %}"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.lendpoint.africa{% url 'blog:list' %}"}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<!-- Page Title Start -->
+<section class="page-title" style="background-color: var(--theme-color2);">
+  <div class="auto-container">
+    <div class="title-outer">
+      <ul class="page-breadcrumb wow fadeInUp" data-wow-delay=".3s">
+        <li><a href="{% url 'home:home' %}">Home</a></li>
+        <li>Blog</li>
+      </ul>
+      <h1 class="title wow fadeInUp" data-wow-delay=".5s">Insights for Microfinance &amp; Lenders</h1>
+    </div>
+  </div>
+</section>
+<!-- Page Title End -->
+
+<!-- Blog List Section -->
+<section class="blog-section section-padding fix">
+  <div class="auto-container">
+
+    <!-- Filters -->
+    <div class="row g-4 mb-40 align-items-center">
+      <div class="col-lg-5">
+        <form method="get" class="blog-search-form" role="search">
+          {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+          <div style="display:flex; gap:10px; max-width: 420px;">
+            <input
+              type="search"
+              name="q"
+              value="{{ search_query }}"
+              placeholder="Search posts..."
+              aria-label="Search blog posts"
+              style="flex:1; padding: 10px 16px; border: 1px solid #e2e2e2; border-radius: 6px;"
+            />
+            <button type="submit" class="theme-btn btn-style-one">Search</button>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-7">
+        <div class="blog-category-filters">
+          <a href="{% url 'blog:list' %}" class="theme-btn {% if not active_category %}btn-style-one{% else %}btn-style-two{% endif %}">All</a>
+          {% for cat in categories %}
+          <a href="?category={{ cat.slug }}" class="theme-btn {% if active_category == cat.slug %}btn-style-one{% else %}btn-style-two{% endif %}">{{ cat.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {% if posts %}
+    <div class="row g-4">
+      {% for post in posts %}
+      <div class="col-xl-4 col-lg-6 col-md-6">
+        <div class="news-box-items wow fadeInUp" data-wow-delay=".{{ forloop.counter }}s">
+          <a href="{% url 'blog:detail' post.slug %}" class="news-image">
+            {% if post.featured_image %}
+            <img src="{{ post.featured_image|cld_thumb:640 }}" width="640" height="360" alt="{{ post.featured_image_alt|default:post.title }}" loading="lazy" decoding="async">
+            {% else %}
+            <img src="{% static 'lassets/images/blog/blog1.png' %}" alt="{{ post.title }}" loading="lazy">
+            {% endif %}
+          </a>
+          <div class="news-content">
+            <ul class="comments-list">
+              <li><i class="fa-solid fa-calendar"></i>{{ post.published_at|date:"M d, Y" }}</li>
+              <li><i class="fa-solid fa-clock"></i>{{ post.read_time_minutes }} min read</li>
+            </ul>
+            <h3 aria-level="2"><a href="{% url 'blog:detail' post.slug %}" title="{{ post.title }}">{{ post.title|truncatewords:8 }}</a></h3>
+            <p>{{ post.excerpt }}</p>
+            <a href="{% url 'blog:detail' post.slug %}" class="link-btn">
+              Read More<span class="visually-hidden"> about {{ post.title }}</span>
+              <span class="icon"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+    <div class="pagination-wrapper mt-50 text-center">
+      <ul class="pagination-list" style="display:flex; gap:8px; justify-content:center; list-style:none; padding:0;">
+        {% if page_obj.has_previous %}
+        <li><a href="?page={{ page_obj.previous_page_number }}{% if active_category %}&category={{ active_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}" class="theme-btn btn-style-two" style="padding:8px 16px;">Prev</a></li>
+        {% endif %}
+        {% for num in paginator.page_range %}
+        <li><a href="?page={{ num }}{% if active_category %}&category={{ active_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}" class="theme-btn {% if num == page_obj.number %}btn-style-one{% else %}btn-style-two{% endif %}" style="padding:8px 16px;">{{ num }}</a></li>
+        {% endfor %}
+        {% if page_obj.has_next %}
+        <li><a href="?page={{ page_obj.next_page_number }}{% if active_category %}&category={{ active_category }}{% endif %}{% if search_query %}&q={{ search_query }}{% endif %}" class="theme-btn btn-style-two" style="padding:8px 16px;">Next</a></li>
+        {% endif %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div class="text-center py-5">
+      <p>No posts found{% if search_query %} for &ldquo;{{ search_query }}&rdquo;{% endif %}.</p>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

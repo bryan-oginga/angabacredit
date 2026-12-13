@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="msvalidate.01" content="012F0F8B909566D465DD1F5E04904878" />
+
+    <!-- Google tag (gtag.js). The library itself loads on first interaction (or 4s after page load),
+         not during first render — it was ~half a second of main-thread work. Config calls queue in
+         dataLayer and are sent as soon as it arrives. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-JY3X6SQVYC');
+      (function () {
+        var started = false;
+        function load() {
+          if (started) return;
+          started = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-JY3X6SQVYC';
+          document.head.appendChild(s);
+        }
+        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) {
+          window.addEventListener(e, load, { once: true, passive: true });
+        });
+        window.addEventListener('load', function () { setTimeout(load, 4000); });
+      })();
+    </script>
+
+    <title>{% block title %}LendPoint{% endblock %}</title>
+    
+    <!-- Meta Tags -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{% block description %}Secure Lending. Seamless Growth.{% endblock %}" />
+    <meta name="keywords" content="{% block keywords %}{% endblock %}" />
+    <meta name="robots" content="{% block robots %}index, follow{% endblock %}" />
+
+    <!-- Canonical + Open Graph / Twitter (self-referencing defaults; override per page as needed) -->
+    <link rel="canonical" href="{% block canonical_url %}https://www.lendpoint.africa{{ request.path }}{% endblock %}" />
+    <meta property="og:site_name" content="LendPoint" />
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
+    <meta property="og:url" content="{% block og_url %}https://www.lendpoint.africa{{ request.path }}{% endblock %}" />
+    <meta property="og:title" content="{% block og_title %}LendPoint - Secure Lending. Seamless Growth.{% endblock %}" />
+    <meta property="og:description" content="{% block og_description %}LendPoint is a smart, AI-powered loan management platform that helps MFIs and digital lenders streamline lending and scale with confidence.{% endblock %}" />
+    {% block og_image %}<meta property="og:image" content="https://www.lendpoint.africa{% static 'lassets/images/blog/blog1.png' %}" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="LendPoint: loan management for lenders across Africa" />{% endblock %}
+    <meta name="twitter:image" content="{% block twitter_image %}https://www.lendpoint.africa{% static 'lassets/images/blog/blog1.png' %}{% endblock %}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{% block twitter_title %}LendPoint - Secure Lending. Seamless Growth.{% endblock %}" />
+    <meta name="twitter:description" content="{% block twitter_description %}LendPoint is a smart, AI-powered loan management platform that helps MFIs and digital lenders streamline lending and scale with confidence.{% endblock %}" />
+
+    {% block structured_data %}{% endblock %}
+
+    <!-- Stylesheets -->
+    <!-- Text fonts are self-hosted (see custom-overrides.css) so first paint doesn't wait on a
+         third-party stylesheet; preload the two used above the fold. -->
+    <link rel="preload" href="{% static 'lassets/fonts/text/dm-sans-100-1000-latin.woff2' %}" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="{% static 'lassets/fonts/text/poppins-400-latin.woff2' %}" as="font" type="font/woff2" crossorigin />
+    <!-- Bootstrap + theme + our overrides, purged and minified into one file (icon fonts subset to
+         the glyphs in use). Built by scripts/build_public_assets/build.py — re-run it after adding
+         classes/icons to public templates or editing lassets/css/*. -->
+    <link href="{% static 'lassets/css/site.min.css' %}?v=81ca814e25" rel="stylesheet" />
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="{% static 'lassets/images/favicon.svg' %}" type="image/x-icon" />
+    <link rel="icon" href="{% static 'lassets/images/favicon.svg' %}" type="image/x-icon" />
+    
+    <!-- Additional CSS -->
+    {% block extra_css %}{% endblock %}
+  </head>
+
+  <body>
+    <div class="page-wrapper">
+      <!-- Preloader Start -->
+      <div id="preloader" class="preloader">
+        <div class="animation-preloader">
+          <div class="spinner"></div>
+        </div>
+        <div class="loader">
+          <div class="row">
+            <div class="col-3 loader-section section-left">
+              <div class="bg"></div>
+            </div>
+            <div class="col-3 loader-section section-left">
+              <div class="bg"></div>
+            </div>
+            <div class="col-3 loader-section section-right">
+              <div class="bg"></div>
+            </div>
+            <div class="col-3 loader-section section-right">
+              <div class="bg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll To Top -->
+      <div class="scroll-to-top scroll-to-target" data-target="html">
+        <span class="fa fa-angle-up"></span>
+      </div>
+
+      <!-- Include Header -->
+      {% include 'includes/header.html' %}
+
+      <!-- Main Content -->
+      <main>
+        {% block content %}
+        {% endblock %}
+      </main>
+
+      <!-- Include Footer -->
+      {% include 'includes/footer.html' %}
+    </div>
+    <!-- End Page Wrapper -->
+
+    <!-- JavaScript Files -->
+    <script src="{% static 'lassets/js/jquery.js' %}"></script>
+    <script src="{% static 'lassets/js/popper.min.js' %}"></script>
+    <script src="{% static 'lassets/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'lassets/js/parallaxie.js' %}"></script>
+    <script src="{% static 'lassets/js/wow.js' %}"></script>
+    <script src="{% static 'lassets/js/nice-select.min.js' %}"></script>
+    <script src="{% static 'lassets/js/appear.js' %}"></script>
+    <script src="{% static 'lassets/js/swiper.min.js' %}"></script>
+    <script src="{% static 'lassets/js/script.js' %}?v=b31ab0f1c3"></script>
+    {{ lp_markets_data|json_script:"lp-markets" }}
+    <script src="{% static 'lassets/js/country-pricing.js' %}?v=2e0e209f92"></script>
+    
+    <!-- Additional JavaScript -->
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

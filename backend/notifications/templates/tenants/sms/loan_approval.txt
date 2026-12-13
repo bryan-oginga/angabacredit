@@ -1,0 +1,2 @@
+Hi {{ member_name }}, your loan of   {{ amount }} has been approved.
+Total repayment is {{ currency }} {{total_repayment}}

@@ -1,0 +1,1 @@
+Hi {{ officer_name }}, {{ organization_name }} set your collection target for {{ month_label }} at {{ currency }} {{ individual_target_amount }}. Check My Performance for details.

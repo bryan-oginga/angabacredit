@@ -1,0 +1,12 @@
+Welcome to {{ platform_name }}, {{ admin_name }}!
+
+{{ client_name }} is now live.
+
+Dashboard: {{ tenant_dashboard_link }}
+
+Login Details:
+Email: {{ admin_email }}
+Password: {{ temporary_password }}
+
+Change your password after first login.
+Need help? {{ support_email }}

@@ -1,0 +1,3 @@
+Hi {{ first_name }}, your {{ period_label }} financial statement is ready. Check your email for the full PDF statement.
+Use passcode {{ passcode }} to access the statement.
+Thank you for banking with us!

@@ -1,0 +1,10 @@
+{% extends "shared/emails/_branded_layout.html" %}
+{% block body %}
+<h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">Your {{ billing_month }} invoice is ready</h1>
+<p style="margin:0 0 16px;">Hello {{ client_name }}, a PDF copy of your invoice is attached to this email.</p>
+{% include "shared/emails/_field.html" with label="Amount due" value=amount_due %}
+{% include "shared/emails/_field.html" with label="Due date" value=due_date %}
+{% if invoice_link %}{% include "shared/emails/_button.html" with href=invoice_link label="View invoice" %}
+{% endif %}
+<p style="margin:0 0 16px; font-size:13px; line-height:1.5; color:#6b8c7a;">Questions? Write to <a href="mailto:{{ support_email }}" style="color:#194335;">{{ support_email }}</a>.</p>
+{% endblock %}

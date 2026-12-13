@@ -1,0 +1,1 @@
+Dear {{ member_name }}, loan {{ loan_ref }} was due {{ due_date }} and is now overdue. Outstanding: {{ currency }} {{ outstanding_balance }}. Please pay promptly to avoid penalty charges.

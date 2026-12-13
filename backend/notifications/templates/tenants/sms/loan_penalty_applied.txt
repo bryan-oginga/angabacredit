@@ -1,0 +1,1 @@
+Dear {{ member_name }}, a penalty of {{ currency }} {{ penalty_amount }} has been added to loan {{ loan_ref }}. New balance: {{ currency }} {{ balance }}. Pay now to avoid further charges.

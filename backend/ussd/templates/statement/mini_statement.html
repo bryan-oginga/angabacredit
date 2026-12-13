@@ -1,0 +1,120 @@
+{% extends "pdf/base.html" %}
+{% block title %}Account Statement – {{ organization }}{% endblock %}
+
+{% block doc_title %}Statement{% endblock %}
+{% block doc_meta %}
+  <div>Account statement · <b>{{ period_label }}</b></div>
+  <div>Issued {{ generated_at|date:"d M Y, H:i" }}</div>
+{% endblock %}
+
+{% block footer_note %}System-generated statement. All figures in {{ currency }}.{% endblock %}
+
+{% block extra_css %}
+  table.data td.in   { color: #2f6b12; font-weight: 700; }
+  table.data td.out  { color: #b42318; font-weight: 700; }
+  table.data td.bal  { color: #194335; font-weight: 700; }
+  table.data td.ref  { font-family: "DejaVu Sans Mono", "Courier New", monospace; font-size: 7.5pt; color: #194335; font-weight: 700; white-space: nowrap; }
+  table.data td.when { color: #6b8578; font-size: 7.5pt; white-space: nowrap; }
+  table.data td.kind { font-weight: 700; white-space: nowrap; }
+  table.data td.desc { color: #6b8578; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  table.data.detail { table-layout: fixed; }
+  table.data.detail td { padding: 1.8mm 2.5mm; font-size: 8pt; vertical-align: middle; white-space: nowrap; overflow: hidden; }
+  table.data.detail th { padding: 2.2mm 2.5mm; }
+{% endblock %}
+
+{% block content %}
+  <table class="two-col">
+    <tr>
+      <td style="width:52%; padding-right:10mm;">
+        <div class="label">Statement for</div>
+        <div class="party-name">{{ tenant_user.first_name }} {{ tenant_user.last_name }}</div>
+        <div class="muted">{{ tenant_user.phone_number|default:"" }}</div>
+        <div style="margin-top:1.5mm;"><span class="muted">Membership no.</span> <b>{{ member.membership_number|default:member.id }}</b></div>
+      </td>
+      <td>
+        <div class="label">Details</div>
+        <table class="kv">
+          <tr><td class="k">Statement period</td><td class="v">{{ period_label }}</td></tr>
+          <tr><td class="k">Request date</td><td class="v">{{ generated_at|date:"d M Y" }}</td></tr>
+          <tr><td class="k">Transactions</td><td class="v">{{ transactions|length }}</td></tr>
+          <tr><td class="k">Issued by</td><td class="v">{{ organization }}</td></tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <table class="stats">
+    <tr>
+      <td><div class="s-label">Total disbursed</div><div class="s-value">{{ total_disbursed|floatformat:"2g"|default:"0.00" }}</div><div class="s-unit">{{ currency }}</div></td>
+      <td class="gap"></td>
+      <td class="accent"><div class="s-label">Total repaid</div><div class="s-value">{{ total_repaid|floatformat:"2g" }}</div><div class="s-unit">{{ currency }}</div></td>
+      <td class="gap"></td>
+      <td><div class="s-label">Transactions</div><div class="s-value">{{ transactions|length }}</div><div class="s-unit">this period</div></td>
+      <td class="gap"></td>
+      <td class="solid"><div class="s-label">Current balance</div><div class="s-value">{{ current_balance|floatformat:"2g" }}</div><div class="s-unit">{{ currency }}</div></td>
+    </tr>
+  </table>
+
+  <div class="section">Summary</div>
+  <table class="data zebra">
+    <thead>
+      <tr><th style="width:50%;">Type</th><th class="num">Transactions</th><th class="num">Amount ({{ currency }})</th></tr>
+    </thead>
+    <tbody>
+      {% for row in summary_rows %}
+      <tr>
+        <td>{{ row.label }}</td>
+        <td class="num">{{ row.count }}</td>
+        <td class="num">{{ row.amount|floatformat:"2g" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="section">Detailed statement</div>
+  <table class="data zebra detail">
+    <thead>
+      <tr>
+        <th style="width:15%;">Receipt no.</th>
+        <th style="width:17%;">Date</th>
+        <th style="width:13%;">Type</th>
+        <th>Details</th>
+        <th class="num" style="width:12%;">Amount</th>
+        <th class="num" style="width:12%;">Balance</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for tx in transactions %}
+      <tr>
+        <td class="ref">{{ tx.reference }}</td>
+        <td class="when">{{ tx.created_at|date:"d M Y H:i" }}</td>
+        <td class="kind">{{ tx.kind }}</td>
+        <td class="desc">{{ tx.description|default:tx.transaction_type|truncatechars:42 }}</td>
+        <td class="num {% if tx.amount >= 0 %}in{% else %}out{% endif %}">{{ tx.amount|floatformat:"2g"|cut:"-" }}</td>
+        <td class="num bal">{{ tx.running_balance|floatformat:"2g"|default:"—" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="muted" style="text-align:center; padding:6mm;">No transactions found for this period.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <table class="qr-block">
+    <tr>
+      <td class="qr"><img src="data:image/png;base64,{{ qr_code_base64 }}" alt="" /></td>
+      <td>
+        <div class="qr-head">Scan to verify</div>
+        <div class="qr-text">To confirm this statement is genuine, contact {{ organization }} and quote the verification code. Do not share this code.</div>
+      </td>
+      <td class="code">
+        <div class="label" style="text-align:right;">Verification code</div>
+        <div class="code-value">{{ verification_code|default:"——" }}</div>
+      </td>
+    </tr>
+  </table>
+
+  <div class="fine">
+    Any personal information in this statement must be handled in line with the Data Protection Act and used only for the purpose it was provided for.
+    This is a system-generated document and needs no signature. Generated {{ generated_at|date:"d M Y" }} at {{ generated_at|time:"H:i" }} EAT.
+  </div>
+{% endblock %}

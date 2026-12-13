@@ -1,0 +1,41 @@
+<p>LendPoint is <strong>loan tracking software</strong> for Kenyan lenders. Every loan, installment and payment lives in one place, and balances update the moment an M-Pesa repayment lands. Each morning you know who is due, who is late and how much is outstanding, without opening a spreadsheet.</p>
+
+<h2>Why spreadsheets stop working</h2>
+<p>Most lenders start tracking loans in Excel or a notebook. That works for twenty borrowers. At two hundred, someone spends every evening matching M-Pesa messages to rows, formulas break when a borrower pays twice in a week, and no one is sure which balance is right. Late payers are noticed weeks late, and borrowers who already paid still get a call.</p>
+<p>Loan tracking software keeps one record per loan that everything else updates: the schedule, the payments, the penalties and the ledger.</p>
+
+<h2>What LendPoint tracks for every loan</h2>
+<ul>
+  <li><strong>The schedule:</strong> each installment's due date, amount, what has been paid against it and what is left.</li>
+  <li><strong>Every payment:</strong> M-Pesa receipt, bank or cash, who recorded it and when, posted to the general ledger with the balance before and after.</li>
+  <li><strong>Arrears and penalties:</strong> overdue installments are flagged, and late penalties are charged by your product's rules as separate, visible lines.</li>
+  <li><strong>The history:</strong> approval, disbursement, rollovers, waivers, settlements and write-offs are written to the loan's audit log.</li>
+  <li><strong>The borrower:</strong> all their loans, guarantors, documents and wallet balance on one profile.</li>
+</ul>
+
+<h2>Collection sheets: your daily worklist</h2>
+<p>Instead of filtering a spreadsheet, open a collection sheet:</p>
+<table>
+  <thead>
+    <tr><th>Sheet</th><th>What it lists</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Daily</td><td>Loans with an installment due on the date you pick, plus any arrears on them. Print it for field collectors.</td></tr>
+    <tr><td>Missed</td><td>Open loans with at least one unpaid installment past its due date.</td></tr>
+    <tr><td>Past maturity</td><td>Loans whose last due date has passed with a balance still owing.</td></tr>
+  </tbody>
+</table>
+<p>Each sheet can be narrowed to a branch or a loan officer, so officers work their own book and managers see the whole portfolio.</p>
+
+<p><a class="post-cta" href="{% url 'home:trial_registration' %}">Start a 7-day free trial</a></p>
+
+<h2>Balances that update themselves</h2>
+<p>Connect your Paybill and repayments arrive through the M-Pesa API. If the borrower uses the loan number as the account, the payment goes to that loan. If they use their ID number, it goes to their open loans in the order you set. Nobody has to reconcile a statement, and the numbers on the sheet are the numbers in the ledger. See <a href="{% url 'home:mpesa_loan_management' %}">M-Pesa loan management</a> for how disbursement and collection work.</p>
+
+<h2>Borrowers can track their own loans</h2>
+<p>Borrowers get SMS when a payment is received and before each due date. They can also check their balance and schedule in the member portal, the <a href="{% url 'home:mobile_app' %}">LendPoint mobile app</a> or over USSD. Fewer "how much do I owe?" calls reach your office.</p>
+
+<h2>Moving from Excel or another system</h2>
+<p>You don't start from zero. Existing borrowers and running loans can be imported in bulk, with their balances as they stand today, and our onboarding team helps clean and move your data. If you are on Loandisk, read <a href="{% url 'blog:detail' 'loandisk-alternative-kenya' %}">how lenders switch from Loandisk</a>.</p>
+
+<p>Tracking is only part of it. LendPoint also handles <a href="{% url 'home:loan_repayment_software' %}">repayment schedules, reminders and early settlement</a>, and the full loan cycle for <a href="{% url 'home:microfinance_software' %}">microfinance lenders</a> and <a href="{% url 'home:sacco_loan_management' %}">SACCOs</a>.</p>

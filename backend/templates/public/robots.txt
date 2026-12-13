@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /super-admin/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /health/
+Disallow: /integrations/
+Disallow: /admin-portal/
+Disallow: /dashboard/
+Disallow: /accounts/
+
+Sitemap: https://www.lendpoint.africa/sitemap.xml

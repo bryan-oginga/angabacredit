@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}LendPoint Features — Loan Management for Kenyan SACCOs{% endblock %}
+{% block description %}Explore LendPoint features: loan applications, M-Pesa disbursement, repayment tracking, USSD access, credit scoring and live dashboards for Kenyan lenders.{% endblock %}
+{% block og_title %}LendPoint Features — Loan Management for Kenyan SACCOs{% endblock %}
+{% block og_description %}Explore LendPoint features: loan applications, M-Pesa disbursement, repayment tracking, USSD access, credit scoring and live dashboards for Kenyan lenders.{% endblock %}
+{% block twitter_title %}LendPoint Features — Loan Management for Kenyan SACCOs{% endblock %}
+{% block twitter_description %}Explore LendPoint features: loan applications, M-Pesa disbursement, repayment tracking, USSD access, credit scoring and live dashboards for Kenyan lenders.{% endblock %}
+
+{% block content %}
+
+<!-- Page Title Start -->
+<section class="page-title" style="background-color: var(--theme-color2);">
+  <div class="auto-container">
+    <div class="title-outer">
+      <ul class="page-breadcrumb wow fadeInUp" data-wow-delay=".3s">
+        <li><a href="{% url 'home:home' %}">Home</a></li>
+        <li>Features</li>
+      </ul>
+      <h1 class="title wow fadeInUp" data-wow-delay=".5s">Why Choose LendPoint</h1>
+    </div>
+  </div>
+</section>
+<!-- Page Title End -->
+
+<!-- Features Section Start -->
+<section class="service-section-4 section-padding fix">
+  <div class="auto-container">
+    <div class="sec-title text-center mb-50">
+      <p class="sub-title wow fadeInUp">
+        <span class="triangle triangle1"></span>
+        <span class="triangle triangle2"></span>
+        Why Choose Us
+      </p>
+      <h2 class="wow fadeInUp" data-wow-delay=".2s">Trusted by Leading Institutions</h2>
+      <p class="wow fadeInUp" data-wow-delay=".4s">LendPoint is the preferred choice for forward-thinking financial institutions looking to modernize their lending operations.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".3s">
+        <div class="service-card-items-2">
+          <div class="service-icon">
+            <div class="icon">
+              <i class="flaticon-finance-Starategic-Invesment"></i>
+              <div class="service-triangle"></div>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Bank-Grade Security</h3>
+            <p>Your data is encrypted and protected with enterprise-grade security protocols.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".4s">
+        <div class="service-card-items-2">
+          <div class="service-icon">
+            <div class="icon">
+              <i class="flaticon-finance-customer-1"></i>
+              <div class="service-triangle"></div>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Trusted by 100+ Lenders</h3>
+            <p>Leading financial institutions across East Africa rely on LendPoint daily.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".5s">
+        <div class="service-card-items-2">
+          <div class="service-icon">
+            <div class="icon">
+              <i class="flaticon-finance-award-svgrepo-com-1"></i>
+              <div class="service-triangle"></div>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Award-Winning Platform</h3>
+            <p>Recognized for innovation in fintech and lending technology.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".6s">
+        <div class="service-card-items-2">
+          <div class="service-icon">
+            <div class="icon">
+              <i class="flaticon-finance-fi_3385625"></i>
+              <div class="service-triangle"></div>
+            </div>
+          </div>
+          <div class="content">
+            <h3>24/7 Support</h3>
+            <p>Our dedicated support team is available around the clock to help you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Features Section End -->
+
+{% endblock %}

@@ -1,0 +1,686 @@
+name: angaba
+
+services:
+  # ----------------------
+  # PostgreSQL Database
+  # ----------------------
+  db:
+    image: postgres:15-alpine
+    container_name: angaba_db
+    command: >
+      postgres
+      -c max_connections=300
+      -c shared_buffers=64MB
+      -c work_mem=2MB
+      -c maintenance_work_mem=32MB
+    environment:
+      - SERVICE_ROLE=db
+    env_file:
+      - ./backend/env/.env.prod
+    volumes:
+      - ./volumes/postgres:/var/lib/postgresql/data   # pure bind mount — never affected by project name
+      - ./backups:/backups
+      - ./backend/env:/app/env:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-angaba}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - angaba_network
+    ports:
+      # Confirmed with the operator: nothing external needs direct DB
+      # access — app/Celery reach this via the internal Docker network
+      # (db:5432). Was previously 0.0.0.0:5433, reachable from the public
+      # internet; bound to localhost so it needs an SSH tunnel to reach
+      # from outside the droplet.
+      - "127.0.0.1:5433:5432"
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: "300M"
+        reservations:
+          memory: "128M"
+
+  # ----------------------
+  # Redis
+  # ----------------------
+  redis:
+    image: redis:7-alpine
+    container_name: angaba_redis
+    environment:
+      - SERVICE_ROLE=redis
+    command: >
+      redis-server
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+      --appendonly yes
+      --appendfsync everysec
+      --save 900 1
+      --save 300 10
+      --save 60 10000
+    volumes:
+      - ./volumes/redis:/data                          # pure bind mount
+      - ./backend/env:/app/env:ro
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    networks:
+      - angaba_network
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: "256M"
+        reservations:
+          memory: "128M"
+
+  # ----------------------
+  # RabbitMQ
+  # ----------------------
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: angaba_rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?set RABBITMQ_USER in .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:?set RABBITMQ_PASS in .env}
+      RABBITMQ_DEFAULT_VHOST: /
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "-rabbit heartbeat 60"
+    ports:
+      # Confirmed with the operator: nothing external needs direct broker
+      # or management-UI access — Celery reaches this via the internal
+      # Docker network (rabbitmq:5672). Was previously 0.0.0.0, reachable
+      # from the public internet; bound to localhost so it needs an SSH
+      # tunnel to reach from outside the droplet.
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      # rabbitmq-diagnostics boots an Erlang VM each time; once a minute, ping only.
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q ping || exit 1"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+    networks:
+      - angaba_network
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: "512M"
+        reservations:
+          memory: "256M"
+      restart_policy:
+        condition: any
+        delay: 15s
+        max_attempts: 0
+        window: 120s
+
+  # ----------------------
+  # Migrations (one-shot, runs before every other app container)
+  # ----------------------
+  # web/websocket/celery*/celery-beat all build from the same image and used
+  # to each run the full migration sequence on every startup — since none of
+  # them depend on each other, they raced running the same migrations
+  # concurrently, occasionally throwing "relation already exists" /
+  # duplicate-key errors during deploy (self-resolving, but noisy and
+  # unnecessary). This runs migrations + collectstatic exactly once; every
+  # other service below waits on it via `service_completed_successfully`.
+  migrate:
+    # The only service that builds the backend image; the others reuse it.
+    # (With `build:` on all of them, Docker built and unpacked it 7 times.)
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.prod
+      args:
+        - BUILD_ENV=production
+    image: angaba/backend:${IMAGE_TAG:-latest}
+    env_file:
+      - ./backend/env/.env.prod
+    container_name: angaba_migrate
+    environment:
+      - SERVICE_ROLE=migrate
+      - DJANGO_RUNNING_IN_DOCKER=true
+      - RUN_MIGRATIONS=true
+    command: ["python", "manage.py", "check"]
+    volumes:
+      - static_data:/app/lendpoint/static_collected
+      - media_data:/app/lendpoint/media
+      - ./logs:/app/logs
+      - ./backend/env:/app/env:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - angaba_network
+    restart: "no"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ----------------------
+  # Django Web Application (HTTP/API — WSGI via gunicorn)
+  # ----------------------
+  # Runs WSGI, not ASGI: HTTP requests must never share a thread/connection
+  # with the websocket service's tenant-switching code (see `websocket`
+  # service below) — that sharing is what caused cross-tenant schema leaks
+  # under Daphne. Plain gunicorn workers each get their own DB connection,
+  # so one request's connection.set_tenant() can't bleed into another's.
+  web:
+    image: angaba/backend:${IMAGE_TAG:-latest}
+    pull_policy: never
+    env_file:
+      - ./backend/env/.env.prod
+    container_name: angaba_web
+    environment:
+      - SERVICE_ROLE=web
+      - DJANGO_RUNNING_IN_DOCKER=true
+    command:
+      - gunicorn
+      - lendpoint.wsgi:application
+      - --bind
+      - "0.0.0.0:8000"
+      - --workers
+      - "3"
+      - --timeout
+      - "120"
+      - --access-logfile
+      - "-"
+    volumes:
+      - static_data:/app/lendpoint/static_collected
+      - media_data:/app/lendpoint/media
+      - ./logs:/app/logs
+      - ./backend/env:/app/env:ro
+    expose:
+      - "8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - angaba_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "-L", "http://localhost:8000/health/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+      start_interval: 3s   # poll fast while booting, so deploys don't wait for a 30s tick
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: "768M"
+        reservations:
+          memory: "384M"
+
+  # ----------------------
+  # Django WebSocket Service (notifications — ASGI via daphne)
+  # ----------------------
+  # Isolated from `web` on purpose — see comment above. Only this process
+  # runs the Channels ASGI app and JWTTenantWebsocketMiddleware, so its
+  # connection.set_tenant() calls can never collide with an HTTP request's.
+  websocket:
+    image: angaba/backend:${IMAGE_TAG:-latest}
+    pull_policy: never
+    env_file:
+      - ./backend/env/.env.prod
+    container_name: angaba_websocket
+    environment:
+      - SERVICE_ROLE=websocket
+      - DJANGO_RUNNING_IN_DOCKER=true
+    command:
+      - daphne
+      - -b
+      - "0.0.0.0"
+      - -p
+      - "8001"
+      - --access-log
+      - "-"
+      - --proxy-headers
+      - lendpoint.asgi:application
+    volumes:
+      - ./logs:/app/logs
+      - ./backend/env:/app/env:ro
+    expose:
+      - "8001"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - angaba_network
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: "384M"
+        reservations:
+          memory: "192M"
+
+  # ----------------------
+  # Celery Worker
+  # ----------------------
+  celery:
+    image: angaba/backend:${IMAGE_TAG:-latest}
+    pull_policy: never
+    environment:
+      - SERVICE_ROLE=celery
+      - CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP=true
+      - CELERY_BROKER_CONNECTION_RETRY=true
+      - CELERY_BROKER_CONNECTION_MAX_RETRIES=10
+    env_file:
+      - ./backend/env/.env.prod
+    container_name: angaba_celery
+    cpu_shares: 256          # web (default 1024) wins the CPU when both are busy
+    command: >
+      celery -A lendpoint worker --loglevel=info -E
+      -Q critical,default,background
+      --concurrency=4
+      --max-tasks-per-child=50
+      --time-limit=660
+      --soft-time-limit=600
+      --without-gossip
+      --without-mingle
+    volumes:
+      - media_data:/app/lendpoint/media
+      - ./logs:/app/logs
+      - ./backend/env:/app/env:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - angaba_network
+    restart: unless-stopped
+    healthcheck:
+      # Each check starts a full Celery+Django process: on a 1-CPU, 2 GB server every minute
+      # (x3 workers) was a steady CPU tax and pushed the box into swap. Every 5 minutes is enough.
+      test: ["CMD-SHELL", "celery -A lendpoint inspect ping -t 10 || exit 1"]
+      interval: 300s
+      timeout: 30s
+      retries: 5
+      start_period: 90s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: "800M"
+        reservations:
+          memory: "400M"
+      restart_policy:
+        condition: any
+        delay: 10s
+        max_attempts: 0
+        window: 60s
+
+  # ----------------------
+  # Celery Insights Worker
+  # ----------------------
+  # Isolated from critical/default/background: a large PDF statement (100+ pages)
+  # can spike pdfplumber memory well past what the shared 800M celery container
+  # can spare per worker, causing the OOM killer to SIGKILL the task mid-run with
+  # no exception raised — leaving FinancialAnalysis stuck at "processing" forever
+  # and the frontend spinning. concurrency=1 means one heavy parse can never compound
+  # with another inside this container's memory budget.
+  celery-insights:
+    image: angaba/backend:${IMAGE_TAG:-latest}
+    pull_policy: never
+    environment:
+      - SERVICE_ROLE=celery-insights
+      - CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP=true
+      - CELERY_BROKER_CONNECTION_RETRY=true
+      - CELERY_BROKER_CONNECTION_MAX_RETRIES=10
+    env_file:
+      - ./backend/env/.env.prod
+    container_name: angaba_celery_insights
+    cpu_shares: 256          # web (default 1024) wins the CPU when both are busy
+    command: >
+      celery -A lendpoint worker -Q insights
+      --concurrency=1
+      --loglevel=info
+      --max-tasks-per-child=20
+      --time-limit=660
+      --soft-time-limit=600
+      --without-gossip
+      --without-mingle
+    volumes:
+      - media_data:/app/lendpoint/media
+      - ./logs:/app/logs
+      - ./backend/env:/app/env:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - angaba_network
+    restart: unless-stopped
+    healthcheck:
+      # Each check starts a full Celery+Django process: on a 1-CPU, 2 GB server every minute
+      # (x3 workers) was a steady CPU tax and pushed the box into swap. Every 5 minutes is enough.
+      test: ["CMD-SHELL", "celery -A lendpoint inspect ping -t 10 || exit 1"]
+      interval: 300s
+      timeout: 30s
+      retries: 5
+      start_period: 90s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: "2G"
+        reservations:
+          memory: "600M"
+      restart_policy:
+        condition: any
+        delay: 10s
+        max_attempts: 0
+        window: 60s
+
+  # ----------------------
+  # Celery Critical Worker
+  # ----------------------
+  celery-critical:
+    image: angaba/backend:${IMAGE_TAG:-latest}
+    pull_policy: never
+    environment:
+      - SERVICE_ROLE=celery-critical
+      - CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP=true
+      - CELERY_BROKER_CONNECTION_RETRY=true
+      - CELERY_BROKER_CONNECTION_MAX_RETRIES=10
+    env_file:
+      - ./backend/env/.env.prod
+    container_name: angaba_celery_critical
+    command: >
+      celery -A lendpoint worker -Q critical
+      --concurrency=2
+      --loglevel=info
+      --max-tasks-per-child=50
+      --time-limit=660
+      --soft-time-limit=600
+      --without-gossip
+      --without-mingle
+    volumes:
+      - media_data:/app/lendpoint/media
+      - ./logs:/app/logs
+      - ./backend/env:/app/env:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - angaba_network
+    restart: unless-stopped
+    healthcheck:
+      # Each check starts a full Celery+Django process: on a 1-CPU, 2 GB server every minute
+      # (x3 workers) was a steady CPU tax and pushed the box into swap. Every 5 minutes is enough.
+      test: ["CMD-SHELL", "celery -A lendpoint inspect ping -t 10 || exit 1"]
+      interval: 300s
+      timeout: 30s
+      retries: 5
+      start_period: 90s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: "400M"
+        reservations:
+          memory: "200M"
+      restart_policy:
+        condition: any
+        delay: 10s
+        max_attempts: 0
+        window: 60s
+
+  # ----------------------
+  # Celery Beat (Scheduler)
+  # ----------------------
+  celery-beat:
+    image: angaba/backend:${IMAGE_TAG:-latest}
+    pull_policy: never
+    environment:
+      - SERVICE_ROLE=celery-beat
+      - CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP=true
+      - CELERY_BROKER_CONNECTION_RETRY=true
+      - CELERY_BROKER_CONNECTION_MAX_RETRIES=10
+    env_file:
+      - ./backend/env/.env.prod
+    container_name: angaba_celery_beat
+    command: >
+      celery -A lendpoint beat --loglevel=info
+      --scheduler django_celery_beat.schedulers:DatabaseScheduler
+      --pidfile=/tmp/celerybeat.pid
+      --max-interval=30
+    volumes:
+      - ./logs:/app/logs
+      - ./backend/env:/app/env:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    networks:
+      - angaba_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/celerybeat.pid && kill -0 $(cat /tmp/celerybeat.pid) 2>/dev/null || exit 1"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: "256M"
+        reservations:
+          memory: "128M"
+      restart_policy:
+        condition: any
+        delay: 10s
+        max_attempts: 0
+        window: 60s
+
+  # ----------------------
+  # Nginx (Reverse Proxy)
+  # ----------------------
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    image: angaba/nginx:${IMAGE_TAG:-latest}
+    container_name: angaba_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - static_data:/app/lendpoint/static_collected:ro
+      - media_data:/app/lendpoint/media:ro
+      - ./nginx/certs:/etc/letsencrypt:ro
+      - ./nginx/certs/www:/var/www/certbot:rw
+      - ./logs/nginx:/var/log/nginx
+      - nginx_cache:/var/cache/nginx
+    environment:
+      - DOMAIN=${DOMAIN:-angabalokolumcredit.com}
+    depends_on:
+      web:
+        condition: service_healthy
+      websocket:
+        condition: service_started
+    networks:
+      - angaba_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+  # ----------------------
+  # Certbot (SSL Renewal)
+  # ----------------------
+  certbot:
+    # DNS stays at Namecheap, so certificates use HTTP-01: certbot writes the
+    # challenge into ./nginx/certs/www, which nginx serves on port 80 at
+    # /.well-known/acme-challenge/. No wildcard needed (only www/api/portal/apex).
+    image: certbot/certbot
+    container_name: angaba_certbot
+    volumes:
+      - ./nginx/certs:/etc/letsencrypt
+      - ./nginx/certs/www:/var/www/certbot
+      - ./logs/certbot:/var/log/letsencrypt
+    entrypoint: >
+      /bin/sh -c 'trap exit TERM; while :; do
+        certbot renew --webroot -w /var/www/certbot --quiet;
+        sleep 12h & wait $${!};
+      done;'
+    networks:
+      - angaba_network
+    restart: unless-stopped
+
+  # ----------------------
+  # Postgres Backup
+  # ----------------------
+  postgres-backup:
+    build: ./backend/docker/backup
+    container_name: angaba_pg_backup
+    depends_on:
+      db:
+        condition: service_healthy   # wait for db healthy, not just started
+    networks:
+      - angaba_network
+    volumes:
+      - ./backups:/backups
+      - ./scripts/pg_backup.sh:/pg_backup.sh:ro
+      - ~/.config/rclone:/root/.config/rclone:ro
+    env_file:
+      - ./backend/env/.env.prod
+    environment:
+      RCLONE_REMOTE: s3
+    entrypoint: >
+      sh -c "
+      while true; do
+        sh /pg_backup.sh;
+        sleep 28800;
+      done"
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# ----------------------
+# Networks
+# ----------------------
+networks:
+  angaba_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+# ----------------------
+# Volumes
+# ----------------------
+volumes:
+  # postgres and redis removed — now pure bind mounts in the service definition above
+  # project name changes can never create orphaned volumes for critical data
+
+  rabbitmq_data:
+    driver: local                    # rabbitmq is stateless enough — named volume is fine
+
+  media_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./volumes/media
+
+  static_data:
+    driver: local
+
+  nginx_cache:
+    driver: local

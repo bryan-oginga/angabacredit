@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}FAQ: Loan Management System Questions | LendPoint{% endblock %}
+{% block description %}Answers about LendPoint's loan management system for Kenyan SACCOs and MFIs: pricing, free trial, M-Pesa, USSD, migration, branches and security.{% endblock %}
+{% block og_title %}FAQ: Loan Management System Questions | LendPoint{% endblock %}
+{% block og_description %}Answers about LendPoint's loan management system for Kenyan SACCOs and MFIs: pricing, free trial, M-Pesa, USSD, migration, branches and security.{% endblock %}
+{% block twitter_title %}FAQ: Loan Management System Questions | LendPoint{% endblock %}
+{% block twitter_description %}Answers about LendPoint's loan management system for Kenyan SACCOs and MFIs: pricing, free trial, M-Pesa, USSD, migration, branches and security.{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">{{ faq_schema|safe }}</script>
+{% endblock %}
+
+{% block content %}
+
+<!-- Page Title Start -->
+<section class="page-title" style="background-color: var(--theme-color2);">
+  <div class="auto-container">
+    <div class="title-outer">
+      <ul class="page-breadcrumb wow fadeInUp" data-wow-delay=".3s">
+        <li><a href="{% url 'home:home' %}">Home</a></li>
+        <li>FAQ</li>
+      </ul>
+      <h1 class="title wow fadeInUp" data-wow-delay=".5s">Loan Management System FAQ</h1>
+    </div>
+  </div>
+</section>
+<!-- Page Title End -->
+
+<!-- Faq Section Start -->
+<section class="faq-section fix section-padding">
+  <div class="auto-container">
+    <div class="row g-4 justify-content-between align-items-center">
+      <div class="col-xl-5 col-lg-6">
+        <div class="faq-left-items-1">
+          <div class="sec-title mb-0">
+            <p class="sub-title wow fadeInUp">
+              <span class="triangle triangle1"></span>
+              <span class="triangle triangle2"></span>
+              FAQ’S
+            </p>
+            <h2 class="wow fadeInUp" data-wow-delay=".2s">
+              Frequently Asked Questions
+            </h2>
+            <p class="wow fadeInUp" data-wow-delay=".3s">Can't find your answer? <a href="{% url 'home:contact' %}">Talk to our team</a>, or see how LendPoint works for <a href="{% url 'home:sacco_loan_management' %}">SACCOs</a>, <a href="{% url 'home:microfinance_software' %}">microfinance institutions</a> and <a href="{% url 'home:digital_lending_software' %}">digital lenders</a>.</p>
+          </div>
+          <div class="faq-image">
+            <img
+              src="{% static 'lassets/images/home-1/about/accountant.webp' %}"
+              alt="Finance professional reviewing loan records on a laptop"
+              width="740"
+              height="530"
+              loading="lazy"
+              decoding="async"
+              class="wow img-custom-anim-left"
+            />
+            <div class="shape-1 float-bob-y">
+              <img
+                src="{% static 'lassets/images/home-1/faq/shape-01.png' %}"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-6 col-lg-6">
+        <div class="faq-content-1">
+          {% include 'includes/faq-accordion.html' %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

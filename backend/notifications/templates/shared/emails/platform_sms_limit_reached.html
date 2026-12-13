@@ -1,0 +1,8 @@
+{% extends "shared/emails/_branded_layout.html" %}
+{% block body %}
+<h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">Your client SMS are paused</h1>
+<p style="margin:0 0 16px;">Hi {{ first_name }}, <strong style="color:#0f1f1a;">{{ organization_name }}</strong> has reached its limit of {{ limit }} SMS on LendPoint's SMS account ({{ period_label }}). Until that's sorted, SMS to your clients — reminders, receipts and bulk messages — won't go out. Sign-in codes keep working.</p>
+<p style="margin:0 0 16px;">To start sending again, {% if not trial %}ask us to raise your limit, or {% endif %}add your own SMS account and sender ID in your workspace under <strong>Integrations → SMS</strong>. Your messages then go out under your own name, with no LendPoint limit.</p>
+<p style="margin:0 0 16px;">We can set it up for you — reply to this email or WhatsApp us on 0799043853.</p>
+{% include "shared/emails/_field.html" with label="Account reference" value=account_number %}
+{% endblock %}

@@ -1,0 +1,50 @@
+{% comment %}
+  "Get the app" panel for member emails (member_activation,
+  member_credentials_resent). Shown only when `show_app` is set by
+  members.tasks.activation_notification — the institution has the app
+  switched on, the member may use it, and the institution has no client
+  portal of its own. Matters most for clients outside Kenya, who may get no
+  SMS: this email is how they find the app. Badge PNG is the one used in the
+  tenant welcome email (staticfiles/lassets/images/email/).
+{% endcomment %}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 24px 0 0; background-color: #f7faf7; border: 1px solid #d4e6d4; border-radius: 10px;">
+  <tr>
+    <td style="padding: 24px 24px 22px;">
+      <p style="margin: 0 0 6px; font-size: 12px; font-weight: 700; color: #6b8c7a; text-transform: uppercase; letter-spacing: 1.5px;">Get the app</p>
+      <p style="margin: 0 0 6px; font-size: 18px; font-weight: 700; color: #0f1f1a; line-height: 1.35;">Your account, on your phone</p>
+      <p style="margin: 0 0 16px; font-size: 14px; color: #3d5248; line-height: 1.6;">
+        Download the <strong style="color: #0f1f1a;">LendPoint app</strong> to keep track of your account with {{ organization_name }}, any time:
+      </p>
+
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 20px;">
+        <tr>
+          <td valign="top" style="padding: 0 10px 10px 0; font-size: 14px; font-weight: 700; color: #194335; line-height: 1.5;">&#10003;</td>
+          <td style="padding: 0 0 10px; font-size: 14px; color: #3d5248; line-height: 1.5;"><strong style="color: #0f1f1a;">Your statement</strong> &mdash; every loan, repayment and balance in one place</td>
+        </tr>
+        <tr>
+          <td valign="top" style="padding: 0 10px 10px 0; font-size: 14px; font-weight: 700; color: #194335; line-height: 1.5;">&#10003;</td>
+          <td style="padding: 0 0 10px; font-size: 14px; color: #3d5248; line-height: 1.5;"><strong style="color: #0f1f1a;">Loan balance and due dates</strong> &mdash; know what you owe and when</td>
+        </tr>
+        <tr>
+          <td valign="top" style="padding: 0 10px 10px 0; font-size: 14px; font-weight: 700; color: #194335; line-height: 1.5;">&#10003;</td>
+          <td style="padding: 0 0 10px; font-size: 14px; color: #3d5248; line-height: 1.5;"><strong style="color: #0f1f1a;">Repayment history</strong> &mdash; see each payment as it's received</td>
+        </tr>
+        <tr>
+          <td valign="top" style="padding: 0 10px 0 0; font-size: 14px; font-weight: 700; color: #194335; line-height: 1.5;">&#10003;</td>
+          <td style="padding: 0; font-size: 14px; color: #3d5248; line-height: 1.5;"><strong style="color: #0f1f1a;">Reminders</strong> &mdash; a heads-up before a payment falls due</td>
+        </tr>
+      </table>
+
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td><a href="{{ play_store_link }}" target="_blank"><img src="https://www.lendpoint.africa/static/lassets/images/email/badge-google-play.png" width="140" height="42" alt="Get it on Google Play" style="display: block; border: 0;"></a></td>
+        </tr>
+      </table>
+
+      <p style="margin: 16px 0 0; font-size: 13px; color: #3d5248; line-height: 1.6;">
+        Sign in with your phone number <strong style="color: #0f1f1a;">{{ phone_number }}</strong>{% if raw_password %} and the password above{% endif %}.
+        Or search <strong style="color: #0f1f1a;">&ldquo;LendPoint&rdquo;</strong> on Google Play.
+      </p>
+    </td>
+  </tr>
+</table>

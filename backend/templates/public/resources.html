@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Lending Guides for MFIs, SACCOs and Money Lenders | LendPoint{% endblock %}
+{% block description %}Free guides for lenders in Africa: how to start a money lending business by country, Kenya's CBK rules, choosing loan management software and running a loan book.{% endblock %}
+{% block og_title %}Lending Guides for MFIs, SACCOs and Money Lenders{% endblock %}
+{% block og_description %}How to start a lending business in 13 African countries, Kenya's lending rules, choosing loan management software and running your loan book.{% endblock %}
+{% block twitter_title %}Lending Guides for MFIs, SACCOs and Money Lenders{% endblock %}
+{% block twitter_description %}How to start a lending business in 13 African countries, Kenya's lending rules, choosing loan management software and running your loan book.{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">{{ collection_schema|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<article class="post">
+  <header class="post__header">
+    <nav class="post__crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'home:home' %}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Lending Guides</span>
+    </nav>
+    <h1 class="post__title">Lending Guides for Microfinance Lenders, SACCOs and Money Lenders</h1>
+  </header>
+
+  <div class="post__content">
+    <p class="post__summary"><strong>In short:</strong> practical, regularly reviewed guides for people who lend money in Africa: how to start a lending business and get licensed in each country, Kenya's lending rules, how to choose loan management software, and how to run a loan book well. Each guide links to its sources and says when it was last checked.</p>
+
+    <h2>Start a lending business, by country</h2>
+    <table>
+      <thead>
+        <tr><th>Country</th><th>Licensing and rules</th><th>Loan software</th></tr>
+      </thead>
+      <tbody>
+        {% for c in countries %}
+        <tr>
+          <td>{{ c.name }}</td>
+          <td>{% if c.guide %}<a href="{{ c.guide.href }}">{{ c.guide.label }}</a>{% else %}Coming soon{% endif %}</td>
+          <td>{% if c.page %}<a href="{{ c.page }}">Loan management system in {{ c.name }}</a>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% for section in sections %}
+    <h2>{{ section.heading }}</h2>
+    <p>{{ section.intro }}</p>
+    <ul>
+      {% for i in section.items %}
+      <li><a href="{{ i.href }}">{{ i.label }}</a>{% if i.summary %}: {{ i.summary|truncatechars:150 }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+
+    {% if more %}
+    <h2>More guides</h2>
+    <ul>
+      {% for i in more %}
+      <li><a href="{{ i.href }}">{{ i.label }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <p>Want a guide we haven't written? <a href="{% url 'home:contact' %}">Tell us</a>, or see <a href="{% url 'home:loan_management_africa' %}">LendPoint for lenders across Africa</a>.</p>
+  </div>
+</article>
+{% endblock %}

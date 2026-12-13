@@ -1,0 +1,1 @@
+Hi {{ member_name }}, your account with {{ organization_name }} has been created but is pending verification. Please visit the nearest branch with your ID and required documents.{% if brand.phone %} Contact: {{ brand.phone }}{% endif %}

@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About LendPoint — Loan Management System Built for Kenya{% endblock %}
+
+{% block description %}LendPoint was built for Kenyan SACCOs, MFIs and digital lenders. See how we automate the full loan lifecycle with M-Pesa and USSD integration.{% endblock %}
+{% block og_title %}About LendPoint — Loan Management System Built for Kenya{% endblock %}
+{% block og_description %}LendPoint was built for Kenyan SACCOs, MFIs and digital lenders. See how we automate the full loan lifecycle with M-Pesa and USSD integration.{% endblock %}
+{% block twitter_title %}About LendPoint — Loan Management System Built for Kenya{% endblock %}
+{% block twitter_description %}LendPoint was built for Kenyan SACCOs, MFIs and digital lenders. See how we automate the full loan lifecycle with M-Pesa and USSD integration.{% endblock %}
+
+{% block content %}
+
+<!-- Page Title Start -->
+<section class="page-title" style="background-color: var(--theme-color2);">
+  <div class="auto-container">
+    <div class="title-outer">
+      <ul class="page-breadcrumb wow fadeInUp" data-wow-delay=".3s">
+        <li><a href="{% url 'home:home' %}">Home</a></li>
+        <li>About</li>
+      </ul>
+      <h1 class="title wow fadeInUp" data-wow-delay=".5s">About LendPoint — Loan Management System Built for Kenya</h1>
+    </div>
+  </div>
+</section>
+<!-- Page Title End -->
+
+	<!--About Section -->
+	<section class="about-section fix section-padding">
+		<div class="auto-container">
+			<div class="row g-4">
+				<div class="col-lg-6">
+					<div class="image-column-3">
+							{% comment %} <div class="inner-column">
+							<div class="image1 overlay-anim wow fadeInUp" data-wow-delay=".3s">
+								<img src="{% static 'lassets/images/home-3/about/about-01.jpg' %}" alt="Image">
+							</div>
+							<div class="info float-bob-x">
+								<img src="{% static 'lassets/images/home-3/about/about-info.png' %}" alt="Image">
+							</div>
+							<div class="image2 wow fadeInUp" data-wow-delay=".5s">
+								<img src="{% static 'lassets/images/home-3/about/about-02.jpg' %}" alt="Image">
+							</div> {% endcomment %}
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="about-content-3">
+						<div class="sec-title mb-0">
+							<p class="sub-title wow fadeInUp">
+								<span class="triangle triangle1"></span>
+								<span class="triangle triangle2"></span>
+								WHO WE ARE
+							</p>
+							<h2 class="wow fadeInUp" data-wow-delay=".2s">ABOUT LENDPOINT</h2>
+						</div>
+						<p class="about-text wow fadeInUp" data-wow-delay=".4s">At LendPoint, we’re building modern financial tools for African organizations. Our platform makes it easy to manage loans, members, savings, and accounting — all in one place. Simple. Powerful. Built for growth.
+						<div class="about-block wow fadeInUp" data-wow-delay=".6s">
+							<div class="inner-box">
+												<div class="icon">
+													<i class="flaticon-finance-creativity-1-1"></i>
+												</div>
+								<div class="content">
+								<h4 class="title" aria-level="3">Creative Solutions</h4>
+								<p class="text">We design smart, flexible tools that solve real-world finance challenges. From automation to AI insights, our solutions are built to help you work faster, make better decisions, and stay ahead of the curve.</p>
+								</div>
+							</div>
+						</div>
+						<div class="about-block wow fadeInUp" data-wow-delay=".8s">
+							<div class="inner-box">
+											<div class="icon">
+												<i class="flaticon-finance-edit-tools-1"></i>
+											</div>
+								<div class="content">
+								<h4 class="title" aria-level="3">Actionable Solutions</h4>
+								<p class="text">We turn complex financial data into clear, practical insights. Make faster decisions, stay compliant, and drive real results with ease.</p>
+								</div>
+							</div>
+						</div>
+						<div class="skill-feature wow fadeInUp" data-wow-delay="1s">
+							<h3 class="box-title">Business Success</h3>
+							<div class="progress">
+								<div class="progress-bar" style="width: 68%; animation: 2.6s ease 0s 1 normal none running animate-positive; opacity: 1;">
+									<div class="progress-value"><span class="counter-number2">65</span>%</div>
+								</div>
+							</div>
+						</div>
+						<div class="info mt-50 wow fadeInUp" data-wow-delay=".2s">
+							<a href="{% url 'home:contact' %}" class="theme-btn btn-style-one wow fadeInUp" data-wow-delay=".5s">
+								Get in Touch With Us
+								<span class="icon"><i class="flaticon-finance-arrow-right-svgrepo-com1-2"></i></span>
+							</a>
+							<div class="user">
+							<div class="image">
+								<img src="{% static 'lassets/images/home-1/about/brian.jpg' %}" alt="Image">
+							</div>
+							<div>
+								<img src="{% static 'lassets/images/home-1/about/signature.png' %}" alt="Image">
+								<p class="sub-title">Founder</p>
+							</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+
+{% endblock %}

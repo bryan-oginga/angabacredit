@@ -1,0 +1,8 @@
+{% extends "shared/emails/_branded_layout.html" %}
+{% block body %}
+<h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">Let's keep your workspace running</h1>
+<p style="margin:0 0 16px;">Hi {{ first_name }}, we haven't received this month's LendPoint payment for <strong style="color:#0f1f1a;">{{ organization_name }}</strong> yet. Today ({{ pay_by }}) is the last day of your grace period. If payment isn't received by tonight, access to your workspace will be paused until it is. Your data stays safe either way.</p>
+{% include "shared/emails/_field.html" with label="Amount" value=amount_due money=1 %}
+{% include "shared/emails/_field.html" with label="Invoice number" value=invoice_number %}
+{% if paybill_number %}<p style="margin:0 0 16px;">Pay with M&#8209;Pesa: Paybill <strong>{{ paybill_number }}</strong>, account no. <strong>{{ account_number }}</strong>, or from Billing in your dashboard. If something's holding you up, just get in touch. We're happy to help.</p>{% else %}<p style="margin:0 0 16px;">Pay by card from Billing in your dashboard. If something's holding you up, just get in touch. We're happy to help.</p>{% endif %}
+{% endblock %}

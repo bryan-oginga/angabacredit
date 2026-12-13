@@ -1,0 +1,82 @@
+# --------------------------
+# Base image
+# --------------------------
+FROM python:3.11-slim
+
+# --------------------------
+# Environment variables
+# --------------------------
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+# ENV DJANGO_SETTINGS_MODULE=lendpoint.settings.dev
+# --------------------------
+# Set work directory
+# --------------------------
+WORKDIR /app
+
+# --------------------------
+# Install system dependencies
+# --------------------------
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        git \
+        libpq5 \
+        curl \
+        netcat-traditional \
+        postgresql-client \
+        rclone \
+        \
+        libcairo2 \
+        libpango-1.0-0 \
+        libpangocairo-1.0-0 \
+        libgdk-pixbuf-2.0-0 \
+        libglib2.0-0 \
+        shared-mime-info \
+        fonts-dejavu \
+        # Arial-metric font: "Arial" in PDFs (credit report) resolves to this
+        fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
+
+# --------------------------
+# Copy requirements first (for caching)
+# --------------------------
+COPY requirements.txt /app/
+
+# --------------------------
+# Install Python dependencies
+# --------------------------
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+# --------------------------
+# Copy project code
+# --------------------------
+COPY . /app/
+
+# --------------------------
+# Create necessary directories
+# --------------------------
+RUN mkdir -p /app/media /app/static_collected && \
+    chmod -R 755 /app/media /app/static_collected
+
+# --------------------------
+# Copy and set entrypoint
+# --------------------------
+COPY docker/entrypoint.dev.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+# --------------------------
+# Expose port
+# --------------------------
+EXPOSE 8000
+
+# --------------------------
+# Set entrypoint
+# --------------------------
+ENTRYPOINT ["/entrypoint.sh"]
+
+# --------------------------
+# Default command (Gunicorn for production)
+# --------------------------
+CMD ["gunicorn", "lendpoint.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3", "--timeout", "120"]

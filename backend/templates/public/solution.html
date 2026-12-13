@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page.title }}{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+{% block og_title %}{{ page.title }}{% endblock %}
+{% block og_description %}{{ page.description }}{% endblock %}
+{% block twitter_title %}{{ page.title }}{% endblock %}
+{% block twitter_description %}{{ page.description }}{% endblock %}
+
+{% block structured_data %}
+{% for data in structured_data %}
+<script type="application/ld+json">{{ data|safe }}</script>
+{% endfor %}
+{% endblock %}
+
+{% block content %}
+<article class="post">
+  <header class="post__header">
+    <nav class="post__crumbs" aria-label="Breadcrumb">
+      <a href="{% url 'home:home' %}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ page.breadcrumb }}</span>
+    </nav>
+    <h1 class="post__title">{{ page.h1 }}</h1>
+    <div class="post__meta">
+      <span class="post__author">{% include "includes/author-avatar.html" with post=page_author size=34 extra_class="" %}{{ page_author.author_name }}</span>
+      <span class="post__dot" aria-hidden="true"></span>
+      <span>Updated <time datetime="{{ updated|date:'Y-m-d' }}">{{ updated|date:"F j, Y" }}</time></span>
+    </div>
+  </header>
+
+  <div class="post__content">
+    {% include body_template %}
+
+    {% if not page.location and not page.market %}
+    <h2>For lenders anywhere in Kenya</h2>
+    <p>LendPoint is built in Mombasa and runs in the cloud, so it works the same for lenders in Nairobi, Mombasa, Kisumu, Nakuru, Eldoret, Thika, Machakos, Nyeri, Meru or any other town. Your staff need only a browser, and your clients can use the portal, the LendPoint app or USSD on any phone. Onboarding, training and support are done remotely, so you don't need an office visit to go live.</p>
+    {% endif %}
+
+{% if page.market %}
+    <h2>Pricing</h2>
+    <p>LendPoint publishes its prices, so you know what you will pay before you talk to anyone. Your loan book, reports and borrower messages run in your own currency.</p>
+    <table>
+      <thead>
+        <tr><th>Plan</th><th>Best for</th><th>Monthly</th><th>Yearly</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Starter</td><td>Individual lenders and single-branch MFIs and SACCOs</td><td>USD 39</td><td>USD 390</td></tr>
+        <tr><td>Professional</td><td>Multi-branch and growing lenders</td><td>USD 62</td><td>USD 620</td></tr>
+        <tr><td>Enterprise</td><td>High-volume lenders and custom integrations</td><td colspan="2">Contact sales</td></tr>
+      </tbody>
+    </table>
+    <p>A one-time USD 78 onboarding and migration fee applies, and every plan starts with a 7-day free trial. Lenders in Kenya pay in shillings: KES 5,000 or KES 8,000 a month. <a href="{% url 'home:pricing' %}">Compare plans in detail</a>.</p>
+
+    {% else %}
+        <h2>Pricing in Kenyan shillings</h2>
+    <p>LendPoint publishes its prices, so you know what you will pay before you talk to anyone.</p>
+    <table>
+      <thead>
+        <tr><th>Plan</th><th>Best for</th><th>Monthly</th><th>Yearly</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Starter</td><td>Individual lenders, single-branch SACCOs and MFIs</td><td>KES 5,000</td><td>KES 50,000</td></tr>
+        <tr><td>Professional</td><td>Multi-branch and growing lenders</td><td>KES 8,000</td><td>KES 80,000</td></tr>
+        <tr><td>Enterprise</td><td>High-volume lenders and custom integrations</td><td colspan="2">Contact sales</td></tr>
+      </tbody>
+    </table>
+    <p>A one-time KES 10,000 onboarding and migration fee applies. Every plan starts with a 7-day free trial, with no credit card required. <a href="{% url 'home:pricing' %}">Compare plans in detail</a>.</p>
+    {% endif %}
+
+    <h2>Frequently asked questions</h2>
+    {% for question, answer in page.faqs %}
+    <h3>{{ question }}</h3>
+    <p>{{ answer }}</p>
+    {% endfor %}
+
+    <h2>Related guides</h2>
+    <ul>
+      {% for link in related_links %}
+      <li><a href="{{ link.href }}">{{ link.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <aside class="post__cta" aria-labelledby="solution-cta-heading">
+    <h2 id="solution-cta-heading">See LendPoint with your own loan products</h2>
+    {% if page.market %}<p>Set up your loan products in your own currency, add a few borrowers and see your repayment schedules and reports in a 7-day free trial, or book a walkthrough with our team.</p>{% else %}
+    <p>Set up your products, add a few borrowers and test M-Pesa disbursement in a 7-day free trial, or book a walkthrough with our team.</p>{% endif %}
+    <div class="post__cta-actions">
+      <a class="post__btn post__btn--primary" href="{% url 'home:trial_registration' %}">Start free trial</a>
+      <a class="post__btn post__btn--ghost" href="{% url 'home:contact' %}">Book a demo</a>
+    </div>
+  </aside>
+</article>
+{% endblock %}

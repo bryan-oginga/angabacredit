@@ -1,0 +1,118 @@
+{% extends "registration/base.html" %}
+{% load i18n static jazzmin %}
+{% get_jazzmin_settings request as jazzmin_settings %}
+{% get_jazzmin_ui_tweaks as jazzmin_ui %}
+
+{% block extrastyle %}
+<style>
+  .jazzmin-login-page { background: linear-gradient(160deg, #0d241d 0%, #14362b 55%, #194335 100%); }
+  .login-box { width: 380px; }
+  .login-box .login-logo { margin-bottom: 18px; }
+  /* Swap the theme's default logo image for on-brand text — no LendPoint
+     logo asset is registered with jazzmin, so the <img> would otherwise
+     show broken/generic art. */
+  .login-box .login-logo picture { display: none; }
+  .login-box .login-logo h1 {
+    color: #fff; font-weight: 800; font-size: 26px; letter-spacing: -0.5px;
+  }
+  .login-box .login-logo h1::before { content: "Lend"; }
+  .login-box .login-logo h1::after { content: "Point"; color: #9AD147; }
+  .login-box .login-tagline {
+    text-align: center; color: rgba(255,255,255,0.55); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 2px; font-weight: 700;
+    margin-top: -12px; margin-bottom: 24px;
+  }
+  .login-box .card { border: none; border-radius: 16px; box-shadow: 0 20px 45px rgba(0,0,0,0.35); }
+  .login-box .card-body { padding: 32px 28px; }
+  .login-box-msg { font-weight: 700; color: #14362b; font-size: 16px; margin-bottom: 18px; }
+  .login-box .input-group-text { background: #f3f6f4; border-right: none; color: #194335; }
+  .login-box .form-control { border-left: none; padding-left: 4px; }
+  .login-box .input-group input.form-control { box-shadow: none; }
+  .login-box .input-group:focus-within .input-group-text,
+  .login-box .input-group:focus-within .form-control { border-color: #194335; }
+  .login-box .btn-primary, .login-box .btn-success {
+    background: #194335; border-color: #194335; font-weight: 700;
+    letter-spacing: 0.3px; padding: 10px 0;
+  }
+  .login-box .btn-primary:hover, .login-box .btn-success:hover { background: #0d241d; border-color: #0d241d; }
+  .login-box .callout.callout-danger {
+    background: #fdf2f2; border-left-color: #dc3545; color: #7a1f1f;
+    font-size: 13px; padding: 10px 14px; border-radius: 6px;
+  }
+  .login-box .password-reset-link a { color: #194335; font-weight: 600; font-size: 13px; }
+  .login-box-footnote {
+    text-align: center; color: rgba(255,255,255,0.35); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; margin-top: 18px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<p class="login-tagline">Institutional Core</p>
+<p class="login-box-msg">Sign in to the Super Admin Portal</p>
+
+{# Honeypot lives OUTSIDE the <form> — renaming the field alone didn't #}
+{# stop Chrome from autofilling it in the equivalent React login pages; #}
+{# Chrome's autofill targeting on a login form is mostly positional #}
+{# (first text input ahead of the password field within the <form> #}
+{# boundary), not name/label-based. The form="super-admin-login-form" #}
+{# attribute below still submits it as part of that form natively, #}
+{# despite living outside its DOM boundary — see GlobalUserLoginForm's #}
+{# hp_website widget attrs. #}
+<div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+    {{ form.hp_website }}
+</div>
+
+<form id="super-admin-login-form" action="{{ app_path }}" method="post">
+    {% csrf_token %}
+    {% if user.is_authenticated %}
+        <div class="callout callout-danger">
+            <p>
+                {% blocktrans trimmed %}
+                    You are authenticated as {{ username }}, but are not authorized to
+                    access this page. Would you like to login to a different account?
+                {% endblocktrans %}
+            </p>
+        </div>
+    {% endif %}
+    {% if form.errors %}
+        {% if form.username.errors %}
+            <div class="callout callout-danger"><p>{{ form.username.label }}: {{ form.username.errors|join:', ' }}</p></div>
+        {% endif %}
+        {% if form.password.errors %}
+            <div class="callout callout-danger"><p>{{ form.password.label }}: {{ form.password.errors|join:', ' }}</p></div>
+        {% endif %}
+        {% if form.non_field_errors %}
+            <div class="callout callout-danger">
+                {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+        {% endif %}
+    {% endif %}
+
+    <div class="input-group mb-3">
+        <input type="email" name="username" class="form-control" placeholder="Institutional email" autofocus required>
+        <div class="input-group-append"><div class="input-group-text"><span class="fas fa-envelope"></span></div></div>
+    </div>
+    <div class="input-group mb-3">
+        <input type="password" name="password" class="form-control" placeholder="Password" required>
+        <div class="input-group-append"><div class="input-group-text"><span class="fas fa-lock"></span></div></div>
+    </div>
+    <input type="hidden" name="next" value="{{ next }}">
+
+    {% url 'admin_password_reset' as password_reset_url %}
+    {% if password_reset_url %}
+        <div class="mb-3 password-reset-link" style="text-align: center;">
+            <a href="{{ password_reset_url }}">{% trans 'Forgotten your password or username?' %}</a>
+        </div>
+    {% endif %}
+
+    <div class="row">
+        <div class="col-12">
+            <button type="submit" class="btn {{ jazzmin_ui.button_classes.primary }} btn-block">
+                {% trans "Log in" %}
+            </button>
+        </div>
+    </div>
+</form>
+<p class="login-box-footnote" style="color:#9aa5a1;">Authorized personnel only</p>
+{% endblock %}

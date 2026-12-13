@@ -1,0 +1,5 @@
+Hello {{ client_name }},
+Your {{ billing_month }} invoice is ready.
+Amount: {{ amount_due }}
+Due: {{ due_date }}
+Check email for attached PDF.

@@ -1,0 +1,26 @@
+{% extends "angaba/base.html" %}
+
+{% block title %}Privacy — {{ org_name }}{% endblock %}
+
+{% block content %}
+<section>
+  <div class="wrap prose">
+    <p class="eyebrow">Privacy</p>
+    <h1 style="color:var(--primary)">How we handle your information</h1>
+    {# DRAFT — Angaba must review this against Uganda's Data Protection and Privacy Act, 2019 and register with the PDPO before launch. #}
+    <p>{{ org_name }} collects the information it needs to assess, give and manage your loans: your name, national ID, phone number, address, employment or business details, and your loan and payment records.</p>
+
+    <h2>What we use it for</h2>
+    <p>To verify who you are, decide on loan applications, disburse and collect loans, send you reminders and receipts, meet our legal and regulatory duties, and keep our services secure.</p>
+
+    <h2>Who we share it with</h2>
+    <p>Only with those who help us provide the service (for example mobile money and SMS providers, and our technology provider), credit reference bureaus where the law allows, and authorities when the law requires it. We do not sell your information.</p>
+
+    <h2>How long we keep it</h2>
+    <p>For as long as you are a client and afterwards for the period the law requires us to keep financial records.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask to see the information we hold about you, have it corrected, or object to how it is used. Contact us at <a href="mailto:{{ org_email }}">{{ org_email }}</a>{% if org_phone %} or {{ org_phone }}{% endif %}.</p>
+  </div>
+</section>
+{% endblock %}

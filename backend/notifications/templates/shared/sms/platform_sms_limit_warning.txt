@@ -1,0 +1,1 @@
+{{ organization_name }}: {{ used }} of {{ limit }} LendPoint SMS used. {% if trial %}Add your own sender ID to keep sending without limits.{% else %}To raise your limit:{% endif %} WhatsApp 0799043853

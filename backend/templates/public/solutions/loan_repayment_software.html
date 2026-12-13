@@ -1,0 +1,47 @@
+<p>LendPoint is <strong>loan repayment software</strong> for Kenyan lenders. It builds each borrower's repayment schedule, collects installments through M-Pesa, reminds borrowers before and after due dates, and charges penalties your way. Every shilling is posted to the general ledger.</p>
+
+<h2>Repayment schedules from your loan products</h2>
+<p>Set the rules once on a loan product and every loan follows them:</p>
+<ul>
+  <li><strong>Interest method:</strong> flat rate or reducing balance. Not sure which to use? Read <a href="{% url 'blog:detail' 'flat-rate-vs-reducing-balance-interest-kenya' %}">flat rate vs reducing balance interest in Kenya</a>.</li>
+  <li><strong>Frequency:</strong> daily, weekly, fortnightly or monthly installments, or one lump-sum (bullet) repayment.</li>
+  <li><strong>Fees and penalties:</strong> processing fees, late penalties with a grace period, and a cap so penalties can't run away.</li>
+</ul>
+<p>The schedule is created when the loan is approved, and the borrower gets an SMS with the amount, total repayable and first due date.</p>
+
+<h2>Collecting repayments</h2>
+<table>
+  <thead>
+    <tr><th>Channel</th><th>How it works</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>M-Pesa Paybill</td><td>The borrower pays as usual. The payment arrives through the C2B API and is applied to their loan instantly.</td></tr>
+    <tr><td>STK push</td><td>You send a prompt for the exact installment. The borrower enters their M-Pesa PIN, with no Paybill or account number to mistype.</td></tr>
+    <tr><td>USSD and the app</td><td>Borrowers start a repayment from the USSD menu or the <a href="{% url 'home:mobile_app' %}">LendPoint mobile app</a>.</td></tr>
+    <tr><td>Bank and cash</td><td>KCB payments come in through the bank integration. Staff record cash and other bank payments, and they post to the same ledger.</td></tr>
+  </tbody>
+</table>
+
+<h2>Partial payments, overpayments and multiple loans</h2>
+<p>Real borrowers don't pay the exact amount on the exact day, so LendPoint handles the usual cases:</p>
+<ul>
+  <li>A <strong>partial payment</strong> reduces the oldest unpaid installment, and a larger one clears several.</li>
+  <li>A borrower with <strong>more than one loan</strong>: if they use the loan number as the Paybill account, the payment goes to that loan. If they use their ID number, it goes to their open loans in the order you choose: newest, oldest or most overdue first.</li>
+  <li>An <strong>overpayment</strong> can spill over to the borrower's other loans if you switch that on. Whatever is left goes to their wallet.</li>
+</ul>
+
+<p><a class="post-cta" href="{% url 'home:trial_registration' %}">Start a 7-day free trial</a></p>
+
+<h2>Reminders that run themselves</h2>
+<p>LendPoint sends SMS reminders a set number of days before each due date and on the due date itself. If an installment is missed, overdue reminders repeat on the schedule you set until it is paid. Each reminder carries the amount due and how to pay, so borrowers can act on it straight away. Keep reminders within the law: see <a href="{% url 'blog:detail' 'debt-collection-rules-lenders-kenya' %}">debt collection rules for lenders in Kenya</a>.</p>
+
+<h2>Early settlement, rollovers and waivers</h2>
+<ul>
+  <li><strong>Early settlement:</strong> get a payoff quote for any date. Choose whether future interest is charged pro rata to that date, up to the next installment, or in full. The loan closes once the quoted amount is paid.</li>
+  <li><strong>Rollover:</strong> close a loan and open a new one from its balance, with the link between them kept.</li>
+  <li><strong>Penalty waivers:</strong> staff with permission can waive unpaid penalties, and the daily run won't charge them again.</li>
+  <li><strong>Write-offs:</strong> record a loan you won't recover, with a reason, in the audit log.</li>
+</ul>
+
+<h2>Repayment reports</h2>
+<p>See every repayment for a period by branch or loan officer. Compare collections with disbursements and read the profit and loss built from the same ledger. Daily, missed and past-maturity collection sheets show what is still to collect. See <a href="{% url 'home:loan_tracking_software' %}">loan tracking software</a> for more on the sheets.</p>

@@ -1,0 +1,1881 @@
+
+  [32m[1mVITE[22m v7.3.5[39m  [2mready in [0m[1m873[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5199[22m/[39m
+[2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[2m11:35:58 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/staff/members/AddMember.jsx, /src/index.css[22m
+[2m11:36:51 PM[22m [36m[1m[vite][22m[39m [32m.harness/vite.config.js changed, restarting server...[39m
+[2m11:36:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/staff/members/AddMember.jsx[22m
+[2m11:36:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/staff/members/AddMember.jsx, /src/pages/staff/members/MemberUpdatePage.jsx[22m
+[2m11:36:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/main.jsx[22m
+[2m11:36:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/staff/members/AddMember.jsx, /src/pages/staff/members/MemberUpdatePage.jsx[22m
+[2m11:36:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/index.html[22m
+✘ [ERROR] Could not resolve "C:\\Users\\Brian\\Desktop\\lendpoint\\frontend\\tenant\\.harness\\vite.config.js"
+
+[31mfailed to load config from C:\Users\Brian\Desktop\lendpoint\frontend\tenant\.harness\vite.config.js[39m
+[2m11:36:51 PM[22m [31m[1m[vite][22m[39m Build failed with 1 error:
+error: Could not resolve "C:\\Users\\Brian\\Desktop\\lendpoint\\frontend\\tenant\\.harness\\vite.config.js"
+[2m11:36:51 PM[22m [31m[1m[vite][22m[39m server restart failed
+[2m11:57:46 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/staff/members/AddMember.jsx, /src/pages/staff/members/MemberUpdatePage.jsx, /src/components/collateral/CollateralItemEditor.jsx, /src/index.css[22m
+[2m11:57:46 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/staff/settings/ClientRegistrationCard.jsx, /src/index.css[22m
+[2m11:57:46 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/staff/members/AddMember.jsx, /src/index.css[22m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/components/auth/IdleSessionGuard.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/auth/IdleSessionGuard.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { useState, useCallback, useRef } from "react";
+  4  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  5  |  import { useIdleTimer } from "@/hooks/auth/useIdleTimer";
+  6  |  import { LogOut, ShieldCheck } from "lucide-react";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/contexts/branchFilter/BranchFilterProvider.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/contexts/branchFilter/BranchFilterProvider.jsx[39m:3:24
+[33m  3  |  import { useState, useEffect, useCallback } from 'react';
+  4  |  import { BranchFilterContext } from './BranchFilterContext';
+  5  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  6  |  import { useFeatures } from '@/contexts/features/FeaturesContext';
+  7  |  import BranchService from '@/services/api/BranchService';[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/contexts/features/FeaturesProvider.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/contexts/features/FeaturesProvider.jsx[39m:3:24
+[33m  3  |  import { useState, useEffect, useCallback } from 'react';
+  4  |  import { FeaturesContext } from './FeaturesContext';
+  5  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  6  |  import apiClient from '@/services/api/apiClient';
+  7  |  // LendPoint's own terminology — used until the workspace's labels load, or if[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/contexts/theme/ThemeProvider.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/contexts/theme/ThemeProvider.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { useState, useEffect, useLayoutEffect, useCallback } from "react";
+  4  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  5  |  import { userStorage } from "@/services/storage/user";
+  6  |  import ThemeContext, { BRAND_DEFAULTS } from "./ThemeContext";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to load url /.harness/perm.js (resolved id: C:/Users/Brian/Desktop/lendpoint/frontend/tenant/.harness/perm.js) in C:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/AddMember.jsx. Does the file exist?
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to load url /.harness/feat.js (resolved id: C:/Users/Brian/Desktop/lendpoint/frontend/tenant/.harness/feat.js) in C:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/AddMember.jsx. Does the file exist?
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/layouts/TenantAuthLayout.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/layouts/TenantAuthLayout.jsx[39m:3:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { Outlet, Navigate } from 'react-router-dom';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  export default function TenantAuthLayout() {
+  6  |      _s();[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/common/UnauthorizedPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/common/UnauthorizedPage.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { useNavigate } from 'react-router-dom';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  export default function UnauthorizedPage() {
+  6  |      _s();[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/common/NotFoundPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/common/NotFoundPage.jsx[39m:3:24
+[33m  3  |  import { useNavigate } from 'react-router-dom';
+  4  |  import { useContext } from 'react';
+  5  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  6  |  export default function NotFoundPage() {
+  7  |      _s();[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/auth/LoginPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/auth/LoginPage.jsx[39m:3:24
+[33m  3  |  import { useEffect, useState } from 'react';
+  4  |  import { useNavigate, Navigate } from 'react-router-dom';
+  5  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  6  |  import { useLogin } from '@/hooks/auth/useLogin';
+  7  |  import apiClient from '@/services/api/apiClient';[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/member/MemberDashboardPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/member/MemberDashboardPage.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { useEffect, useState } from "react";
+  4  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  5  |  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+  6  |  import { Badge } from "@/components/ui/badge";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/common/SubscriptionLockedPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/common/SubscriptionLockedPage.jsx[39m:18:24
+[33m  8  |  import { Alert, AlertDescription } from "@/components/ui/alert";
+  9  |  import { cn } from "@/lib/utils";
+  10 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  11 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  12 |  import BillingService from "@/services/api/BillingService";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/member/MemberSupport.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/member/MemberSupport.jsx[39m:6:24
+[33m  6  |  import { Button } from "@/components/ui/button";
+  7  |  import { Phone, Mail, ChevronDown, ChevronRight, Building2 } from "lucide-react";
+  8  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  9  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  10 |  import MemberPortalService from "@/services/api/MemberPortalService";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/member/MemberProfilePage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/member/MemberProfilePage.jsx[39m:3:24
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import { Link } from "react-router-dom";
+  5  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  6  |  import ProfileService from "@/services/api/ProfileService";
+  7  |  import AuthService from "@/services/api/AuthServices";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/guards/RoleGuard.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/guards/RoleGuard.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { Navigate } from 'react-router-dom';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+  6  |  export function RoleGuard({ children, allowedRoles = [], requiredRole = null, fallbackPath = '/unauthorized' }) {[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/guards/RoleGuard.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/guards/RoleGuard.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { Navigate } from 'react-router-dom';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+  6  |  export function RoleGuard({ children, allowedRoles = [], requiredRole = null, fallbackPath = '/unauthorized' }) {[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/guards/RoleGuard.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/guards/RoleGuard.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { Navigate } from 'react-router-dom';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+  6  |  export function RoleGuard({ children, allowedRoles = [], requiredRole = null, fallbackPath = '/unauthorized' }) {[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/guards/PermissionGuard.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/guards/PermissionGuard.jsx[39m:2:31
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { Navigate } from 'react-router-dom';
+  4  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                  ^
+  5  |  import { useAuth } from '@/hooks/auth/useAuth';
+  6  |  export function PermissionGuard({ children, permission, fallbackPath = '/unauthorized' }) {[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/commissions/CommissionsPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/commissions/CommissionsPage.jsx[39m:19:31
+[33m  17 |  import { Handshake, Users, Wallet, CheckCircle2, ChevronLeft, ChevronRight, Calendar, Loader2, AlertCircle, Settings2...
+  18 |  import CommissionService from "@/services/api/CommissionService";
+  19 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  20 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  21 |  import { useCurrency } from "@/hooks/useCurrency";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/StaffDashboardPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/StaffDashboardPage.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$(), _s1 = $RefreshSig$();
+  3  |  import React, { useState, useEffect, useMemo } from 'react';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  import { useCurrency } from "@/hooks/useCurrency";
+  6  |  import { useLocalization } from "@/contexts/localization/LocalizationContext";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/payroll/EmployeesPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/payroll/EmployeesPage.jsx[39m:10:31
+[33m  10 |  import { ArrowLeft, Plus, Search, Users } from "lucide-react";
+  11 |  import PayrollService from "@/services/api/PayrollService";
+  12 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  13 |  import { ErrorLine, Loading, PageHeader, Pill, errText, headRow, selectClass, useKenyaPayroll, useMoney } from "@/com...
+  14 |  export default function EmployeesPage() {[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/payroll/PayrollRunsPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/payroll/PayrollRunsPage.jsx[39m:14:31
+[33m  14 |  import { BriefcaseBusiness, CalendarDays, Loader2, Plus, Settings2, Users } from "lucide-react";
+  15 |  import PayrollService from "@/services/api/PayrollService";
+  16 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  17 |  import { ErrorLine, Loading, PageHeader, RunProgress, errText, headRow, monthLabel, selectClass, thisMonth, useKenyaP...
+  18 |  import StatutoryDeductions from "@/components/payroll/StatutoryDeductions";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/members/AddMember.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/AddMember.jsx[39m:1:31
+[33m  1  |  import { jsxDEV as _jsxDEV, Fragment as _Fragment } from "react/jsx-dev-runtime";
+  2  |  var _s = $RefreshSig$(), _s1 = $RefreshSig$();
+  3  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  4  |  import RegistrationFeeChoice, { REG_FEE_INITIAL } from "@/components/members/RegistrationFeeChoice";
+  5  |  import React, { useState, useEffect } from "react";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/support/SupportPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/support/SupportPage.jsx[39m:19:31
+[33m  15 |  import { useLocalization } from "@/contexts/localization/LocalizationContext";
+  16 |  import { Link } from "react-router-dom";
+  17 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  18 |  // LendPoint's own support desk — this page is for the lender's staff.
+  19 |  const SUPPORT_PHONE = "+254799043853";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/payroll/PayrollRunDetailPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/payroll/PayrollRunDetailPage.jsx[39m:18:31
+[33m  15 |  import { AlertTriangle, ArrowLeft, Banknote, BriefcaseBusiness, CheckCircle2, Download, FileSpreadsheet, FileText, La...
+  16 |  import PayrollService from "@/services/api/PayrollService";
+  17 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  18 |  import { ErrorLine, Loading, RunStepper, STATUS_TEXT, errText, fmtDate, headRow, monthLabel, selectClass, useMoney } ...
+  19 |  const nextMonthNinth = (period)=>{[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/payroll/EmployeeDetailPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/payroll/EmployeeDetailPage.jsx[39m:14:31
+[33m  14 |  import { ArrowLeft, Download, FileText, IdCard, Loader2, Pencil, Plus, Trash2, User, Coins } from "lucide-react";
+  15 |  import PayrollService from "@/services/api/PayrollService";
+  16 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  17 |  import { ErrorLine, Loading, PageHeader, Pill, errText, headRow, monthLabel, selectClass, thisMonth, useKenyaPayroll,...
+  18 |  import { AmountInput } from "@/components/ui/amount-input";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/profile/ProfilePage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/profile/ProfilePage.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { useEffect, useState } from "react";
+  4  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  5  |  import ProfileService from "@/services/api/ProfileService";
+  6  |  import AuthService from "@/services/api/AuthServices";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/members/ClientStatement.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/ClientStatement.jsx[39m:17:28
+[33m  15 |  import { StatCard, StatGrid, SearchField, FilterSelect, ClearFilters, ListTitle } from "@/components/common/ListToolb...
+  16 |  import { useLocalization } from "@/contexts/localization/LocalizationContext";
+  17 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  18 |  import { cn } from "@/lib/utils";
+  19 |  import { ArrowLeft, Loader2 } from "lucide-react";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/loans/LoanProducts.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/loans/LoanProducts.jsx[39m:7:31
+[33m  7  |  import { Button } from "@/components/ui/button";
+  8  |  import { cn } from "@/lib/utils";
+  9  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  10 |  import { Plus, Loader2, ArrowRight, Wallet, Pencil, Trash2, AlertTriangle } from "lucide-react";
+  11 |  /* ─────────────────────────────── utils ─────────────────────────────── */ const fmtDuration = (product)=>product.du...[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/members/Members.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/Members.jsx[39m:5:28
+[33m  5  |  import MemberService from "@/services/api/MemberService";
+  6  |  import StaffService from "@/services/api/StaffService";
+  7  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  8  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+  9  |  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/loans/LoanApplicationsPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/loans/LoanApplicationsPage.jsx[39m:16:24
+[33m  10 |  import { useLocalization } from "@/contexts/localization/LocalizationContext";
+  11 |  import { formatDate } from "@/utils/localization";
+  12 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  13 |  import { cn } from "@/lib/utils";
+  14 |  import LoanStatusPill from "@/components/loans/LoanStatusPill";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/loans/CheckoffPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/loans/CheckoffPage.jsx[39m:4:31
+[33m  4  |  import LoanService from "@/services/api/LoanService";
+  5  |  import { useLocalization } from "@/contexts/localization/LocalizationContext";
+  6  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  7  |  import { Button } from "@/components/ui/button";
+  8  |  import { Input } from "@/components/ui/input";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/loans/LoanCalculator.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/loans/LoanCalculator.jsx[39m:20:24
+[33m  19 |  import LoanService from "@/services/api/LoanService";
+  20 |  import OrganizationSettingsService from "@/services/api/SettingsService";
+  21 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  22 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+  23 |  import { Button } from "@/components/ui/button";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/loans/AddLoanApplication.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/loans/AddLoanApplication.jsx[39m:4:31
+[33m  4  |  import LoanService from '@/services/api/LoanService';
+  5  |  import ProductDetailsForm, { EMPTY_DETAILS, detailsPayload, missingDetails } from "./ProductDetailsForm";
+  6  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                  ^
+  7  |  import MemberService from '@/services/api/MemberService';
+  8  |  import StaffService from '@/services/api/StaffService';[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/messages/CampaignDetailPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/messages/CampaignDetailPage.jsx[39m:14:31
+[33m  11 |  import { ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, Loader2, RotateCcw, Search, XCircle } from "lucide-react";
+  12 |  import BulkSMSService from "@/services/api/BulkSMSService";
+  13 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                        ^
+  14 |  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+  15 |  import { Button } from "@/components/ui/button";[39m
+[2m11:59:03 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/reports/StaffPerformanceReport.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/reports/StaffPerformanceReport.jsx[39m:17:31
+[33m  14 |  import OfficerTargetDialog from "@/components/staff/OfficerTargetDialog";
+  15 |  import ConfirmDialog from "@/components/common/ConfirmDialog";
+  16 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  17 |  import { AmountInput } from "@/components/ui/amount-input";
+  18 |  function shiftMonth(monthStr, delta) {[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/members/MemberDetailPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/MemberDetailPage.jsx[39m:7:28
+[33m  7  |  import MemberService from "@/services/api/MemberService";
+  8  |  import BranchService from "@/services/api/BranchService";
+  9  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  10 |  import { useAuth } from "@/hooks/auth/useAuth";
+  11 |  import OrganizationSettingsService from "@/services/api/SettingsService";[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/messages/SMSTemplatesPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/messages/SMSTemplatesPage.jsx[39m:11:31
+[33m  10 |  import { FileText, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+  11 |  import BulkSMSService from "@/services/api/BulkSMSService";
+  12 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                       ^
+  13 |  import { Card, CardContent } from "@/components/ui/card";
+  14 |  import { Button } from "@/components/ui/button";[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/loans/LoanDetailPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/loans/LoanDetailPage.jsx[39m:10:24
+[33m  10 |  import { useLocalization } from "@/contexts/localization/LocalizationContext";
+  11 |  import { formatDate } from "@/utils/localization";
+  12 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  13 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  14 |  import { Loader2, ArrowLeft, CheckCircle, CircleCheck, BadgeCheck, Send, AlertCircle, X, Mail, Phone, Calendar, FileT...[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/messages/SentMessagesPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/messages/SentMessagesPage.jsx[39m:11:31
+[33m  10 |  import { ChevronLeft, ChevronRight, Loader2, MessageSquare, RefreshCw, Send } from "lucide-react";
+  11 |  import BulkSMSService from "@/services/api/BulkSMSService";
+  12 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                       ^
+  13 |  import { Card, CardContent } from "@/components/ui/card";
+  14 |  import { Button } from "@/components/ui/button";[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/messages/SentMessagesPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/messages/SentMessagesPage.jsx[39m:11:31
+[33m  10 |  import { ChevronLeft, ChevronRight, Loader2, MessageSquare, RefreshCw, Send } from "lucide-react";
+  11 |  import BulkSMSService from "@/services/api/BulkSMSService";
+  12 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                       ^
+  13 |  import { Card, CardContent } from "@/components/ui/card";
+  14 |  import { Button } from "@/components/ui/button";[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/reports/PackReport.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/reports/PackReport.jsx[39m:15:31
+[33m  13 |   */ import { useCallback, useEffect, useState } from "react";
+  14 |  import { useNavigate, useParams } from "react-router-dom";
+  15 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                            ^
+  16 |  import ReportService from "@/services/api/ReportService";
+  17 |  import { useLocalization } from "@/contexts/localization/LocalizationContext";[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/finance/LoanRepaymentsPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/finance/LoanRepaymentsPage.jsx[39m:13:31
+[33m  13 |  import FinanceFilterBar, { useFinanceExport, useFinanceFilters } from "@/components/finance/FinanceFilterBar";
+  14 |  import { Button } from "@/components/ui/button";
+  15 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  16 |  import PaymentUploadDialog from "@/pages/staff/loans/PaymentUploadDialog";
+  17 |  import RepaymentMoveMenu, { useCanMoveRepayments } from "@/components/reconciliation/RepaymentMoveMenu";[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/finance/RepaymentApprovalsPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/finance/RepaymentApprovalsPage.jsx[39m:11:31
+[33m  11 |  import { PageSpinner } from "@/components/ui/spinner";
+  12 |  import { useCurrency } from "@/hooks/useCurrency";
+  13 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  14 |  import { HEAD_ROW, TH } from "@/pages/staff/reports/ReportUI";
+  15 |  const STATUSES = [[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/accounting/ProfitAndLoss.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/accounting/ProfitAndLoss.jsx[39m:5:28
+[33m  5  |  import ReportService from "@/services/api/ReportService";
+  6  |  import { useLocalization } from "@/contexts/localization/LocalizationContext";
+  7  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  8  |  import { Card, CardContent } from "@/components/ui/card";
+  9  |  import { TrendingUp, TrendingDown } from "lucide-react";[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/groups/AllGroups.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/groups/AllGroups.jsx[39m:4:24
+[33m  4  |  import { useNavigate } from "react-router-dom";
+  5  |  import GroupService from "@/services/api/GroupService";
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  7  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+  8  |  import { Button } from "@/components/ui/button";[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/accounting/OtherIncomePage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/accounting/OtherIncomePage.jsx[39m:10:31
+[33m  9  |  import OtherIncomeService from "@/services/api/OtherIncomeService";
+  10 |  import { useCurrency } from "@/hooks/useCurrency";
+  11 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                       ^
+  12 |  import { Card, CardContent, CardHeader } from "@/components/ui/card";
+  13 |  import { Button } from "@/components/ui/button";[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/documents/DocumentsPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/documents/DocumentsPage.jsx[39m:10:31
+[33m  10 |  import { Textarea } from "@/components/ui/textarea";
+  11 |  import { Skeleton } from "@/components/ui/skeleton";
+  12 |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                  ^
+  13 |  import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
+  14 |  import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/di...[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/accounting/ExpensesPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/accounting/ExpensesPage.jsx[39m:9:31
+[33m  9  |  import { Label } from "@/components/ui/label";
+  10 |  import { Skeleton } from "@/components/ui/skeleton";
+  11 |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                  ^
+  12 |  import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
+  13 |  import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/di...[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/groups/GroupDetail.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/groups/GroupDetail.jsx[39m:5:31
+[33m  5  |  import GroupService from "@/services/api/GroupService";
+  6  |  import MemberService from "@/services/api/MemberService";
+  7  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  8  |  import { DetailTabs, useTabParam } from "@/components/detail/DetailTabs";
+  9  |  import { Button } from "@/components/ui/button";[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/accounting/books/BooksActions.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/accounting/books/BooksActions.jsx[39m:23:31
+[33m  20 |  import { toISO } from "@/pages/staff/reports/useReportDates";
+  21 |  import { fmtMoney } from "@/pages/staff/reports/ReportUI";
+  22 |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                         ^
+  23 |  const errorText = (e, fallback)=>e?.response?.data?.detail || fallback;
+  24 |  const today = ()=>toISO(new Date());[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/audits/ComplianceReport.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/audits/ComplianceReport.jsx[39m:15:28
+[33m  14 |  import { DATE_PRESETS, useReportDates } from "@/pages/staff/reports/useReportDates";
+  15 |  import { presetPillClass } from "@/components/common/presetPill";
+  16 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  17 |  const SECTIONS = [
+  18 |      [[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/branches/BranchesPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/branches/BranchesPage.jsx[39m:4:28
+[33m  4  |  import { useBranchFilter } from '@/contexts/branchFilter/BranchFilterContext';
+  5  |  import BranchService from "@/services/api/BranchService";
+  6  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  7  |  import { Card, CardContent } from "@/components/ui/card";
+  8  |  import { Button } from "@/components/ui/button";[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/staff/StaffDetailPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/staff/StaffDetailPage.jsx[39m:6:31
+[33m  6  |  import StaffService from "@/services/api/StaffService";
+  7  |  import OfficerTargetDialog from "@/components/staff/OfficerTargetDialog";
+  8  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  9  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  10 |  import LoanService from "@/services/api/LoanService";[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/integrations/BankConfig.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/integrations/BankConfig.jsx[39m:19:24
+[33m  16 |  import BackToIntegrations from "./BackToIntegrations";
+  17 |  import SupportService from "@/services/api/support.service";
+  18 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  19 |  import { useLocalization } from "@/contexts/localization/LocalizationContext";
+  20 |  // Bank Integrations — one page for every bank. The bank list and each bank's[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/settings/OrganizationSettingsModal.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/settings/OrganizationSettingsModal.jsx[39m:16:28
+[33m  14 |  import { Card, CardContent } from "@/components/ui/card";
+  15 |  import { useTheme } from "@/contexts/theme/ThemeContext";
+  16 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  17 |  import { Building2, Phone, Palette, Globe, Coins, Scale, UserCheck, Landmark, AlertCircle, CheckCircle, Loader2, Chev...
+  18 |  import { cn } from "@/lib/utils";[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/hooks/auth/useLogin.js". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/hooks/auth/useLogin.js[39m:2:25
+[33m  1  |  import { useState } from "react";
+  2  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                            ^
+  3  |  import { authErrorMessage } from "@/components/auth/authUi";
+  4  |  [39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/guards/AuthGuard.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/guards/AuthGuard.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { Navigate, useLocation } from 'react-router-dom';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  export function AuthGuard({ children }) {
+  6  |      _s();[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/guards/AuthGuard.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/guards/AuthGuard.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { Navigate, useLocation } from 'react-router-dom';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  export function AuthGuard({ children }) {
+  6  |      _s();[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/components/navigation/Sidebar.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/navigation/Sidebar.jsx[39m:4:24
+[33m  4  |  import { Link, useLocation } from 'react-router-dom';
+  5  |  import { ChevronDown, ChevronRight, ExternalLink, LogOut, User, Settings, CreditCard, Building2 } from 'lucide-react';
+  6  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  7  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+  8  |  import { useFeatures } from '@/contexts/features/FeaturesContext';[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/components/navigation/Sidebar.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/navigation/Sidebar.jsx[39m:4:24
+[33m  4  |  import { Link, useLocation } from 'react-router-dom';
+  5  |  import { ChevronDown, ChevronRight, ExternalLink, LogOut, User, Settings, CreditCard, Building2 } from 'lucide-react';
+  6  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  7  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+  8  |  import { useFeatures } from '@/contexts/features/FeaturesContext';[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/components/navigation/Navbar.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/navigation/Navbar.jsx[39m:3:24
+[33m  3  |  import { useState } from 'react';
+  4  |  import { useLocation, Link, useNavigate } from 'react-router-dom';
+  5  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  6  |  import { useTheme } from '@/contexts/theme/ThemeContext';
+  7  |  import { useBranchFilter } from '@/contexts/branchFilter/BranchFilterContext';[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/components/navigation/Navbar.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/navigation/Navbar.jsx[39m:3:24
+[33m  3  |  import { useState } from 'react';
+  4  |  import { useLocation, Link, useNavigate } from 'react-router-dom';
+  5  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  6  |  import { useTheme } from '@/contexts/theme/ThemeContext';
+  7  |  import { useBranchFilter } from '@/contexts/branchFilter/BranchFilterContext';[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/components/sms/SmsAllowance.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/sms/SmsAllowance.jsx[39m:10:24
+[33m  9  |  import { AlertTriangle, X } from "lucide-react";
+  10 |  import apiClient from "@/services/api/apiClient";
+  11 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  export const fetchSmsAllowance = async ()=>(await apiClient.get("notifications/sms-allowance/")).data;[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/components/sms/SmsAllowance.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/sms/SmsAllowance.jsx[39m:10:24
+[33m  9  |  import { AlertTriangle, X } from "lucide-react";
+  10 |  import apiClient from "@/services/api/apiClient";
+  11 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  export const fetchSmsAllowance = async ()=>(await apiClient.get("notifications/sms-allowance/")).data;[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/AgentHome.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/AgentHome.jsx[39m:6:24
+[33m  6  |  import { UserPlus, Users, UserCheck, Clock, Loader2, ChevronRight } from "lucide-react";
+  7  |  import MemberService from "@/services/api/MemberService";
+  8  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  9  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  10 |  import { usePermissions } from "@/hooks/permissions/usePermissions";[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/components/reconciliation/RepaymentMoveMenu.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reconciliation/RepaymentMoveMenu.jsx[39m:12:31
+[33m  11 |  import { AlertCircle, ArrowRightLeft, ChevronDown, Loader2, Undo2, Wallet } from "lucide-react";
+  12 |  import ReconciliationService from "@/services/api/ReconciliationService";
+  13 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                         ^
+  14 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  15 |  import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-me...[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/components/reconciliation/RepaymentMoveMenu.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reconciliation/RepaymentMoveMenu.jsx[39m:12:31
+[33m  11 |  import { AlertCircle, ArrowRightLeft, ChevronDown, Loader2, Undo2, Wallet } from "lucide-react";
+  12 |  import ReconciliationService from "@/services/api/ReconciliationService";
+  13 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                         ^
+  14 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  15 |  import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-me...[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m11:59:04 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/members/DoNotLend.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/DoNotLend.jsx[39m:8:31
+[33m  6  |  import { Button } from "@/components/ui/button";
+  7  |  import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/di...
+  8  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  9  |  import { formatDate } from "@/utils/localization";
+  10 |  /* "Do not lend": blocks any new loan for this client from every channel. The record stays. */ export function DoNotL...[39m
+[2m11:59:05 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/billing/PaymentModal.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/billing/PaymentModal.jsx[39m:17:24
+[33m  11 |  import BillingService from "@/services/api/BillingService";
+  12 |  import MpesaPayPanel from "@/components/billing/MpesaPayPanel";
+  13 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  14 |  const MONTH_OPTIONS = [
+  15 |      1,[39m
+[2m11:59:05 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/components/guards/PermissionGate.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/guards/PermissionGate.jsx[39m:1:31
+[33m  1  |  var _s = $RefreshSig$();
+  2  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                  ^
+  3  |  export function PermissionGate({ permission, fallback = null, children }) {
+  4  |      _s();[39m
+[2m11:59:05 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/components/guards/RoleGate.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/guards/RoleGate.jsx[39m:1:31
+[33m  1  |  var _s = $RefreshSig$();
+  2  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                  ^
+  3  |  export function RoleGate({ role, anyRole, minRole, fallback = null, children }) {
+  4  |      _s();[39m
+[2m11:59:05 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/billing/ChangePlanDialog.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/billing/ChangePlanDialog.jsx[39m:18:24
+[33m  12 |  import BillingService from "@/services/api/BillingService";
+  13 |  import MpesaPayPanel from "@/components/billing/MpesaPayPanel";
+  14 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  15 |  const MONTH_OPTIONS = [
+  16 |      1,[39m
+[2m11:59:05 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/accounting/books/BooksActions.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/accounting/books/BooksActions.jsx[39m:23:31
+[33m  20 |  import { toISO } from "@/pages/staff/reports/useReportDates";
+  21 |  import { fmtMoney } from "@/pages/staff/reports/ReportUI";
+  22 |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                         ^
+  23 |  const errorText = (e, fallback)=>e?.response?.data?.detail || fallback;
+  24 |  const today = ()=>toISO(new Date());[39m
+[2m11:59:05 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/staff/components/StaffForm.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/staff/components/StaffForm.jsx[39m:7:28
+[33m  7  |  import StaffService from "@/services/api/StaffService";
+  8  |  import BranchService from "@/services/api/BranchService";
+  9  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  10 |  import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+  11 |  import { Button } from "@/components/ui/button";[39m
+[2m11:59:05 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/staff/components/StaffForm.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/staff/components/StaffForm.jsx[39m:7:28
+[33m  7  |  import StaffService from "@/services/api/StaffService";
+  8  |  import BranchService from "@/services/api/BranchService";
+  9  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  10 |  import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+  11 |  import { Button } from "@/components/ui/button";[39m
+[2m11:59:05 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/settings/OrganizationSettingsModal.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/settings/OrganizationSettingsModal.jsx[39m:16:28
+[33m  14 |  import { Card, CardContent } from "@/components/ui/card";
+  15 |  import { useTheme } from "@/contexts/theme/ThemeContext";
+  16 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  17 |  import { Building2, Phone, Palette, Globe, Coins, Scale, UserCheck, Landmark, AlertCircle, CheckCircle, Loader2, Chev...
+  18 |  import { cn } from "@/lib/utils";[39m
+[2m11:59:05 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/hooks/useNotifications.js". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/hooks/useNotifications.js[39m:2:25
+[33m  1  |  import { useCallback, useEffect, useRef, useState } from "react";
+  2  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                            ^
+  3  |  import InAppNotificationsService from "@/services/api/InAppNotificationsService";
+  4  |  [39m
+[2m11:59:05 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/settings/NotificationTemplateModal.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/settings/NotificationTemplateModal.jsx[39m:13:24
+[33m  11 |  import { cn } from "@/lib/utils";
+  12 |  import NotificationEventsService from "@/services/api/NotificationEventsService";
+  13 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  14 |  import { smsStats } from "@/utils/smsLength";
+  15 |  // One event's Email/SMS template editor — "Use Predefined Template" shows[39m
+[2m1:35:47 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/data/locations/ug/abim.json[22m
+[2m1:35:52 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/routes/staff.routes.jsx, /src/index.css[22m
+[2m1:35:52 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/staff/members/MemberUpdatePage.jsx, /src/index.css[22m
+[2m1:35:52 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/routes/staff.routes.jsx, /src/pages/staff/members/MemberUpdatePage.jsx, /src/index.css[22m
+[2m1:35:52 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m1:35:52 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/staff/settings/ClientRegistrationCard.jsx, /src/index.css[22m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/contexts/features/FeaturesProvider.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/contexts/features/FeaturesProvider.jsx[39m:3:24
+[33m  3  |  import { useState, useEffect, useCallback } from 'react';
+  4  |  import { FeaturesContext } from './FeaturesContext';
+  5  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  6  |  import apiClient from '@/services/api/apiClient';
+  7  |  // LendPoint's own terminology — used until the workspace's labels load, or if[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/contexts/branchFilter/BranchFilterProvider.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/contexts/branchFilter/BranchFilterProvider.jsx[39m:3:24
+[33m  3  |  import { useState, useEffect, useCallback } from 'react';
+  4  |  import { BranchFilterContext } from './BranchFilterContext';
+  5  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  6  |  import { useFeatures } from '@/contexts/features/FeaturesContext';
+  7  |  import BranchService from '@/services/api/BranchService';[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/components/auth/IdleSessionGuard.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/auth/IdleSessionGuard.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { useState, useCallback, useRef } from "react";
+  4  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  5  |  import { useIdleTimer } from "@/hooks/auth/useIdleTimer";
+  6  |  import { LogOut, ShieldCheck } from "lucide-react";[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/contexts/theme/ThemeProvider.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/contexts/theme/ThemeProvider.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { useState, useEffect, useLayoutEffect, useCallback } from "react";
+  4  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  5  |  import { userStorage } from "@/services/storage/user";
+  6  |  import ThemeContext, { BRAND_DEFAULTS } from "./ThemeContext";[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/layouts/TenantAuthLayout.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/layouts/TenantAuthLayout.jsx[39m:3:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { Outlet, Navigate } from 'react-router-dom';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  export default function TenantAuthLayout() {
+  6  |      _s();[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/guards/RoleGuard.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/guards/RoleGuard.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { Navigate } from 'react-router-dom';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+  6  |  export function RoleGuard({ children, allowedRoles = [], requiredRole = null, fallbackPath = '/unauthorized' }) {[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/guards/RoleGuard.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/guards/RoleGuard.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { Navigate } from 'react-router-dom';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+  6  |  export function RoleGuard({ children, allowedRoles = [], requiredRole = null, fallbackPath = '/unauthorized' }) {[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/guards/RoleGuard.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/guards/RoleGuard.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { Navigate } from 'react-router-dom';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+  6  |  export function RoleGuard({ children, allowedRoles = [], requiredRole = null, fallbackPath = '/unauthorized' }) {[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/guards/PermissionGuard.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/guards/PermissionGuard.jsx[39m:2:31
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { Navigate } from 'react-router-dom';
+  4  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                  ^
+  5  |  import { useAuth } from '@/hooks/auth/useAuth';
+  6  |  export function PermissionGuard({ children, permission, fallbackPath = '/unauthorized' }) {[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/auth/LoginPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/auth/LoginPage.jsx[39m:3:24
+[33m  3  |  import { useEffect, useState } from 'react';
+  4  |  import { useNavigate, Navigate } from 'react-router-dom';
+  5  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  6  |  import { useLogin } from '@/hooks/auth/useLogin';
+  7  |  import apiClient from '@/services/api/apiClient';[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/payroll/PayrollRunsPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/payroll/PayrollRunsPage.jsx[39m:14:31
+[33m  14 |  import { BriefcaseBusiness, CalendarDays, Loader2, Plus, Settings2, Users } from "lucide-react";
+  15 |  import PayrollService from "@/services/api/PayrollService";
+  16 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  17 |  import { ErrorLine, Loading, PageHeader, RunProgress, errText, headRow, monthLabel, selectClass, thisMonth, useKenyaP...
+  18 |  import StatutoryDeductions from "@/components/payroll/StatutoryDeductions";[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/payroll/EmployeesPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/payroll/EmployeesPage.jsx[39m:10:31
+[33m  10 |  import { ArrowLeft, Plus, Search, Users } from "lucide-react";
+  11 |  import PayrollService from "@/services/api/PayrollService";
+  12 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  13 |  import { ErrorLine, Loading, PageHeader, Pill, errText, headRow, selectClass, useKenyaPayroll, useMoney } from "@/com...
+  14 |  export default function EmployeesPage() {[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/StaffDashboardPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/StaffDashboardPage.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$(), _s1 = $RefreshSig$();
+  3  |  import React, { useState, useEffect, useMemo } from 'react';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  import { useCurrency } from "@/hooks/useCurrency";
+  6  |  import { useLocalization } from "@/contexts/localization/LocalizationContext";[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/commissions/CommissionsPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/commissions/CommissionsPage.jsx[39m:19:31
+[33m  17 |  import { Handshake, Users, Wallet, CheckCircle2, ChevronLeft, ChevronRight, Calendar, Loader2, AlertCircle, Settings2...
+  18 |  import CommissionService from "@/services/api/CommissionService";
+  19 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  20 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  21 |  import { useCurrency } from "@/hooks/useCurrency";[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/payroll/PayrollRunDetailPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/payroll/PayrollRunDetailPage.jsx[39m:18:31
+[33m  15 |  import { AlertTriangle, ArrowLeft, Banknote, BriefcaseBusiness, CheckCircle2, Download, FileSpreadsheet, FileText, La...
+  16 |  import PayrollService from "@/services/api/PayrollService";
+  17 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  18 |  import { ErrorLine, Loading, RunStepper, STATUS_TEXT, errText, fmtDate, headRow, monthLabel, selectClass, useMoney } ...
+  19 |  const nextMonthNinth = (period)=>{[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/payroll/EmployeeDetailPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/payroll/EmployeeDetailPage.jsx[39m:14:31
+[33m  14 |  import { ArrowLeft, Download, FileText, IdCard, Loader2, Pencil, Plus, Trash2, User, Coins } from "lucide-react";
+  15 |  import PayrollService from "@/services/api/PayrollService";
+  16 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  17 |  import { ErrorLine, Loading, PageHeader, Pill, errText, headRow, monthLabel, selectClass, thisMonth, useKenyaPayroll,...
+  18 |  import { AmountInput } from "@/components/ui/amount-input";[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/support/SupportPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/support/SupportPage.jsx[39m:19:31
+[33m  15 |  import { useLocalization } from "@/contexts/localization/LocalizationContext";
+  16 |  import { Link } from "react-router-dom";
+  17 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  18 |  // LendPoint's own support desk — this page is for the lender's staff.
+  19 |  const SUPPORT_PHONE = "+254799043853";[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/profile/ProfilePage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/profile/ProfilePage.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { useEffect, useState } from "react";
+  4  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  5  |  import ProfileService from "@/services/api/ProfileService";
+  6  |  import AuthService from "@/services/api/AuthServices";[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/members/ClientStatement.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/ClientStatement.jsx[39m:17:28
+[33m  15 |  import { StatCard, StatGrid, SearchField, FilterSelect, ClearFilters, ListTitle } from "@/components/common/ListToolb...
+  16 |  import { useLocalization } from "@/contexts/localization/LocalizationContext";
+  17 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  18 |  import { cn } from "@/lib/utils";
+  19 |  import { ArrowLeft, Loader2 } from "lucide-react";[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/members/Members.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/Members.jsx[39m:5:28
+[33m  5  |  import MemberService from "@/services/api/MemberService";
+  6  |  import StaffService from "@/services/api/StaffService";
+  7  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  8  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+  9  |  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";[39m
+[2m1:36:56 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/loans/LoanProducts.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/loans/LoanProducts.jsx[39m:7:31
+[33m  7  |  import { Button } from "@/components/ui/button";
+  8  |  import { cn } from "@/lib/utils";
+  9  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  10 |  import { Plus, Loader2, ArrowRight, Wallet, Pencil, Trash2, AlertTriangle } from "lucide-react";
+  11 |  /* ─────────────────────────────── utils ─────────────────────────────── */ const fmtDuration = (product)=>product.du...[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/loans/LoanApplicationsPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/loans/LoanApplicationsPage.jsx[39m:16:24
+[33m  10 |  import { useLocalization } from "@/contexts/localization/LocalizationContext";
+  11 |  import { formatDate } from "@/utils/localization";
+  12 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  13 |  import { cn } from "@/lib/utils";
+  14 |  import LoanStatusPill from "@/components/loans/LoanStatusPill";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/loans/CheckoffPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/loans/CheckoffPage.jsx[39m:4:31
+[33m  4  |  import LoanService from "@/services/api/LoanService";
+  5  |  import { useLocalization } from "@/contexts/localization/LocalizationContext";
+  6  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  7  |  import { Button } from "@/components/ui/button";
+  8  |  import { Input } from "@/components/ui/input";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/messages/SentMessagesPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/messages/SentMessagesPage.jsx[39m:11:31
+[33m  10 |  import { ChevronLeft, ChevronRight, Loader2, MessageSquare, RefreshCw, Send } from "lucide-react";
+  11 |  import BulkSMSService from "@/services/api/BulkSMSService";
+  12 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                       ^
+  13 |  import { Card, CardContent } from "@/components/ui/card";
+  14 |  import { Button } from "@/components/ui/button";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/loans/LoanCalculator.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/loans/LoanCalculator.jsx[39m:20:24
+[33m  19 |  import LoanService from "@/services/api/LoanService";
+  20 |  import OrganizationSettingsService from "@/services/api/SettingsService";
+  21 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  22 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+  23 |  import { Button } from "@/components/ui/button";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/reports/StaffPerformanceReport.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/reports/StaffPerformanceReport.jsx[39m:17:31
+[33m  14 |  import OfficerTargetDialog from "@/components/staff/OfficerTargetDialog";
+  15 |  import ConfirmDialog from "@/components/common/ConfirmDialog";
+  16 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  17 |  import { AmountInput } from "@/components/ui/amount-input";
+  18 |  function shiftMonth(monthStr, delta) {[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/messages/SMSTemplatesPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/messages/SMSTemplatesPage.jsx[39m:11:31
+[33m  10 |  import { FileText, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+  11 |  import BulkSMSService from "@/services/api/BulkSMSService";
+  12 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                       ^
+  13 |  import { Card, CardContent } from "@/components/ui/card";
+  14 |  import { Button } from "@/components/ui/button";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/messages/CampaignDetailPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/messages/CampaignDetailPage.jsx[39m:14:31
+[33m  11 |  import { ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, Loader2, RotateCcw, Search, XCircle } from "lucide-react";
+  12 |  import BulkSMSService from "@/services/api/BulkSMSService";
+  13 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                        ^
+  14 |  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+  15 |  import { Button } from "@/components/ui/button";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/reports/PackReport.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/reports/PackReport.jsx[39m:15:31
+[33m  13 |   */ import { useCallback, useEffect, useState } from "react";
+  14 |  import { useNavigate, useParams } from "react-router-dom";
+  15 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                            ^
+  16 |  import ReportService from "@/services/api/ReportService";
+  17 |  import { useLocalization } from "@/contexts/localization/LocalizationContext";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/finance/LoanRepaymentsPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/finance/LoanRepaymentsPage.jsx[39m:13:31
+[33m  13 |  import FinanceFilterBar, { useFinanceExport, useFinanceFilters } from "@/components/finance/FinanceFilterBar";
+  14 |  import { Button } from "@/components/ui/button";
+  15 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  16 |  import PaymentUploadDialog from "@/pages/staff/loans/PaymentUploadDialog";
+  17 |  import RepaymentMoveMenu, { useCanMoveRepayments } from "@/components/reconciliation/RepaymentMoveMenu";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/finance/RepaymentApprovalsPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/finance/RepaymentApprovalsPage.jsx[39m:11:31
+[33m  11 |  import { PageSpinner } from "@/components/ui/spinner";
+  12 |  import { useCurrency } from "@/hooks/useCurrency";
+  13 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  14 |  import { HEAD_ROW, TH } from "@/pages/staff/reports/ReportUI";
+  15 |  const STATUSES = [[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/loans/AddLoanApplication.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/loans/AddLoanApplication.jsx[39m:4:31
+[33m  4  |  import LoanService from '@/services/api/LoanService';
+  5  |  import ProductDetailsForm, { EMPTY_DETAILS, detailsPayload, missingDetails } from "./ProductDetailsForm";
+  6  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                  ^
+  7  |  import MemberService from '@/services/api/MemberService';
+  8  |  import StaffService from '@/services/api/StaffService';[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/accounting/ProfitAndLoss.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/accounting/ProfitAndLoss.jsx[39m:5:28
+[33m  5  |  import ReportService from "@/services/api/ReportService";
+  6  |  import { useLocalization } from "@/contexts/localization/LocalizationContext";
+  7  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  8  |  import { Card, CardContent } from "@/components/ui/card";
+  9  |  import { TrendingUp, TrendingDown } from "lucide-react";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/accounting/OtherIncomePage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/accounting/OtherIncomePage.jsx[39m:10:31
+[33m  9  |  import OtherIncomeService from "@/services/api/OtherIncomeService";
+  10 |  import { useCurrency } from "@/hooks/useCurrency";
+  11 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                       ^
+  12 |  import { Card, CardContent, CardHeader } from "@/components/ui/card";
+  13 |  import { Button } from "@/components/ui/button";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/groups/AllGroups.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/groups/AllGroups.jsx[39m:4:24
+[33m  4  |  import { useNavigate } from "react-router-dom";
+  5  |  import GroupService from "@/services/api/GroupService";
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  7  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+  8  |  import { Button } from "@/components/ui/button";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/accounting/books/BooksActions.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/accounting/books/BooksActions.jsx[39m:23:31
+[33m  20 |  import { toISO } from "@/pages/staff/reports/useReportDates";
+  21 |  import { fmtMoney } from "@/pages/staff/reports/ReportUI";
+  22 |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                         ^
+  23 |  const errorText = (e, fallback)=>e?.response?.data?.detail || fallback;
+  24 |  const today = ()=>toISO(new Date());[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/accounting/books/BooksActions.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/accounting/books/BooksActions.jsx[39m:23:31
+[33m  20 |  import { toISO } from "@/pages/staff/reports/useReportDates";
+  21 |  import { fmtMoney } from "@/pages/staff/reports/ReportUI";
+  22 |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                         ^
+  23 |  const errorText = (e, fallback)=>e?.response?.data?.detail || fallback;
+  24 |  const today = ()=>toISO(new Date());[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/accounting/ExpensesPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/accounting/ExpensesPage.jsx[39m:9:31
+[33m  9  |  import { Label } from "@/components/ui/label";
+  10 |  import { Skeleton } from "@/components/ui/skeleton";
+  11 |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                  ^
+  12 |  import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
+  13 |  import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/di...[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/audits/ComplianceReport.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/audits/ComplianceReport.jsx[39m:15:28
+[33m  14 |  import { DATE_PRESETS, useReportDates } from "@/pages/staff/reports/useReportDates";
+  15 |  import { presetPillClass } from "@/components/common/presetPill";
+  16 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  17 |  const SECTIONS = [
+  18 |      [[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/documents/DocumentsPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/documents/DocumentsPage.jsx[39m:10:31
+[33m  10 |  import { Textarea } from "@/components/ui/textarea";
+  11 |  import { Skeleton } from "@/components/ui/skeleton";
+  12 |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                  ^
+  13 |  import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
+  14 |  import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/di...[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/groups/GroupDetail.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/groups/GroupDetail.jsx[39m:5:31
+[33m  5  |  import GroupService from "@/services/api/GroupService";
+  6  |  import MemberService from "@/services/api/MemberService";
+  7  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  8  |  import { DetailTabs, useTabParam } from "@/components/detail/DetailTabs";
+  9  |  import { Button } from "@/components/ui/button";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/loans/LoanDetailPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/loans/LoanDetailPage.jsx[39m:10:24
+[33m  10 |  import { useLocalization } from "@/contexts/localization/LocalizationContext";
+  11 |  import { formatDate } from "@/utils/localization";
+  12 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  13 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  14 |  import { Loader2, ArrowLeft, CheckCircle, CircleCheck, BadgeCheck, Send, AlertCircle, X, Mail, Phone, Calendar, FileT...[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/branches/BranchesPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/branches/BranchesPage.jsx[39m:4:28
+[33m  4  |  import { useBranchFilter } from '@/contexts/branchFilter/BranchFilterContext';
+  5  |  import BranchService from "@/services/api/BranchService";
+  6  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  7  |  import { Card, CardContent } from "@/components/ui/card";
+  8  |  import { Button } from "@/components/ui/button";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/members/MemberDetailPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/MemberDetailPage.jsx[39m:7:28
+[33m  7  |  import MemberService from "@/services/api/MemberService";
+  8  |  import BranchService from "@/services/api/BranchService";
+  9  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  10 |  import { useAuth } from "@/hooks/auth/useAuth";
+  11 |  import OrganizationSettingsService from "@/services/api/SettingsService";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/members/AddMember.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/AddMember.jsx[39m:1:31
+[33m  1  |  import { jsxDEV as _jsxDEV, Fragment as _Fragment } from "react/jsx-dev-runtime";
+  2  |  var _s = $RefreshSig$(), _s1 = $RefreshSig$();
+  3  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  4  |  import RegistrationFeeChoice, { REG_FEE_INITIAL } from "@/components/members/RegistrationFeeChoice";
+  5  |  import React, { useState, useEffect } from "react";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/integrations/BankConfig.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/integrations/BankConfig.jsx[39m:19:24
+[33m  16 |  import BackToIntegrations from "./BackToIntegrations";
+  17 |  import SupportService from "@/services/api/support.service";
+  18 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  19 |  import { useLocalization } from "@/contexts/localization/LocalizationContext";
+  20 |  // Bank Integrations — one page for every bank. The bank list and each bank's[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/member/MemberDashboardPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/member/MemberDashboardPage.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { useEffect, useState } from "react";
+  4  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  5  |  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+  6  |  import { Badge } from "@/components/ui/badge";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/member/MemberProfilePage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/member/MemberProfilePage.jsx[39m:3:24
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import { Link } from "react-router-dom";
+  5  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  6  |  import ProfileService from "@/services/api/ProfileService";
+  7  |  import AuthService from "@/services/api/AuthServices";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/common/NotFoundPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/common/NotFoundPage.jsx[39m:3:24
+[33m  3  |  import { useNavigate } from 'react-router-dom';
+  4  |  import { useContext } from 'react';
+  5  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  6  |  export default function NotFoundPage() {
+  7  |      _s();[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/staff/StaffDetailPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/staff/StaffDetailPage.jsx[39m:6:31
+[33m  6  |  import StaffService from "@/services/api/StaffService";
+  7  |  import OfficerTargetDialog from "@/components/staff/OfficerTargetDialog";
+  8  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  9  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  10 |  import LoanService from "@/services/api/LoanService";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/guards/AuthGuard.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/guards/AuthGuard.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { Navigate, useLocation } from 'react-router-dom';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  export function AuthGuard({ children }) {
+  6  |      _s();[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/guards/AuthGuard.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/guards/AuthGuard.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { Navigate, useLocation } from 'react-router-dom';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  export function AuthGuard({ children }) {
+  6  |      _s();[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/member/MemberSupport.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/member/MemberSupport.jsx[39m:6:24
+[33m  6  |  import { Button } from "@/components/ui/button";
+  7  |  import { Phone, Mail, ChevronDown, ChevronRight, Building2 } from "lucide-react";
+  8  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  9  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  10 |  import MemberPortalService from "@/services/api/MemberPortalService";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/components/sms/SmsAllowance.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/sms/SmsAllowance.jsx[39m:10:24
+[33m  9  |  import { AlertTriangle, X } from "lucide-react";
+  10 |  import apiClient from "@/services/api/apiClient";
+  11 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  export const fetchSmsAllowance = async ()=>(await apiClient.get("notifications/sms-allowance/")).data;[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/components/sms/SmsAllowance.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/sms/SmsAllowance.jsx[39m:10:24
+[33m  9  |  import { AlertTriangle, X } from "lucide-react";
+  10 |  import apiClient from "@/services/api/apiClient";
+  11 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  export const fetchSmsAllowance = async ()=>(await apiClient.get("notifications/sms-allowance/")).data;[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/common/SubscriptionLockedPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/common/SubscriptionLockedPage.jsx[39m:18:24
+[33m  8  |  import { Alert, AlertDescription } from "@/components/ui/alert";
+  9  |  import { cn } from "@/lib/utils";
+  10 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  11 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  12 |  import BillingService from "@/services/api/BillingService";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/components/reconciliation/RepaymentMoveMenu.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reconciliation/RepaymentMoveMenu.jsx[39m:12:31
+[33m  11 |  import { AlertCircle, ArrowRightLeft, ChevronDown, Loader2, Undo2, Wallet } from "lucide-react";
+  12 |  import ReconciliationService from "@/services/api/ReconciliationService";
+  13 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                         ^
+  14 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  15 |  import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-me...[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/components/reconciliation/RepaymentMoveMenu.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reconciliation/RepaymentMoveMenu.jsx[39m:12:31
+[33m  11 |  import { AlertCircle, ArrowRightLeft, ChevronDown, Loader2, Undo2, Wallet } from "lucide-react";
+  12 |  import ReconciliationService from "@/services/api/ReconciliationService";
+  13 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                         ^
+  14 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  15 |  import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-me...[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/components/navigation/Navbar.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/navigation/Navbar.jsx[39m:3:24
+[33m  3  |  import { useState } from 'react';
+  4  |  import { useLocation, Link, useNavigate } from 'react-router-dom';
+  5  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  6  |  import { useTheme } from '@/contexts/theme/ThemeContext';
+  7  |  import { useBranchFilter } from '@/contexts/branchFilter/BranchFilterContext';[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/components/navigation/Navbar.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/navigation/Navbar.jsx[39m:3:24
+[33m  3  |  import { useState } from 'react';
+  4  |  import { useLocation, Link, useNavigate } from 'react-router-dom';
+  5  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  6  |  import { useTheme } from '@/contexts/theme/ThemeContext';
+  7  |  import { useBranchFilter } from '@/contexts/branchFilter/BranchFilterContext';[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/components/reports/OfficerFilterSelect.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/reports/OfficerFilterSelect.jsx[39m:3:28
+[33m  3  |  import { useEffect, useState } from "react";
+  4  |  import StaffService from "@/services/api/StaffService";
+  5  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  6  |  import { useAuth } from "@/hooks/auth/useAuth";
+  7  |  /**[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/billing/PaymentModal.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/billing/PaymentModal.jsx[39m:17:24
+[33m  11 |  import BillingService from "@/services/api/BillingService";
+  12 |  import MpesaPayPanel from "@/components/billing/MpesaPayPanel";
+  13 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  14 |  const MONTH_OPTIONS = [
+  15 |      1,[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/components/guards/PermissionGate.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/guards/PermissionGate.jsx[39m:1:31
+[33m  1  |  var _s = $RefreshSig$();
+  2  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                  ^
+  3  |  export function PermissionGate({ permission, fallback = null, children }) {
+  4  |      _s();[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/components/guards/RoleGate.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/guards/RoleGate.jsx[39m:1:31
+[33m  1  |  var _s = $RefreshSig$();
+  2  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+     |                                  ^
+  3  |  export function RoleGate({ role, anyRole, minRole, fallback = null, children }) {
+  4  |      _s();[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/components/navigation/Sidebar.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/navigation/Sidebar.jsx[39m:4:24
+[33m  4  |  import { Link, useLocation } from 'react-router-dom';
+  5  |  import { ChevronDown, ChevronRight, ExternalLink, LogOut, User, Settings, CreditCard, Building2 } from 'lucide-react';
+  6  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  7  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+  8  |  import { useFeatures } from '@/contexts/features/FeaturesContext';[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/components/navigation/Sidebar.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/components/navigation/Sidebar.jsx[39m:4:24
+[33m  4  |  import { Link, useLocation } from 'react-router-dom';
+  5  |  import { ChevronDown, ChevronRight, ExternalLink, LogOut, User, Settings, CreditCard, Building2 } from 'lucide-react';
+  6  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  7  |  import { usePermissions } from '@/hooks/permissions/usePermissions';
+  8  |  import { useFeatures } from '@/contexts/features/FeaturesContext';[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/common/UnauthorizedPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/common/UnauthorizedPage.jsx[39m:2:24
+[33m  2  |  var _s = $RefreshSig$();
+  3  |  import { useNavigate } from 'react-router-dom';
+  4  |  import { useAuth } from '@/hooks/auth/useAuth';
+     |                           ^
+  5  |  export default function UnauthorizedPage() {
+  6  |      _s();[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/billing/ChangePlanDialog.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/billing/ChangePlanDialog.jsx[39m:18:24
+[33m  12 |  import BillingService from "@/services/api/BillingService";
+  13 |  import MpesaPayPanel from "@/components/billing/MpesaPayPanel";
+  14 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  15 |  const MONTH_OPTIONS = [
+  16 |      1,[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/settings/NotificationTemplateModal.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/settings/NotificationTemplateModal.jsx[39m:13:24
+[33m  11 |  import { cn } from "@/lib/utils";
+  12 |  import NotificationEventsService from "@/services/api/NotificationEventsService";
+  13 |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  14 |  import { smsStats } from "@/utils/smsLength";
+  15 |  // One event's Email/SMS template editor — "Use Predefined Template" shows[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/settings/OrganizationSettingsModal.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/settings/OrganizationSettingsModal.jsx[39m:16:28
+[33m  14 |  import { Card, CardContent } from "@/components/ui/card";
+  15 |  import { useTheme } from "@/contexts/theme/ThemeContext";
+  16 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  17 |  import { Building2, Phone, Palette, Globe, Coins, Scale, UserCheck, Landmark, AlertCircle, CheckCircle, Loader2, Chev...
+  18 |  import { cn } from "@/lib/utils";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/settings/OrganizationSettingsModal.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/settings/OrganizationSettingsModal.jsx[39m:16:28
+[33m  14 |  import { Card, CardContent } from "@/components/ui/card";
+  15 |  import { useTheme } from "@/contexts/theme/ThemeContext";
+  16 |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  17 |  import { Building2, Phone, Palette, Globe, Coins, Scale, UserCheck, Landmark, AlertCircle, CheckCircle, Loader2, Chev...
+  18 |  import { cn } from "@/lib/utils";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/staff/components/StaffForm.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/staff/components/StaffForm.jsx[39m:7:28
+[33m  7  |  import StaffService from "@/services/api/StaffService";
+  8  |  import BranchService from "@/services/api/BranchService";
+  9  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  10 |  import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+  11 |  import { Button } from "@/components/ui/button";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/staff/components/StaffForm.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/staff/components/StaffForm.jsx[39m:7:28
+[33m  7  |  import StaffService from "@/services/api/StaffService";
+  8  |  import BranchService from "@/services/api/BranchService";
+  9  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  10 |  import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+  11 |  import { Button } from "@/components/ui/button";[39m
+[2m1:36:57 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/members/MemberUpdatePage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/MemberUpdatePage.jsx[39m:5:28
+[33m  5  |  import MemberService from "@/services/api/MemberService";
+  6  |  import OrganizationSettingsService from "@/services/api/SettingsService";
+  7  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  8  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+  9  |  import ReferralFields from "@/components/commissions/ReferralFields";[39m
+[2m1:36:58 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/hooks/auth/useLogin.js". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/hooks/auth/useLogin.js[39m:2:25
+[33m  1  |  import { useState } from "react";
+  2  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                            ^
+  3  |  import { authErrorMessage } from "@/components/auth/authUi";
+  4  |  [39m
+[2m1:36:58 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/hooks/useNotifications.js". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/hooks/useNotifications.js[39m:2:25
+[33m  1  |  import { useCallback, useEffect, useRef, useState } from "react";
+  2  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                            ^
+  3  |  import InAppNotificationsService from "@/services/api/InAppNotificationsService";
+  4  |  [39m
+[2m1:36:58 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/auth/useAuth" from "src/pages/staff/AgentHome.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/AgentHome.jsx[39m:6:24
+[33m  6  |  import { UserPlus, Users, UserCheck, Clock, Loader2, ChevronRight } from "lucide-react";
+  7  |  import MemberService from "@/services/api/MemberService";
+  8  |  import { useAuth } from "@/hooks/auth/useAuth";
+     |                           ^
+  9  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+  10 |  import { usePermissions } from "@/hooks/permissions/usePermissions";[39m
+[2m1:36:58 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/messages/SentMessagesPage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/messages/SentMessagesPage.jsx[39m:11:31
+[33m  10 |  import { ChevronLeft, ChevronRight, Loader2, MessageSquare, RefreshCw, Send } from "lucide-react";
+  11 |  import BulkSMSService from "@/services/api/BulkSMSService";
+  12 |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                       ^
+  13 |  import { Card, CardContent } from "@/components/ui/card";
+  14 |  import { Button } from "@/components/ui/button";[39m
+[2m1:36:58 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/members/DoNotLend.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/DoNotLend.jsx[39m:8:31
+[33m  6  |  import { Button } from "@/components/ui/button";
+  7  |  import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/di...
+  8  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  9  |  import { formatDate } from "@/utils/localization";
+  10 |  /* "Do not lend": blocks any new loan for this client from every channel. The record stays. */ export function DoNotL...[39m
+[2m1:37:33 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/index.html[22m
+[2m1:37:33 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/index.html[22m
+[2m1:37:35 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/members/MemberUpdatePage.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/MemberUpdatePage.jsx[39m:5:28
+[33m  5  |  import MemberService from "@/services/api/MemberService";
+  6  |  import OrganizationSettingsService from "@/services/api/SettingsService";
+  7  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  8  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+  9  |  import ReferralFields from "@/components/commissions/ReferralFields";[39m
+[2m1:37:35 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/members/AddMember.jsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/AddMember.jsx[39m:1:31
+[33m  1  |  import { jsxDEV as _jsxDEV, Fragment as _Fragment } from "react/jsx-dev-runtime";
+  2  |  var _s = $RefreshSig$(), _s1 = $RefreshSig$();
+  3  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  4  |  import RegistrationFeeChoice, { REG_FEE_INITIAL } from "@/components/members/RegistrationFeeChoice";
+  5  |  import React, { useState, useEffect } from "react";[39m
+[2m1:37:35 AM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/members/AddMember.jsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/AddMember.jsx[39m:1:31
+[33m  1  |  import { jsxDEV as _jsxDEV, Fragment as _Fragment } from "react/jsx-dev-runtime";
+  2  |  var _s = $RefreshSig$(), _s1 = $RefreshSig$();
+  3  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  4  |  import RegistrationFeeChoice, { REG_FEE_INITIAL } from "@/components/members/RegistrationFeeChoice";
+  5  |  import React, { useState, useEffect } from "react";[39m
+      at TransformPluginContext._formatLog (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:29079:43)
+      at TransformPluginContext.error (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:29076:14)
+      at normalizeUrl (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27199:18)
+      at async file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27257:32
+      at async Promise.all (index 1)
+      at async TransformPluginContext.transform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27225:4)
+      at async EnvironmentPluginContainer.transform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:28877:14)
+      at async loadAndTransform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:22746:26)
+      at async viteTransformMiddleware (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:24622:20)
+[2m1:37:35 AM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/members/MemberUpdatePage.jsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/MemberUpdatePage.jsx[39m:5:28
+[33m  5  |  import MemberService from "@/services/api/MemberService";
+  6  |  import OrganizationSettingsService from "@/services/api/SettingsService";
+  7  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  8  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+  9  |  import ReferralFields from "@/components/commissions/ReferralFields";[39m
+      at TransformPluginContext._formatLog (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:29079:43)
+      at TransformPluginContext.error (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:29076:14)
+      at normalizeUrl (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27199:18)
+      at async file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27257:32
+      at async Promise.all (index 5)
+      at async TransformPluginContext.transform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27225:4)
+      at async EnvironmentPluginContainer.transform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:28877:14)
+      at async loadAndTransform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:22746:26)
+      at async viteTransformMiddleware (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:24622:20)
+[2m1:37:43 AM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/members/AddMember.jsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/AddMember.jsx[39m:1:31
+[33m  1  |  import { jsxDEV as _jsxDEV, Fragment as _Fragment } from "react/jsx-dev-runtime";
+  2  |  var _s = $RefreshSig$(), _s1 = $RefreshSig$();
+  3  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  4  |  import RegistrationFeeChoice, { REG_FEE_INITIAL } from "@/components/members/RegistrationFeeChoice";
+  5  |  import React, { useState, useEffect } from "react";[39m
+      at TransformPluginContext._formatLog (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:29079:43)
+      at TransformPluginContext.error (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:29076:14)
+      at normalizeUrl (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27199:18)
+      at async file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27257:32
+      at async Promise.all (index 1)
+      at async TransformPluginContext.transform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27225:4)
+      at async EnvironmentPluginContainer.transform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:28877:14)
+      at async loadAndTransform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:22746:26)
+      at async viteTransformMiddleware (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:24622:20)
+[2m1:37:43 AM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "@/contexts/features/FeaturesContext" from "src/pages/staff/members/MemberUpdatePage.jsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/MemberUpdatePage.jsx[39m:5:28
+[33m  5  |  import MemberService from "@/services/api/MemberService";
+  6  |  import OrganizationSettingsService from "@/services/api/SettingsService";
+  7  |  import { useFeatures } from "@/contexts/features/FeaturesContext";
+     |                               ^
+  8  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+  9  |  import ReferralFields from "@/components/commissions/ReferralFields";[39m
+      at TransformPluginContext._formatLog (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:29079:43)
+      at TransformPluginContext.error (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:29076:14)
+      at normalizeUrl (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27199:18)
+      at async file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27257:32
+      at async Promise.all (index 5)
+      at async TransformPluginContext.transform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27225:4)
+      at async EnvironmentPluginContainer.transform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:28877:14)
+      at async loadAndTransform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:22746:26)
+      at async viteTransformMiddleware (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:24622:20)
+[2m1:37:54 AM[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "@/hooks/permissions/usePermissions" from "src/pages/staff/members/AddMember.jsx?t=9". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/Brian/Desktop/lendpoint/frontend/tenant/src/pages/staff/members/AddMember.jsx?t=9[39m:1:31
+[33m  1  |  import { jsxDEV as _jsxDEV, Fragment as _Fragment } from "react/jsx-dev-runtime";
+  2  |  var _s = $RefreshSig$(), _s1 = $RefreshSig$();
+  3  |  import { usePermissions } from "@/hooks/permissions/usePermissions";
+     |                                  ^
+  4  |  import RegistrationFeeChoice, { REG_FEE_INITIAL } from "@/components/members/RegistrationFeeChoice";
+  5  |  import React, { useState, useEffect } from "react";[39m
+      at TransformPluginContext._formatLog (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:29079:43)
+      at TransformPluginContext.error (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:29076:14)
+      at normalizeUrl (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27199:18)
+      at async file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27257:32
+      at async Promise.all (index 1)
+      at async TransformPluginContext.transform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:27225:4)
+      at async EnvironmentPluginContainer.transform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:28877:14)
+      at async loadAndTransform (file:///C:/Users/Brian/Desktop/lendpoint/frontend/tenant/node_modules/vite/dist/node/chunks/config.js:22746:26)
+[2m1:40:17 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/staff/members/AddMember.jsx[22m
+[2m1:58:53 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/index.html[22m
+[2m1:58:53 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/m.jsx[22m
+[2m8:43:55 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/routes/staff.routes.jsx, /src/components/collateral/CollateralItemEditor.jsx, /src/pages/member/MemberLoansPage.jsx, /src/pages/member/MemberStatementPage.jsx, /src/pages/member/MemberLoanApplyPage.jsx, /src/pages/member/MemberLoanDetailPage.jsx, /src/pages/staff/staff/MyPerformancePage.jsx, /src/pages/staff/members/LoanSchedulePage.jsx, /src/pages/staff/messages/BulkSMSPage.jsx, /src/pages/staff/finance/TransactionsPage.jsx, /src/pages/staff/finance/LoanDisbursementsPage.jsx, /src/pages/staff/loans/CollateralRegisterPage.jsx, /src/pages/staff/accounting/LoanLedger.jsx, /src/pages/staff/accounting/MemberLedger.jsx, /src/pages/staff/reports/LoanapplicationReport.jsx, /src/pages/staff/insights/FinancialInsight.jsx, /src/pages/staff/reports/LoandisbursementReport.jsx, /src/pages/staff/staff/StaffList.jsx, /src/pages/staff/reports/LoanrepaymentReport.jsx, /src/pages/staff/integrations/KopoKopoConfig.jsx, /src/components/commissions/OwnCommissions.jsx, /src/components/dashboard/MyCollectionsCard.jsx, /src/components/dashboard/BranchCards.jsx, /src/components/payroll/PayrollParts.jsx, /src/components/insights/AssignModal.jsx, /src/pages/staff/loans/LoanAgreement.jsx, /src/pages/auth/MemberRegistrationPage.jsx, /src/pages/staff/members/LocationCard.jsx, /src/index.css[22m
+[2m8:43:55 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/LoanAgreement.jsx[22m
+[2m8:43:55 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m8:43:55 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/routes/staff.routes.jsx, /src/index.css[22m
+[2m8:43:55 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/staff/members/AddMember.jsx[22m
+[2m8:43:55 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m8:43:55 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/UpdateLoanApplication.jsx[22m
+[2m8:43:55 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/ProductDetailsForm.jsx[22m
+[2m8:43:55 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/collateral/CollateralItemEditor.jsx, /src/index.css[22m
+[2m8:43:55 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/location/PinPickerDialog.jsx, /src/index.css[22m
+[2m8:43:55 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/members/RegistrationFeeChoice.jsx, /src/index.css[22m
+[2m8:44:59 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/index.html[22m
+[2m8:44:59 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/index.html[22m
+[2m8:44:59 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/m.jsx[22m
+[2m8:44:59 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/m.jsx[22m
+[2m8:46:16 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/staff/members/AddMember.jsx[22m
+[2m8:46:16 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/LoanAgreement.jsx[22m
+[2m8:46:44 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/index.html[22m
+[2m8:46:44 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/m.jsx[22m
+[2m9:02:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/routes/staff.routes.jsx, /src/components/collateral/CollateralItemEditor.jsx, /src/pages/member/MemberLoansPage.jsx, /src/pages/member/MemberStatementPage.jsx, /src/pages/member/MemberLoanApplyPage.jsx, /src/pages/member/MemberLoanDetailPage.jsx, /src/pages/staff/staff/MyPerformancePage.jsx, /src/pages/staff/members/LoanSchedulePage.jsx, /src/pages/staff/messages/BulkSMSPage.jsx, /src/pages/staff/finance/TransactionsPage.jsx, /src/pages/staff/finance/LoanDisbursementsPage.jsx, /src/pages/staff/loans/CollateralRegisterPage.jsx, /src/pages/staff/accounting/LoanLedger.jsx, /src/pages/staff/accounting/MemberLedger.jsx, /src/pages/staff/reports/LoanapplicationReport.jsx, /src/pages/staff/insights/FinancialInsight.jsx, /src/pages/staff/reports/LoandisbursementReport.jsx, /src/pages/staff/staff/StaffList.jsx, /src/pages/staff/reports/LoanrepaymentReport.jsx, /src/pages/staff/integrations/KopoKopoConfig.jsx, /src/components/commissions/OwnCommissions.jsx, /src/components/dashboard/MyCollectionsCard.jsx, /src/components/dashboard/BranchCards.jsx, /src/components/payroll/PayrollParts.jsx, /src/components/insights/AssignModal.jsx, /src/pages/staff/loans/LoanAgreement.jsx, /src/pages/auth/MemberRegistrationPage.jsx, /src/pages/staff/members/LocationCard.jsx, /src/index.css[22m
+[2m9:02:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m9:03:22 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/UpdateLoanApplication.jsx[22m
+[2m9:30:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/staff/members/AddMember.jsx[22m
+[2m9:31:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m9:31:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/UpdateLoanApplication.jsx[22m
+[2m9:31:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/commissions/ReferralFields.jsx, /src/index.css[22m
+[2m9:31:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m9:31:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/config/navigation.js[22m
+[2m9:31:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m9:31:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m9:31:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/ProductFieldsSection.jsx[22m
+[2m9:31:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/AddLoanProduct.jsx[22m
+[2m9:31:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/ProductDetailsForm.jsx[22m
+[2m9:31:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/settings/OrganizationSettings.jsx[22m
+[2m9:31:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/staff/settings/ClientRegistrationCard.jsx, /src/index.css[22m
+[2m9:31:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/staff/members/AddMember.jsx[22m
+[2m9:31:31 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m9:31:44 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m9:31:44 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m9:33:32 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/index.html[22m
+[2m9:33:32 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/m.jsx[22m
+[2m9:36:11 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/index.html[22m
+[2m9:36:11 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/m.jsx[22m
+[2m9:45:21 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/layouts/StaffDashboardLayout.jsx, /src/pages/staff/messages/BulkSMSPage.jsx[22m
+[2m10:02:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/config/navigation.js[22m
+[2m10:02:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m10:02:28 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m10:55:18 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/members/AccountManagerCard.jsx[22m
+[2m10:55:18 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/members/CreditScoreCard.jsx[22m
+[2m10:55:18 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/members/RegistrationFeePanel.jsx, /src/index.css[22m
+[2m10:55:18 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/members/EmployerCard.jsx[22m
+[2m10:55:18 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/members/LocationCard.jsx[22m
+[2m10:55:18 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m10:56:24 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/members/AccountManagerCard.jsx[22m
+[2m10:56:24 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/members/CreditScoreCard.jsx[22m
+[2m10:56:24 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/members/EmployerCard.jsx[22m
+[2m10:56:24 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/members/LocationCard.jsx[22m
+[2m10:56:24 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m10:56:24 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/members/RegistrationFeePanel.jsx, /src/index.css[22m
+[2m11:24:06 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/UpdateLoanApplication.jsx[22m
+[2m11:32:56 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/staff/members/AddMember.jsx[22m
+[2m11:32:56 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/routes/staff.routes.jsx, /src/index.css[22m
+[2m1:43:02 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/hooks/auth/useIdleTimer.js[22m
+[2m1:43:02 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/app/app.jsx[22m
+[2m1:43:02 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/contexts/auth/AuthProvider.jsx[22m
+[2m1:43:02 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/services/api/apiClient.js[22m
+[2m1:43:02 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m1:44:16 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m3:29:06 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m4:31:02 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/UpdateLoanApplication.jsx[22m
+[2m6:17:25 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx, /src/components/collateral/CollateralItemEditor.jsx, /src/pages/staff/loans/CollateralRegisterPage.jsx, /src/pages/staff/loans/ProductFieldsSection.jsx, /src/pages/staff/loans/LoanRecordsSections.jsx, /src/pages/staff/settings/CollateralTypesCard.jsx, /src/pages/staff/members/LoanSchedulePage.jsx, /src/pages/staff/loans/PaymentReceipt.jsx, /src/pages/staff/loans/LoanStatement.jsx, /src/pages/staff/loans/LoanCalendar.jsx, /src/pages/staff/loans/AddLoanProduct.jsx, /src/pages/staff/loans/UpdateLoanProduct.jsx, /src/pages/staff/loans/UpdateLoanApplication.jsx, /src/pages/staff/loans/LoanAgreement.jsx, /src/pages/staff/accounting/LoanLedger.jsx, /src/pages/staff/loans/BulkDocumentsDialog.jsx, /src/pages/staff/loans/LoanImportDialog.jsx, /src/pages/staff/loans/InDuplumSection.jsx, /src/pages/staff/loans/LoandiskMigrationDialog.jsx, /src/pages/staff/loans/PenaltyRulesSection.jsx, /src/pages/staff/loans/AgreementTermsSection.jsx, /src/pages/staff/loans/FlexibleTermsSection.jsx, /src/pages/staff/loans/ProductDetailsForm.jsx, /src/pages/staff/loans/MaturityActionSection.jsx, /src/pages/staff/members/EmployerCard.jsx, /src/pages/staff/loans/ExtendLoanDialog.jsx, /src/pages/staff/loans/SettlementDialog.jsx, /src/pages/staff/loans/LoanMaturityCard.jsx, /src/pages/staff/loans/PaymentUploadDialog.jsx, /src/pages/staff/settings/LoanSubStatusesCard.jsx, /src/pages/staff/loans/CollateralActions.jsx[22m
+[2m6:17:25 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/loans/CustomFieldInput.jsx[22m
+[2m6:17:25 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/PenaltyRulesSection.jsx[22m
+[2m6:17:25 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m6:17:25 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m6:17:25 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/LoanRecordsSections.jsx[22m
+[2m6:17:25 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/ProductDetailsForm.jsx[22m
+[2m7:23:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/PenaltyRulesSection.jsx[22m
+[2m7:29:37 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/MaturityActionSection.jsx[22m
+[2m7:29:37 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/staff/members/AddMember.jsx[22m
+[2m7:29:37 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/routes/staff.routes.jsx, /src/index.css[22m
+[2m7:30:30 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/staff/members/AddMember.jsx[22m
+[2m7:52:30 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx, /src/components/collateral/CollateralItemEditor.jsx, /src/pages/staff/loans/CollateralRegisterPage.jsx, /src/pages/staff/loans/ProductFieldsSection.jsx, /src/pages/staff/loans/LoanRecordsSections.jsx, /src/pages/staff/settings/CollateralTypesCard.jsx, /src/pages/staff/members/LoanSchedulePage.jsx, /src/pages/staff/loans/PaymentReceipt.jsx, /src/pages/staff/loans/LoanStatement.jsx, /src/pages/staff/loans/LoanCalendar.jsx, /src/pages/staff/loans/AddLoanProduct.jsx, /src/pages/staff/loans/UpdateLoanProduct.jsx, /src/pages/staff/loans/UpdateLoanApplication.jsx, /src/pages/staff/loans/LoanAgreement.jsx, /src/pages/staff/accounting/LoanLedger.jsx, /src/pages/staff/loans/BulkDocumentsDialog.jsx, /src/pages/staff/loans/LoanImportDialog.jsx, /src/pages/staff/loans/InDuplumSection.jsx, /src/pages/staff/loans/LoandiskMigrationDialog.jsx, /src/pages/staff/loans/PenaltyRulesSection.jsx, /src/pages/staff/loans/AgreementTermsSection.jsx, /src/pages/staff/loans/FlexibleTermsSection.jsx, /src/pages/staff/loans/ProductDetailsForm.jsx, /src/pages/staff/loans/MaturityActionSection.jsx, /src/pages/staff/members/EmployerCard.jsx, /src/pages/staff/loans/ExtendLoanDialog.jsx, /src/pages/staff/loans/SettlementDialog.jsx, /src/pages/staff/loans/LoanMaturityCard.jsx, /src/pages/staff/loans/PaymentUploadDialog.jsx, /src/pages/staff/settings/LoanSubStatusesCard.jsx, /src/pages/staff/loans/CollateralActions.jsx[22m
+[2m7:52:30 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m7:52:30 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx, /src/components/collateral/CollateralItemEditor.jsx, /src/pages/staff/loans/CollateralRegisterPage.jsx, /src/pages/staff/loans/ProductFieldsSection.jsx, /src/pages/staff/loans/LoanRecordsSections.jsx, /src/pages/staff/settings/CollateralTypesCard.jsx, /src/pages/staff/members/LoanSchedulePage.jsx, /src/pages/staff/loans/PaymentReceipt.jsx, /src/pages/staff/loans/LoanStatement.jsx, /src/pages/staff/loans/LoanCalendar.jsx, /src/pages/staff/loans/AddLoanProduct.jsx, /src/pages/staff/loans/UpdateLoanProduct.jsx, /src/pages/staff/loans/UpdateLoanApplication.jsx, /src/pages/staff/loans/LoanAgreement.jsx, /src/pages/staff/accounting/LoanLedger.jsx, /src/pages/staff/loans/BulkDocumentsDialog.jsx, /src/pages/staff/loans/LoanImportDialog.jsx, /src/pages/staff/loans/InDuplumSection.jsx, /src/pages/staff/loans/LoandiskMigrationDialog.jsx, /src/pages/staff/loans/PenaltyRulesSection.jsx, /src/pages/staff/loans/AgreementTermsSection.jsx, /src/pages/staff/loans/FlexibleTermsSection.jsx, /src/pages/staff/loans/ProductDetailsForm.jsx, /src/pages/staff/loans/MaturityActionSection.jsx, /src/pages/staff/members/EmployerCard.jsx, /src/pages/staff/loans/ExtendLoanDialog.jsx, /src/pages/staff/loans/SettlementDialog.jsx, /src/pages/staff/loans/LoanMaturityCard.jsx, /src/pages/staff/loans/PaymentUploadDialog.jsx, /src/pages/staff/settings/LoanSubStatusesCard.jsx, /src/pages/staff/loans/CollateralActions.jsx[22m
+[2m7:59:13 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m9:55:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/integrations/PaymentProviderDialog.jsx[22m
+[2m9:55:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/routes/staff.routes.jsx, /src/components/collateral/CollateralItemEditor.jsx, /src/pages/member/MemberLoansPage.jsx, /src/pages/member/MemberStatementPage.jsx, /src/pages/member/MemberLoanApplyPage.jsx, /src/pages/member/MemberLoanDetailPage.jsx, /src/pages/staff/staff/MyPerformancePage.jsx, /src/pages/staff/members/LoanSchedulePage.jsx, /src/pages/staff/messages/BulkSMSPage.jsx, /src/pages/staff/finance/TransactionsPage.jsx, /src/pages/staff/finance/LoanDisbursementsPage.jsx, /src/pages/staff/loans/CollateralRegisterPage.jsx, /src/pages/staff/accounting/LoanLedger.jsx, /src/pages/staff/accounting/MemberLedger.jsx, /src/pages/staff/reports/LoanapplicationReport.jsx, /src/pages/staff/insights/FinancialInsight.jsx, /src/pages/staff/reports/LoandisbursementReport.jsx, /src/pages/staff/staff/StaffList.jsx, /src/pages/staff/reports/LoanrepaymentReport.jsx, /src/pages/staff/integrations/KopoKopoConfig.jsx, /src/components/commissions/OwnCommissions.jsx, /src/components/dashboard/MyCollectionsCard.jsx, /src/components/dashboard/BranchCards.jsx, /src/components/payroll/PayrollParts.jsx, /src/components/insights/AssignModal.jsx, /src/pages/staff/loans/LoanAgreement.jsx, /src/pages/auth/MemberRegistrationPage.jsx, /src/pages/staff/members/LocationCard.jsx, /src/index.css[22m
+[2m9:55:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx, /src/pages/staff/settings/OrganizationSettings.jsx[22m
+[2m9:55:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/settings/OrganizationSettings.jsx[22m
+[2m10:10:18 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/members/AddressLevelInput.jsx, /src/index.css[22m
+[2m10:10:19 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/hooks/useAddressOptions.js[22m
+[2m10:10:19 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/index.html[22m
+[2m10:10:19 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/m.jsx[22m
+[2m10:11:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/index.html[22m
+[2m10:11:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.harness/m.jsx[22m
+[2m10:17:50 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/members/AddressLevelInput.jsx, /src/index.css[22m
+[2m11:49:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/services/api/apiClient.js[22m
+[2m11:49:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m11:49:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/staff/members/AddMember.jsx[22m
+[2m11:49:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/member/MemberLoanApplyPage.jsx[22m
+[2m11:49:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m11:49:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m11:49:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/UpdateLoanApplication.jsx[22m
+[2m11:49:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/member/MemberLoanApplyPage.jsx[22m
+[2m11:49:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/app/router.jsx[22m
+[2m11:49:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m11:49:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/billing/BillingPage.jsx[22m
+[2m11:49:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/integrations/CompactConfig.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/billing/BillingPage.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/integrations/MpesaConfigPage.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/integrations/USSDConfig.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/staff/members/AddMember.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/UpdateLoanApplication.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/loans/UpdateLoanProduct.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/settings/OrganizationSettings.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/staff/members/AddMember.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/routes/staff.routes.jsx, /src/index.css[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/staff/AddStaff.jsx, /src/pages/staff/staff/UpdateStaffPage.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/settings/OrganizationSettings.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/staff/StaffList.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/staff/AddStaff.jsx, /src/pages/staff/staff/UpdateStaffPage.jsx[22m
+[2m11:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m1:05:47 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/routes/staff.routes.jsx, /src/index.css[22m
+[2m1:05:59 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/ui/date-picker.jsx[22m
+[2m1:05:59 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/staff/members/AddMember.jsx[22m
+[2m1:05:59 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/routes/staff.routes.jsx, /src/index.css[22m
+[2m8:40:44 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/routes/staff.routes.jsx, /src/components/location/PinPickerDialog.jsx, /src/components/commissions/ReferralFields.jsx, /src/components/collateral/CollateralItemEditor.jsx, /src/components/members/RegistrationFeePanel.jsx, /src/pages/auth/MemberRegistrationPage.jsx, /src/pages/staff/payroll/EmployeeFormPage.jsx, /src/pages/staff/members/LoanSchedulePage.jsx, /src/pages/staff/loans/UpdateLoanApplication.jsx, /src/pages/staff/accounting/MemberLedger.jsx, /src/pages/staff/members/BulkUploadMembersDialog.jsx, /src/pages/staff/members/RegistrationLinkDialog.jsx, /src/pages/staff/members/EmployerCard.jsx, /src/pages/staff/members/CreditScoreCard.jsx, /src/pages/staff/members/LocationCard.jsx, /src/components/insights/AssignModal.jsx, /src/index.css[22m
+[2m8:40:44 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m8:40:44 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/routes/staff.routes.jsx, /src/components/location/PinPickerDialog.jsx, /src/components/commissions/ReferralFields.jsx, /src/components/collateral/CollateralItemEditor.jsx, /src/components/members/RegistrationFeePanel.jsx, /src/pages/auth/MemberRegistrationPage.jsx, /src/pages/staff/payroll/EmployeeFormPage.jsx, /src/pages/staff/members/LoanSchedulePage.jsx, /src/pages/staff/loans/UpdateLoanApplication.jsx, /src/pages/staff/accounting/MemberLedger.jsx, /src/pages/staff/members/BulkUploadMembersDialog.jsx, /src/pages/staff/members/RegistrationLinkDialog.jsx, /src/pages/staff/members/EmployerCard.jsx, /src/pages/staff/members/CreditScoreCard.jsx, /src/pages/staff/members/LocationCard.jsx, /src/components/insights/AssignModal.jsx, /src/index.css[22m
+[2m8:53:34 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/pages/staff/members/AddMember.jsx[22m
+[2m8:53:44 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/routes/staff.routes.jsx, /src/index.css[22m
+[2m8:56:13 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/staff/AddStaff.jsx, /src/pages/staff/staff/UpdateStaffPage.jsx[22m
+[2m8:56:13 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/staff/AddStaff.jsx, /src/pages/staff/staff/UpdateStaffPage.jsx[22m
+[2m8:56:14 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/staff/AddStaff.jsx, /src/pages/staff/staff/UpdateStaffPage.jsx[22m
+[2m8:56:14 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/staff/AddStaff.jsx, /src/pages/staff/staff/UpdateStaffPage.jsx[22m
+[2m8:56:14 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/staff/AddStaff.jsx, /src/pages/staff/staff/UpdateStaffPage.jsx[22m
+[2m8:56:14 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/staff/AddStaff.jsx, /src/pages/staff/staff/UpdateStaffPage.jsx[22m
+[2m8:56:14 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/routes/staff.routes.jsx[22m
+[2m8:56:14 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/staff/staff/AddStaff.jsx, /src/pages/staff/staff/UpdateStaffPage.jsx[22m
+[2m10:20:09 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/staff/integrations/PartnerApiPage.jsx[22m

@@ -1,0 +1,98 @@
+# --------------------------
+# Builder Stage
+# --------------------------
+FROM python:3.11-slim AS builder
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Install build dependencies
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        git \
+        build-essential \
+        libpq-dev \
+        curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements and install Python packages
+COPY requirements.txt /app/
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+
+# --------------------------
+# Final Production Image
+# --------------------------
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV DJANGO_SETTINGS_MODULE=lendpoint.settings.prod
+
+WORKDIR /app
+
+# Create non-root user
+RUN groupadd -r django && useradd -r -g django django
+
+# Install runtime dependencies (INCLUDING WeasyPrint libs)
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        libpq5 \
+        curl \
+        netcat-traditional \
+        postgresql-client \
+        rclone \
+        \
+        # WeasyPrint runtime deps
+        libcairo2 \
+        libpango-1.0-0 \
+        libpangocairo-1.0-0 \
+        libgdk-pixbuf-2.0-0 \
+        libglib2.0-0 \
+        shared-mime-info \
+        fonts-dejavu \
+        # Arial-metric font: "Arial" in PDFs (credit report) resolves to this
+        fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy Python packages from builder
+COPY --from=builder /usr/local/lib/python3.11/site-packages/ /usr/local/lib/python3.11/site-packages/
+COPY --from=builder /usr/local/bin/ /usr/local/bin/
+
+# Copy project code
+COPY --chown=django:django . /app/
+
+# Create directories with proper ownership
+# /app/staticfiles is git-ignored (local/generated assets) so it never ships
+# via COPY — STATICFILES_DIRS in settings still expects it to exist, or
+# `manage.py check`/collectstatic warns (staticfiles.W004) on every run.
+RUN mkdir -p /app/lendpoint/media /app/lendpoint/static_collected /app/staticfiles /app/logs /tmp && \
+    chown -R django:django /app/lendpoint/media /app/lendpoint/static_collected /app/logs /tmp && \
+    chown django:django /app/staticfiles && \
+    chmod -R 755 /app/lendpoint/media /app/lendpoint/static_collected /app/logs && \
+    chmod 1777 /tmp
+
+# Copy and set entrypoint
+COPY --chown=django:django docker/entrypoint.prod.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+# Switch to non-root user
+USER django
+
+EXPOSE 8000
+
+ENTRYPOINT ["/entrypoint.sh"]
+
+# ── Switched from gunicorn (WSGI) → daphne (ASGI) ──────────────────
+# daphne handles both HTTP and WebSocket connections.
+# docker-compose.yml command overrides this in production,
+# but this serves as the correct default.
+CMD ["daphne", \
+     "-b", "0.0.0.0", \
+     "-p", "8000", \
+     "--access-log", "-", \
+     "--proxy-headers", \
+     "lendpoint.asgi:application"]

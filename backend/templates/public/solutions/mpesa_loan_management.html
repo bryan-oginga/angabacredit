@@ -1,0 +1,51 @@
+<p>LendPoint is an <strong>M-Pesa loan management system</strong>. It sends approved loans straight to your borrowers' M-Pesa and matches every Paybill and STK push repayment to the right loan automatically. It is built for Kenyan SACCOs, MFIs and digital lenders who are tired of reconciling M-Pesa statements by hand.</p>
+
+<h2>The M-Pesa reconciliation problem</h2>
+<p>In Kenya, most loan repayments arrive through M-Pesa, but most lenders still match those payments manually. Someone downloads the Paybill statement, reads each transaction and finds the borrower behind each phone number or account reference. Then they update a spreadsheet. It is slow, and it is where errors and staff fraud hide. Borrowers who paid on time get reminder calls, and borrowers who didn't pay are missed.</p>
+<p>An M-Pesa-integrated loan management system removes that step entirely.</p>
+
+<h2>How LendPoint connects to M-Pesa</h2>
+
+<h3>Disbursement with M-Pesa B2C</h3>
+<p>When a loan is approved, LendPoint can send the funds to the borrower's phone through Safaricom's B2C API. The disbursement is recorded against the loan and posted to the general ledger, and the borrower gets an SMS confirming the amount sent, the total repayment and the due date.</p>
+
+<h3>Repayments through your Paybill (C2B)</h3>
+<p>Borrowers pay to your Paybill as they already do. LendPoint receives each payment instantly through the C2B API and applies it to the borrower's outstanding installments in due-date order. Partial payments reduce the oldest installment, and larger payments clear several. Anything above the total due is credited to the borrower's wallet.</p>
+
+<h3>STK push for the exact amount</h3>
+<p>Instead of asking borrowers to type a Paybill number and account, you can send an STK push. The M-Pesa prompt pops up on their phone with the exact installment amount, and they just enter their PIN. Fewer typos means fewer unmatched payments.</p>
+
+<h3>Repay over USSD</h3>
+<p>Borrowers can also start a repayment from LendPoint's USSD menu on any phone, check their balance and get a mini-statement.</p>
+
+<h3>Bank payments too</h3>
+<p>Not every payment comes through M-Pesa. LendPoint integrates with KCB through the Buni API, and cash or bank payments recorded by staff post to the same ledger. One loan balance covers every channel.</p>
+
+<p><a class="post-cta" href="{% url 'home:trial_registration' %}">Start a free trial and connect your Paybill</a></p>
+
+<h2>What you get once M-Pesa is connected</h2>
+<table>
+  <thead>
+    <tr><th>Before</th><th>With LendPoint</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Loans paid out manually from the business phone or bank</td><td>Approved loans sent to M-Pesa automatically</td></tr>
+    <tr><td>Daily or month-end statement reconciliation</td><td>Each repayment matched to its loan the moment it lands</td></tr>
+    <tr><td>Borrowers chased for payments they already made</td><td>Accurate balances, so reminders only go to borrowers who owe</td></tr>
+    <tr><td>Ledger and M-Pesa statement disagree</td><td>Every movement posted with balances before and after</td></tr>
+    <tr><td>Arrears discovered at month end</td><td>Overdue installments flagged and reminded automatically</td></tr>
+  </tbody>
+</table>
+
+<h2>Automatic SMS at every step</h2>
+<p>Borrowers receive SMS notifications when their loan is approved and disbursed, before and on each due date, when a payment is received, when an installment is overdue or penalised, and when the loan is fully repaid. They always know where they stand, which cuts the calls to your office.</p>
+
+<h2>What you need to connect M-Pesa</h2>
+<ol>
+  <li>A Paybill or till number registered to your business.</li>
+  <li>Access to Safaricom's Daraja API for that shortcode. We guide you through the application.</li>
+  <li>A LendPoint account. Our onboarding team connects your credentials and runs test transactions with you.</li>
+</ol>
+<p>For a deeper technical walkthrough, read <a href="{% url 'blog:detail' 'automate-mpesa-loan-repayments-kenya' %}">how to automate M-Pesa loan repayments: Paybill, STK push and C2B explained</a>.</p>
+
+<p>LendPoint runs the whole loan lifecycle, not only payments. See it for <a href="{% url 'home:sacco_loan_management' %}">SACCOs</a>, <a href="{% url 'home:microfinance_software' %}">microfinance institutions</a> and <a href="{% url 'home:digital_lending_software' %}">digital lenders</a>.</p>

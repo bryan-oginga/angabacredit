@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% comment %}
+Privacy Policy / Terms of Service / Delete Your Account — content lives in
+home/legal_content.py (the same source the mobile app's in-app copy is
+generated from), rendered by home.views.LegalPageView.
+
+Styles are inline on purpose: the public site's CSS is a purged bundle
+(site.min.css), so new classes here would need a rebuild to exist.
+{% endcomment %}
+
+{% block title %}{{ page.title }} - LendPoint{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+
+{% block content %}
+<style>
+  .legal-doc { max-width: 780px; margin: 0 auto; }
+  .legal-doc h1 { font-size: 36px; margin-bottom: 6px; }
+  .legal-doc .legal-meta { color: #6b7280; font-size: 14px; margin-bottom: 32px; }
+  .legal-doc h2 { font-size: 21px; margin: 32px 0 10px; }
+  .legal-doc p, .legal-doc li { font-size: 16px; line-height: 1.7; color: #374151; }
+  .legal-doc p { margin-bottom: 12px; }
+  .legal-doc ul { list-style: disc; padding-left: 22px; margin-bottom: 12px; }
+  .legal-doc li { margin-bottom: 6px; }
+  .legal-doc .legal-links { margin-top: 40px; font-size: 14px; color: #6b7280; }
+  .legal-doc .legal-links a { color: #194335; text-decoration: underline; margin-right: 16px; }
+</style>
+
+<section class="section-padding">
+  <div class="auto-container">
+    <article class="legal-doc">
+      <h1>{{ page.title }}</h1>
+      <p class="legal-meta">LendPoint by {{ company }} · Effective {{ effective_date }}</p>
+
+      {% for block in blocks %}
+        {% if block.type == "h" %}
+          <h2>{{ block.text }}</h2>
+        {% elif block.type == "p" %}
+          <p>{{ block.text }}</p>
+        {% else %}
+          <ul>
+            {% for item in block.items %}
+              <li>{% if item.lead %}<strong>{{ item.lead }}</strong> {% endif %}{{ item.text }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endfor %}
+
+      <p class="legal-links">
+        <a href="{% url 'home:privacy' %}">Privacy Policy</a>
+        <a href="{% url 'home:terms' %}">Terms of Service</a>
+        <a href="{% url 'home:delete_account' %}">Delete your account</a>
+      </p>
+    </article>
+  </div>
+</section>
+{% endblock %}

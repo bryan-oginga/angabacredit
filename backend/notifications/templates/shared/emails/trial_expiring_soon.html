@@ -1,0 +1,7 @@
+{% extends "shared/emails/_branded_layout.html" %}
+{% block body %}
+<h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">Your trial expires in 2 days</h1>
+<p style="margin:0 0 16px;">Hi {{ first_name }}, your LendPoint trial for <strong style="color:#0f1f1a;">{{ organization_name }}</strong> will expire on {{ trial_end_date }}. To keep your workspace ({{ subdomain }}) running with no interruption, choose a plan and pay before then.</p>
+<p style="margin:0 0 16px;">You can pay by card or M&#8209;Pesa from your dashboard once you log in.</p>
+{% include "shared/emails/_field.html" with label="Account reference" value=account_number %}
+{% endblock %}

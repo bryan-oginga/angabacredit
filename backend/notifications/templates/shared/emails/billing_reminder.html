@@ -1,0 +1,10 @@
+{% extends "shared/emails/_branded_layout.html" %}
+{% block body %}
+<h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">Your next invoice is ready</h1>
+<p style="margin:0 0 16px;">Hi {{ client_name }}, thank you for running <strong style="color:#0f1f1a;">{{ organization_name }}</strong> on LendPoint. Your invoice for next month is attached and it's due on {{ due_date }}.</p>
+{% include "shared/emails/_field.html" with label="Amount" value=amount_due money=1 %}
+{% include "shared/emails/_field.html" with label="Due date" value=due_date %}
+{% include "shared/emails/_field.html" with label="Invoice number" value=invoice_number %}
+{% if paybill_number %}<p style="margin:0 0 16px;">Pay with M&#8209;Pesa: Paybill <strong>{{ paybill_number }}</strong>, account no. <strong>{{ account_number }}</strong>. Or pay from Billing in your dashboard, where you can also send yourself an M&#8209;Pesa prompt and pay for 3, 6 or 12 months in one go.</p>{% else %}<p style="margin:0 0 16px;">Pay any time by card from Billing in your dashboard. You can also pay for 3, 6 or 12 months in one go.</p>{% endif %}
+<p style="margin:0 0 16px; font-size:13px; line-height:1.5; color:#6b8c7a;">Thank you, we appreciate your business.</p>
+{% endblock %}

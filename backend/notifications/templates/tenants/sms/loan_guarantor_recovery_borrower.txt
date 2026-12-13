@@ -1,0 +1,1 @@
+Dear {{ borrower_name }}, your loan (Ref: {{ loan_ref }}) is {{ days_late }} days overdue, so {{ currency }} {{ amount }} has been paid from your guarantor {{ guarantor_full_name }}'s account. Balance: {{ currency }} {{ balance_remaining }}. Please pay to stay up to date. {{ brand_signature }}

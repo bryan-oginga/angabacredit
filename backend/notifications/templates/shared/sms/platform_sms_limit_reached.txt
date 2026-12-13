@@ -1,0 +1,1 @@
+{{ organization_name }}: your {{ limit }} LendPoint SMS are used up, so client SMS are paused. {% if trial %}Add your own sender ID to resume.{% else %}To raise your limit:{% endif %} WhatsApp 0799043853

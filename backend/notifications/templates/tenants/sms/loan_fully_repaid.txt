@@ -1,0 +1,1 @@
+Dear {{ member_name }}, loan {{ loan_ref }} is fully repaid. Thank you! Your account is now closed. {{ brand_signature }}

@@ -1,0 +1,1 @@
+Your app sign-in code is {{ otp_code }}. It expires in 10 minutes. Never share it with anyone, not even staff.

@@ -1,0 +1,667 @@
+import { apiErrorMessage } from "@/utils/apiError";
+import { useEffect, useRef, useState } from "react";
+import { useAuth } from "@/hooks/auth/useAuth";
+import ProfileService from "@/services/api/ProfileService";
+import AuthService from "@/services/api/AuthServices";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  Loader2, User, Mail, Phone, Building, Shield, Lock,
+  Camera, Save, X, CheckCircle, AlertCircle, Edit,
+  Eye, EyeOff, Calendar, MapPin, CreditCard, Key,
+  Info, UserCircle, Clock, User as UserIcon,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const ProfilePage = () => {
+  const { user } = useAuth();
+
+  const [loading, setLoading]           = useState(true);
+  const [profileData, setProfileData]   = useState(null);
+  const [activeTab, setActiveTab]       = useState("profile");
+  const [toast, setToast]               = useState(null);
+
+  const [isEditingProfile, setIsEditingProfile]   = useState(false);
+  const [isEditingPassword, setIsEditingPassword] = useState(false);
+  const [profileForm, setProfileForm]   = useState({});
+  const [passwordForm, setPasswordForm] = useState({
+    current_password: "", new_password: "", confirm_password: "",
+  });
+  const [showPasswords, setShowPasswords] = useState({
+    current: false, new: false, confirm: false,
+  });
+  const [savingProfile, setSavingProfile]   = useState(false);
+  const [savingPassword, setSavingPassword] = useState(false);
+  const [uploadingPicture, setUploadingPicture] = useState(false);
+
+  // ── Toast ──────────────────────────────────────────────────────────────────
+  const showToast = (type, message) => {
+    setToast({ type, message });
+    setTimeout(() => setToast(null), type === "error" ? 10000 : 5000);
+  };
+
+  // ── Fetch ──────────────────────────────────────────────────────────────────
+  useEffect(() => { fetchProfile(); }, []);
+
+  const fetchProfile = async () => {
+    setLoading(true);
+    try {
+      const response = await ProfileService.fetchProfile();
+      setProfileData(response);
+      setProfileForm({
+        first_name:   response.first_name   || "",
+        last_name:    response.last_name    || "",
+        email:        response.email        || "",
+        phone_number: response.phone_number || "",
+        address:      response.address      || "",
+      });
+    } catch (err) {
+      console.error("Failed to fetch profile:", err);
+      showToast("error", apiErrorMessage(err, "Failed to load profile data"));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // ── Profile update ─────────────────────────────────────────────────────────
+  const handleProfileUpdate = async (e) => {
+    e.preventDefault();
+    setSavingProfile(true);
+    try {
+      const updated = await ProfileService.updateProfile(profileForm);
+      setProfileData({ ...profileData, ...updated });
+      setIsEditingProfile(false);
+      showToast("success", "Profile updated successfully!");
+    } catch (err) {
+      showToast("error", err.response?.data?.message || "Failed to update profile");
+    } finally {
+      setSavingProfile(false);
+    }
+  };
+
+  // ── Password change ────────────────────────────────────────────────────────
+  const handlePasswordUpdate = async (e) => {
+    e.preventDefault();
+    if (passwordForm.new_password !== passwordForm.confirm_password) {
+      showToast("error", "New passwords do not match");
+      return;
+    }
+    if (passwordForm.new_password.length < 8) {
+      showToast("error", "Password must be at least 8 characters long");
+      return;
+    }
+    setSavingPassword(true);
+    try {
+      await AuthService.change_password({
+        old_password: passwordForm.current_password,
+        new_password: passwordForm.new_password,
+      });
+      setPasswordForm({ current_password: "", new_password: "", confirm_password: "" });
+      setIsEditingPassword(false);
+      showToast("success", "Password changed successfully!");
+    } catch (err) {
+      showToast("error", err.response?.data?.message || "Failed to change password");
+    } finally {
+      setSavingPassword(false);
+    }
+  };
+
+  // ── Profile picture ────────────────────────────────────────────────────────
+  // Uses a programmatic click on a real <input> rendered in the DOM.
+  // The input is rendered outside any overflow:hidden container to guarantee
+  // the file dialog opens on every browser.
+  const handlePictureClick = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/jpeg,image/png,image/webp,image/gif";
+    input.style.cssText = "position:fixed;top:-9999px;left:-9999px;opacity:0";
+    document.body.appendChild(input);
+
+    input.addEventListener("change", async () => {
+      const file = input.files?.[0];
+      document.body.removeChild(input);
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        showToast("error", "Please select a valid image file");
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showToast("error", "Image must be smaller than 5MB");
+        return;
+      }
+
+      setUploadingPicture(true);
+      try {
+        const updated = await ProfileService.updateProfilePicture(file);
+        setProfileData((prev) => ({
+          ...prev,
+          profile_picture: updated.profile_picture,
+        }));
+        showToast("success", "Profile picture updated!");
+      } catch (err) {
+        showToast("error", err.response?.data?.message || "Failed to upload picture");
+      } finally {
+        setUploadingPicture(false);
+      }
+    });
+
+    // Must be appended before click() for Firefox
+    input.click();
+  };
+
+  // ── Cancel helpers ─────────────────────────────────────────────────────────
+  const handleCancelEdit = () => {
+    setIsEditingProfile(false);
+    setProfileForm({
+      first_name:   profileData.first_name   || "",
+      last_name:    profileData.last_name    || "",
+      email:        profileData.email        || "",
+      phone_number: profileData.phone_number || "",
+      address:      profileData.address      || "",
+    });
+  };
+
+  const handleCancelPasswordEdit = () => {
+    setIsEditingPassword(false);
+    setPasswordForm({ current_password: "", new_password: "", confirm_password: "" });
+    setShowPasswords({ current: false, new: false, confirm: false });
+  };
+
+  // ── Guards ─────────────────────────────────────────────────────────────────
+  if (loading) {
+    return (
+      <div className="flex flex-col justify-center items-center min-h-screen bg-background">
+        <Loader2 className="animate-spin h-8 w-8 text-brand-primary dark:text-brand-secondary mb-3" />
+        <span className="text-sm text-muted-foreground">Loading profile...</span>
+      </div>
+    );
+  }
+
+  if (!profileData) {
+    return (
+      <div className="min-h-screen bg-background p-6">
+        <Alert variant="destructive" className="max-w-2xl mx-auto">
+          <AlertCircle className="h-4 w-4" />
+          <AlertDescription>Failed to load profile data</AlertDescription>
+        </Alert>
+      </div>
+    );
+  }
+
+  const fullName = `${profileData.first_name || ""} ${profileData.last_name || ""}`.trim() || "User";
+
+  const tabs = [
+    { id: "profile",  label: "Profile Information", icon: UserCircle },
+    { id: "security", label: "Security",            icon: Shield     },
+    { id: "activity", label: "Activity",            icon: Clock      },
+  ];
+
+  return (
+    <div className="min-h-screen bg-background p-6">
+
+      {/* ── Toast ──────────────────────────────────────────────────────────── */}
+      {toast && (
+        <div className="fixed top-4 right-4 z-[100] animate-in slide-in-from-top">
+          <Alert className={cn(
+            "flex items-center gap-3 shadow-lg max-w-md border",
+            toast.type === "success" ? "bg-green-50 border-green-200" : "bg-red-50 border-red-200"
+          )}>
+            {toast.type === "success"
+              ? <CheckCircle className="h-5 w-5 text-green-600 shrink-0" />
+              : <AlertCircle  className="h-5 w-5 text-red-600   shrink-0" />}
+            <AlertDescription className={toast.type === "success" ? "text-green-800" : "text-red-800"}>
+              {toast.message}
+            </AlertDescription>
+            <Button variant="ghost" size="sm" onClick={() => setToast(null)} className="ml-auto h-6 w-6 p-0">
+              <X className="h-4 w-4" />
+            </Button>
+          </Alert>
+        </div>
+      )}
+
+      <div className="max-w-6xl mx-auto space-y-6">
+
+        {/* ── Page header ──────────────────────────────────────────────────── */}
+        <div className="space-y-2">
+          <h1 className="text-3xl font-bold text-brand-primary dark:text-brand-secondary flex items-center gap-3">
+            <User className="h-7 w-7" />
+            Profile
+          </h1>
+          <p className="text-sm text-muted-foreground">Manage your personal information and account settings</p>
+        </div>
+
+        {/* ── Profile header card ───────────────────────────────────────────── */}
+        <Card className="border border-border shadow-md">
+          <CardContent className="pt-6">
+            <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
+
+              {/* Avatar + upload button */}
+              <div className="relative">
+                <Avatar className="h-24 w-24 border-4 border-brand-primary/20">
+                  <AvatarImage src={profileData.profile_picture} alt={fullName} />
+                  <AvatarFallback className="text-2xl bg-brand-primary text-white">
+                    <UserIcon className="h-10 w-10" />
+                  </AvatarFallback>
+                </Avatar>
+
+                {/*
+                  KEY FIX: use a plain <button> with onClick that creates a
+                  detached <input type="file"> appended to document.body.
+                  This bypasses ALL CSS overflow/clip/pointer-events issues
+                  that were blocking every previous approach.
+                */}
+                <button
+                  type="button"
+                  onClick={handlePictureClick}
+                  disabled={uploadingPicture}
+                  title="Change profile picture"
+                  className={cn(
+                    "absolute bottom-0 right-0 h-8 w-8 rounded-full",
+                    "bg-brand-secondary hover:bg-brand-secondary/80 text-brand-primary dark:text-brand-secondary",
+                    "flex items-center justify-center transition-colors",
+                    "disabled:opacity-60 disabled:cursor-not-allowed"
+                  )}
+                >
+                  {uploadingPicture
+                    ? <Loader2 className="h-4 w-4 animate-spin" />
+                    : <Camera  className="h-4 w-4" />}
+                </button>
+              </div>
+
+              {/* User info */}
+              <div className="flex-1 space-y-2">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">{fullName}</h2>
+                  <p className="text-sm text-muted-foreground">{profileData.email}</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Badge className="bg-brand-primary text-white">
+                    <Shield className="h-3 w-3 mr-1" />
+                    {profileData.role_display || "Client"}
+                  </Badge>
+                  {profileData.is_active && (
+                    <Badge className="bg-green-50 border-green-200 text-green-700 border">
+                      <CheckCircle className="h-3 w-3 mr-1" />
+                      Active
+                    </Badge>
+                  )}
+                  {profileData.membership_number && (
+                    <Badge variant="outline" className="border-border">
+                      <CreditCard className="h-3 w-3 mr-1" />
+                      {profileData.membership_number}
+                    </Badge>
+                  )}
+                </div>
+                {profileData.organization && (
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Building className="h-4 w-4 text-muted-foreground" />
+                    {profileData.organization}
+                  </div>
+                )}
+              </div>
+
+              {/* Join date */}
+              <div className="text-right">
+                <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Date Joined</p>
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Calendar className="h-4 w-4 text-muted-foreground" />
+                  {profileData.date_joined
+                    ? new Date(profileData.date_joined).toLocaleDateString("en-US", {
+                        month: "short", day: "numeric", year: "numeric",
+                      })
+                    : "—"}
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* ── Tabs ─────────────────────────────────────────────────────────── */}
+        <div className="flex gap-2 border-b border-border">
+          {tabs.map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              onClick={() => setActiveTab(id)}
+              className={cn(
+                "flex items-center gap-2 px-4 py-3 text-sm font-medium transition-colors border-b-2 -mb-px",
+                activeTab === id
+                  ? "border-brand-primary text-brand-primary dark:text-brand-secondary"
+                  : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"
+              )}
+            >
+              <Icon className="h-4 w-4" />
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {/* ── Profile tab ──────────────────────────────────────────────────── */}
+        {activeTab === "profile" && (
+          <div className="grid gap-6 lg:grid-cols-2">
+
+            {/* Personal information */}
+            <Card className="border border-border shadow-md">
+              <CardHeader className="pb-4 bg-muted border-b">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <CardTitle className="flex items-center gap-2 text-base">
+                      <UserCircle className="h-5 w-5 text-brand-primary dark:text-brand-secondary" />
+                      Personal Information
+                    </CardTitle>
+                    <CardDescription className="text-xs mt-1">Update your personal details</CardDescription>
+                  </div>
+                  {!isEditingProfile && (
+                    <Button size="sm" variant="outline" onClick={() => setIsEditingProfile(true)}
+                      className="hover:bg-brand-primary/10 hover:text-brand-primary">
+                      <Edit className="h-4 w-4 mr-2" />Edit
+                    </Button>
+                  )}
+                </div>
+              </CardHeader>
+
+              <CardContent className="pt-4">
+                {isEditingProfile ? (
+                  <form onSubmit={handleProfileUpdate} className="space-y-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="first_name">First Name</Label>
+                        <Input id="first_name" value={profileForm.first_name}
+                          onChange={(e) => setProfileForm({ ...profileForm, first_name: e.target.value })}
+                          required />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="last_name">Last Name</Label>
+                        <Input id="last_name" value={profileForm.last_name}
+                          onChange={(e) => setProfileForm({ ...profileForm, last_name: e.target.value })}
+                          required />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email Address</Label>
+                      <div className="relative">
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input id="email" type="email" value={profileForm.email}
+                          onChange={(e) => setProfileForm({ ...profileForm, email: e.target.value })}
+                          className="pl-10" required />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="phone_number">Phone Number</Label>
+                      <div className="relative">
+                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input id="phone_number" type="tel" value={profileForm.phone_number}
+                          onChange={(e) => setProfileForm({ ...profileForm, phone_number: e.target.value })}
+                          className="pl-10" />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="address">Address</Label>
+                      <div className="relative">
+                        <MapPin className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                        <textarea id="address" value={profileForm.address}
+                          onChange={(e) => setProfileForm({ ...profileForm, address: e.target.value })}
+                          className="w-full pl-10 min-h-[80px] px-3 py-2 text-sm border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary"
+                          placeholder="Enter your address" />
+                      </div>
+                    </div>
+
+                    <div className="flex gap-2 pt-2">
+                      <Button type="submit" disabled={savingProfile} className="bg-brand-primary hover:bg-brand-primary/90 flex-1">
+                        {savingProfile
+                          ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Saving...</>
+                          : <><Save    className="mr-2 h-4 w-4" />Save Changes</>}
+                      </Button>
+                      <Button type="button" variant="outline" onClick={handleCancelEdit} disabled={savingProfile}>
+                        Cancel
+                      </Button>
+                    </div>
+                  </form>
+                ) : (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">First Name</p>
+                        <p className="text-sm text-foreground">{profileData.first_name || "—"}</p>
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Last Name</p>
+                        <p className="text-sm text-foreground">{profileData.last_name || "—"}</p>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Email Address</p>
+                      <div className="flex items-center gap-2">
+                        <Mail className="h-4 w-4 text-muted-foreground" />
+                        <p className="text-sm text-foreground">{profileData.email || "—"}</p>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Phone Number</p>
+                      <div className="flex items-center gap-2">
+                        <Phone className="h-4 w-4 text-muted-foreground" />
+                        <p className="text-sm text-foreground">{profileData.phone_number || "—"}</p>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Address</p>
+                      <div className="flex items-start gap-2">
+                        <MapPin className="h-4 w-4 text-muted-foreground mt-0.5" />
+                        <p className="text-sm text-foreground">{profileData.address || "—"}</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Account details */}
+            <Card className="border border-border shadow-md">
+              <CardHeader className="pb-4 bg-muted border-b">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <Info className="h-5 w-5 text-brand-primary dark:text-brand-secondary" />
+                  Account Details
+                </CardTitle>
+                <CardDescription className="text-xs mt-1">Read-only account information</CardDescription>
+              </CardHeader>
+              <CardContent className="pt-4 space-y-4">
+                <div>
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Username</p>
+                  <div className="flex items-center gap-2">
+                    <User className="h-4 w-4 text-muted-foreground" />
+                    <p className="text-sm text-foreground font-mono">{profileData.username || "—"}</p>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Role</p>
+                  <div className="flex items-center gap-2">
+                    <Shield className="h-4 w-4 text-muted-foreground" />
+                    <Badge className="bg-brand-primary/10 text-brand-primary dark:text-brand-secondary border-brand-primary/20 border">
+                      {profileData.role_display || "Client"}
+                    </Badge>
+                  </div>
+                </div>
+                {profileData.membership_number && (
+                  <div>
+                    <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Membership Number</p>
+                    <div className="flex items-center gap-2">
+                      <CreditCard className="h-4 w-4 text-muted-foreground" />
+                      <p className="text-sm text-foreground font-mono">{profileData.membership_number}</p>
+                    </div>
+                  </div>
+                )}
+                {profileData.organization && (
+                  <div>
+                    <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Organization</p>
+                    <div className="flex items-center gap-2">
+                      <Building className="h-4 w-4 text-muted-foreground" />
+                      <p className="text-sm text-foreground">{profileData.organization}</p>
+                    </div>
+                  </div>
+                )}
+                <div>
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Account Status</p>
+                  <Badge className={cn("border",
+                    profileData.is_active
+                      ? "bg-green-50 border-green-200 text-green-700"
+                      : "bg-red-50 border-red-200 text-red-700")}>
+                    {profileData.is_active
+                      ? <><CheckCircle className="h-3 w-3 mr-1" />Active</>
+                      : <><AlertCircle  className="h-3 w-3 mr-1" />Inactive</>}
+                  </Badge>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Date Joined</p>
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-4 w-4 text-muted-foreground" />
+                    <p className="text-sm text-foreground">
+                      {profileData.date_joined
+                        ? new Date(profileData.date_joined).toLocaleString("en-US", {
+                            month: "long", day: "numeric", year: "numeric",
+                            hour: "2-digit", minute: "2-digit",
+                          })
+                        : "—"}
+                    </p>
+                  </div>
+                </div>
+                {profileData.last_login && (
+                  <div>
+                    <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Last Login</p>
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-4 w-4 text-muted-foreground" />
+                      <p className="text-sm text-foreground">
+                        {new Date(profileData.last_login).toLocaleString("en-US", {
+                          month: "short", day: "numeric", year: "numeric",
+                          hour: "2-digit", minute: "2-digit",
+                        })}
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* ── Security tab ─────────────────────────────────────────────────── */}
+        {activeTab === "security" && (
+          <Card className="border border-border shadow-md max-w-2xl">
+            <CardHeader className="pb-4 bg-muted border-b">
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2 text-base">
+                    <Lock className="h-5 w-5 text-brand-primary dark:text-brand-secondary" />
+                    Change Password
+                  </CardTitle>
+                  <CardDescription className="text-xs mt-1">
+                    Update your password to keep your account secure
+                  </CardDescription>
+                </div>
+                {!isEditingPassword && (
+                  <Button size="sm" variant="outline" onClick={() => setIsEditingPassword(true)}
+                    className="hover:bg-brand-primary/10 hover:text-brand-primary">
+                    <Edit className="h-4 w-4 mr-2" />Change
+                  </Button>
+                )}
+              </div>
+            </CardHeader>
+            <CardContent className="pt-4">
+              {isEditingPassword ? (
+                <form onSubmit={handlePasswordUpdate} className="space-y-4">
+                  <Alert className="bg-blue-50 border-blue-200">
+                    <Info className="h-4 w-4 text-blue-600" />
+                    <AlertDescription className="text-blue-800 text-sm">
+                      Password must be at least 8 characters and include letters, numbers, and symbols.
+                    </AlertDescription>
+                  </Alert>
+
+                  {[
+                    { id: "current_password", label: "Current Password", icon: Lock, key: "current" },
+                    { id: "new_password",     label: "New Password",     icon: Key,  key: "new"     },
+                    { id: "confirm_password", label: "Confirm New Password", icon: Key, key: "confirm" },
+                  ].map(({ id, label, icon: Icon, key }) => (
+                    <div key={id} className="space-y-2">
+                      <Label htmlFor={id}>{label}</Label>
+                      <div className="relative">
+                        <Icon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input
+                          id={id}
+                          type={showPasswords[key] ? "text" : "password"}
+                          value={passwordForm[id]}
+                          onChange={(e) => setPasswordForm({ ...passwordForm, [id]: e.target.value })}
+                          className="pl-10 pr-10"
+                          required
+                        />
+                        <button type="button"
+                          onClick={() => setShowPasswords({ ...showPasswords, [key]: !showPasswords[key] })}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-muted-foreground">
+                          {showPasswords[key] ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+
+                  <div className="flex gap-2 pt-2">
+                    <Button type="submit" disabled={savingPassword} className="bg-brand-primary hover:bg-brand-primary/90 flex-1">
+                      {savingPassword
+                        ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Updating...</>
+                        : <><Save    className="mr-2 h-4 w-4" />Update Password</>}
+                    </Button>
+                    <Button type="button" variant="outline" onClick={handleCancelPasswordEdit} disabled={savingPassword}>
+                      Cancel
+                    </Button>
+                  </div>
+                </form>
+              ) : (
+                <div className="py-8 text-center">
+                  <Lock className="h-12 w-12 text-muted-foreground/40 mx-auto mb-3" />
+                  <p className="text-sm font-medium text-muted-foreground">Password is secure</p>
+                  <p className="text-xs text-muted-foreground mt-1">Click "Change" to update your password</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        )}
+
+        {/* ── Activity tab ─────────────────────────────────────────────────── */}
+        {activeTab === "activity" && (
+          <Card className="border border-border shadow-md">
+            <CardHeader className="pb-4 bg-muted border-b">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Clock className="h-5 w-5 text-brand-primary dark:text-brand-secondary" />
+                Recent Activity
+              </CardTitle>
+              <CardDescription className="text-xs mt-1">
+                Your recent account activities and login history
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="pt-4">
+              <div className="text-center py-12">
+                <Clock className="h-12 w-12 text-muted-foreground/40 mx-auto mb-3" />
+                <p className="text-sm font-medium text-muted-foreground">No recent activity</p>
+                <p className="text-xs text-muted-foreground mt-1">Activity logs will appear here once available</p>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+      </div>
+    </div>
+  );
+};
+
+export default ProfilePage;

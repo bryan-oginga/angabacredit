@@ -1,0 +1,82 @@
+{% extends "shared/emails/_branded_layout.html" %}
+{% comment %}
+  Loan Calculator quote (event "loan_quote" — loans/api/views/loan_calculator.py
+  LoanQuoteEmailView). Every value arrives pre-formatted from _quote_email_context.
+{% endcomment %}
+{% block body %}
+{% with c=brand.color|default:"#194335" %}
+<p style="margin:0 0 6px; font-size:15px; color:#0f2b22;">Dear <strong>{{ client_name|default:"Customer" }}</strong>,</p>
+<p style="margin:0 0 22px; font-size:14px; line-height:1.6; color:#3d5a4d;">
+  Thank you for your interest. Here is your quotation for a <strong>{{ product_name }}</strong>
+  of {{ principal }} over {{ term }}.
+</p>
+
+<!-- Key figures -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="lp-stack" style="border-collapse:separate; border-spacing:0;">
+  <tr>
+    <td width="33%" style="background:{{ c }}; border-radius:6px; padding:12px 14px; vertical-align:top;">
+      <div style="font-size:10px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#ffffff; opacity:0.75;">You receive</div>
+      <div style="font-size:18px; font-weight:700; color:#ffffff; margin-top:2px;">{{ receives }}</div>
+      <div style="font-size:11px; color:#ffffff; opacity:0.75;">on {{ start_date }}</div>
+    </td>
+    <td width="8" style="font-size:0;">&nbsp;</td>
+    <td width="33%" style="border:1px solid #dde6e0; border-radius:6px; padding:12px 14px; vertical-align:top;">
+      <div style="font-size:10px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#6b8578;">{{ installment_label }}</div>
+      <div style="font-size:18px; font-weight:700; color:#0f2b22; margin-top:2px;">{{ installment_value }}</div>
+    </td>
+    <td width="8" style="font-size:0;">&nbsp;</td>
+    <td width="33%" style="border:1px solid #dde6e0; border-radius:6px; padding:12px 14px; vertical-align:top;">
+      <div style="font-size:10px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#6b8578;">Total to repay</div>
+      <div style="font-size:18px; font-weight:700; color:#0f2b22; margin-top:2px;">{{ total_repayment }}</div>
+      {% if apr %}<div style="font-size:11px; color:#6b8578;">APR {{ apr }}</div>{% endif %}
+    </td>
+  </tr>
+</table>
+
+<!-- Breakdown -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px; font-size:14px;">
+  <tr><td colspan="2" style="padding:0 0 6px; font-size:11px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#6b8578;">Loan breakdown</td></tr>
+  <tr><td style="padding:5px 0; color:#3d5a4d;">Loan amount</td><td align="right" style="padding:5px 0; color:#0f2b22;">{{ principal }}</td></tr>
+  <tr><td style="padding:5px 0; color:#3d5a4d;">Interest <span style="font-size:12px; color:#6b8578;">({{ rate }})</span></td><td align="right" style="padding:5px 0; color:#0f2b22;">{{ interest }}</td></tr>
+  {% for ch in charges %}
+  <tr><td style="padding:5px 0; color:#3d5a4d;">{{ ch.name }}{% if ch.deducted %} <span style="font-size:12px; color:#6b8578;">(deducted)</span>{% endif %}</td><td align="right" style="padding:5px 0; color:#0f2b22;">{{ ch.amount }}</td></tr>
+  {% endfor %}
+  {% if interest_withheld %}
+  <tr><td style="padding:5px 0; color:#3d5a4d;">Interest deducted upfront</td><td align="right" style="padding:5px 0; color:#0f2b22;">{{ interest_withheld }}</td></tr>
+  {% endif %}
+  <tr><td style="padding:8px 0 5px; border-top:1px solid #dde6e0; font-weight:700; color:#0f2b22;">Total to repay</td><td align="right" style="padding:8px 0 5px; border-top:1px solid #dde6e0; font-weight:700; color:#0f2b22;">{{ total_repayment }}</td></tr>
+  <tr><td style="padding:5px 0; color:#3d5a4d;">Total cost of credit</td><td align="right" style="padding:5px 0; color:#0f2b22;">{{ total_cost }}</td></tr>
+  {% if apr %}<tr><td style="padding:5px 0; color:#3d5a4d;">Annual rate (APR, incl. fees)</td><td align="right" style="padding:5px 0; color:#0f2b22;">{{ apr }}</td></tr>{% endif %}
+</table>
+
+<!-- Schedule -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px; font-size:12px; border-collapse:collapse;">
+  <tr><td colspan="{% if has_fees %}6{% else %}5{% endif %}" style="padding:0 0 6px; font-size:11px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#6b8578;">Repayment schedule</td></tr>
+  <tr style="background:{{ c }}; color:#ffffff;">
+    <th align="left" style="padding:7px 8px; font-weight:600;">#</th>
+    <th align="left" style="padding:7px 8px; font-weight:600;">Due date</th>
+    <th align="right" style="padding:7px 8px; font-weight:600;">Principal</th>
+    <th align="right" style="padding:7px 8px; font-weight:600;">Interest</th>
+    {% if has_fees %}<th align="right" style="padding:7px 8px; font-weight:600;">Fees</th>{% endif %}
+    <th align="right" style="padding:7px 8px; font-weight:600;">Amount due</th>
+  </tr>
+  {% for r in rows %}
+  <tr>
+    <td style="padding:6px 8px; border-bottom:1px solid #eef2ef;">{{ r.number }}</td>
+    <td style="padding:6px 8px; border-bottom:1px solid #eef2ef; white-space:nowrap;">{{ r.due }}</td>
+    <td align="right" style="padding:6px 8px; border-bottom:1px solid #eef2ef; white-space:nowrap;">{{ r.principal }}</td>
+    <td align="right" style="padding:6px 8px; border-bottom:1px solid #eef2ef; white-space:nowrap;">{{ r.interest }}</td>
+    {% if has_fees %}<td align="right" style="padding:6px 8px; border-bottom:1px solid #eef2ef; white-space:nowrap;">{{ r.fee }}</td>{% endif %}
+    <td align="right" style="padding:6px 8px; border-bottom:1px solid #eef2ef; white-space:nowrap; font-weight:600;">{{ r.amount }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<p style="margin:22px 0 0; font-size:12px; line-height:1.6; color:#6b8578;">
+  This quotation is an estimate and is subject to approval. Due dates assume the loan is disbursed on {{ start_date }}; a later date moves them accordingly.
+</p>
+<p style="margin:18px 0 0; font-size:14px; color:#0f2b22;">
+  Kind regards,<br><strong>{% if prepared_by %}{{ prepared_by }}, {% endif %}{{ brand.name }}</strong>
+</p>
+{% endwith %}
+{% endblock %}

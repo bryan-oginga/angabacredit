@@ -1,0 +1,17 @@
+# Build context for builds with context "." — today only nginx/Dockerfile.
+# Without this file every deploy shipped the whole server checkout to the
+# Docker daemon: volumes/postgres (live DB files), backups/, venv/, mobile/,
+# logs/ ... gigabytes, re-sent on every build. Allowlist only what
+# nginx/Dockerfile COPYs.
+*
+
+!nginx/nginx.conf
+!nginx/conf.d/
+
+!frontend/landing/
+!frontend/tenant/
+!frontend/admin/
+
+# Never send local installs/builds — the image runs npm install itself.
+frontend/*/node_modules
+frontend/*/dist

@@ -1,0 +1,89 @@
+name: Deploy
+
+# Images are built here, on GitHub's runners, and the droplet only pulls them.
+# Building on the droplet (1 CPU, 2 GB) swapped and took 10-25 minutes.
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:   # "Run workflow" button: deploy the latest master
+
+# One deploy at a time; never cancel one halfway through.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - name: backend
+            context: ./backend
+            file: ./backend/Dockerfile.prod
+          - name: nginx
+            context: .
+            file: ./nginx/Dockerfile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push ${{ matrix.name }}
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.file }}
+          push: true
+          tags: ghcr.io/bryan-oginga/angabacredit-${{ matrix.name }}:${{ github.sha }}
+          # No provenance: it makes an unchanged image look new on every commit.
+          provenance: false
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,scope=${{ matrix.name }},mode=max
+
+  deploy:
+    needs: build
+    # push-nodeploy.bat adds [no deploy]: the images are built but production is not touched.
+    if: ${{ github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[no deploy]')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Deploy to Droplet
+        uses: appleboy/ssh-action@v1.0.3
+        env:
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEPLOY_SHA: ${{ github.sha }}
+        with:
+          host: ${{ secrets.DROPLET_HOST }}
+          username: ${{ secrets.DROPLET_USER }}
+          key: ${{ secrets.DROPLET_SSH_KEY }}
+          port: 22
+          command_timeout: 20m
+          envs: GHCR_USER,GHCR_TOKEN,DEPLOY_SHA
+          script: |
+            set -e
+            cd /home/brian/angabacredit
+            # Pull before calling make, so make reads the new Makefile.
+            git pull origin master
+            # This token expires when the workflow ends.
+            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+            make deploy-images TAG="$DEPLOY_SHA"
+            docker logout ghcr.io
