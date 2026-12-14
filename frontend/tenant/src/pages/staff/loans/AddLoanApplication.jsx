@@ -40,7 +40,7 @@ import ProductChargeOverrides, { chargeOverrideFees, chargeOverrideValues } from
 import { effectiveProcessingFee, formatProcessingFee } from '@/components/loans/NetDeductionOptions';
 import { AmountInput } from "@/components/ui/amount-input";
 import ActivateClientInline from "./ActivateClientInline";
-import TermInput, { cycleUnit, termText } from "@/components/loans/TermInput";
+import TermInput, { cycleUnit, ratePeriodText, termText } from "@/components/loans/TermInput";
 
 /* ══════════════════════════ CONSTANTS ══════════════════════════ */
 
@@ -1005,7 +1005,7 @@ const AddLoanApplication = () => {
                   {selectedProduct && (
                     <div className="grid grid-cols-2 gap-x-5 gap-y-3 border-t border-border pt-4 sm:grid-cols-4">
                       {[
-                        ['Interest rate', `${selectedProduct.interest_rate}%`],
+                        ['Interest rate', `${selectedProduct.interest_rate}%${ratePeriodText(selectedProduct)}`],
                         ['Duration',      fmtDuration(selectedProduct)],
                         ['Min amount',    `${currencySymbol} ${fmt(selectedProduct.min_amount)}`],
                         ['Max amount',    `${currencySymbol} ${fmt(selectedProduct.max_amount)}`],
@@ -1065,8 +1065,8 @@ const AddLoanApplication = () => {
                           {/* Fields share the row evenly, however many the product/org turns on. */}
                           <div className="grid gap-x-6 gap-y-6 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
                             <Field
-                              label="Interest Rate (%)" icon={ReceiptText}
-                              hint={`Default ${selectedProduct.interest_rate}%`
+                              label={`Interest Rate (%${ratePeriodText(selectedProduct)})`} icon={ReceiptText}
+                              hint={`Default ${selectedProduct.interest_rate}%${ratePeriodText(selectedProduct)}`
                                 + (selectedProduct.min_interest_rate != null || selectedProduct.max_interest_rate != null
                                   ? ` · ${selectedProduct.min_interest_rate ?? '0'}–${selectedProduct.max_interest_rate ?? '∞'}%` : '')}
                             >
@@ -1201,7 +1201,7 @@ const AddLoanApplication = () => {
                                 </div>
                               </div>
                               {[
-                                { field: 'Interest Rate',   default: `${selectedProduct.interest_rate}%`,                 applied: overrides.interest_rate  !== '' ? `${overrides.interest_rate}%`                  : null },
+                                { field: 'Interest Rate',   default: `${selectedProduct.interest_rate}%${ratePeriodText(selectedProduct)}`, applied: overrides.interest_rate  !== '' ? `${overrides.interest_rate}%${ratePeriodText(selectedProduct)}` : null },
                                 ...(showChattel ? [{ field: 'Chattel Fee',    default: orgFeeToggles.legal_fee_enabled ? `${selectedProduct.legal_fee_rate ?? 0}%` : 'None',            applied: overrides.legal_fee_rate !== '' ? `${overrides.legal_fee_rate}%`                  : null }] : []),
                                 ...(orgFeeToggles.processing_fee_enabled ? [{ field: 'Processing Fee', default: productProcessingFeeLabel, applied: overrides.processing_fee !== '' ? `${currencySymbol} ${overrides.processing_fee}` : null }] : []),
                               ].map(row => (
@@ -1264,7 +1264,7 @@ const AddLoanApplication = () => {
                           cls: 'bg-muted border-border',
                         }] : []),
                         {
-                          label: overrides.interest_rate !== '' ? `Interest (${loanDetails.interestRatePct}% — adjusted)` : 'Interest',
+                          label: overrides.interest_rate !== '' ? `Interest (${loanDetails.interestRatePct}%${ratePeriodText(selectedProduct)} — adjusted)` : 'Interest',
                           value: `${currencySymbol} ${fmt(loanDetails.interest)}`,
                           cls: overrides.interest_rate !== '' ? 'bg-brand-primary/5 border-brand-primary/20' : 'bg-muted border-border',
                         },
@@ -1443,7 +1443,7 @@ const AddLoanApplication = () => {
 
                     <ReviewRow
                       label="Interest Rate"
-                      value={`${loanDetails?.interestRatePct ?? selectedProduct?.interest_rate}%`}
+                      value={`${loanDetails?.interestRatePct ?? selectedProduct?.interest_rate}%${ratePeriodText(selectedProduct)}`}
                       overridden={overrides.interest_rate !== ''}
                     />
                     <ReviewRow label="Duration" value={overrides.term_override !== '' && loanDetails?.termLabel ? `${loanDetails.termLabel} (adjusted)` : fmtDuration(selectedProduct)} />

@@ -23,7 +23,7 @@ import { cn } from '@/lib/utils';
 import ExtraFeesEditor, { cleanFees } from './ExtraFeesEditor';
 import ProductChargeOverrides, { chargeOverrideFees, chargeOverrideValues } from '@/components/loans/ProductChargeOverrides';
 import { AmountInput } from "@/components/ui/amount-input";
-import TermInput, { cycleUnit, termText } from "@/components/loans/TermInput";
+import TermInput, { cycleUnit, ratePeriodText, termText } from "@/components/loans/TermInput";
 
 // ── Constants ──────────────────────────────────────────────────────────────────
 
@@ -706,7 +706,7 @@ export default function EditLoanApplication() {
                   {selectedProduct && (
                     <div className="grid grid-cols-4 gap-3 rounded-lg border border-border bg-muted p-4">
                       {[
-                        ['Interest Rate', `${selectedProduct.interest_rate}%`],
+                        ['Interest Rate', `${selectedProduct.interest_rate}%${ratePeriodText(selectedProduct)}`],
                         ['Duration',      loanTerm],
                         ['Min Amount',    `${currencySymbol} ${fmt(selectedProduct.min_amount)}`],
                         ['Max Amount',    `${currencySymbol} ${fmt(selectedProduct.max_amount)}`],
@@ -764,7 +764,7 @@ export default function EditLoanApplication() {
                             </p>
                           </div>
                           <div className="grid gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-                            <Field label="Interest Rate (%)" icon={ReceiptText} hint={`Default: ${selectedProduct.interest_rate}%`}>
+                            <Field label={`Interest Rate (%${ratePeriodText(selectedProduct)})`} icon={ReceiptText} hint={`Default: ${selectedProduct.interest_rate}%${ratePeriodText(selectedProduct)}`}>
                               <div className="relative">
                                 <Input
                                   type="number" step="0.01" min="0"
@@ -933,7 +933,7 @@ export default function EditLoanApplication() {
                     <ReviewRow label="Principal" value={`${currencySymbol} ${fmt(reviewData.principal_amount)}`} />
                     {loanDetails && (
                       <>
-                        <ReviewRow label="Interest Rate"   value={`${loanDetails.interestRatePct}%`}                            overridden={overrides.interest_rate  !== ''} />
+                        <ReviewRow label="Interest Rate"   value={`${loanDetails.interestRatePct}%${ratePeriodText(selectedProduct)}`}                            overridden={overrides.interest_rate  !== ''} />
                         <ReviewRow label="Duration"        value={loanTerm} overridden={overrides.term_override !== ''} />
                         <ReviewRow label="Interest"        value={`${currencySymbol} ${fmt(loanDetails.interest)}`}              overridden={overrides.interest_rate  !== ''} />
                         {orgFeeToggles.legal_fee_enabled && (

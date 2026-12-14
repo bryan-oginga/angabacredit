@@ -30,6 +30,17 @@ export function termText(product, term, unit) {
   return `${term} ${Number(term) === 1 ? u.replace(/s$/, "") : u}`;
 }
 
+const RATE_PERIOD = { day: "per day", week: "per week", month: "per month", year: "per year" };
+
+/**
+ * " per week" etc. — what the product's interest rate is quoted per, so a
+ * staff member overriding it knows the unit. "" for whole-loan rates.
+ */
+export function ratePeriodText(product) {
+  const p = RATE_PERIOD[product?.interest_rate_period];
+  return product?.repayment_cycle && p ? ` ${p}` : "";
+}
+
 /**
  * boxClassName styles the outer box to match the form around it
  * (e.g. "rounded-xl bg-muted"); changed fields get a brand border.
