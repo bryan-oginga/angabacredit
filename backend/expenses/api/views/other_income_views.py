@@ -49,7 +49,7 @@ class OtherIncomeSerializer(serializers.ModelSerializer):
 class _Pages(PageNumberPagination):
     page_size = 20
     page_size_query_param = "page_size"
-    max_page_size = 200
+    max_page_size = 100000  # Export pulls the whole filtered set
 
 
 def _filtered(request):

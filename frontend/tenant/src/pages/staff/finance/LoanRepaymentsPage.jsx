@@ -23,17 +23,6 @@ const SELECTS = [
   ] },
 ];
 
-const CSV_COLUMNS = [
-  { header: "Created At", value: (t) => new Date(t.created_at).toLocaleString() },
-  { header: "First Name", value: (t) => t.first_name },
-  { header: "Last Name", value: (t) => t.last_name },
-  { header: "Amount", value: (t) => t.amount },
-  { header: "Transaction Code", value: (t) => t.mpesa_receipt || t.reference },
-  { header: "Reference", value: (t) => t.reference },
-  { header: "Loan", value: (t) => t.loan_reference },
-  { header: "Source", value: (t) => (t.transaction_type === "MANUAL_REPAYMENT" ? "Manual" : "Mobile money") },
-];
-
 export default function LoanRepayments() {
   const { fmt } = useCurrency();
   const filterState = useFinanceFilters({ source: "" });
@@ -43,7 +32,7 @@ export default function LoanRepayments() {
     usePaginatedFetch((page) => FinanceService.getRepayments({ ...query, page }), queryKey);
 
   const { runExport, exporting, exportError } = useFinanceExport({
-    path: "finance/repayments/", name: "repayments", query, csvColumns: CSV_COLUMNS,
+    path: "finance/repayments/", name: "repayments", query,
   });
   const [uploadOpen, setUploadOpen] = useState(false);
   const { hasPermission } = usePermissions();
@@ -71,7 +60,6 @@ export default function LoanRepayments() {
             onExport={runExport}
             exporting={exporting}
             exportError={exportError}
-            exportDisabled={count === 0}
           />
           {error && (
             <div className="rounded-lg border border-red-200 px-4 py-3 text-sm text-red-600">

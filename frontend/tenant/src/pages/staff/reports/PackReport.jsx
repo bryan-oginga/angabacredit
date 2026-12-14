@@ -5,8 +5,8 @@
  * Renders any report from the report pack (loans/reports/pack/<report>/).
  * The backend sends the column definitions with the data, so adding a report
  * there needs no new page here — just a nav link. A report may also send
- * `filters` ([{key, label, type: "int", value}]) — shown as inputs and sent
- * back as query params. A report with `group_by` (keys, outermost first) is
+ * `filters` ([{key, label, type: "int" | "select", value, options?: [[value, label]]}])
+ * — shown as inputs and sent back as query params. A report with `group_by` (keys, outermost first) is
  * shown in bands with subtotals — the same bands its Excel/PDF exports print.
  */
 
@@ -85,6 +85,19 @@ function NumberFilter({ filter, value, onApply }) {
       {filter.label}
       <Input type="number" min="0" inputMode="numeric" value={draft} onChange={(e) => setDraft(e.target.value)}
              onBlur={apply} onKeyDown={(e) => { if (e.key === "Enter") apply(); }} className="h-8 w-20 text-xs" />
+    </label>
+  );
+}
+
+// A report-specific choice (e.g. "Paid by": MTN / Airtel / Bank / Cash): applied on change.
+function SelectFilter({ filter, value, onApply }) {
+  return (
+    <label className="flex items-center gap-2 text-xs text-muted-foreground">
+      {filter.label}
+      <select value={value ?? filter.value ?? ""} onChange={(e) => onApply(e.target.value)}
+              className="h-8 rounded-md border border-input bg-background px-2 text-xs text-foreground">
+        {(filter.options || []).map(([v, label]) => <option key={v} value={v}>{label}</option>)}
+      </select>
     </label>
   );
 }
@@ -220,10 +233,11 @@ export default function PackReport({ report: fixedReport }) {
           <div className="flex flex-wrap items-center gap-3">
             <CardTitle className="text-base text-foreground">{sorted.length} rows</CardTitle>
             <OfficerFilterSelect value={officerId} onChange={(e) => setOfficerId(e.target.value)} />
-            {(data?.filters || []).map((f) => (
-              <NumberFilter key={f.key} filter={f} value={extra[f.key]}
-                            onApply={(v) => setExtra((prev) => ({ ...prev, [f.key]: v }))} />
-            ))}
+            {(data?.filters || []).map((f) => {
+              const Filter = f.type === "select" ? SelectFilter : NumberFilter;
+              return <Filter key={f.key} filter={f} value={extra[f.key]}
+                             onApply={(v) => setExtra((prev) => ({ ...prev, [f.key]: v }))} />;
+            })}
             {groupBy && (
               <label className="flex items-center gap-2 text-xs text-muted-foreground">
                 <input type="checkbox" checked={subtotals} onChange={(e) => setSubtotals(e.target.checked)}

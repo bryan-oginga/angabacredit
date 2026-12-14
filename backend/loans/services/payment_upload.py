@@ -63,7 +63,7 @@ PAYMENT_COLUMNS = [
             "bank reference", "cheque no"),
            "M-Pesa code or bank reference. Strongly recommended: it's how re-uploads are detected."),
     Column("method", "Method", False, ("payment method", "mode", "payment mode", "channel"),
-           "M-Pesa, Bank or Cash. Blank uses the method chosen on upload."),
+           "MTN, Airtel, Bank or Cash. Blank uses the method chosen on upload."),
     Column("status", "Transaction Status", False, ("transaction status",),
            "If present, only 'Completed' rows are posted."),
 ]
@@ -76,7 +76,9 @@ SAMPLE_ROWS[KIND] = {
 
 METHODS = {"mpesa": "mpesa", "m pesa": "mpesa", "m-pesa": "mpesa", "paybill": "mpesa", "till": "mpesa",
            "bank": "bank", "eft": "bank", "rtgs": "bank", "cheque": "bank", "transfer": "bank",
-           "bank transfer": "bank", "cash": "cash"}
+           "bank transfer": "bank", "cash": "cash",
+           "mtn": "mpesa", "mtn momo": "mpesa", "momo": "mpesa", "mtn mobile money": "mpesa", "mobile money": "mpesa",
+           "airtel": "airtel", "airtel money": "airtel"}
 
 
 def build_payments_template() -> bytes:
@@ -119,7 +121,7 @@ class PaymentUploadService:
     def __init__(self, request, *, date_order="dmy", default_method="mpesa"):
         self.request = request
         self.date_order = date_order if date_order in ("dmy", "mdy") else "dmy"
-        self.default_method = default_method if default_method in ("mpesa", "bank", "cash") else "mpesa"
+        self.default_method = default_method if default_method in ("mpesa", "airtel", "bank", "cash") else "mpesa"
         self.today = tenant_localdate()
         self.performed_by = getattr(request.user, "email", None) or str(request.user)
         self._access = {}

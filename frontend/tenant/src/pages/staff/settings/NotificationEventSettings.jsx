@@ -9,7 +9,7 @@ import NotificationTemplateModal from "./NotificationTemplateModal";
 // Mirrors notifications/event_catalog.py's NOTIFICATION_CATEGORIES order —
 // purely a client-side display grouping, not sent to the backend.
 const CATEGORY_ORDER = [
-  "Member Lifecycle",
+  "Client Lifecycle",
   "Loan Reminders",
   "Loan Status Changes",
   "Payments",

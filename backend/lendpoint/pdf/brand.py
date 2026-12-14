@@ -151,5 +151,6 @@ def tenant_letterhead(fallback_name=None, with_logo=True):
         # The organisation's brand colours (Settings → Branding), #RRGGBB.
         "primary": primary, "secondary": secondary,
         "footer_name": name,
-        "footer_contact": f"Powered by {PLATFORM_NAME}  ·  {platform_site()}",
+        # Angaba's own documents: no "Powered by LendPoint" line, just the organisation's website.
+        "footer_contact": str(website).strip() if website else platform_site(),
     }

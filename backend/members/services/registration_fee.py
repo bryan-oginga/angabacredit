@@ -45,7 +45,7 @@ ZERO = Decimal("0.00")
 SOURCE = "registration"
 CATEGORY_NAME = "Registration fees"
 FEE_NAME = "Registration fee"
-METHODS = ("MPESA", "BANK", "CASH")
+METHODS = ("MPESA", "AIRTEL", "BANK", "CASH")
 # A loan in these states never went out — it gives the fee back for the next loan.
 DEAD = ("Rejected",)
 WAITING = ("Pending", "Approved", "Disbursement_Failed")

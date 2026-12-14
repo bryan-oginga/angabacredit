@@ -387,7 +387,7 @@ function UpfrontFeeCard({ fee, waiting, canRecord, onRecord, fmt }) {
                  className="h-9 w-48 rounded-md border border-input bg-background px-2 text-sm" />
           <select value={form.method} onChange={(e) => setForm({ ...form, method: e.target.value })}
                   className="h-9 rounded-md border border-input bg-background px-2 text-sm">
-            <option value="MPESA">Mobile money</option><option value="CASH">Cash</option><option value="BANK">Bank</option>
+            <option value="MPESA">MTN Mobile Money</option><option value="AIRTEL">Airtel Money</option><option value="CASH">Cash</option><option value="BANK">Bank</option>
           </select>
           <Btn onClick={submit} disabled={saving || !form.amount}>{saving ? "Saving…" : "Record fee payment"}</Btn>
           {err && <p className="w-full text-xs text-red-600">{err}</p>}
@@ -602,7 +602,8 @@ function ManualDisburseModal({ open, onClose, onConfirm, loan, loading, fmt, dis
           <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Sent by {!correcting && "*"}</label>
           <select value={method} onChange={(e) => setMethod(e.target.value)} className={input}>
             <option value="">{correcting ? "Leave as it is" : "Choose…"}</option>
-            <option value="mpesa">{countryCode === "KE" ? "M-Pesa / mobile money" : "Mobile money"}</option>
+            <option value="mpesa">{countryCode === "KE" ? "M-Pesa / mobile money" : "MTN Mobile Money"}</option>
+            <option value="airtel">Airtel Money</option>
             <option value="bank">Bank</option>
             <option value="cash">Cash</option>
           </select>
@@ -789,7 +790,8 @@ function RecordRepaymentModal({ open, onClose, onConfirm, loading, fmt, outstand
   const isValid     = amountNum > 0 && paymentDate;
 
   const methods = [
-    { value: "mpesa", label: "Mobile money", Icon: Smartphone  },
+    { value: "mpesa", label: "MTN MoMo", Icon: Smartphone  },
+    { value: "airtel", label: "Airtel Money", Icon: Smartphone },
     { value: "bank",  label: "Bank",   Icon: Building2   },
     { value: "cash",  label: "Cash",   Icon: Wallet      },
   ];
@@ -844,7 +846,7 @@ function RecordRepaymentModal({ open, onClose, onConfirm, loading, fmt, outstand
       </div>
       <div className="space-y-1.5">
         <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Payment method *</label>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {methods.map(({ value, label, Icon }) => (
             <button
               key={value} type="button"

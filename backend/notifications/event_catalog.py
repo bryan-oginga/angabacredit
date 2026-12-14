@@ -24,7 +24,7 @@ inert. Re-add them here the day something actually dispatches them.
 """
 
 NOTIFICATION_CATEGORIES = [
-    "Member Lifecycle",
+    "Client Lifecycle",
     "Loan Reminders",
     "Loan Status Changes",
     "Payments",
@@ -33,19 +33,19 @@ NOTIFICATION_CATEGORIES = [
 
 EVENT_CATALOG = {
     "member_registration": {
-        "label": "Member Registration",
-        "category": "Member Lifecycle",
-        "description": "Sent when a new member is registered.",
+        "label": "Client Registration",
+        "category": "Client Lifecycle",
+        "description": "Sent when a new client is registered.",
     },
     "member_activation": {
-        "label": "Member Activation",
-        "category": "Member Lifecycle",
-        "description": "Sent when a member's account is activated.",
+        "label": "Client Activation",
+        "category": "Client Lifecycle",
+        "description": "Sent when a client's account is activated.",
     },
     "pin_changed": {
         "label": "PIN Changed",
-        "category": "Member Lifecycle",
-        "description": "Security alert sent when a member's PIN is set or changed.",
+        "category": "Client Lifecycle",
+        "description": "Security alert sent when a client's PIN is set or changed.",
     },
 
     "loan_repayment_reminder": {
@@ -82,44 +82,44 @@ EVENT_CATALOG = {
     "loan_disbursement": {
         "label": "Loan Disbursed",
         "category": "Loan Status Changes",
-        "description": "Notify members when their loan has been disbursed.",
+        "description": "Notify clients when their loan has been disbursed.",
     },
     "loan_topup": {
         "label": "Loan Top-up",
         "category": "Loan Status Changes",
-        "description": "Notify members when their top-up is paid out: old balance cleared, cash sent, new total to repay.",
+        "description": "Notify clients when their top-up is paid out: old balance cleared, cash sent, new total to repay.",
     },
     "loan_overdue": {
         "label": "Loan Overdue",
         "category": "Loan Status Changes",
-        "description": "Notify members when their loan is overdue.",
+        "description": "Notify clients when their loan is overdue.",
     },
     "loan_penalty_applied": {
         "label": "Loan Default / Penalty",
         "category": "Loan Status Changes",
-        "description": "Notify members when a penalty is applied to an overdue loan.",
+        "description": "Notify clients when a penalty is applied to an overdue loan.",
     },
     "loan_rollover_created": {
         "label": "Loan Restructured",
         "category": "Loan Status Changes",
-        "description": "Notify members when their loan is rolled over into a new one.",
+        "description": "Notify clients when their loan is rolled over into a new one.",
     },
     "loan_fully_repaid": {
         "label": "Loan Completion",
         "category": "Loan Status Changes",
-        "description": "Notify members when their loan is fully repaid.",
+        "description": "Notify clients when their loan is fully repaid.",
     },
 
     "loan_repayment_received": {
         "label": "Payment Received",
         "category": "Payments",
-        "description": "Notify members when a payment is made on their loan.",
+        "description": "Notify clients when a payment is made on their loan.",
     },
 
     "mini_statement": {
         "label": "Mini Statement",
         "category": "Statements",
-        "description": "Sent when a member requests a mini statement (e.g. via USSD).",
+        "description": "Sent when a client requests a mini statement (e.g. via USSD).",
     },
 }
 

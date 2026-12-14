@@ -5,10 +5,12 @@ import { useLogin } from '@/hooks/auth/useLogin';
 import apiClient from '@/services/api/apiClient';
 import { Link } from 'react-router-dom';
 import { Building2, Mail, Lock, Eye, EyeOff, ArrowLeft, ArrowRight } from 'lucide-react';
-import AuthSidePanel, { isStaffSite } from '@/components/auth/AuthSidePanel';
+import AuthSidePanel, { isShareholderSite, isStaffSite } from '@/components/auth/AuthSidePanel';
+import { homePath } from '@/config/roles';
 
 // Wording for the staff site (admin.) and the client portal.
 const STAFF = isStaffSite();
+const OWNERS = isShareholderSite();
 import {
   AUTH_WIDTH, BUTTON, CARD, ErrorBox, FORM, HEADER, INPUT, INPUT_ICON, LABEL, LINK_BUTTON, OtpInput, SUBTITLE, TITLE,
 } from '@/components/auth/authUi';
@@ -63,7 +65,7 @@ export default function LoginPage() {
   const { handleLogin, loading, error, clearError, otpRequired, otpMessage, handleVerifyOtp, cancelOtp } = useLogin();
 
   // useAuth owns the session: only used here for the redirect check
-  const { isAuthenticated, isMember, loading: authLoading } = useAuth();
+  const { isAuthenticated, user, loading: authLoading } = useAuth();
 
   // Still checking a saved session — don't show the form yet. Otherwise an
   // autofilled password can be submitted (sending a login code) before the
@@ -78,7 +80,7 @@ export default function LoginPage() {
 
   // Already logged in — redirect immediately
   if (isAuthenticated) {
-    return <Navigate to={isMember ? "/member/dashboard" : "/dashboard"} replace />;
+    return <Navigate to={homePath(user?.role)} replace />;
   }
 
   const handleSubmit = async (e) => {
@@ -103,7 +105,7 @@ export default function LoginPage() {
             <Building2 className="w-8 h-8 text-[#c81e21] dark:text-[#ff9a9c]" />
             <div className="text-left">
               <h1 className="text-xl font-bold text-foreground">Angaba Credit</h1>
-              <p className="text-muted-foreground text-[10px] uppercase font-bold tracking-widest">{STAFF ? "Management Suite" : "Client Portal"}</p>
+              <p className="text-muted-foreground text-[10px] uppercase font-bold tracking-widest">{STAFF ? "Management Suite" : OWNERS ? "Shareholder Portal" : "Client Portal"}</p>
             </div>
           </div>
 
@@ -146,7 +148,7 @@ export default function LoginPage() {
               <>
                 <div className={HEADER}>
                   <h2 className={TITLE}>{STAFF ? "Secure Login" : "Welcome back"}</h2>
-                  <p className={SUBTITLE}>{STAFF ? "Access the institutional portal." : "Log in to see your loans and payments."}</p>
+                  <p className={SUBTITLE}>{STAFF ? "Access the institutional portal." : OWNERS ? "Log in to see your shares and dividends." : "Log in to see your loans and payments."}</p>
                 </div>
 
                 {/* Honeypot: rendered as a SIBLING of <form>, not inside it —

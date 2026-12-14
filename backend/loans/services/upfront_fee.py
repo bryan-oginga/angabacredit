@@ -111,7 +111,7 @@ def record_payment(loan, amount, *, receipt="", method="MPESA", received_at=None
         elif c2b is not None and getattr(c2b, "provider", "") == "kopokopo":
             cash = acc.kopokopo_account_code() if acc.is_enabled() else acc.MPESA
         else:
-            cash = {"MPESA": acc.MPESA, "BANK": acc.BANK, "CASH": acc.CASH}.get(p.method, acc.MPESA)
+            cash = acc.METHOD_ACCOUNTS.get(p.method, acc.MPESA)
         _post(f"in-{p.pk}", timezone.localdate(p.received_at),
               f"Processing fee paid before disbursement — {loan.application_ref} (held)",
               [{"account": cash, "debit": amount, "loan": loan, "member": loan.applicant},

@@ -116,7 +116,8 @@ export default function PaymentUploadDialog({ open, onOpenChange, onPosted }) {
                   <span className="font-medium text-foreground">Payment method for rows that don't say</span>
                   <select className={select} value={defaultMethod} disabled={!!busy}
                           onChange={(e) => changeOption({ defaultMethod: e.target.value })}>
-                    <option value="mpesa">Mobile money</option>
+                    <option value="mpesa">MTN Mobile Money</option>
+                    <option value="airtel">Airtel Money</option>
                     <option value="bank">Bank</option>
                     <option value="cash">Cash</option>
                   </select>

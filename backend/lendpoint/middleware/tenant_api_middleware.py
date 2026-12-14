@@ -34,7 +34,7 @@ class APITenantMiddleware:
     PROD_API_DOMAIN = f"api.{settings.BASE_DOMAIN}"
     # Single-organisation deployment: the staff (admin.) and client (clients.)
     # portal hosts serve this one workspace → SINGLE_TENANT_SCHEMA.
-    PORTAL_SUBDOMAINS = ("admin", "clients")
+    PORTAL_SUBDOMAINS = ("admin", "clients", "shareholders")
 
     # ✅ Reachable even while a tenant is suspended — login itself, the
     # read-only tenant settings the frontend renders unconditionally on

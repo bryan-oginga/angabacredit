@@ -17,6 +17,9 @@ import { Search, X } from "lucide-react";
 import { InlineSpinner } from "@/components/ui/spinner";
 import { HEAD_ROW, TH } from "@/pages/staff/reports/ReportUI";
 import { ledgerTypeLabel } from "./ledgerLabels";
+import ExportButtons from "@/components/common/ExportButtons";
+import apiClient from "@/services/api/apiClient";
+import { downloadBlob, today } from "@/lib/csv";
 
 const PAGE_SIZE = 20; // the API's page size (REST_FRAMEWORK PAGE_SIZE)
 
@@ -56,6 +59,14 @@ export default function MemberLedger() {
       .finally(() => setLoading(false));
   }, [selectedMember, page]);
 
+  // The whole ledger (or the chosen client's), every page, from the API.
+  const runExport = async (format) => {
+    const params = { export: format, ...(selectedMember ? { member: selectedMember.id } : {}) };
+    const res = await apiClient.get("finance/general-ledger/", { params, responseType: "blob" });
+    const who = selectedMember ? `-${selectedMember.membership_number || selectedMember.id}` : "";
+    downloadBlob(res.data, `client-ledger${who}-${today()}.${format}`);
+  };
+
   const pick = (m) => { setSelectedMember(m); setPicking(false); setSearch(""); setPage(1); };
 
   const visibleMembers = members.filter((m) => {
@@ -70,8 +81,9 @@ export default function MemberLedger() {
     <div className="min-h-screen bg-background py-6 px-4 sm:px-6 lg:px-16 xl:px-28">
       <div className="space-y-4">
       <Card className="border-0 shadow-none bg-transparent">
-        <CardHeader className="px-0">
+        <CardHeader className="px-0 flex flex-row flex-wrap items-center justify-between gap-2 space-y-0">
           <CardTitle className="text-xl font-bold">Client Ledger</CardTitle>
+          <ExportButtons excel={() => runExport("xlsx")} pdf={() => runExport("pdf")} />
         </CardHeader>
         <CardContent className="space-y-3 px-0">
           <div className="flex items-center justify-between rounded-md border px-4 py-2.5">

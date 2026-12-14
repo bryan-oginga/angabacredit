@@ -129,5 +129,9 @@ class CreditAdminOwnSheetTests(_LoanFixture):
         self.assertEqual(_sheet_loans(req(other)).count(), 0)
         # Picking another officer can't get round it.
         self.assertEqual(_scoped_loans(req(other, officer_id=str(holder.pk))).count(), 0)
+        # A collector given "See every loan" keeps the full list.
+        other.permissions = {"collection_sheets": ["view", "view_all"]}
+        self.assertEqual(_sheet_loans(req(other)).count(), 1)
+        self.assertFalse(own_loans_only(req(other)))
         # The business admin still sees everything.
         self.assertEqual(_sheet_loans(req(self.admin)).count(), 1)

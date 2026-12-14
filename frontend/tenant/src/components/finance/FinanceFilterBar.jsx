@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import ExportButtons from "@/components/common/ExportButtons";
-import { downloadBlob, downloadCsv, today } from "@/lib/csv";
+import { downloadBlob, today } from "@/lib/csv";
 
 const ALL = "__all";
 
@@ -37,11 +37,10 @@ export function useFinanceFilters(initial = {}) {
 }
 
 /**
- * Export the filtered list (every page) from `path`:
- *  - "xlsx": the API builds the workbook (`?export=xlsx`)
- *  - "csv":  fetches all rows (`page_size`) and writes `csvColumns` here
+ * Export the filtered list (every page) from `path`: the API builds the file
+ * (`?export=xlsx` or `?export=pdf`), with the organisation's letterhead.
  */
-export function useFinanceExport({ path, name, query, csvColumns }) {
+export function useFinanceExport({ path, name, query }) {
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState(null);
 
@@ -49,14 +48,9 @@ export function useFinanceExport({ path, name, query, csvColumns }) {
     setExporting(true);
     setExportError(null);
     try {
-      if (format === "xlsx") {
-        const res = await apiClient.get(path, { params: { ...query, export: "xlsx" }, responseType: "blob" });
-        downloadBlob(res.data, `${name}-${today()}.xlsx`);
-      } else {
-        const res = await apiClient.get(path, { params: { ...query, page: 1, page_size: 100000 } });
-        const rows = Array.isArray(res.data) ? res.data : res.data?.results ?? [];
-        downloadCsv(`${name}-${today()}.csv`, csvColumns, rows);
-      }
+      const ext = format === "pdf" ? "pdf" : "xlsx";
+      const res = await apiClient.get(path, { params: { ...query, export: ext }, responseType: "blob" });
+      downloadBlob(res.data, `${name}-${today()}.${ext}`);
     } catch (err) {
       setExportError(err?.message || "Export failed");
     } finally {
@@ -73,7 +67,7 @@ export function useFinanceExport({ path, name, query, csvColumns }) {
  */
 export default function FinanceFilterBar({
   filters, setFilter, clear, active, selects = [], placeholder = "Search…", dates = true,
-  onExport, exporting = false, exportDisabled = false, exportError = null,
+  onExport, exporting = false, exportError = null,
 }) {
   return (
     <div className="space-y-2">
@@ -132,8 +126,8 @@ export default function FinanceFilterBar({
         {onExport && (
           <ExportButtons
             excel={() => onExport("xlsx")}
-            csv={() => onExport("csv")}
-            disabled={exporting || exportDisabled}
+            pdf={() => onExport("pdf")}
+            disabled={exporting}
           />
         )}
       </div>

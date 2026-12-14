@@ -14,6 +14,19 @@ import EmployeesPage from '@/pages/staff/payroll/EmployeesPage';
 import EmployeeFormPage from '@/pages/staff/payroll/EmployeeFormPage';
 import EmployeeDetailPage from '@/pages/staff/payroll/EmployeeDetailPage';
 import MyPayslipsPage from '@/pages/staff/payroll/MyPayslipsPage';
+// HR and Shareholders (Angaba: hrm and shareholders apps)
+import HrOverviewPage from '@/pages/staff/hrm/HrOverviewPage';
+import LeaveRequestsPage from '@/pages/staff/hrm/LeaveRequestsPage';
+import HrRecordsPage from '@/pages/staff/hrm/HrRecordsPage';
+import HrSettingsPage from '@/pages/staff/hrm/HrSettingsPage';
+import MyHrPage from '@/pages/staff/hrm/MyHrPage';
+import ShareholdersPage from '@/pages/staff/shareholders/ShareholdersPage';
+import ShareholderFormPage from '@/pages/staff/shareholders/ShareholderFormPage';
+import ShareholderDetailPage from '@/pages/staff/shareholders/ShareholderDetailPage';
+import DividendsPage from '@/pages/staff/shareholders/DividendsPage';
+import DividendDetailPage from '@/pages/staff/shareholders/DividendDetailPage';
+import PayoutsPage from '@/pages/staff/shareholders/PayoutsPage';
+import PayoutDetailPage from '@/pages/staff/shareholders/PayoutDetailPage';
 import ProfilePage from '@/pages/staff/profile/ProfilePage';
 import SupportPage from '@/pages/staff/support/SupportPage';
 
@@ -162,6 +175,23 @@ export const staffRoutes = (
     <Route path="/payroll/employees/add" element={<Perm perm="payroll.change"><EmployeeFormPage /></Perm>} />
     <Route path="/payroll/employees/:id" element={<Perm perm="payroll.view"><EmployeeDetailPage /></Perm>} />
     <Route path="/payroll/employees/:id/edit" element={<Perm perm="payroll.change"><EmployeeFormPage /></Perm>} />
+
+    {/* HR */}
+    <Route path="/my-leave" element={<MyHrPage />} />
+    <Route path="/hr" element={<Perm perm="hrm.view"><HrOverviewPage /></Perm>} />
+    <Route path="/hr/leave" element={<Perm perm="hrm.view"><LeaveRequestsPage /></Perm>} />
+    <Route path="/hr/records" element={<Perm perm="hrm.view"><HrRecordsPage /></Perm>} />
+    <Route path="/hr/settings" element={<Perm perm="hrm.view"><HrSettingsPage /></Perm>} />
+
+    {/* Shareholders & dividends */}
+    <Route path="/shareholders" element={<Perm perm="shareholders.view"><ShareholdersPage /></Perm>} />
+    <Route path="/shareholders/add" element={<Perm perm="shareholders.change"><ShareholderFormPage /></Perm>} />
+    <Route path="/shareholders/dividends" element={<Perm perm="shareholders.view"><DividendsPage /></Perm>} />
+    <Route path="/shareholders/dividends/:id" element={<Perm perm="shareholders.view"><DividendDetailPage /></Perm>} />
+    <Route path="/shareholders/payouts" element={<Perm perm="shareholders.view"><PayoutsPage /></Perm>} />
+    <Route path="/shareholders/payouts/:id" element={<Perm perm="shareholders.view"><PayoutDetailPage /></Perm>} />
+    <Route path="/shareholders/:id" element={<Perm perm="shareholders.view"><ShareholderDetailPage /></Perm>} />
+    <Route path="/shareholders/:id/edit" element={<Perm perm="shareholders.change"><ShareholderFormPage /></Perm>} />
 
     {/* Members */}
     <Route path="/members" element={<MembersList />} />

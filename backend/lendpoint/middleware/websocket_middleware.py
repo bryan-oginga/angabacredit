@@ -94,7 +94,7 @@ class JWTTenantWebsocketMiddleware:
             schema_name = host.split(".")[0]  # creditsacco.lendpoint.africa → creditsacco
             # Single organisation: admin./clients.<domain> (and the API host)
             # serve the one workspace.
-            if schema_name in ("admin", "clients", "api", "www") or "." not in host:
+            if schema_name in ("admin", "clients", "shareholders", "api", "www") or "." not in host:
                 from django.conf import settings as dj_settings
                 schema_name = dj_settings.SINGLE_TENANT_SCHEMA
 

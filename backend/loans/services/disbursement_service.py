@@ -31,7 +31,7 @@ def _parse_date(value) -> _date:
     return _datetime.strptime(str(value), "%Y-%m-%d").date()
 
 
-PAYMENT_METHODS = ("mpesa", "bank", "cash")
+PAYMENT_METHODS = ("mpesa", "airtel", "bank", "cash")
 
 
 def manual_description(loan, method="", account="") -> str:

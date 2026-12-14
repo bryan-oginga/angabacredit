@@ -14,7 +14,7 @@ accounting is off — the record still shows on the Other income page.
 from finance.services import accounting_service as acc
 
 INCOME_CODE_RANGE = (4100, 4900)
-CASH_CODES = {"MPESA": acc.MPESA, "BANK": acc.BANK, "CASH": acc.CASH}
+CASH_CODES = acc.METHOD_ACCOUNTS
 SOURCE = "other_income"
 
 

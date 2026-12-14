@@ -6,7 +6,7 @@ from django.shortcuts import get_object_or_404
 from django.core.exceptions import ValidationError
 
 from loans.models.loan_application import LoanApplication
-from loans.services.disbursement_service import LoanDisbursementService
+from loans.services.disbursement_service import PAYMENT_METHODS, LoanDisbursementService
 from loans.api.serializers.disburse_loan_serializer import DisburseLoanSerializer
 from lendpoint.common.permissions.base import IsAuthenticated, HasTenantProfile
 from loans.api.permissions.loan_permissions import CanViewLoan
@@ -93,8 +93,8 @@ class DisburseLoanAPIView(APIView):
 
         payment_method = str(request.data.get("payment_method") or "").strip().lower()
         payment_account = str(request.data.get("payment_account") or "").strip()[:60]
-        if payment_method and payment_method not in ("mpesa", "bank", "cash"):
-            return Response({"detail": "Choose mobile money, bank or cash."}, status=status.HTTP_400_BAD_REQUEST)
+        if payment_method and payment_method not in PAYMENT_METHODS:
+            return Response({"detail": "Choose MTN Mobile Money, Airtel Money, bank or cash."}, status=status.HTTP_400_BAD_REQUEST)
 
         if (disbursement_method == "manual" and payment_method == "mpesa"
                 and not str(request.data.get("payment_reference") or "").strip() and mpesa_code_required()):

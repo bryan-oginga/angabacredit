@@ -1,18 +1,14 @@
 
 import { Outlet, Navigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/auth/useAuth';
+import { homePath } from '@/config/roles';
 
 export default function TenantAuthLayout() {
-  const { isAuthenticated, isMember, isStaff } = useAuth();
+  const { isAuthenticated, isMember, isStaff, isShareholder, user } = useAuth();
 
   // Redirect to dashboard if already authenticated
-  if (isAuthenticated) {
-    if (isMember) {
-      return <Navigate to="/member/dashboard" replace />;
-    }
-    if (isStaff) {
-      return <Navigate to="/dashboard" replace />;
-    }
+  if (isAuthenticated && (isMember || isStaff || isShareholder)) {
+    return <Navigate to={homePath(user?.role)} replace />;
   }
 
   return (

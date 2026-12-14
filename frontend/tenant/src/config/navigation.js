@@ -1,6 +1,6 @@
 import { ROLES } from './roles';
 import {
-  Home, Users, UsersRound, CreditCard, Wallet, FileText, Headset, BarChart3, BookOpen, Brain, ShieldCheck, UserCog, ReceiptText, AlertCircle, Building2, TrendingUp, CheckCircle2, FolderOpen, Target, ClipboardList, CalendarDays, Smartphone, FilePlus2, Handshake, Calculator, MessageSquare, BriefcaseBusiness,
+  Home, Users, UsersRound, CreditCard, Wallet, FileText, Headset, BarChart3, BookOpen, Brain, ShieldCheck, UserCog, ReceiptText, AlertCircle, Building2, TrendingUp, CheckCircle2, FolderOpen, Target, ClipboardList, CalendarDays, Smartphone, FilePlus2, Handshake, Calculator, MessageSquare, BriefcaseBusiness, PieChart, CalendarCheck,
 } from 'lucide-react';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -153,7 +153,7 @@ export const STAFF_NAVIGATION = [
       { path: '/reports/collections',     label: 'Collections Report', icon: ReceiptText, perm: 'reports.collections' },
       { path: '/reports/arrears',         label: 'Loan Arrears',       icon: AlertCircle, perm: 'reports.arrears' },
       { path: '/reports/pack/collection-rate',    label: 'Collection Rate',     feature_key: 'reports_advanced', perm: 'reports.collection_rate' },
-      { path: '/reports/pack/mpesa-repayments',   label: 'Mobile Money Repayments', feature_key: 'reports_advanced', perm: 'reports.mpesa_repayments' },
+      { path: '/reports/pack/repayments-by-method', label: 'Repayments by Method', perm: 'reports.mpesa_repayments' },
       { path: '/reports/pack/inactive-customers', label: 'Inactive Customers',  feature_key: 'reports_advanced', perm: 'reports.inactive_customers' },
       { path: '/reports/pack/outstanding-balance', label: 'Outstanding Loan Balance', feature_key: 'reports_advanced', perm: 'reports.outstanding_balance' },
       { path: '/reports/pack/disbursed-summary',  label: 'Disbursed per Month', feature_key: 'reports_advanced', perm: 'reports.disbursed_summary' },
@@ -206,6 +206,31 @@ export const STAFF_NAVIGATION = [
   {
     path: '/my-payslips', label: 'My Payslips', icon: FileText, type: 'single',
     feature_key: 'payroll',
+  },
+  // HR (Angaba hrm app) on the payroll's employees: same feature switch.
+  {
+    path: '/hr', label: 'HR', icon: UsersRound, type: 'parent',
+    feature_key: 'payroll', perm: 'hrm.view',
+    children: [
+      { path: '/hr',          label: 'Overview',  perm: 'hrm.view' },
+      { path: '/hr/leave',    label: 'Leave',     perm: 'hrm.view' },
+      { path: '/hr/records',  label: 'Reviews & records', perm: 'hrm.view' },
+      { path: '/hr/settings', label: 'Settings',  perm: 'hrm.view' },
+    ],
+  },
+  {
+    path: '/my-leave', label: 'My Leave', icon: CalendarCheck, type: 'single',
+    feature_key: 'payroll',
+  },
+  // The owners (Angaba shareholders app).
+  {
+    path: '/shareholders', label: 'Shareholders', icon: PieChart, type: 'parent',
+    feature_key: null, perm: 'shareholders.view',
+    children: [
+      { path: '/shareholders',           label: 'Register',  perm: 'shareholders.view' },
+      { path: '/shareholders/dividends', label: 'Dividends', perm: 'shareholders.view' },
+      { path: '/shareholders/payouts',   label: 'Payouts',   perm: 'shareholders.view' },
+    ],
   },
   {
     path: '/insights', label: 'AI Insights', icon: Brain, type: 'parent',

@@ -114,6 +114,8 @@ class Command(BaseCommand):
 
         # ── 5. Client portal host + links ───────────────────────────────
         Domain.objects.get_or_create(domain=f"clients.{base}", defaults={"tenant": client, "is_primary": False})
+        # Shareholders' portal (shareholders app): same workspace, owners log in here.
+        Domain.objects.get_or_create(domain=f"shareholders.{base}", defaults={"tenant": client, "is_primary": False})
         from django_tenants.utils import schema_context
         from settings.models.organization_profile import OrganizationProfile
         with schema_context(client.schema_name):
@@ -126,10 +128,15 @@ class Command(BaseCommand):
                 self.stdout.write(self.style.WARNING(
                     "No organization profile yet: open Settings → Organization once, then re-run "
                     "this command to set the clients' sign-in link."))
+            # HR: Uganda's standard leave types (Employment Act), once. Staff can change them.
+            from hrm.services import load_default_leave_types
+            if load_default_leave_types():
+                self.stdout.write("  • Loaded the standard leave types (HR → Settings)")
 
         self.stdout.write(self.style.SUCCESS(
             f"\nDone. Staff: https://admin.{base}  (admin logs in with {phone})\n"
-            f"      Clients: https://clients.{base}\n      Site: https://{base}"
+            f"      Clients: https://clients.{base}\n      Shareholders: https://shareholders.{base}\n"
+            f"      Site: https://{base}"
         ))
 
     def _provision(self, client):

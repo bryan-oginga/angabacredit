@@ -11,7 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import {
   HelpCircle, MessageSquare, Send, CheckCircle2, Clock,
   Mail, Phone, Book, FileQuestion, ChevronRight,
-  ExternalLink, AlertCircle, Loader2,
+  AlertCircle, Loader2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import SupportService from "@/services/api/support.service";
@@ -19,10 +19,11 @@ import { useLocalization } from "@/contexts/localization/LocalizationContext";
 import { Link } from "react-router-dom";
 import { usePermissions } from "@/hooks/permissions/usePermissions";
 
-// LendPoint's own support desk — this page is for the lender's staff.
+// The system support desk — this page is for Angaba's staff.
+// TODO: replace SUPPORT_EMAIL with the business email once it is registered.
 const SUPPORT_PHONE = "+254799043853";
 const SUPPORT_EMAIL = "info@briliotechnologies.com";
-const SETUP_VIDEO = "https://www.youtube.com/watch?v=4xNkNdIq62Y";
+const SUPPORT_HOURS = "Mon–Fri, 8am–6pm EAT";
 
 const SupportPage = () => {
   const { hasRole } = usePermissions();
@@ -119,20 +120,25 @@ const SupportPage = () => {
     return <Badge className={cn("capitalize", colors[priority])}>{priority}</Badge>;
   };
 
-  // In-app pages open here; "href" ones open in a new tab. M-Pesa setup
-  // is admin-only, so other staff don't get a link that bounces them.
+  // In-app shortcuts. Admin-only pages are left out for other staff, so
+  // nobody gets a link that bounces them.
+  const isAdmin = hasRole("business_admin");
   const faqItems = [
-    { question: "How do I add new clients?", category: "Clients", to: "/members/add" },
-    ...(hasRole("business_admin") && countryCode === "KE"
-      ? [{ question: "How to configure M-Pesa integration?", category: "Integrations", to: "/integrations/mpesa-config" }]
+    { question: "Add a new client", category: "Clients", to: "/members/add" },
+    { question: "Start a loan application", category: "Loans", to: "/loan-applications/add" },
+    ...(isAdmin ? [
+      { question: "Add a staff member", category: "Staff", to: "/staff/add" },
+      { question: "Organisation details and logo", category: "Settings", to: "/settings/organization" },
+    ] : []),
+    ...(isAdmin && countryCode === "KE"
+      ? [{ question: "Configure M-Pesa integration", category: "Integrations", to: "/integrations/mpesa-config" }]
       : []),
-    { question: "Watch the setup walkthrough", category: "Video", href: SETUP_VIDEO },
   ];
 
   const quickActions = [
-    { icon: Book,          title: "Setup Guide",    description: "Step-by-step video on setting up your workspace", action: "Watch Video",       href: SETUP_VIDEO },
-    { icon: MessageSquare, title: "WhatsApp Chat",  description: "Chat with our support team",                     action: "Start Chat",        href: `https://wa.me/${SUPPORT_PHONE.replace("+", "")}` },
-    { icon: Mail,          title: "Email Support",  description: SUPPORT_EMAIL,                                     action: "Send Email",        href: `mailto:${SUPPORT_EMAIL}` },
+    { icon: MessageSquare, title: "WhatsApp Chat",  description: "Chat with the support team",      action: "Start Chat", href: `https://wa.me/${SUPPORT_PHONE.replace("+", "")}` },
+    { icon: Mail,          title: "Email Support",  description: SUPPORT_EMAIL,                      action: "Send Email", href: `mailto:${SUPPORT_EMAIL}` },
+    { icon: Phone,         title: "Call Support",   description: `${SUPPORT_PHONE} · ${SUPPORT_HOURS}`, action: "Call Now",   href: `tel:${SUPPORT_PHONE}` },
   ];
 
   const selectClass =
@@ -159,7 +165,7 @@ const SupportPage = () => {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <HelpCircle className="h-6 w-6 text-white" />
+            <HelpCircle className="h-6 w-6 text-brand-primary" />
             <div>
               <h1 className="text-2xl font-bold text-foreground tracking-tight">Help & Support</h1>
               <p className="text-sm text-muted-foreground mt-0.5">Get help and manage support tickets</p>
@@ -179,7 +185,7 @@ const SupportPage = () => {
           {quickActions.map((action, i) => {
             const Icon = action.icon;
             return (
-              <a key={i} href={action.href} target={action.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" className="block h-full">
+              <a key={i} href={action.href} target={/^(mailto|tel):/.test(action.href) ? undefined : "_blank"} rel="noopener noreferrer" className="block h-full">
               <Card className="h-full flex flex-col border-border shadow-sm hover:shadow-md transition-all cursor-pointer group">
                 <CardContent className="pt-6 flex flex-col flex-1">
                   <Icon className="h-7 w-7 mb-3 text-brand-primary dark:text-brand-secondary" />
@@ -376,13 +382,10 @@ const SupportPage = () => {
               </CardHeader>
               <Separator />
               <CardContent className="pt-4 space-y-2">
-                {faqItems.map((item, i) => {
-                  const Tag = item.to ? Link : "a";
-                  const linkProps = item.to ? { to: item.to } : { href: item.href, target: "_blank", rel: "noopener noreferrer" };
-                  return (
-                  <Tag
+                {faqItems.map((item, i) => (
+                  <Link
                     key={i}
-                    {...linkProps}
+                    to={item.to}
                     className="block w-full text-left p-3 rounded-lg hover:bg-accent transition-colors group"
                   >
                     <p className="text-sm font-medium text-foreground mb-1 group-hover:text-brand-primary">
@@ -390,29 +393,13 @@ const SupportPage = () => {
                     </p>
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-muted-foreground">{item.category}</span>
-                      {item.href
-                        ? <ExternalLink className="h-3 w-3 text-muted-foreground group-hover:text-brand-primary" />
-                        : <ChevronRight className="h-3 w-3 text-muted-foreground group-hover:text-brand-primary" />}
+                      <ChevronRight className="h-3 w-3 text-muted-foreground group-hover:text-brand-primary" />
                     </div>
-                  </Tag>
-                  );
-                })}
+                  </Link>
+                ))}
               </CardContent>
             </Card>
 
-            <Card className="border-border shadow-sm bg-brand-primary/5">
-              <CardContent className="pt-6 space-y-4">
-                <div className="flex items-start gap-3">
-                  <Phone className="h-6 w-6 text-brand-primary shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-sm font-medium text-foreground mb-1">Need urgent help?</p>
-                    <p className="text-sm text-muted-foreground mb-3">Call our support line</p>
-                    <a href={`tel:${SUPPORT_PHONE}`} className="text-lg font-bold text-brand-primary hover:underline">{SUPPORT_PHONE}</a>
-                    <p className="text-xs text-muted-foreground mt-1">Mon–Fri, 8am–6pm EAT</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
           </div>
         </div>
       </div>

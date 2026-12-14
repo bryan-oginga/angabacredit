@@ -177,6 +177,9 @@ TENANT_APPS = [
     "crb.apps.CrbConfig",
     "commissions.apps.CommissionsConfig",
     "payroll.apps.PayrollConfig",
+    # Angaba only: HR on the payroll's employees, and the owners (shares & dividends).
+    "hrm.apps.HrmConfig",
+    "shareholders.apps.ShareholdersConfig",
 ]
 
 INSTALLED_APPS = list(SHARED_APPS) + [

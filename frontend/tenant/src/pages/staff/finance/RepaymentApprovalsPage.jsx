@@ -10,6 +10,8 @@ import { PageSpinner } from "@/components/ui/spinner";
 import { useCurrency } from "@/hooks/useCurrency";
 import { usePermissions } from "@/hooks/permissions/usePermissions";
 import { HEAD_ROW, TH } from "@/pages/staff/reports/ReportUI";
+import ExportButtons from "@/components/common/ExportButtons";
+import { exportTable } from "@/lib/exportTable";
 
 const STATUSES = [
   { value: "pending",  label: "Waiting" },
@@ -17,7 +19,7 @@ const STATUSES = [
   { value: "rejected", label: "Rejected" },
 ];
 
-const METHOD = { cash: "Cash", bank: "Bank", mpesa: "Mobile money" };
+const METHOD = { cash: "Cash", bank: "Bank", mpesa: "MTN Mobile Money", airtel: "Airtel Money" };
 
 // Maker-checker. Two queues: repayments recorded by staff, and other actions
 // (write-offs, waivers, charges, cash disbursements, collateral, limit changes).
@@ -112,6 +114,39 @@ export default function RepaymentApprovalsPage() {
     } finally { setBusyId(null); }
   };
 
+  // Excel / PDF of the queue and status on screen.
+  const runExport = (format) => {
+    const statusLabel = STATUSES.find((s) => s.value === status)?.label;
+    const common = [
+      ...(done ? [{ header: "Checked by", value: (r) => r.reviewed_by_label }] : []),
+      ...(status === "rejected" ? [{ header: "Reason", value: (r) => r.review_note }] : []),
+    ];
+    const columns = queue === "repayments" ? [
+      { header: "Recorded", value: (r) => new Date(r.submitted_at).toLocaleString() },
+      { header: "Loan", value: (r) => r.loan_ref },
+      { header: "Client", value: (r) => r.client_name },
+      { header: "Amount", value: (r) => Number(r.amount), numeric: true },
+      { header: "Paid on", value: (r) => r.payment_date },
+      { header: "Method", value: (r) => METHOD[r.payment_method] || r.payment_method },
+      { header: "Reference", value: (r) => r.reference },
+      { header: "Notes", value: (r) => r.notes },
+      { header: "Recorded by", value: (r) => r.submitted_by_label },
+      ...common,
+    ] : [
+      { header: "Submitted", value: (r) => new Date(r.submitted_at).toLocaleString() },
+      { header: "Action", value: (r) => r.kind_label },
+      { header: "Details", value: (r) => r.summary },
+      { header: "Client", value: (r) => r.client_name },
+      { header: "Loan", value: (r) => r.loan_ref },
+      { header: "Amount", value: (r) => (r.amount != null ? Number(r.amount) : ""), numeric: true },
+      { header: "Submitted by", value: (r) => r.submitted_by_label },
+      ...common,
+    ];
+    return exportTable(format, {
+      title: `Approvals — ${q.label} (${statusLabel})`, name: `approvals-${queue}-${status}`, rows, columns,
+    });
+  };
+
   const showActions = canApprove && status === "pending";
   const done = status !== "pending";
 
@@ -130,6 +165,7 @@ export default function RepaymentApprovalsPage() {
             <Segmented value={queue} onChange={(v) => { setQueue(v); setMessage(null); }}
               options={Object.entries(QUEUES).map(([value, x]) => ({ value, label: x.label, count: counts[value] }))} />
             <Segmented value={status} onChange={setStatus} options={STATUSES} />
+            <ExportButtons excel={() => runExport("xlsx")} pdf={() => runExport("pdf")} disabled={loading} />
           </div>
           {message && (
             <div className={`flex items-center gap-2 text-sm rounded-lg px-3 py-2 ${message.type === "success" ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300" : "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300"}`}>

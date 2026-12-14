@@ -70,7 +70,8 @@ class OtherIncome(models.Model):
     """
 
     class ReceivedInto(models.TextChoices):
-        MPESA = "MPESA", "M-Pesa"
+        MPESA = "MPESA", "MTN Mobile Money"
+        AIRTEL = "AIRTEL", "Airtel Money"
         BANK = "BANK", "Bank"
         CASH = "CASH", "Cash"
 

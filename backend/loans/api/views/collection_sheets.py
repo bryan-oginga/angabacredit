@@ -74,7 +74,7 @@ def own_loans_only(request) -> bool:
     """Settings → "Credit admins collect only their own loans" applies to this person."""
     from settings.models.governance_settings import GovernanceSettings
     me = getattr(request.user, "tenant_profile", None)
-    if me is None or me.role != "credit_admin":
+    if me is None or me.role != "credit_admin" or me.has_module_perm("collection_sheets", "view_all"):
         return False
     gov = GovernanceSettings.objects.first()
     return bool(gov and gov.credit_admins_own_collection_sheet)

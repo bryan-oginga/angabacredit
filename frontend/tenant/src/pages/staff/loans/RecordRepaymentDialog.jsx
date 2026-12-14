@@ -50,7 +50,8 @@ export default function RecordRepaymentDialog({ loan, fmt, onClose, onDone }) {
           <div className="grid grid-cols-2 gap-3">
             <label className="block text-xs font-medium">Paid by
               <select className={field} value={form.payment_method} onChange={set("payment_method")}>
-                <option value="mpesa">{countryCode === "KE" ? "M-Pesa / mobile money" : "Mobile money"}</option>
+                <option value="mpesa">{countryCode === "KE" ? "M-Pesa / mobile money" : "MTN Mobile Money"}</option>
+                <option value="airtel">Airtel Money</option>
                 <option value="bank">Bank</option>
                 <option value="cash">Cash</option>
               </select>

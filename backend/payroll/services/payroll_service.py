@@ -250,6 +250,15 @@ def build_payslip(run: PayrollRun, e: Employee, rates: st.Rates, items=None, rul
         warnings.append(f"Basic pay worked out for {days_worked} of {days_in_period} days "
                         f"({'joined' if first > period else 'left'} this month).")
 
+    # Angaba HR: approved unpaid leave comes off basic pay, a day's pay per leave day.
+    from hrm.services import unpaid_leave_days
+    unpaid = unpaid_leave_days(e, first, last) if days_worked else ZERO
+    if unpaid > 0:
+        paid_days = max(ZERO, Decimal(days_worked) - unpaid)
+        basic = st.q(e.basic_salary * paid_days / days_in_period)
+        days_worked = int(paid_days)
+        warnings.append(f"{unpaid} day(s) of unpaid leave taken off basic pay.")
+
     items = items if items is not None else [i for i in e.pay_items.select_related("loan") if i.applies_to(period)]
     earnings, deductions, ded_meta = [], [], []
     for i in items:

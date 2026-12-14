@@ -20,15 +20,6 @@ const SELECTS = [
   ] },
 ];
 
-const CSV_COLUMNS = [
-  { header: "Date", value: (t) => new Date(t.transaction_date).toLocaleString() },
-  { header: "Type", value: (t) => ledgerTypeLabel(t.transaction_type) },
-  { header: "Money In", value: (t) => (t.entry_type === "CREDIT" ? t.amount : "") },
-  { header: "Money Out", value: (t) => (t.entry_type === "CREDIT" ? "" : t.amount) },
-  { header: "Receipt", value: (t) => t.mpesa_receipt || t.reference },
-  { header: "Description", value: (t) => t.description },
-];
-
 export default function LoanLedger() {
   const { sym } = useCurrency();
   const [loans, setLoans] = useState([]);
@@ -44,7 +35,6 @@ export default function LoanLedger() {
     path: "finance/general-ledger/",
     name: `loan-ledger-${selectedLoan?.application_ref || ""}`,
     query: ledgerQuery || {},
-    csvColumns: CSV_COLUMNS,
   });
 
   useEffect(() => {
@@ -118,7 +108,6 @@ export default function LoanLedger() {
               onExport={runExport}
               exporting={exporting}
               exportError={exportError}
-              exportDisabled={count === 0}
             />
             {loading && ledger.length === 0 ? (
               <InlineSpinner label="Loading ledger…" />

@@ -8,6 +8,7 @@ LendPoint engine on Angaba's own domain and server.
 | `<domain>` (`www` redirects here) | Landing site (Django HTML templates) | `backend/templates/angaba/`, `backend/home/angaba_urls.py` |
 | `admin.<domain>` | Staff portal (React) | `frontend/tenant/` |
 | `clients.<domain>` | Client portal: the same React app; login routes by role | `frontend/tenant/` |
+| `shareholders.<domain>` | Shareholders' portal: the same React app, for owners (role `investor`) | `frontend/tenant/` |
 | `api.<domain>` | REST API, M-Pesa/USSD callbacks | `backend/` |
 
 The domain is set in one place per layer: `BASE_DOMAIN` (backend env), `VITE_BACKEND_API_URL`
@@ -33,6 +34,18 @@ What is different from LendPoint:
   (`backend/templates/angaba/`, assets in `backend/staticfiles/angaba/`).
 - **No platform admin app** (`frontend/admin`) and no LendPoint `frontend/landing`. Operations are
   `manage.py` commands over SSH.
+- **HR** (`backend/hrm`, portal `/hr`, `/my-leave`): leave (types, balances with carry-over,
+  public holidays, request → approve; approved unpaid leave comes off basic pay in
+  `payroll_service.build_payslip`), staff documents, performance reviews and disciplinary records.
+  It hangs off the payroll's `Employee` records (one staff list) and shares the `payroll` feature
+  switch. Permissions: `hrm.view / change / approve_leave`.
+- **Shareholders & dividends** (`backend/shareholders`, portal `/shareholders`): the share register
+  (issue, transfer, buyback; issues and buybacks post to 3030 Share Capital), dividend declarations
+  split by holdings on a record date (approval posts Dr 3040 Dividends Declared / Cr 2400 Dividends
+  Payable), and payouts at each owner's own frequency (weekly / monthly / quarterly / annually;
+  paying posts Dr 2400 / Cr cash). Owners log in at `shareholders.<domain>` as role `investor`
+  (staff give the login from the shareholder's page). Permissions: `shareholders.view / change /
+  approve / pay`. No dividend tax is worked out.
 - **Mobile app:** not yet. It will start from LendPoint's `mobile/` template.
 
 ## Local development
@@ -52,7 +65,7 @@ The landing page is served by Django at http://localhost:8000/.
 ## Deploy (first time)
 
 1. **Server**: Ubuntu with Docker. Clone to `/home/brian/angabacredit`. Add a swapfile on small droplets.
-2. **DNS** (Namecheap → Advanced DNS, keep "Namecheap BasicDNS"): A records for `@`, `www`, `api`, `admin`, `clients` → server IP.
+2. **DNS** (Namecheap → Advanced DNS, keep "Namecheap BasicDNS"): A records for `@`, `www`, `api`, `admin`, `clients`, `shareholders` → server IP.
 3. **Env**: `cp backend/env.example backend/env/.env.prod` and fill it (fresh secrets). Put
    `RABBITMQ_USER`/`RABBITMQ_PASS` in a root `.env` for docker compose too.
 4. **Certificate** (HTTP-01, DNS stays at Namecheap). Once DNS points at the server, and before
@@ -61,7 +74,8 @@ The landing page is served by Django at http://localhost:8000/.
    docker run --rm -p 80:80 -v ./nginx/certs:/etc/letsencrypt certbot/certbot certonly --standalone \
      --cert-name angabalokolumcredit.com -m <email> --agree-tos -n \
      -d angabalokolumcredit.com -d www.angabalokolumcredit.com \
-     -d api.angabalokolumcredit.com -d admin.angabalokolumcredit.com -d clients.angabalokolumcredit.com
+     -d api.angabalokolumcredit.com -d admin.angabalokolumcredit.com -d clients.angabalokolumcredit.com \
+     -d shareholders.angabalokolumcredit.com
    ```
    The `certbot` service renews it through nginx from then on.
 5. **Start**: `make up`, then `make migrate-shared` and

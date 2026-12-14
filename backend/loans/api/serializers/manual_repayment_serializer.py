@@ -10,7 +10,7 @@ class ManualRepaymentSerializer(serializers.Serializer):
         min_value=Decimal("0.01"),
     )
     payment_date = serializers.DateField()
-    payment_method = serializers.ChoiceField(choices=["mpesa", "bank", "cash"])
+    payment_method = serializers.ChoiceField(choices=["mpesa", "airtel", "bank", "cash"])
     reference = serializers.CharField(max_length=100, required=False, allow_blank=True, default="")
     notes = serializers.CharField(max_length=500, required=False, allow_blank=True, default="")
 

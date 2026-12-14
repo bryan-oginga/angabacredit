@@ -3,11 +3,13 @@ import { useAuth } from '@/hooks/auth/useAuth';
 
 export default function UnauthorizedPage() {
   const navigate = useNavigate();
-  const { isMember, isStaff } = useAuth();
+  const { isMember, isStaff, isShareholder } = useAuth();
 
   const handleGoHome = () => {
     if (isMember) {
       navigate('/member/dashboard');
+    } else if (isShareholder) {
+      navigate('/shareholder/dashboard');
     } else if (isStaff) {
       navigate('/dashboard');
     } else {

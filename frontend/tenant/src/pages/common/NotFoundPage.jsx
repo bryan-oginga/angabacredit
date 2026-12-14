@@ -9,6 +9,8 @@ export default function NotFoundPage() {
   const handleGoHome = () => {
     if (auth?.isMember) {
       navigate('/member/dashboard');
+    } else if (auth?.isShareholder) {
+      navigate('/shareholder/dashboard');
     } else if (auth?.isStaff) {
       navigate('/dashboard');
     } else {

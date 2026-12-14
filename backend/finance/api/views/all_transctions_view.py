@@ -4,7 +4,7 @@ from rest_framework.response import Response
 from rest_framework.utils.urls import remove_query_param, replace_query_param
 from rest_framework.views import APIView
 
-from finance.api.filters import FinancePagination, date_bounds, xlsx_response
+from finance.api.filters import EXPORT_FORMATS, FinancePagination, date_bounds, export_response
 from finance.api.mappers.transactions import map_b2c_transaction, map_c2b_transaction
 from finance.api.serializers.all_transactions_serlializer import AllTransactionsSerializer
 from finance.models.b2c_transactions import MpesaB2CTransaction
@@ -210,9 +210,9 @@ class AllTransactionsView(APIView):
 
         b2c_qs, c2b_qs, manual_qs = _filter_sources(b2c_qs, c2b_qs, manual_qs, params)
 
-        if params.get("export") == "xlsx":
-            return xlsx_response("money-in-out", "Money In & Out", EXPORT_COLUMNS,
-                                 _merged(b2c_qs, c2b_qs, manual_qs))
+        if params.get("export") in EXPORT_FORMATS:
+            return export_response(params["export"], "money-in-out", "Money In & Out", EXPORT_COLUMNS,
+                                   _merged(b2c_qs, c2b_qs, manual_qs))
 
         # Callers that still expect the full list (admin app) send no ?page.
         if "page" not in params and "page_size" not in params:

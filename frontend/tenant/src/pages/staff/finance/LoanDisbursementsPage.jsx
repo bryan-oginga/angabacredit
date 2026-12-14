@@ -35,17 +35,6 @@ function StatusPill({ status }) {
   );
 }
 
-const CSV_COLUMNS = [
-  { header: "Client ID", value: (t) => t.membership_number },
-  { header: "Client", value: (t) => t.member_name },
-  { header: "Phone", value: (t) => t.phone_number },
-  { header: "Loan Ref", value: (t) => t.loan_reference },
-  { header: "Amount", value: (t) => t.amount },
-  { header: "Transaction Code", value: (t) => t.mpesa_receipt },
-  { header: "Status", value: (t) => t.status },
-  { header: "Completed At", value: (t) => (t.transaction_completed_at ? new Date(t.transaction_completed_at).toLocaleString() : "") },
-];
-
 export default function LoanDisbursement() {
   const { fmt } = useCurrency();
   const filterState = useFinanceFilters({ source: "" });
@@ -56,7 +45,7 @@ export default function LoanDisbursement() {
     usePaginatedFetch((page) => FinanceService.getDisbursements({ ...query, page }), queryKey);
 
   const { runExport, exporting, exportError } = useFinanceExport({
-    path: "finance/disbursements/", name: "disbursements", query, csvColumns: CSV_COLUMNS,
+    path: "finance/disbursements/", name: "disbursements", query,
   });
 
   if (!loaded) return <PageSpinner label="Loading disbursements…" />;
@@ -75,7 +64,6 @@ export default function LoanDisbursement() {
             onExport={runExport}
             exporting={exporting}
             exportError={exportError}
-            exportDisabled={count === 0}
           />
 
           {error && (

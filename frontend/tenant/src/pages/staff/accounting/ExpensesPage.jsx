@@ -22,6 +22,7 @@ import {
   ChevronLeft, ChevronRight,
 } from "lucide-react";
 import ExportButtons from "@/components/common/ExportButtons";
+import { exportTable } from "@/lib/exportTable";
 import { HEAD_ROW } from "@/pages/staff/reports/ReportUI";
 import { DatePicker, MonthPicker } from "@/components/ui/date-picker";
 import { AmountInput } from "@/components/ui/amount-input";
@@ -310,60 +311,27 @@ function RecordExpenseDialog({ open, onOpenChange, categories, onCategoryAdded, 
 }
 
 /* ------------------------------------------------------------------ */
-/*  PDF Export (client-side via jsPDF + autoTable)                     */
+/*  Export (Excel / PDF, with the organisation's letterhead)            */
 /* ------------------------------------------------------------------ */
-const exportExpensesToPDF = async (rows, currencySymbol, showBranch) => {
-  const { default: jsPDF } = await import("jspdf");
-  const { default: autoTable } = await import("jspdf-autotable");
-
-  const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
-
-  doc.setFontSize(14);
-  doc.setTextColor(25, 67, 53);
-  doc.text("Expenses Report", 14, 16);
-  doc.setFontSize(9);
-  doc.setTextColor(100);
-  doc.text(`Generated: ${new Date().toLocaleDateString("en-KE", { day: "numeric", month: "long", year: "numeric" })}`, 14, 22);
-  doc.text(`Total records: ${rows.length}`, 14, 27);
-
-  const columns = [
-    { header: "Date",         dataKey: "date" },
-    { header: "Category",     dataKey: "category" },
-    ...(showBranch ? [{ header: "Branch", dataKey: "branch" }] : []),
-    { header: "Amount",       dataKey: "amount" },
-    { header: "Description",  dataKey: "description" },
-    { header: "Recorded By",  dataKey: "recordedBy" },
-    { header: "Status",       dataKey: "status" },
-  ];
-
-  const body = rows.map((e) => ({
-    date:        new Date(e.incurred_on).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" }),
-    category:    e.category_name || "—",
-    branch:      e.branch_name || "Main Branch",
-    amount:      `${currencySymbol} ${Number(e.amount).toLocaleString()}`,
-    description: e.description || "—",
-    recordedBy:  e.recorded_by || "—",
-    status:      e.approved ? "Approved" : "Pending",
-  }));
-
-  autoTable(doc, {
-    startY: 32,
-    columns,
-    body,
-    headStyles: { fillColor: [25, 67, 53], textColor: 255, fontStyle: "bold", fontSize: 8 },
-    bodyStyles: { fontSize: 8, textColor: 50 },
-    alternateRowStyles: { fillColor: [245, 247, 250] },
-    margin: { left: 14, right: 14 },
-  });
-
-  doc.save(`expenses-${new Date().toISOString().slice(0, 10)}.pdf`);
-};
+const exportExpenses = (format, rows, showBranch, month) => exportTable(format, {
+  title: "Expenses", name: "expenses", rows,
+  meta: [month ? `Month: ${month}` : ""],
+  columns: [
+    { header: "Date",        value: (e) => e.incurred_on },
+    { header: "Category",    value: (e) => e.category_name || "" },
+    ...(showBranch ? [{ header: "Branch", value: (e) => e.branch_name || "Main Branch" }] : []),
+    { header: "Amount",      value: (e) => Number(e.amount), numeric: true },
+    { header: "Description", value: (e) => e.description || "" },
+    { header: "Recorded By", value: (e) => e.recorded_by || "" },
+    { header: "Status",      value: (e) => (e.approved ? "Approved" : "Pending") },
+  ],
+});
 
 /* ------------------------------------------------------------------ */
 /*  Page                                                                */
 /* ------------------------------------------------------------------ */
 export default function ExpensesPage() {
-  const { fmt, sym: currencySymbol } = useCurrency();
+  const { fmt } = useCurrency();
   const { hasPermission } = usePermissions();
   const canManageExpenses = hasPermission("expenses.add");
   const { isFeatureEnabled } = useFeatures();
@@ -475,8 +443,8 @@ export default function ExpensesPage() {
     }
   };
 
-  const handleExport = async () => {
-    setExporting(true);
+  const handleExport = async (format) => {
+    setExporting(format);
     try {
       // Export the full filtered set, not just the current page.
       const all = await ExpenseService.listExpenses({
@@ -484,9 +452,9 @@ export default function ExpensesPage() {
         ...(monthFilter ? { month: monthFilter } : {}),
         page_size: 100000,
       });
-      await exportExpensesToPDF(all.results || [], currencySymbol, showBranch);
+      await exportExpenses(format, all.results || [], showBranch, monthFilter);
     } catch (e) {
-      showToast("error", "PDF export failed. Please try again.");
+      showToast("error", "Export failed. Please try again.");
       console.error(e);
     } finally {
       setExporting(false);
@@ -586,7 +554,8 @@ export default function ExpensesPage() {
                     className="pl-8 h-8 text-sm w-56"
                   />
                 </div>
-                <ExportButtons pdf={handleExport} busy={{ pdf: exporting }} disabled={count === 0}
+                <ExportButtons excel={() => handleExport("xlsx")} pdf={() => handleExport("pdf")}
+                               busy={{ excel: exporting === "xlsx", pdf: exporting === "pdf" }}
                                onRefresh={fetchData} className="sm:ml-0" />
               </div>
             </div>

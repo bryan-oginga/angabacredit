@@ -239,7 +239,7 @@ REPORT_ACTIONS = [
     ("disbursements", "Disbursement Report"),
     ("topups", "Top-ups"),
     ("collection_rate", "Collection Rate"),
-    ("mpesa_repayments", "Mobile Money Repayments"),
+    ("mpesa_repayments", "Repayments by Method (MTN, Airtel, bank, cash)"),
     ("inactive_customers", "Inactive Customers"),
     ("outstanding_balance", "Outstanding Loan Balance"),
     ("disbursed_summary", "Disbursed per Month"),
@@ -266,7 +266,12 @@ BRANCH_REPORTS = ["overview", "loan_book", "closed_loans", "collections", "arrea
 
 def report_key(pack_slug: str) -> str:
     """Pack report URL slug → its permission key (all CBK returns share "cbk")."""
-    return "cbk" if pack_slug.startswith("cbk-") else pack_slug.replace("-", "_")
+    if pack_slug.startswith("cbk-"):
+        return "cbk"
+    # Repayments by Method grew out of Mobile Money Repayments and shares its permission.
+    if pack_slug == "repayments-by-method":
+        return "mpesa_repayments"
+    return pack_slug.replace("-", "_")
 
 
 PERMISSION_CATALOG = [
@@ -333,6 +338,9 @@ PERMISSION_CATALOG = [
         "actions": [
             ("view", "View sheets"),
             ("remind", "Send SMS reminders"),
+            # Matters only where Settings limits credit admins to their own loans: collectors
+            # who work every branch keep the full list (Town Credit, 2026-12-14).
+            ("view_all", "See every loan, not only their own"),
         ],
     },
     {
@@ -410,6 +418,25 @@ PERMISSION_CATALOG = [
             ("change", "Edit employees, allowances & deductions; prepare payrolls"),
             ("approve", "Approve payrolls"),
             ("pay", "Mark payrolls paid & email payslips"),
+        ],
+    },
+    {
+        "key": "hrm", "label": "HR", "feature": "payroll",
+        "description": "Leave, staff documents, performance reviews and disciplinary records. Everyone on the payroll still requests their own leave.",
+        "actions": [
+            ("view", "View HR records & leave"),
+            ("change", "Edit documents, reviews, disciplinary records & leave balances"),
+            ("approve_leave", "Approve & reject leave"),
+        ],
+    },
+    {
+        "key": "shareholders", "label": "Shareholders & dividends", "feature": None,
+        "description": "The owners: share register, dividend declarations and payouts.",
+        "actions": [
+            ("view", "View the share register & dividends"),
+            ("change", "Add shareholders, issue & transfer shares"),
+            ("approve", "Declare & approve dividends"),
+            ("pay", "Prepare & mark dividend payouts paid"),
         ],
     },
     {

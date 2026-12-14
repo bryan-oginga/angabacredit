@@ -155,7 +155,8 @@ export default function RegistrationFeePanel({ memberId, sym: symProp, canEdit =
             <div className="space-y-1">
               <label className="text-xs font-semibold text-muted-foreground">Paid by</label>
               <select className={input} value={form.method} onChange={(e) => setForm({ ...form, method: e.target.value })}>
-                <option value="MPESA">Mobile money</option>
+                <option value="MPESA">MTN Mobile Money</option>
+                <option value="AIRTEL">Airtel Money</option>
                 <option value="CASH">Cash</option>
                 <option value="BANK">Bank</option>
               </select>

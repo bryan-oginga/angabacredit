@@ -22,20 +22,6 @@ const CUSTODY = [
 const LOAN_STATUS = [["open", "Open loans"], ["written_off", "Written off"], ["closed", "Closed"]];
 const opts = (pairs) => pairs.map(([value, label]) => ({ value, label }));
 
-const CSV_COLUMNS = [
-  { header: "Client", value: (r) => r.member_name },
-  { header: "Phone", value: (r) => r.member_phone },
-  { header: "Loan", value: (r) => r.loan_ref },
-  { header: "Type", value: (r) => r.type_label },
-  { header: "Item", value: (r) => r.name },
-  { header: "Serial / reg / title no.", value: (r) => r.identifier },
-  { header: "Valuation", value: (r) => r.valuation },
-  { header: "Forced-sale value", value: (r) => r.figures?.forced_sale_estimate },
-  { header: "Lending limit", value: (r) => r.figures?.lending_limit },
-  { header: "Custody", value: (r) => r.custody_label },
-  { header: "Account manager", value: (r) => r.account_manager },
-];
-
 export default function CollateralRegisterPage() {
   const { fmt } = useCurrency();
   const [managers, setManagers] = useState([]);
@@ -45,7 +31,7 @@ export default function CollateralRegisterPage() {
   const { rows, count, page, setPage, loading, loaded, error } = usePaginatedFetch(
     (page) => apiClient.get(PATH, { params: { ...query, page } }).then((r) => r.data), JSON.stringify(query));
   const { runExport, exporting, exportError } = useFinanceExport({
-    path: PATH, name: "collateral-register", query, csvColumns: CSV_COLUMNS,
+    path: PATH, name: "collateral-register", query,
   });
 
   useEffect(() => {
@@ -75,7 +61,7 @@ export default function CollateralRegisterPage() {
         <CardContent className="px-0 space-y-3">
           <FinanceFilterBar {...filterState} selects={selects} dates={false}
             placeholder="Search item, serial, reg no., client, loan…"
-            onExport={runExport} exporting={exporting} exportError={exportError} exportDisabled={count === 0} />
+            onExport={runExport} exporting={exporting} exportError={exportError} />
           {error && (
             <div className="rounded-lg border border-red-200 px-4 py-3 text-sm text-red-600">
               Couldn't load the register: {error.message || String(error)}

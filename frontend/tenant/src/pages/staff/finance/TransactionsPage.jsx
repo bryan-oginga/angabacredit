@@ -29,18 +29,6 @@ const SELECTS = [
 
 const FLOW_LABELS = Object.fromEntries(SELECTS.find((s) => s.key === "flow").options.map((o) => [o.value, o.label]));
 
-const CSV_COLUMNS = [
-  { header: "Created", value: (t) => new Date(t.created_at).toLocaleString() },
-  { header: "Client", value: (t) => t.member_name },
-  { header: "Phone", value: (t) => t.phone_number },
-  { header: "Amount", value: (t) => t.amount },
-  { header: "Receipt Number", value: (t) => t.transaction_ref },
-  { header: "Reference", value: (t) => t.loan_reference },
-  { header: "Purpose", value: (t) => t.purpose },
-  { header: "Flow", value: (t) => t.flow },
-  { header: "Status", value: (t) => t.status },
-];
-
 const AllTransactions = () => {
   const { fmt } = useCurrency();
   const filterState = useFinanceFilters({ purpose: "", flow: "", status: "" });
@@ -51,7 +39,7 @@ const AllTransactions = () => {
     usePaginatedFetch((page) => FinanceService.getAllTransactions({ ...query, page }), queryKey);
 
   const { runExport, exporting, exportError } = useFinanceExport({
-    path: "finance/all-transactions/", name: "money-in-out", query, csvColumns: CSV_COLUMNS,
+    path: "finance/all-transactions/", name: "money-in-out", query,
   });
 
   if (!loaded) return <PageSpinner label="Loading transactions…" />;
@@ -71,7 +59,6 @@ const AllTransactions = () => {
             onExport={runExport}
             exporting={exporting}
             exportError={exportError}
-            exportDisabled={count === 0}
           />
 
           {error && (

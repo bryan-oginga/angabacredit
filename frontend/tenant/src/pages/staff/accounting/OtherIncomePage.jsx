@@ -5,6 +5,8 @@
  * to think about). Backend: expenses/api/views/other_income_views.py.
  */
 import { useCallback, useEffect, useState } from "react";
+import ExportButtons from "@/components/common/ExportButtons";
+import { exportTable } from "@/lib/exportTable";
 import OtherIncomeService from "@/services/api/OtherIncomeService";
 import { useCurrency } from "@/hooks/useCurrency";
 import { usePermissions } from "@/hooks/permissions/usePermissions";
@@ -29,7 +31,7 @@ const PRESETS = [
   { key: "year", label: "This year", from: () => `${new Date().getFullYear()}-01-01`, to: todayISO },
   { key: "all", label: "All time", from: () => "", to: () => "" },
 ];
-const INTO = [["MPESA", "Mobile money"], ["BANK", "Bank"], ["CASH", "Cash"]];
+const INTO = [["MPESA", "MTN Mobile Money"], ["AIRTEL", "Airtel Money"], ["BANK", "Bank"], ["CASH", "Cash"]];
 const EMPTY = { category: "", amount: "", received_on: todayISO(), received_into: "MPESA", reference: "", description: "" };
 const field = "h-9 w-full rounded-md border border-input bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/20";
 
@@ -184,6 +186,25 @@ export default function OtherIncomePage() {
   };
   const pages = Math.max(1, Math.ceil(count / 20));
 
+  // Every row for the current filters, not just this page.
+  const runExport = async (format) => {
+    const all = await OtherIncomeService.list({ ...params, page: 1, page_size: 100000 });
+    const typeName = categories.find((c) => String(c.id) === String(category))?.name;
+    await exportTable(format, {
+      title: "Other Income", name: "other-income", rows: all.results ?? all,
+      meta: [`${range.from || "…"} to ${range.to || "…"}`, typeName ? `Income type: ${typeName}` : ""],
+      columns: [
+        { header: "Date", value: (r) => r.received_on },
+        { header: "Income type", value: (r) => r.category_name },
+        { header: "Amount", value: (r) => Number(r.amount), numeric: true },
+        { header: "Received into", value: (r) => r.received_into_label },
+        { header: "Reference", value: (r) => r.reference },
+        { header: "Note", value: (r) => r.description },
+        { header: "Recorded by", value: (r) => r.recorded_by },
+      ],
+    });
+  };
+
   return (
     <div className="py-6 px-4 sm:px-6 lg:px-16 xl:px-28 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -191,7 +212,8 @@ export default function OtherIncomePage() {
           <h1 className="text-2xl font-bold text-foreground">Other Income</h1>
           <p className="text-sm text-muted-foreground">Income from outside lending, such as commissions and brokerage fees. Each type is its own line on your Profit &amp; Loss.</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex items-center gap-2">
+          <ExportButtons excel={() => runExport("xlsx")} pdf={() => runExport("pdf")} />
           <Button variant="outline" size="sm" onClick={load} className="gap-1.5"><RefreshCw className="h-4 w-4" /> Refresh</Button>
           {canAdd && <Button size="sm" onClick={() => setDialog({})} className="gap-1.5"><Plus className="h-4 w-4" /> Record income</Button>}
         </div>

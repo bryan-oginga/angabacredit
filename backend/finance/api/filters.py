@@ -110,18 +110,58 @@ def xlsx_response(filename, sheet_title, columns, rows):
     return resp
 
 
+_NUMERIC_HEADERS = ("Amount", "Money In", "Money Out", "Balance", "Principal", "Paid", "Due")
+
+
+def pdf_response(filename, title, columns, rows, meta=()):
+    """The same export as xlsx_response, as a branded landscape PDF (the
+    organisation's letterhead and colours)."""
+    from decimal import Decimal
+
+    from lendpoint.common.table_export import build_pdf, file_response
+
+    def text(v):
+        if v is None:
+            return ""
+        if isinstance(v, datetime):
+            return (timezone.localtime(v) if timezone.is_aware(v) else v).strftime("%d %b %Y %H:%M")
+        if isinstance(v, (Decimal, float, int)) and not isinstance(v, bool):
+            return f"{Decimal(str(v)):,.2f}"
+        if hasattr(v, "strftime"):
+            return v.strftime("%d %b %Y")
+        return str(v)
+
+    headers = [h for h, _ in columns]
+    numeric = tuple(i for i, h in enumerate(headers) if h in _NUMERIC_HEADERS)
+    body = [[text(get(row)) for _, get in columns] for row in rows]
+    widths = [1.6 if h in ("Client", "Description", "Purpose") else 1 for h in headers]
+    resp = file_response(build_pdf(title, headers, body, widths, meta=meta, numeric_cols=numeric), "pdf", filename)
+    return resp
+
+
+def export_response(fmt, filename, title, columns, rows):
+    """`?export=xlsx` → Excel, `?export=pdf` → PDF, of the same columns."""
+    if fmt == "pdf":
+        return pdf_response(filename, title, columns, rows)
+    return xlsx_response(filename, title, columns, rows)
+
+
+EXPORT_FORMATS = ("xlsx", "pdf")
+
+
 class XlsxExportMixin:
-    """`?export=xlsx` on a ListAPIView returns every filtered row as Excel
-    instead of a page. Set export_name, export_title and export_columns =
-    [(header, getter(obj))]."""
+    """`?export=xlsx` (or `?export=pdf`) on a ListAPIView returns every
+    filtered row as Excel (or PDF) instead of a page. Set export_name,
+    export_title and export_columns = [(header, getter(obj))]."""
     export_name = "export"
     export_title = "Export"
     export_columns = ()
 
     def list(self, request, *args, **kwargs):
-        if request.query_params.get("export") == "xlsx":
+        fmt = request.query_params.get("export")
+        if fmt in EXPORT_FORMATS:
             qs = self.filter_queryset(self.get_queryset())
-            return xlsx_response(self.export_name, self.export_title, self.export_columns, qs.iterator())
+            return export_response(fmt, self.export_name, self.export_title, self.export_columns, qs.iterator())
         return super().list(request, *args, **kwargs)
 
 

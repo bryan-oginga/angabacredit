@@ -1,7 +1,9 @@
-import { Building2, ShieldCheck, Users2, BarChart3, Smartphone, Timer } from 'lucide-react';
+import { Building2, ShieldCheck, Users2, BarChart3, Smartphone, Timer, PieChart, Coins } from 'lucide-react';
 
 /* The staff site is admin.<domain>; everything else (clients.<domain>, localhost) is the client portal. */
 export const isStaffSite = () => window.location.hostname.startsWith('admin.');
+/* shareholders.<domain>: the owners' portal (role "investor"). */
+export const isShareholderSite = () => window.location.hostname.startsWith('shareholders.');
 
 const COPY = {
   staff: {
@@ -26,10 +28,21 @@ const COPY = {
     ],
     footer: 'Secure client portal',
   },
+  shareholder: {
+    tag: 'Shareholder Portal',
+    title: 'Your stake in', accent: 'Angaba Credit',
+    text: 'See your shares, the dividends declared to you and every payment made.',
+    points: [
+      [PieChart, 'Your holding', 'Shares held and your share of the company.'],
+      [Coins, 'Dividends', 'What has been declared, paid and is still owed to you.'],
+      [ShieldCheck, 'Private and secure', 'Only you and our management see your records.'],
+    ],
+    footer: 'Secure shareholder portal',
+  },
 };
 
 /* The red branding half of the sign-in and registration pages (large screens only). */
-export default function AuthSidePanel({ variant = isStaffSite() ? 'staff' : 'client' }) {
+export default function AuthSidePanel({ variant = isStaffSite() ? 'staff' : isShareholderSite() ? 'shareholder' : 'client' }) {
   const c = COPY[variant];
   return (
     <div className="hidden lg:flex lg:w-5/12 bg-gradient-to-br from-[#b3191c] via-[#8c1215] to-[#4a0809] p-10 pl-16 xl:pl-24 flex-col items-start justify-center relative overflow-hidden">

@@ -30,6 +30,8 @@ urlpatterns = [
     path("v1/crb/",          include("crb.api.urls")),
     path("v1/commissions/",  include("commissions.api.urls")),
     path("v1/payroll/",      include("payroll.api.urls")),
+    path("v1/hrm/",          include("hrm.api.urls")),
+    path("v1/shareholders/", include("shareholders.api.urls")),
 
     # Angaba (single organisation): no self-serve signup, platform
     # super-admin, blog or sales-leads API — workspaces are created only by

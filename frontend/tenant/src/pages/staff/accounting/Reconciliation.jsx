@@ -15,6 +15,8 @@
  * Backend rules: finance/services/reconciliation_service.py
  */
 import { useCallback, useEffect, useState } from "react";
+import ExportButtons from "@/components/common/ExportButtons";
+import { exportTable } from "@/lib/exportTable";
 import ReconciliationService from "@/services/api/ReconciliationService";
 import MemberAccountService from "@/services/api/MemberAccountService";
 import { useLocalization } from "@/contexts/localization/LocalizationContext";
@@ -40,7 +42,7 @@ import { AmountInput } from "@/components/ui/amount-input";
 const errorText = (e, fallback) => e?.response?.data?.detail || fallback;
 const fmtDate = (d) =>
   d ? new Date(d).toLocaleString("en-KE", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
-const REFUND_METHODS = [["MPESA", "Mobile money"], ["BANK", "Bank"], ["CASH", "Cash"]];
+const REFUND_METHODS = [["MPESA", "MTN Mobile Money"], ["AIRTEL", "Airtel Money"], ["BANK", "Bank"], ["CASH", "Cash"]];
 
 function useMoney() {
   const { currencySymbol } = useLocalization();
@@ -720,6 +722,14 @@ function ApprovalSettingsDialog({ open, summary, onClose, onDone }) {
 // Tabs
 // ─────────────────────────────────────────────────────────────────────────────
 
+// Excel / PDF of the rows a tab is showing.
+function TabExport({ title, name, rows, columns }) {
+  const run = (format) => exportTable(format, { title: `Reconciliation — ${title}`, name: `reconciliation-${name}`, rows: rows || [], columns });
+  return <ExportButtons excel={() => run("xlsx")} pdf={() => run("pdf")} disabled={rows === null} />;
+}
+
+const dateCell = (v) => (v ? new Date(v).toLocaleString() : "");
+
 function UnmatchedTab({ canAct, refreshKey, onResolve }) {
   const money = useMoney();
   const [state, setState] = useState("open");
@@ -738,7 +748,19 @@ function UnmatchedTab({ canAct, refreshKey, onResolve }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SearchBox value={search} onChange={setSearch} placeholder="Search receipt, phone, name or account" />
-        <Choice value={state} onChange={setState} options={[["open", "To resolve"], ["resolved", "Resolved"]]} />
+        <div className="flex flex-wrap items-center gap-2">
+          <Choice value={state} onChange={setState} options={[["open", "To resolve"], ["resolved", "Resolved"]]} />
+          <TabExport title={state === "open" ? "Unmatched payments" : "Resolved payments"} name="unmatched" rows={rows} columns={[
+            { header: "Received", value: (r) => dateCell(r.received_at) },
+            { header: "Paid by", value: (r) => r.payer_name },
+            { header: "Phone", value: (r) => r.payer_phone },
+            { header: "Account typed", value: (r) => r.account_reference },
+            { header: "Receipt", value: (r) => r.receipt },
+            { header: "Amount", value: (r) => Number(r.amount), numeric: true },
+            { header: "Status", value: (r) => r.status },
+            { header: "Assigned to", value: (r) => [r.allocated_member?.name, r.allocated_loan].filter(Boolean).join(" · ") },
+          ]} />
+        </div>
       </div>
       <div className="overflow-x-auto rounded-xl border border-border">
         <table className="w-full">
@@ -806,10 +828,21 @@ function BalancesTab({ canAct, refreshKey, onUse }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SearchBox value={search} onChange={setSearch} placeholder="Search member" />
-        {types?.length > 0 && (
-          <Choice value={accountFilter} onChange={setAccountFilter}
-            options={[["all", "All accounts"], [DEFAULT_ACCOUNT, "Client balance"], ...types.map((t) => [String(t.id), t.name])]} />
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {types?.length > 0 && (
+            <Choice value={accountFilter} onChange={setAccountFilter}
+              options={[["all", "All accounts"], [DEFAULT_ACCOUNT, "Client balance"], ...types.map((t) => [String(t.id), t.name])]} />
+          )}
+          <TabExport title="Client balances" name="balances" rows={rows} columns={[
+            { header: "Client", value: (r) => r.member.name },
+            { header: "Client No.", value: (r) => r.member.membership_number },
+            { header: "Phone", value: (r) => r.member.phone },
+            { header: "Account", value: (r) => r.account_label },
+            { header: "Open loans", value: (r) => r.loans.map((l) => l.ref).join(", ") },
+            { header: "Balance", value: (r) => Number(r.balance), numeric: true },
+            { header: "Available", value: (r) => Number(r.available), numeric: true },
+          ]} />
+        </div>
       </div>
       <div className="overflow-x-auto rounded-xl border border-border">
         <table className="w-full">
@@ -863,7 +896,17 @@ function ReverseTab({ canAct, refreshKey, onReverse, onMove, onToAccount }) {
 
   return (
     <div className="space-y-4">
-      <SearchBox value={search} onChange={setSearch} placeholder="Search receipt, loan ref or member" />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <SearchBox value={search} onChange={setSearch} placeholder="Search receipt, loan ref or member" />
+        <TabExport title="Repayments" name="repayments" rows={rows} columns={[
+          { header: "Date", value: (r) => dateCell(r.date) },
+          { header: "Client", value: (r) => r.member.name },
+          { header: "Loan", value: (r) => r.loan },
+          { header: "Receipt", value: (r) => r.receipt },
+          { header: "Amount", value: (r) => Number(r.amount), numeric: true },
+          { header: "Status", value: (r) => ({ ok: "Posted", reversed: "Reversed", pending: "Awaiting approval" }[r.state] || r.state) },
+        ]} />
+      </div>
       <div className="overflow-x-auto rounded-xl border border-border">
         <table className="w-full">
           <thead>
@@ -942,6 +985,20 @@ function HistoryTab({ summary, refreshKey, onChanged }) {
   return (
     <div className="space-y-4">
       <Notice notice={error && { type: "error", text: error }} />
+      <div className="flex justify-end">
+        <TabExport title="History" name="history" rows={rows} columns={[
+          { header: "Requested", value: (a) => dateCell(a.requested_at) },
+          { header: "Requested by", value: (a) => a.requested_by },
+          { header: "What", value: (a) => a.kind_label },
+          { header: "Details", value: (a) => [a.from_member && `from ${a.from_member.name}${a.from_account ? ` (${a.from_account})` : ""}`,
+            a.to_member && `to ${a.to_member.name}${a.to_account ? ` (${a.to_account})` : ""}`,
+            a.to_loan && `loan ${a.to_loan}`, a.receipt && `ref ${a.receipt}`].filter(Boolean).join(" · ") },
+          { header: "Amount", value: (a) => Number(a.amount), numeric: true },
+          { header: "Reason", value: (a) => a.reason },
+          { header: "Status", value: (a) => (STATUS_PILL[a.status] || [null, a.status])[1] },
+          { header: "Decided by", value: (a) => a.decided_by },
+        ]} />
+      </div>
       <div className="overflow-x-auto rounded-xl border border-border">
         <table className="w-full">
           <thead>

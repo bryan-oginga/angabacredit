@@ -47,7 +47,8 @@ ZERO = am.ZERO
 # code, name, type, is_cash, description
 DEFAULT_ACCOUNTS = [
     ("1010", "Cash on Hand", "asset", True, "Cash received and paid out by hand"),
-    ("1020", "M-Pesa", "asset", True, "Paybill / B2C float"),
+    ("1020", "MTN Mobile Money", "asset", True, "MTN MoMo collections / payout float"),
+    ("1022", "Airtel Money", "asset", True, "Airtel Money collections / payout float"),
     ("1030", "Bank", "asset", True, "Main bank account"),
     ("1210", "Loans Receivable - Principal", "asset", False, "Principal owed by borrowers"),
     ("1290", "Loan Loss Allowance", "asset", False, "Contra-asset: provision against bad loans"),
@@ -70,6 +71,10 @@ DEFAULT_ACCOUNTS = [
 PRINCIPAL, INTEREST, FEE, PENALTY = "1210", "4010", "4020", "4040"
 CASH, MPESA, BANK, WALLET, SUSPENSE, OPENING, DISCOUNTS = "1010", "1020", "1030", "2010", "2020", "3090", "5910"
 CAPITAL = "3010"
+AIRTEL = "1022"
+# A staff-entered payment method ("via MPESA" in the description) → the money account it moved through.
+# MPESA is the engine's name for the main mobile-money account, MTN Mobile Money here.
+METHOD_ACCOUNTS = {"MPESA": MPESA, "AIRTEL": AIRTEL, "BANK": BANK, "CASH": CASH}
 BAD_DEBTS = "5900"
 GROUP_SAVINGS = "2030"
 FOR_OTHERS = "2040"
@@ -148,7 +153,13 @@ def ensure_account(code) -> Account:
 def account(code) -> Account:
     if isinstance(code, Account):
         return code
-    return Account.objects.get(code=code)
+    try:
+        return Account.objects.get(code=code)
+    except Account.DoesNotExist:
+        # A default account the tenant's chart predates (e.g. 1022 Airtel Money): add it.
+        if any(c == code for c, *_ in DEFAULT_ACCOUNTS):
+            return ensure_account(code)
+        raise
 
 
 def post(*, date, memo, lines, source_type, source_id, reference="", branch_id=None, created_by=None):
@@ -352,7 +363,7 @@ def _branch_id(loan=None, member=None):
     return None
 
 
-_MANUAL_METHOD = re.compile(r"via (MPESA|BANK|CASH|SAVINGS|PAYROLL)\b", re.IGNORECASE)
+_MANUAL_METHOD = re.compile(r"via (MPESA|AIRTEL|BANK|CASH|SAVINGS|PAYROLL)\b", re.IGNORECASE)
 PAYROLL_CLEARING = "2300"  # payroll.services.payroll_service: staff loan repayments deducted from salary
 
 
@@ -451,7 +462,7 @@ def kopokopo_account_code() -> str:
 
 
 def manual_method(gl_entry) -> str:
-    """"MPESA" / "BANK" / "CASH"… from a staff-entered payment's description ("" if unnamed)."""
+    """"MPESA" / "AIRTEL" / "BANK" / "CASH"… from a staff-entered payment's description ("" if unnamed)."""
     found = _MANUAL_METHOD.search(gl_entry.description or "")
     return found.group(1).upper() if found else ""
 
@@ -479,11 +490,11 @@ def cash_account_for(gl_entry) -> str:
         method = _MANUAL_METHOD.search(gl_entry.description or "")
         # SAVINGS: paid from a group member's security savings (group_lending.services.apply_to_loan).
         # PAYROLL: deducted from salary; the payroll entry credited 2300 Payroll Clearing with it.
-        return {"MPESA": MPESA, "BANK": BANK, "SAVINGS": GROUP_SAVINGS, "PAYROLL": PAYROLL_CLEARING}.get(
+        return {**METHOD_ACCOUNTS, "SAVINGS": GROUP_SAVINGS, "PAYROLL": PAYROLL_CLEARING}.get(
             method.group(1).upper() if method else "", CASH)
     if origin == "manual":
         # A payout recorded by hand: "Manual disbursement via MPESA …". Older entries name no method (cash).
-        return {"MPESA": MPESA, "BANK": BANK}.get(manual_method(gl_entry), CASH)
+        return METHOD_ACCOUNTS.get(manual_method(gl_entry), CASH)
     return CASH
 
 
@@ -603,7 +614,7 @@ def post_repayment(gl_entry, paid_override=None):
 def post_group_savings(txn):
     """A group member's security savings in (deposit) or paid back (refund)."""
     ensure_account(GROUP_SAVINGS)
-    cash = {"mpesa": MPESA, "bank": BANK}.get(txn.method, CASH)
+    cash = METHOD_ACCOUNTS.get((txn.method or "").upper(), CASH)
     amount = am.q(txn.amount)
     member = txn.member
     if txn.kind == "deposit":

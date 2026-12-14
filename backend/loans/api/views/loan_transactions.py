@@ -52,7 +52,7 @@ def _method(entry):
     """Staff-entered payments name their method in the description ("… via MPESA")."""
     from finance.services.accounting_service import manual_method
     if entry.ledger_origin in ("manual", "manual_repayment"):
-        named = {"MPESA": "M-Pesa", "BANK": "Bank", "CASH": "Cash"}.get(manual_method(entry))
+        named = {"MPESA": "MTN Mobile Money", "AIRTEL": "Airtel Money", "BANK": "Bank", "CASH": "Cash"}.get(manual_method(entry))
         if named:
             return named
     return _DISPLAY_METHOD.get(entry.ledger_origin or "", "—")

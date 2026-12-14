@@ -9,7 +9,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { DetailTabs, useTabParam } from "@/components/detail/DetailTabs";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ArrowLeft, Download, FileText, IdCard, Loader2, Pencil, Plus, Trash2, User, Coins } from "lucide-react";
+import { ArrowLeft, CalendarDays, Download, FileText, FolderOpen, Gavel, IdCard, Loader2, Pencil, Plus, Star, Trash2, User, Coins } from "lucide-react";
+import { DisciplinaryTab, DocumentsTab, LeaveTab, ReviewsTab } from "@/components/hrm/EmployeeHRTabs";
 import PayrollService from "@/services/api/PayrollService";
 import { usePermissions } from "@/hooks/permissions/usePermissions";
 import {
@@ -303,6 +304,10 @@ export default function EmployeeDetailPage() {
   const money = useMoney();
   const { hasPermission } = usePermissions();
   const canChange = hasPermission("payroll.change");
+  // Angaba HR (hrm app): leave, documents, reviews and disciplinary on the same person.
+  const hr = hasPermission("hrm.view");
+  const hrChange = hasPermission("hrm.change");
+  const hrApprove = hasPermission("hrm.approve_leave");
   const [e, setE] = useState(null);
   const [error, setError] = useState(null);
   const [tab, setTab] = useTabParam("details");
@@ -346,6 +351,10 @@ export default function EmployeeDetailPage() {
           { key: "details", label: "Details", icon: IdCard },
           { key: "pay", label: "Earnings & deductions", icon: Coins },
           { key: "payslips", label: kenya ? "Payslips & P9" : "Payslips", icon: FileText },
+          hr && { key: "leave", label: "Leave", icon: CalendarDays },
+          hr && { key: "documents", label: "Documents", icon: FolderOpen },
+          hr && { key: "reviews", label: "Reviews", icon: Star },
+          hr && { key: "disciplinary", label: "Disciplinary", icon: Gavel },
         ]} />
 
         {tab === "details" && (
@@ -383,6 +392,10 @@ export default function EmployeeDetailPage() {
         )}
         {tab === "pay" && <PayTab employee={e} canChange={canChange} money={money} />}
         {tab === "payslips" && <PayslipsTab employee={e} money={money} kenya={kenya} />}
+        {hr && tab === "leave" && <LeaveTab employee={e} canChange={hrChange} canApprove={hrApprove} />}
+        {hr && tab === "documents" && <DocumentsTab employee={e} canChange={hrChange} />}
+        {hr && tab === "reviews" && <ReviewsTab employee={e} canChange={hrChange} />}
+        {hr && tab === "disciplinary" && <DisciplinaryTab employee={e} canChange={hrChange} />}
       </div>
     </div>
   );

@@ -28,7 +28,7 @@ export const ROLE_LABELS = {
   loan_officer: 'Loan Officer',
   agent: 'Field Agent',
   auditor: 'Auditor',
-  investor: 'Investor',
+  investor: 'Shareholder',
   member: 'Client'
 };
 
@@ -40,6 +40,16 @@ export const isStaffRole = (role) => {
 // Check if role is member
 export const isMemberRole = (role) => {
   return role === 'member';
+};
+
+// Angaba: a shareholder (role "investor") uses the shareholders' portal only.
+export const isShareholderRole = (role) => role === 'investor';
+
+// Where someone lands after logging in.
+export const homePath = (role) => {
+  if (isMemberRole(role)) return '/member/dashboard';
+  if (isShareholderRole(role)) return '/shareholder/dashboard';
+  return '/dashboard';
 };
 
 // Compare role hierarchy

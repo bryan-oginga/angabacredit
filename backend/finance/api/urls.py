@@ -3,6 +3,7 @@ from finance.api.views.general_ledger_view import GeneralLedgerListAPIView
 from finance.api.views.repayments_view import RepaymentListAPIView
 from finance.api.views.disbursements_view import DisbursementListAPIView
 from finance.api.views.all_transctions_view import AllTransactionsView
+from finance.api.views.table_export_view import TableExportView
 from finance.api.views.reconciliation_views import (
     ActionDecisionView, ActionsView, BalancesView, MemberLookupView, ReconciliationSettingsView,
     ReconciliationSummaryView, RepaymentsView, UnmatchedDetailView, UnmatchedListView,
@@ -22,6 +23,7 @@ urlpatterns = [
     path("repayments/", RepaymentListAPIView.as_view(), name="repayments"),
     path("disbursements/", DisbursementListAPIView.as_view(), name="disbursements"),
     path("all-transactions/", AllTransactionsView.as_view(), name="all-transactions"),
+    path("export-table/", TableExportView.as_view(), name="export-table"),
 
     # Double-entry statements (Pro)
     # Member accounts (Repossession, … — paid in as <ID>#<code>)

@@ -11,7 +11,7 @@ import { tokenStorage } from "@/services/storage/token";
 import { userStorage } from "@/services/storage/user";
 import { tenantStorage } from "@/services/storage/tenant";
 
-import { isStaffRole, isMemberRole } from "@/config/roles";
+import { isStaffRole, isMemberRole, isShareholderRole, homePath } from "@/config/roles";
 
 /* Staff sign in at admin.<domain>, clients at clients.<domain>. A login on the
    other site is refused with the right address: each site keeps its own session
@@ -22,8 +22,19 @@ function wrongSiteMessage(role) {
   if (sub === "admin" && isMemberRole(role)) {
     return `This is the staff site. Clients log in at clients.${domain}`;
   }
+  if (sub === "admin" && isShareholderRole(role)) {
+    return `This is the staff site. Shareholders log in at shareholders.${domain}`;
+  }
+  if (sub === "clients" && isShareholderRole(role)) {
+    return `This is the client portal. Shareholders log in at shareholders.${domain}`;
+  }
   if (sub === "clients" && !isMemberRole(role)) {
     return `This is the client portal. Staff log in at admin.${domain}`;
+  }
+  if (sub === "shareholders" && !isShareholderRole(role)) {
+    return isMemberRole(role)
+      ? `This is the shareholders' portal. Clients log in at clients.${domain}`
+      : `This is the shareholders' portal. Staff log in at admin.${domain}`;
   }
   return null;
 }
@@ -76,11 +87,7 @@ export function AuthProvider({ children }) {
     userStorage.setUser(normalizedUser);
 
     // Redirect based on role
-    if (isMemberRole(normalizedUser.role)) {
-      navigate("/member/dashboard");
-    } else {
-      navigate("/dashboard");
-    }
+    navigate(homePath(normalizedUser.role));
 
     return { success: true, user: normalizedUser };
   }, [navigate]);
@@ -212,6 +219,7 @@ export function AuthProvider({ children }) {
     updateUser,
     isStaff: user ? isStaffRole(user.role) : false,
     isMember: user ? isMemberRole(user.role) : false,
+    isShareholder: user ? isShareholderRole(user.role) : false,
     isBusinessAdmin: user?.role === "business_admin",
   };
 

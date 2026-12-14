@@ -23,7 +23,7 @@ from tenant_accounts.permissions.base import can
 class UpfrontFeeSerializer(serializers.Serializer):
     amount = serializers.DecimalField(max_digits=14, decimal_places=2, required=False)
     receipt = serializers.CharField(required=False, allow_blank=True, max_length=64)
-    method = serializers.ChoiceField(choices=["MPESA", "BANK", "CASH"], required=False, default="MPESA")
+    method = serializers.ChoiceField(choices=["MPESA", "AIRTEL", "BANK", "CASH"], required=False, default="MPESA")
     received_at = serializers.DateTimeField(required=False, allow_null=True)
     suspense_item = serializers.IntegerField(required=False, allow_null=True)
 

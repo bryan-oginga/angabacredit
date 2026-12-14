@@ -48,7 +48,7 @@ ZERO = Decimal("0.00")
 Kind = ReconciliationAction.Kind
 OPEN_LOAN_STATUSES = ("Disbursed", "Active")
 REPAYMENT_TYPES = (GeneralLedger.TransactionType.REPAYMENT, GeneralLedger.TransactionType.MANUAL_REPAYMENT)
-REFUND_METHODS = ("MPESA", "BANK", "CASH")
+REFUND_METHODS = ("MPESA", "AIRTEL", "BANK", "CASH")
 SUSPENSE_KINDS = (Kind.ALLOCATE_TO_LOAN, Kind.ALLOCATE_TO_WALLET, Kind.REFUND_SUSPENSE, Kind.SUSPENSE_TO_CAPITAL)
 WALLET_OUT_KINDS = (Kind.WALLET_TO_LOAN, Kind.WALLET_TO_WALLET, Kind.WALLET_REFUND)
 REPAYMENT_KINDS = (Kind.REVERSE_REPAYMENT, Kind.MOVE_REPAYMENT, Kind.REPAYMENT_TO_ACCOUNT)
@@ -242,7 +242,7 @@ def _book_suspense_in(item):
 
 def _refund_account(method):
     from finance.services import accounting_service as acct
-    return {"MPESA": acct.MPESA, "BANK": acct.BANK, "CASH": acct.CASH}[method]
+    return acct.METHOD_ACCOUNTS[method]
 
 
 # ─────────────────────────────────────────────────────────────────────────────

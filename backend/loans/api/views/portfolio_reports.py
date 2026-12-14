@@ -1132,6 +1132,96 @@ def collection_rate_report(request, start, end):
     }
 
 
+PAYMENT_CHANNELS = [("mtn", "MTN Mobile Money"), ("airtel", "Airtel Money"), ("bank", "Bank"), ("cash", "Cash"),
+                    ("other", "Other")]
+_CHANNEL_LABEL = dict(PAYMENT_CHANNELS)
+_MANUAL_CHANNEL = {"MPESA": "mtn", "AIRTEL": "airtel", "BANK": "bank", "CASH": "cash", "": "cash"}
+_OTHER_SOURCE = {"SAVINGS": "Group savings", "PAYROLL": "Payroll deduction", "bulk_import": "Imported",
+                 "suspense_allocation": "From unmatched payments", "wallet_apply": "Client balance",
+                 "reconciliation": "Reconciliation"}
+
+
+def _payment_channel(entry):
+    """
+    (channel key, detail) for one repayment: how the money came in. Follows
+    the books (accounting_service.cash_account_for): staff-recorded payments
+    by the method picked ("… via AIRTEL"), automatic mobile-money callbacks as
+    the main mobile-money account, bank integrations as bank.
+    """
+    from finance.services.accounting_service import manual_method
+    origin = entry.ledger_origin or ""
+    if origin.startswith("bank:"):
+        return "bank", "Bank integration"
+    if origin.startswith("kopokopo") or any(k in origin for k in ("mpesa", "stk", "ussd")):
+        return "mtn", "Automatic"
+    if origin in ("manual_repayment", "manual"):
+        method = manual_method(entry)
+        if method in _MANUAL_CHANNEL:
+            return _MANUAL_CHANNEL[method], "Recorded by staff"
+        return "other", _OTHER_SOURCE.get(method, method.title())
+    if origin.startswith("wallet_apply"):
+        return "other", "Client balance"
+    return "other", _OTHER_SOURCE.get(origin, origin.replace("_", " ").capitalize() or "Unknown")
+
+
+def repayments_by_method_report(request, start, end):
+    """Every repayment received in the period, by how it was paid: MTN, Airtel, bank, cash or other."""
+    from django.utils import timezone
+
+    method = (request.query_params.get("method") or "").strip().lower()
+    if method not in _CHANNEL_LABEL:
+        method = ""
+    qs = _collections(request, start, end).select_related(
+        "member__tenant_user", "loan_application__branch", "loan_application__assigned_officer",
+    ).order_by("-transaction_date")
+
+    rows = []
+    for e in qs:
+        channel, detail = _payment_channel(e)
+        if method and channel != method:
+            continue
+        loan = e.loan_application
+        when = timezone.localtime(e.transaction_date) if e.transaction_date else None
+        rows.append({
+            "date": when.date() if when else None, "time": when.strftime("%H:%M") if when else "",
+            "member_name": e.member.full_name if e.member else "",
+            "phone": e.member.phone_number if e.member else "",
+            "application_ref": loan.application_ref if loan else "",
+            "channel": _CHANNEL_LABEL[channel], "detail": detail,
+            "receipt": e.mpesa_receipt or e.reference or "",
+            "amount": _d(e.amount),
+            "branch": loan.branch.name if loan and loan.branch_id else "",
+            "officer": _officer_of(loan) if loan else "",
+        })
+    # Grouped by method (MTN, Airtel, Bank, Cash, Other), newest first within each.
+    order = {label: i for i, (_, label) in enumerate(PAYMENT_CHANNELS)}
+    rows.sort(key=lambda r: order[r["channel"]])
+    totals = _sum(rows, ["amount"])
+    by_channel = defaultdict(lambda: ZERO)
+    for r in rows:
+        by_channel[r["channel"]] += r["amount"]
+    cards = [{"label": "Total received", "value": totals["amount"], "type": "money"}]
+    cards += [{"label": label, "value": by_channel[label], "type": "money"}
+              for key, label in PAYMENT_CHANNELS if (not method or key == method) and key != "other"]
+    if not method and by_channel.get("Other"):
+        cards.append({"label": "Other", "value": by_channel["Other"], "type": "money"})
+    picked = f" · {_CHANNEL_LABEL[method]} only" if method else ""
+    return {
+        "title": "Repayments by Method",
+        "subtitle": f"{_subtitle(start, end)} · {len(rows)} payments{picked}",
+        "columns": [
+            C("channel", "Paid By"), C("date", "Payment Date", "date"), C("time", "Time"),
+            C("member_name", "Client"), C("phone", "Phone"), C("application_ref", "Loan"),
+            C("receipt", "Receipt / Reference"), C("amount", "Amount", "money"), C("detail", "How Recorded"),
+            C("branch", "Branch"), C("officer", "Loan Officer"),
+        ],
+        "rows": rows, "totals": totals, "group_by": ["channel"],
+        "filters": [{"key": "method", "label": "Paid by", "type": "select", "value": method,
+                     "options": [["", "All methods"], *[[k, v] for k, v in PAYMENT_CHANNELS]]}],
+        "summary": {"cards": cards},
+    }
+
+
 def mpesa_repayments_report(request, start, end):
     """Every M-Pesa paybill payment received, and the loan it was posted to (or that it wasn't)."""
     from django.utils import timezone
@@ -1696,6 +1786,7 @@ REPORTS = {
     "arrears": (arrears_report, "reports_basic"),
     "collection-rate": (collection_rate_report, "reports_advanced"),
     "mpesa-repayments": (mpesa_repayments_report, "reports_advanced"),
+    "repayments-by-method": (repayments_by_method_report, "reports_basic"),
     "inactive-customers": (inactive_customers_report, "reports_advanced"),
     "borrowers": (borrowers_report, "reports_basic"),
     "disbursements": (disbursements_report, "reports_basic"),
@@ -1728,6 +1819,7 @@ DEFAULT_COLUMNS = {
     "expected-income": ["branch", "product", "loans", "income_expected", "income_collected", "income_pct",
                         "principal_expected", "principal_collected"],
     "mpesa-repayments": ["date", "time", "payer", "phone", "trans_id", "amount", "status", "member_name"],
+    "repayments-by-method": ["channel", "date", "member_name", "application_ref", "receipt", "amount", "detail"],
     "sold-collateral": ["sold_on", "item", "member_name", "application_ref", "sale_price", "net", "applied",
                         "surplus"],
     "disbursed-summary": ["month", "branch", "new_loans", "topups", "repeat_loans", "loans", "principal",
