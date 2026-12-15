@@ -65,6 +65,17 @@ class AdminRightsTests(_MigratedTenantTestCase):
         self.assertEqual(self._update(self.limited, self.officer, {"job_title": "Senior"}).status_code, 200)
         self.assertEqual(self._update(self.limited, self.limited, {"job_title": "Ops"}).status_code, 200)
 
+    def test_admin_saves_own_record_with_permissions_as_loaded(self):
+        # The edit form sends back the permissions it loaded, which include admins: ["manage"].
+        sid = self.staff[self.owner.pk].pk
+        loaded = self._call(self.owner, "get", f"/api/v1/staff/{sid}/").json()["permissions"]
+        self.assertEqual(loaded.get("admins"), ["manage"])
+        r = self._update(self.owner, self.owner, {"job_title": "Director", "permissions": loaded})
+        self.assertEqual(r.status_code, 200, r.content)
+        self.owner.refresh_from_db()
+        self.assertNotIn("admins", self.owner.permissions or {})
+        self.assertTrue(self.owner.can_manage_admins)
+
     def test_restricted_admin_cannot_promote_to_admin(self):
         r = self._update(self.limited, self.officer, {"role": "business_admin"})
         self.assertEqual(r.status_code, 403, r.content)

@@ -18,6 +18,11 @@ class PermissionsField(serializers.Field):
                 data = json.loads(data or "{}")
             except ValueError:
                 raise serializers.ValidationError("Permissions must be valid JSON.")
+        if isinstance(data, dict):
+            # effective_permissions() shows a business admin's "Manage other admins" right as
+            # admins: ["manage"]. It lives in admin_restrictions, not here, so the edit form
+            # sending it back must not fail the save.
+            data = {k: v for k, v in data.items() if k != "admins"}
         try:
             return clean_permissions(data)
         except ValueError as exc:
