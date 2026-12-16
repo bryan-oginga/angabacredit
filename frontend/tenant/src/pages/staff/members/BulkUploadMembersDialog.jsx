@@ -71,7 +71,7 @@ export default function BulkUploadMembersDialog({ open, onOpenChange, onImported
           {!result && (
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-lg border border-border p-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Step 1</p>
+                <p className="text-xs font-semibold capitalize tracking-wide text-muted-foreground">Step 1</p>
                 <p className="mt-1 text-sm font-medium">Download and fill the template</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   One member per row: personal details, employment, next of kin and guarantor.
@@ -82,7 +82,7 @@ export default function BulkUploadMembersDialog({ open, onOpenChange, onImported
                 </Button>
               </div>
               <div className="rounded-lg border border-border p-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Step 2</p>
+                <p className="text-xs font-semibold capitalize tracking-wide text-muted-foreground">Step 2</p>
                 <p className="mt-1 text-sm font-medium">Upload the filled file</p>
                 <p className="mt-0.5 truncate text-xs text-muted-foreground">
                   {file ? file.name : "You'll see a preview before anything is saved."}
@@ -133,7 +133,7 @@ export default function BulkUploadMembersDialog({ open, onOpenChange, onImported
           {rows.length > 0 && (
             <div className="overflow-x-auto rounded-lg border">
               <table className="w-full text-sm">
-                <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
+                <thead className="bg-muted text-xs capitalize tracking-wide text-muted-foreground">
                   <tr>
                     <th className="p-2 text-left font-semibold">Row</th>
                     <th className="p-2 text-left font-semibold">Name</th>

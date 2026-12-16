@@ -40,7 +40,7 @@ function StatCard({ label, value, sub, icon: Icon }) {
       <CardContent className="p-5">
         <div className="flex items-start justify-between">
           <div className="space-y-1">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">{label}</p>
+            <p className="text-[11px] font-semibold capitalize text-muted-foreground">{label}</p>
             <p className="text-2xl font-semibold tracking-tight">{value}</p>
             {sub && <p className="text-xs text-muted-foreground mt-0.5">{sub}</p>}
           </div>
@@ -122,7 +122,7 @@ export default function LoanDisbursementReport() {
       <header className="sticky top-0 z-20 border-b border-border/60 bg-background/90 backdrop-blur-sm">
         <div className="flex items-center justify-between px-4 sm:px-6 lg:px-16 xl:px-28 py-3.5">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Reports</p>
+            <p className="text-[11px] font-semibold capitalize text-muted-foreground">Reports</p>
             <h1 className="text-lg font-semibold leading-tight tracking-tight">Loan Disbursements</h1>
           </div>
           <div className="flex items-center gap-2">
@@ -210,11 +210,11 @@ export default function LoanDisbursementReport() {
                 <Separator />
                 <div className="flex flex-wrap gap-3 px-4 py-3">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground">From</label>
+                    <label className="text-[11px] font-medium capitalize text-muted-foreground">From</label>
                     <Input type="date" name="start_date" value={filters.start_date} onChange={handleChange} className="h-8 text-sm w-40" />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground">To</label>
+                    <label className="text-[11px] font-medium capitalize text-muted-foreground">To</label>
                     <Input type="date" name="end_date" value={filters.end_date} onChange={handleChange} className="h-8 text-sm w-40" />
                   </div>
                 </div>
@@ -241,7 +241,7 @@ export default function LoanDisbursementReport() {
                   <TableHeader>
                     <TableRow className={HEAD_ROW}>
                       {["Client", "Loan No.", "Amount", "Receipt", "Origin", "Date"].map((h) => (
-                        <TableHead key={h} className="px-5 py-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                        <TableHead key={h} className="px-5 py-3 text-[11px] font-semibold capitalize text-muted-foreground">
                           {h}
                         </TableHead>
                       ))}
@@ -263,12 +263,12 @@ export default function LoanDisbursementReport() {
                           {row.mpesa_receipt || <span className="text-muted-foreground/40">—</span>}
                         </TableCell>
                         <TableCell className="px-5 py-3.5">
-                          <Badge variant="secondary" className="text-[11px] font-semibold uppercase tracking-wider">
+                          <Badge variant="secondary" className="text-[11px] font-semibold capitalize">
                             {row.ledger_origin}
                           </Badge>
                         </TableCell>
                         <TableCell className="px-5 py-3.5 text-sm text-muted-foreground tabular-nums">
-                          {new Date(row.transaction_date).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Nairobi" })}
+                          {new Date(row.transaction_date).toLocaleDateString("en-UG", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Kampala" })}
                         </TableCell>
                       </TableRow>
                     ))}

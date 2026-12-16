@@ -135,7 +135,7 @@ function PasswordResetModal({ member }) {
           {/* Mode picker */}
           {!mode && (
             <div className="space-y-2.5">
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Choose action</p>
+              <p className="text-xs font-semibold text-muted-foreground capitalize tracking-wide">Choose action</p>
               <button
                 onClick={() => setMode("send")}
                 className="w-full flex items-center gap-3 rounded-xl border border-border px-4 py-3.5 text-left hover:border-brand-primary/30 hover:bg-brand-primary/3 transition-all group"
@@ -406,7 +406,7 @@ function ContactChangeModal({ member, onSuccess }) {
 
           {stage === "pick" && !result && (
             <div className="space-y-2.5">
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">What's changing?</p>
+              <p className="text-xs font-semibold text-muted-foreground capitalize tracking-wide">What's changing?</p>
               <button
                 onClick={() => { setField("phone_number"); setStage("enter-value"); }}
                 className="w-full flex items-center gap-3 rounded-xl border border-border px-4 py-3.5 text-left hover:border-brand-primary/30 hover:bg-brand-primary/3 transition-all group"
@@ -609,7 +609,7 @@ function OverdueStrategyCard({ member, onUpdated }) {
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
               className={`flex w-full items-center gap-2 px-4 py-3 bg-muted/70 text-left ${open ? "border-b border-border" : ""}`}>
         <SlidersHorizontal className="h-3.5 w-3.5 text-brand-primary" />
-        <p className="text-xs font-bold text-muted-foreground uppercase tracking-wide">Overdue loans</p>
+        <p className="text-xs font-bold text-muted-foreground capitalize tracking-wide">Overdue loans</p>
         <ChevronDown className={`ml-auto h-4 w-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
@@ -750,7 +750,7 @@ export default function MemberDetail() {
   const { hasPermission } = usePermissions();
   const localization = useLocalization();
   const fmtDate = (d) => formatDate(d, localization);
-  const fmtAmount = (n) => `${localization?.currencySymbol || "KES"} ${Number(n || 0)
+  const fmtAmount = (n) => `${localization?.currencySymbol || "UGX"} ${Number(n || 0)
     .toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   useEffect(() => { loadMember(); }, [member_id]);
@@ -863,13 +863,13 @@ export default function MemberDetail() {
                     : <BadgeX className="h-5 w-5 shrink-0 fill-red-500 text-white" aria-label="Inactive" />}
                 </h1>
                 {member.legacy_position === "defaulted" && (
-                  <span className="inline-flex items-center rounded-full bg-red-500/25 border border-red-300/50 px-2 py-0.5 text-[10px] font-bold text-white uppercase tracking-wide"
+                  <span className="inline-flex items-center rounded-full bg-red-500/25 border border-red-300/50 px-2 py-0.5 text-[10px] font-bold text-white capitalize tracking-wide"
                         title="Defaulted in the system this client was migrated from">
                     Defaulted before
                   </span>
                 )}
                 {member.is_kyc_verified && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-brand-secondary/20 border border-brand-secondary/40 px-2 py-0.5 text-[10px] font-bold text-brand-secondary uppercase tracking-wide">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-brand-secondary/20 border border-brand-secondary/40 px-2 py-0.5 text-[10px] font-bold text-brand-secondary capitalize tracking-wide">
                     <CheckCircle className="h-2.5 w-2.5" /> KYC
                   </span>
                 )}
@@ -891,7 +891,7 @@ export default function MemberDetail() {
                 { label: "Active Loans", value: (member.loans || []).filter((l) => ["active", "disbursed"].includes(String(l.loan_status || "").toLowerCase())).length, icon: FileText },
               ].map(s => (
                 <div key={s.label} className="rounded-xl bg-white/8 border border-white/10 px-3 py-2.5 backdrop-blur-sm">
-                  <p className="text-[10px] text-white/50 font-semibold uppercase tracking-wide">{s.label}</p>
+                  <p className="text-[10px] text-white/50 font-semibold capitalize tracking-wide">{s.label}</p>
                   <p className={cn("text-sm font-bold mt-0.5", s.green ? "text-brand-secondary" : "text-white")}>
                     {s.value}
                   </p>
@@ -922,7 +922,7 @@ export default function MemberDetail() {
             <Card className="border-border shadow-sm rounded-2xl overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-muted/70">
                 <UserIcon className="h-3.5 w-3.5 text-brand-primary" />
-                <p className="text-xs font-bold text-muted-foreground uppercase tracking-wide">Profile</p>
+                <p className="text-xs font-bold text-muted-foreground capitalize tracking-wide">Profile</p>
               </div>
               <CardContent className="p-0 grid sm:grid-cols-2 lg:grid-cols-4 [&>*]:border-b [&>*]:border-border">
                 {[
@@ -974,7 +974,7 @@ export default function MemberDetail() {
               <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-border bg-muted/70">
                 <div className="flex items-center gap-2">
                   <DatabaseZap className="h-3.5 w-3.5 text-brand-primary" />
-                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wide">Imported from Loandisk</p>
+                  <p className="text-xs font-bold text-muted-foreground capitalize tracking-wide">Imported from Loandisk</p>
                 </div>
                 <Button variant="outline" size="sm" className="h-7 text-[11px]" onClick={() => setSourceOpen(true)}>Original record</Button>
               </div>
@@ -1004,9 +1004,9 @@ export default function MemberDetail() {
                 <TableHeader>
                   <TableRow className="bg-brand-primary hover:bg-brand-primary border-b-0">
                     {["Reference", "Principal", "Outstanding", "Status"].map((h, i) => (
-                      <TableHead key={h} className={cn("text-[10px] font-bold text-white uppercase tracking-wide h-10", i === 0 && "pl-5")}>{h}</TableHead>
+                      <TableHead key={h} className={cn("text-[10px] font-bold text-white capitalize tracking-wide h-10", i === 0 && "pl-5")}>{h}</TableHead>
                     ))}
-                    <TableHead className="text-[10px] font-bold text-white uppercase tracking-wide h-10 text-right pr-5">Action</TableHead>
+                    <TableHead className="text-[10px] font-bold text-white capitalize tracking-wide h-10 text-right pr-5">Action</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -1112,7 +1112,7 @@ export default function MemberDetail() {
             <Card className="border-border shadow-sm rounded-2xl overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-muted/70">
                 <FileText className="h-3.5 w-3.5 text-brand-primary" />
-                <p className="text-xs font-bold text-muted-foreground uppercase tracking-wide">KYC documents</p>
+                <p className="text-xs font-bold text-muted-foreground capitalize tracking-wide">KYC documents</p>
               </div>
               <CardContent className="p-3 grid grid-cols-3 gap-2.5">
                 {[
@@ -1244,7 +1244,7 @@ function Tile({ icon: Icon, label, value }) {
     <div className="flex items-center gap-3 px-4 py-3">
       <Icon className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
       <div className="flex-1 min-w-0">
-        <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">{label}</p>
+        <p className="text-[10px] font-semibold text-muted-foreground capitalize tracking-wide">{label}</p>
         <p className="text-sm font-semibold text-foreground truncate mt-0.5">{value || <span className="text-muted-foreground font-normal italic text-xs">Not set</span>}</p>
       </div>
     </div>

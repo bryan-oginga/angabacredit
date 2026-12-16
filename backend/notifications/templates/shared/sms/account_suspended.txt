@@ -1,1 +1,1 @@
-Hi {{ first_name }}, your Lendpoint workspace for {{ organization_name }} has been paused due to an overdue payment. Log in to pay and restore access. Ref: {{ account_number }}.
+Hi {{ first_name }}, your {{ platform_name }} workspace for {{ organization_name }} has been paused due to an overdue payment. Log in to pay and restore access. Ref: {{ account_number }}.

@@ -50,7 +50,7 @@ const tint = (hex, share) => {
 function Tile({ label, value, sub, accent }) {
   return (
     <div className={cn("rounded-xl border px-5 py-4", accent ? "bg-brand-primary border-brand-primary" : "bg-card border-border")}>
-      <p className={cn("text-[11px] font-bold uppercase tracking-wider", accent ? "text-white/70" : "text-muted-foreground")}>{label}</p>
+      <p className={cn("text-[11px] font-bold capitalize", accent ? "text-white/70" : "text-muted-foreground")}>{label}</p>
       <p className={cn("mt-1.5 text-2xl font-bold tabular-nums", accent ? "text-white" : "text-brand-primary dark:text-brand-secondary")}>{value}</p>
       {sub && <p className={cn("mt-0.5 text-xs", accent ? "text-white/60" : "text-muted-foreground")}>{sub}</p>}
     </div>
@@ -129,7 +129,7 @@ function DataTable({ columns, rows }) {
         <TableHeader>
           <TableRow className={HEAD_ROW}>
             {columns.map((c) => (
-              <TableHead key={c.label} className={cn("px-3 py-2 text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap", c.num && "text-right")}>{c.label}</TableHead>
+              <TableHead key={c.label} className={cn("px-3 py-2 text-[11px] font-semibold capitalize whitespace-nowrap", c.num && "text-right")}>{c.label}</TableHead>
             ))}
           </TableRow>
         </TableHeader>

@@ -24,6 +24,11 @@ def default_organization_name():
     return getattr(getattr(connection, "tenant", None), "organization_name", "") or "My Organization"
 
 
+
+def default_sender_email():
+    from django.conf import settings
+    return settings.DEFAULT_FROM_EMAIL
+
 class OrganizationProfile(models.Model):
     """Basic organization information and branding"""
 
@@ -49,8 +54,8 @@ class OrganizationProfile(models.Model):
     # Notification email branding — lets each tenant set their own sender identity
     notification_from_name  = models.CharField(max_length=255, blank=True, null=True,
         help_text="Display name used as the email sender (e.g. 'Sunshine Microfinance Support'). Defaults to organization name.")
-    notification_from_email = models.EmailField(blank=True, null=True, default="noreply@lendpoint.africa",
-        help_text="Verified sender email for notifications. Defaults to the platform address — replace with your own verified sender if you have one.")
+    notification_from_email = models.EmailField(blank=True, null=True, default=default_sender_email,
+        help_text="Sender of notification emails; must be a sender verified in Brevo. Defaults to settings.DEFAULT_FROM_EMAIL (support@<BASE_DOMAIN>).")
     # Where client messages (activation, new password) send clients to sign in. Blank: the
     # LendPoint app. Set: the organization's own site, and the LendPoint app is never mentioned.
     client_sign_in_url = models.URLField(max_length=255, blank=True, default="")

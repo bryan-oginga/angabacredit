@@ -17,13 +17,13 @@ export default function ProductReviewSummary({ name, interestRate, isActive, sec
         <div className="flex items-center gap-3 min-w-0">
           <ClipboardCheck className="h-5 w-5 shrink-0 text-brand-secondary" />
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-white/70">{title}</p>
+            <p className="text-[11px] font-semibold capitalize text-white/70">{title}</p>
             <p className="truncate text-lg font-bold">{name || "Unnamed product"}</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
           <div className="text-right">
-            <p className="text-[11px] uppercase tracking-wider text-white/70">Interest</p>
+            <p className="text-[11px] capitalize text-white/70">Interest</p>
             <p className="text-lg font-bold text-brand-secondary">{interestRate || "—"}%</p>
           </div>
           <span className={cn(
@@ -40,7 +40,7 @@ export default function ProductReviewSummary({ name, interestRate, isActive, sec
           const Icon = ICONS[s.key] || Package;
           return (
             <div key={s.key} className="bg-card p-4">
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-secondary">
+              <p className="mb-3 flex items-center gap-2 text-xs font-bold capitalize text-brand-primary dark:text-brand-secondary">
                 <Icon className="h-4 w-4" /> {s.title}
               </p>
               <dl className="space-y-2">

@@ -96,7 +96,9 @@ const refreshAccessToken = (failedToken) => {
   return refreshPromise;
 };
 
-const clearSessionAndRedirect = () => {
+const clearSessionAndRedirect = (reason) => {
+  // Shown on the sign-in page (e.g. "You're outside your working hours …").
+  if (reason) sessionStorage.setItem("signout_reason", reason);
   tokenStorage.removeTokens();
   tenantStorage.removeTenant();
   localStorage.removeItem("user_data");
@@ -214,7 +216,10 @@ apiClient.interceptors.response.use(
             const refreshStatus = refreshError?.response?.status;
             if (refreshStatus === 401 || refreshStatus === 400) {
               console.error("❌ Token refresh refused — clearing session");
-              clearSessionAndRedirect();
+              const detail = refreshError?.response?.data?.detail;
+              const reason = typeof detail === "string"
+                && /outside your working hours|sign-in has been switched off/i.test(detail) ? detail : null;
+              clearSessionAndRedirect(reason);
             }
             return Promise.reject(refreshError);
           }

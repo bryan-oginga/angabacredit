@@ -13,8 +13,10 @@ import { DetailTabs } from "@/components/detail/DetailTabs";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
-  Handshake, Users, Wallet, CheckCircle2, ChevronLeft, ChevronRight, Calendar, Loader2, AlertCircle, Settings2,
+  Handshake, Users, Wallet, CheckCircle2, ChevronLeft, ChevronRight, Calendar, Loader2, AlertCircle, Settings2, Coins,
 } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import OrganizationSettingsService from "@/services/api/SettingsService";
 import CommissionService from "@/services/api/CommissionService";
 import { usePermissions } from "@/hooks/permissions/usePermissions";
 import { useFeatures } from "@/contexts/features/FeaturesContext";
@@ -34,6 +36,74 @@ const METHODS = [
 ];
 
 const errText = (err, fallback) => err?.response?.data?.detail || fallback;
+
+// ── Interest commission (admins): the same setting as Settings → Organization → Commissions ──
+function InterestCommissionCard({ onSaved }) {
+  const [enabled, setEnabled] = useState(false);
+  const [percent, setPercent] = useState("");
+  const [saved, setSaved] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    OrganizationSettingsService.getSettings()
+      .then((s) => {
+        const gov = s?.governance || {};
+        const cur = { enabled: !!gov.interest_commission_enabled, percent: String(Number(gov.interest_commission_percent || 0)) };
+        setEnabled(cur.enabled); setPercent(cur.percent === "0" ? "" : cur.percent); setSaved(cur);
+      })
+      .catch(() => setError("Couldn't load the interest commission setting."));
+  }, []);
+
+  const pct = Number(percent || 0);
+  const invalid = enabled && (!(pct > 0) || pct > 100);
+  const dirty = saved && (enabled !== saved.enabled || String(pct) !== saved.percent);
+
+  const save = async () => {
+    setSaving(true); setError(null);
+    try {
+      await OrganizationSettingsService.updateSettings({
+        governance: { interest_commission_enabled: enabled, interest_commission_percent: String(pct) },
+      });
+      setSaved({ enabled, percent: String(pct) });
+      onSaved?.();
+    } catch (err) {
+      const gov = err?.response?.data?.governance || err?.response?.data || {};
+      setError([].concat(gov.interest_commission_percent || [])[0] || errText(err, "Couldn't save."));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (!saved && !error) return null;
+  return (
+    <Card className="border-border shadow-sm">
+      <CardContent className="flex flex-wrap items-center gap-3 py-3.5">
+        <Coins className="h-5 w-5 shrink-0 text-brand-primary dark:text-brand-secondary" />
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold text-foreground">Commission on interest collected</p>
+          <p className="text-xs text-muted-foreground">
+            On every repayment, whoever the loan is assigned to earns this % of the interest in it, credited at once.
+          </p>
+          {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
+        </div>
+        <Switch checked={enabled} onCheckedChange={setEnabled} className="data-[state=checked]:bg-brand-primary"
+                aria-label="Staff earn commission on interest collected" />
+        {enabled && (
+          <div className="relative w-24">
+            <Input type="number" step="0.01" min="0" max="100" placeholder="10" value={percent}
+                   onChange={(e) => setPercent(e.target.value)} className="h-8 pr-7 text-right" />
+            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-medium text-muted-foreground">%</span>
+          </div>
+        )}
+        <Button size="sm" className="h-8 bg-brand-primary text-white hover:bg-brand-primary/90"
+                disabled={!dirty || invalid || saving} onClick={save}>
+          {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Save"}
+        </Button>
+      </CardContent>
+    </Card>
+  );
+}
 
 // ── Record a payment ─────────────────────────────────────────────────────────
 function PayDialog({ row, earnerType, month, onClose, onPaid, money }) {
@@ -180,6 +250,7 @@ function EarnerDialog({ row, earnerType, canPay, onClose, onChanged, money }) {
                           </Link>
                         )}
                         {c.kind === "loan_cleared" && <span className="ml-1 text-[11px] text-muted-foreground">· loan cleared</span>}
+                        {c.kind === "interest" && <span className="ml-1 text-[11px] text-muted-foreground">· {c.note || "interest collected"}</span>}
                         {counted(c) && c.note && <span className="ml-1 text-[11px] text-muted-foreground">· {c.note.toLowerCase()}</span>}
                         {c.loan_ref && <span className="ml-1 text-[11px] text-muted-foreground">({c.loan_ref})</span>}
                       </TableCell>
@@ -252,7 +323,8 @@ function EarnerDialog({ row, earnerType, canPay, onClose, onChanged, money }) {
 // ── Page ─────────────────────────────────────────────────────────────────────
 export default function CommissionsPage() {
   const { hasPermission } = usePermissions();
-  const { isFeatureEnabled } = useFeatures();
+  const { isFeatureEnabled, refreshFeatures } = useFeatures();
+  const { isBusinessAdmin } = usePermissions();
   const { fmt } = useCurrency();
   const money = (v) => fmt(v, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
   const canPay = hasPermission("commissions.pay");
@@ -302,7 +374,7 @@ export default function CommissionsPage() {
             <Handshake className="h-6 w-6 text-brand-primary dark:text-brand-secondary" />
             <div>
               <h1 className="text-xl font-bold tracking-tight text-foreground">Commissions</h1>
-              <p className="text-xs text-muted-foreground">Earned for bringing in new clients and for loans cleared</p>
+              <p className="text-xs text-muted-foreground">Earned for new clients, loans cleared and interest collected</p>
             </div>
           </div>
           <div className="inline-flex items-center rounded-lg border border-border bg-card">
@@ -329,6 +401,8 @@ export default function CommissionsPage() {
           ]}
         />
 
+        {isStaffTab && isBusinessAdmin() && <InterestCommissionCard onSaved={() => { refreshFeatures?.(); load(); }} />}
+
         {!tabOn && (
           <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-800">
             <Settings2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -349,7 +423,7 @@ export default function CommissionsPage() {
                   const lead = i === 0;
                   return (
                     <div key={label} className={lead ? "bg-brand-primary px-5 py-4 text-white" : "px-5 py-4"}>
-                      <p className={`flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide ${lead ? "text-white/70" : "text-brand-primary/70 dark:text-brand-secondary"}`}>
+                      <p className={`flex items-center gap-1.5 text-[11px] font-semibold capitalize tracking-wide ${lead ? "text-white/70" : "text-brand-primary/70 dark:text-brand-secondary"}`}>
                         <Icon className={`h-3.5 w-3.5 ${lead ? "text-white/80" : "text-brand-primary dark:text-brand-secondary"}`} />{label}
                       </p>
                       <p className={`mt-1.5 text-xl font-bold tabular-nums ${lead ? "text-white" : warn ? "text-amber-600" : "text-foreground"}`}>{value}</p>

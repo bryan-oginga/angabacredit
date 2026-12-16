@@ -200,9 +200,9 @@ export default function RestructureLoanDialog({ loan, open, onClose, onDone, fmt
           return (
             <div className="rounded-lg border border-border overflow-hidden">
               <div className="flex items-center justify-between gap-2 px-3 py-2 bg-muted/40 border-b border-border">
-                <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">New plan</span>
+                <span className="text-[11px] font-semibold capitalize tracking-wide text-muted-foreground">New plan</span>
                 {preview.zero_rated && (
-                  <span className="rounded-full border border-brand-primary/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-primary dark:text-brand-secondary"
+                  <span className="rounded-full border border-brand-primary/30 px-2 py-0.5 text-[10px] font-semibold capitalize tracking-wide text-brand-primary dark:text-brand-secondary"
                         title="No more interest or penalties will be added to this loan">
                     Zero-rated
                   </span>

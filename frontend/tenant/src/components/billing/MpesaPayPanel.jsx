@@ -62,7 +62,7 @@ export default function MpesaPayPanel({ invoice, paybill, accountNumber, stkEnab
 
   useEffect(() => () => clearInterval(pollRef.current), []);
 
-  const fmt = (n) => `${sym} ${Number(n || 0).toLocaleString("en-KE", { maximumFractionDigits: 2 })}`;
+  const fmt = (n) => `${sym} ${Number(n || 0).toLocaleString("en-UG", { maximumFractionDigits: 2 })}`;
   const total = Number(invoice?.amount_due || 0);
   const alreadyPaid = Number(invoice?.amount_paid || 0);
   const balance = invoice?.balance_due != null ? Number(invoice.balance_due) : total;
@@ -195,7 +195,7 @@ export default function MpesaPayPanel({ invoice, paybill, accountNumber, stkEnab
       <div className="border-b border-border pb-4 space-y-3">
         <div className="flex items-end justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs font-semibold capitalize text-muted-foreground">
               {alreadyPaid > 0 ? "Balance" : "Amount due"}
             </p>
             <p className="text-3xl font-bold text-brand-primary dark:text-brand-secondary">{fmt(balance)}</p>
@@ -277,7 +277,7 @@ export default function MpesaPayPanel({ invoice, paybill, accountNumber, stkEnab
           <div className="rounded-xl border border-border px-4">
             <CopyRow label="Paybill no." value={paybill} big />
             <CopyRow label="Account no." value={accountNumber} big />
-            <CopyRow label="Amount" value={amount.toLocaleString("en-KE", { maximumFractionDigits: 2 })} />
+            <CopyRow label="Amount" value={amount.toLocaleString("en-UG", { maximumFractionDigits: 2 })} />
             <p className="pb-3 text-xs text-muted-foreground">Any amount up to the balance works. A smaller payment counts as a part payment.</p>
           </div>
           <div className="flex items-center justify-between gap-3 rounded-xl bg-muted/60 px-4 py-3">

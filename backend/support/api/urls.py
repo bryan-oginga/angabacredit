@@ -1,22 +1,15 @@
 from django.urls import path
 from support.api.views.support_ticket import SupportTicketListCreateView, SupportTicketDetailView
+from support.api.views.inquiry import InquiryDetailView, InquiryListView, InquiryReplyView
 
 urlpatterns = [
-    # List all tickets / create new ticket
-    path("tickets/", SupportTicketListCreateView.as_view(), name="support-ticket-list-create"),
+    # Customer inquiries from the website's contact form (Angaba): the portal's Support page.
+    path("inquiries/", InquiryListView.as_view(), name="support-inquiry-list"),
+    path("inquiries/<int:pk>/", InquiryDetailView.as_view(), name="support-inquiry-detail"),
+    path("inquiries/<int:pk>/reply/", InquiryReplyView.as_view(), name="support-inquiry-reply"),
 
-    # Retrieve / update a single ticket by ticket number (e.g. TKT-00001)
+    # LendPoint's tickets to the platform's support desk (Slack). Only the
+    # bank-connection request in Integrations still files one.
+    path("tickets/", SupportTicketListCreateView.as_view(), name="support-ticket-list-create"),
     path("tickets/<str:ticket_number>/", SupportTicketDetailView.as_view(), name="support-ticket-detail"),
 ]
-
-# ---------------------------------------------------------------------------
-# In your project's main urls.py:
-#
-#   path("api/support/", include("support.api.urls")),
-#
-# Endpoints:
-#   GET  /api/support/tickets/
-#   POST /api/support/tickets/
-#   GET  /api/support/tickets/TKT-00001/
-#   PATCH /api/support/tickets/TKT-00001/
-# ---------------------------------------------------------------------------

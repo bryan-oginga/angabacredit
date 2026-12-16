@@ -258,10 +258,7 @@ DATA_UPLOAD_MAX_NUMBER_FIELDS = 1000
 # --------------------------------------------------
 # Email
 # --------------------------------------------------
-SERVER_EMAIL = os.getenv(
-    "DEFAULT_FROM_EMAIL",
-    f"noreply@{SITE_DOMAIN}",
-)
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
 # --------------------------------------------------
 # Tenants

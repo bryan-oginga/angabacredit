@@ -22,7 +22,7 @@ const DATE_FIELDS = new Set(["insurance_expiry", "tracker_expiry"]);
 const newItem = () => ({ key: `item-${Date.now()}`, custom_fields: {}, photos: [] });
 /* items: what secures the loan. The first takes the loan's item type (product_category); the others have their own. */
 export const EMPTY_DETAILS = {
-  product_category: "", custom_fields: {}, payee: { enabled: false },
+  product_category: "", custom_fields: {}, payee: { kind: "borrower" },
   items: [{ key: "item-1", custom_fields: {}, photos: [] }],
 };
 const MAX_ITEMS = 20;
@@ -34,7 +34,17 @@ const loanFieldsFor = (spec, value) => (spec?.loan_fields || []).filter((f) => f
 const itemType = (value, item) => (item === value.items[0] ? value.product_category : item.category);
 const itemFields = (spec, value, item) => (spec?.collateral?.custom_fields || []).filter((f) => fitsType(f, itemType(value, item)));
 
-const PAYEE_CHANNELS = [["paybill", "Paybill"], ["till", "Till / merchant code"], ["bank", "Bank transfer"], ["other", "Other"]];
+// Who the money can go to; the product limits these (spec.payee_options, LoanProduct.payee_options).
+const PAYEE_KINDS = [["borrower", "The borrower"], ["supplier", "A supplier"], ["individual", "Another person"]];
+const PAYEE_CHANNELS = [["mtn", "MTN Mobile Money"], ["airtel", "Airtel Money"], ["bank", "Bank transfer"], ["cash", "Cash"], ["other", "Other"]];
+const MOBILE = new Set(["mtn", "airtel"]);
+const payeeKinds = (spec) => (spec?.payee_options?.length ? spec.payee_options : PAYEE_KINDS.map(([k]) => k));
+/* The kind in use: the one chosen, or the product's first if it doesn't allow that one. */
+export const payeeKind = (spec, payee) => {
+  const allowed = payeeKinds(spec);
+  const kind = payee?.kind || (payee?.enabled ? "supplier" : "borrower");
+  return allowed.includes(kind) ? kind : allowed[0];
+};
 const blank = (v) => v === undefined || v === null || String(v).trim() === "";
 
 /* The items that go with the application: all but an untouched first one where collateral is optional. */
@@ -51,6 +61,10 @@ export function missingDetails(spec, value) {
   const missing = [];
   const types = spec.categories || [];
   if (types.length && !value.product_category) missing.push("Item type");
+  if (payeeKind(spec, value.payee) !== "borrower") {
+    if (blank(value.payee?.name)) missing.push("Name of who is paid");
+    if (blank(value.payee?.channel)) missing.push("How they are paid");
+  }
   for (const f of loanFieldsFor(spec, value)) {
     if (f.required && f.field_type !== "checkbox" && blank(value.custom_fields?.[f.key])) missing.push(f.label);
   }
@@ -75,9 +89,10 @@ export function detailsPayload(spec, value) {
   const custom = Object.fromEntries(Object.entries(value.custom_fields || {})
     .filter(([k, v]) => v !== "" && v != null && (!spec || loanKeys.has(k))));
   if (Object.keys(custom).length) out.custom_fields = custom;
-  if (value.payee?.enabled) {
-    const { enabled, ...p } = value.payee;  // eslint-disable-line no-unused-vars
-    out.payee = p;
+  const kind = payeeKind(spec, value.payee);
+  if (kind !== "borrower") {
+    const { name = "", channel = "", account = "", reference = "", bank = "" } = value.payee || {};
+    out.payee = { kind, name, channel, account, reference, bank };
   }
   const items = sentItems(spec, value);
   if (items.length) {
@@ -141,15 +156,16 @@ export default function ProductDetailsForm({ productId, amount, value, onChange,
     return e && typeof e === "object" ? e : {};
   };
   const totalValue = items.reduce((sum, c) => sum + Number(c.valuation || 0), 0);
-  const payee = value.payee || { enabled: false };
-  const setPayee = (patch) => onChange({ ...value, payee: { ...payee, ...patch } });
-  // School-fees loans: fill the payee from the school fields already typed in.
-  const enablePayee = (on) => {
+  const payee = value.payee || { kind: "borrower" };
+  const kind = payeeKind(spec, payee);
+  const kinds = PAYEE_KINDS.filter(([k]) => payeeKinds(spec).includes(k));
+  const setPayee = (patch) => onChange({ ...value, payee: { ...payee, kind, ...patch } });
+  // School-fees loans: fill a supplier from the school fields already typed in.
+  const choosePayee = (next) => {
     const cf = value.custom_fields || {};
-    setPayee(on ? {
-      enabled: true, name: payee.name || cf.school_name || "", channel: payee.channel || (cf.school_paybill ? "paybill" : ""),
-      account: payee.account || cf.school_paybill || "", reference: payee.reference || cf.school_account_ref || cf.admission_number || "",
-    } : { enabled: false });
+    setPayee(next === "supplier" ? {
+      kind: next, name: payee.name || cf.school_name || "", reference: payee.reference || cf.school_account_ref || cf.admission_number || "",
+    } : { kind: next });
   };
 
   const types = spec.categories || [];
@@ -196,7 +212,7 @@ export default function ProductDetailsForm({ productId, amount, value, onChange,
               <CardTitle className="text-sm font-semibold flex items-center gap-2">
                 <ItemIcon className="h-4 w-4 text-brand-primary" /> {title}{items.length > 1 && ` ${n + 1}`}
                 {items.length === 1 && (spec.collateral_required
-                  ? <span className="text-[10px] font-bold uppercase text-destructive">required</span>
+                  ? <span className="text-[10px] font-bold capitalize text-destructive">required</span>
                   : <span className="text-[10px] font-normal text-muted-foreground">optional</span>)}
                 {items.length > 1 && (
                   <button type="button" className="ml-auto opacity-80 hover:opacity-100" title="Remove item"
@@ -259,32 +275,42 @@ export default function ProductDetailsForm({ productId, amount, value, onChange,
           )}
         </div>
       )}
-      <Card className="border border-border shadow-sm">
+      {!(kinds.length === 1 && kind === "borrower") && <Card className="border border-border shadow-sm">
         <CardHeader className="rounded-t-xl bg-brand-primary px-6 py-3 mb-5 [&_*]:text-white">
           <CardTitle className="text-sm font-semibold flex items-center gap-2"><Landmark className="h-4 w-4 text-brand-primary" /> Pay the money to</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="flex flex-wrap gap-4 text-sm">
-            <label className="flex items-center gap-2"><input type="radio" checked={!payee.enabled} onChange={() => enablePayee(false)} className="accent-brand-primary" /> The borrower</label>
-            <label className="flex items-center gap-2"><input type="radio" checked={!!payee.enabled} onChange={() => enablePayee(true)} className="accent-brand-primary" /> A school or supplier</label>
-          </div>
-          {payee.enabled && (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className="text-xs font-medium">Name<span className="text-destructive"> *</span>
-                <Input className="mt-1" value={payee.name || ""} onChange={(e) => setPayee({ name: e.target.value })} />
+            {kinds.map(([k, label]) => (
+              <label key={k} className="flex items-center gap-2">
+                <input type="radio" name="payee-kind" checked={kind === k} onChange={() => choosePayee(k)} className="accent-brand-primary" /> {label}
               </label>
-              <label className="text-xs font-medium">How<span className="text-destructive"> *</span>
+            ))}
+          </div>
+          {kind === "borrower" && errors.payee && <p className="text-xs text-destructive">{errors.payee}</p>}
+          {kind !== "borrower" && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="text-xs font-medium">{kind === "supplier" ? "Supplier name" : "Full name"}<span className="text-destructive"> *</span>
+                <Input className="mt-1" value={payee.name || ""} onChange={(e) => setPayee({ name: e.target.value })}
+                  placeholder={kind === "supplier" ? "e.g. Kampala Motors Ltd" : ""} />
+              </label>
+              <label className="text-xs font-medium">Payment method<span className="text-destructive"> *</span>
                 <select className="mt-1 w-full rounded-md border border-input bg-background px-2 py-2 text-sm" value={payee.channel || ""}
                   onChange={(e) => setPayee({ channel: e.target.value })}>
                   <option value="">Choose…</option>
                   {PAYEE_CHANNELS.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                 </select>
               </label>
-              <label className="text-xs font-medium">{payee.channel === "bank" ? "Account number" : payee.channel === "till" ? "Till number" : "Paybill number"}
-                <Input className="mt-1" value={payee.account || ""} onChange={(e) => setPayee({ account: e.target.value })} />
-              </label>
+              {payee.channel && payee.channel !== "cash" && (
+                <label className="text-xs font-medium">
+                  {MOBILE.has(payee.channel) ? "Mobile money number" : payee.channel === "bank" ? "Account number" : "Account / number"}
+                  {(MOBILE.has(payee.channel) || payee.channel === "bank") && <span className="text-destructive"> *</span>}
+                  <Input className="mt-1" value={payee.account || ""} onChange={(e) => setPayee({ account: e.target.value })}
+                    placeholder={MOBILE.has(payee.channel) ? "e.g. 0772 123456" : ""} inputMode={MOBILE.has(payee.channel) ? "tel" : undefined} />
+                </label>
+              )}
               <label className="text-xs font-medium">Account reference
-                <Input className="mt-1" value={payee.reference || ""} onChange={(e) => setPayee({ reference: e.target.value })} placeholder="e.g. admission no." />
+                <Input className="mt-1" value={payee.reference || ""} onChange={(e) => setPayee({ reference: e.target.value })} placeholder="e.g. invoice no." />
               </label>
               {payee.channel === "bank" && (
                 <label className="text-xs font-medium sm:col-span-2">Bank and branch
@@ -293,12 +319,12 @@ export default function ProductDetailsForm({ productId, amount, value, onChange,
               )}
               {errors.payee && <p className="sm:col-span-2 text-xs text-destructive">{errors.payee}</p>}
               <p className="sm:col-span-2 text-[11px] text-muted-foreground">
-                You pay them from your paybill or bank, then record a manual disbursement with the payment reference.
+                You pay them yourselves (mobile money, bank or cash), then record a manual disbursement with the payment reference.
               </p>
             </div>
           )}
         </CardContent>
-      </Card>
+      </Card>}
     </div>
   );
 }

@@ -20,10 +20,10 @@ import { ArrowLeft, Loader2 } from "lucide-react";
 
 /* ── formatters ── */
 const fmtDate = (v) =>
-  v ? new Date(v).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" }) : "—";
+  v ? new Date(v).toLocaleDateString("en-UG", { day: "numeric", month: "short", year: "numeric" }) : "—";
 
 const fmtMoney = (v, sym) =>
-  `${sym} ${Number(v ?? 0).toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  `${sym} ${Number(v ?? 0).toLocaleString("en-UG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 const normalizeStatus = (s) => (s === "Disbursed" ? "Active" : s);
 
@@ -81,7 +81,7 @@ const exportPDF = async ({ clientName, memberLabel, timeline, loans, currencySym
   // ── Title + meta ──────────────────────────────────────────────────────
   let y = 40;
   doc.setFontSize(12); doc.setFont("helvetica", "bold"); doc.setTextColor(25, 67, 53);
-  doc.text(`${memberLabel.toUpperCase()} STATEMENT`, m, y);
+  doc.text(`${memberLabel.replace(/\b\w/g, (c) => c.toUpperCase())} Statement`, m, y);
   doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(70);
   [
     [`${memberLabel}:`,  clientName],
@@ -116,7 +116,7 @@ const exportPDF = async ({ clientName, memberLabel, timeline, loans, currencySym
 
   // ── Transaction history ────────────────────────────────────────────────
   doc.setFontSize(9); doc.setFont("helvetica", "bold"); doc.setTextColor(25, 67, 53);
-  doc.text("TRANSACTION HISTORY", m, y); y += 2;
+  doc.text("Transaction History", m, y); y += 2;
 
   autoTable(doc, {
     startY: y,
@@ -235,7 +235,7 @@ export default function ClientStatementPage() {
     return list; // already sorted chronologically by the API
   }, [timeline, typeFilter, loanFilter, search]);
 
-  const statementDate = new Date().toLocaleDateString("en-KE", { day: "numeric", month: "long", year: "numeric" });
+  const statementDate = new Date().toLocaleDateString("en-UG", { day: "numeric", month: "long", year: "numeric" });
 
   if (loading) return (
     <div className="flex items-center justify-center min-h-[60vh]">
@@ -321,7 +321,7 @@ export default function ClientStatementPage() {
                   <tr>
                     {["Date", "Loan", "Product", "Type", "Method", "Reference", "Amount", "Notes"].map(h => (
                       <th key={h}
-                          className={cn("px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-white whitespace-nowrap",
+                          className={cn("px-4 py-3 text-[11px] font-semibold capitalize text-white whitespace-nowrap",
                             h === "Amount" ? "text-right" : "text-left")}>
                         {h}
                       </th>

@@ -7,7 +7,7 @@ from django_tenants.utils import schema_context
 logger = logging.getLogger("notifications.bulk_sms")
 
 CHUNK_SIZE = 200
-LIMIT_ERROR = "SMS limit reached on LendPoint's SMS account — add your own SMS account to send"
+LIMIT_ERROR = "SMS limit reached on the shared SMS account — add your own SMS account to send"
 
 
 @shared_task

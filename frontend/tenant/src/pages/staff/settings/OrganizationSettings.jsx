@@ -287,7 +287,7 @@ const OrganizationSettingsPage = () => {
 
                       {/* Contact Info */}
                       <div className="space-y-1">
-                        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                        <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                           Email
                         </p>
                         <div className="flex items-center gap-2 text-sm text-foreground">
@@ -297,7 +297,7 @@ const OrganizationSettingsPage = () => {
                       </div>
 
                       <div className="space-y-1">
-                        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                        <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                           Phone
                         </p>
                         <div className="flex items-center gap-2 text-sm text-foreground">
@@ -307,7 +307,7 @@ const OrganizationSettingsPage = () => {
                       </div>
 
                       <div className="space-y-1">
-                        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                        <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                           Physical Address
                         </p>
                         <p className="text-sm text-foreground">{profile?.physical_address || "—"}</p>
@@ -315,7 +315,7 @@ const OrganizationSettingsPage = () => {
 
                       {/* Clients enter this code to sign up in the mobile app. */}
                       <div className="space-y-1">
-                        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                        <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                           Organization Code
                         </p>
                         <div className="flex items-center gap-2">
@@ -327,15 +327,15 @@ const OrganizationSettingsPage = () => {
 
                       {/* Email sender identity */}
                       <div className="space-y-1">
-                        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                        <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                           Email Sender Name
                         </p>
                         <p className="text-sm text-foreground">
-                          {profile?.notification_from_name || profile?.organization_name || "—"}
+                          {profile?.trading_name?.trim() || profile?.organization_name || "—"}
                         </p>
                       </div>
                       <div className="space-y-1">
-                        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                        <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                           Email Sender Address
                         </p>
                         <div className="flex items-center gap-2 text-sm text-foreground">
@@ -362,7 +362,7 @@ const OrganizationSettingsPage = () => {
                   </CardHeader>
                   <CardContent className="pt-4 pb-4 space-y-3 flex-1">
                     <div className="space-y-1">
-                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                      <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                         Country
                       </p>
                       <p className="text-sm font-semibold text-foreground">
@@ -370,7 +370,7 @@ const OrganizationSettingsPage = () => {
                       </p>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                      <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                         Currency
                       </p>
                       <p className="text-sm font-semibold text-foreground">
@@ -381,7 +381,7 @@ const OrganizationSettingsPage = () => {
                       </p>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                      <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                         Timezone
                       </p>
                       <p className="text-sm text-foreground">
@@ -389,7 +389,7 @@ const OrganizationSettingsPage = () => {
                       </p>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                      <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                         Language
                       </p>
                       <p className="text-sm text-foreground">
@@ -429,7 +429,7 @@ const OrganizationSettingsPage = () => {
               <CardContent className="pt-4 pb-4">
                 <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
                   <div className="space-y-1">
-                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                    <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                       Loan Interest
                     </p>
                     <p className="text-sm font-semibold text-foreground">
@@ -438,7 +438,7 @@ const OrganizationSettingsPage = () => {
                     <p className="text-xs text-muted-foreground">per annum</p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                    <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                       Processing Fee
                     </p>
                     <p className="text-sm font-semibold text-foreground">
@@ -454,7 +454,7 @@ const OrganizationSettingsPage = () => {
                     )}
                   </div>
                   <div className="space-y-1">
-                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                    <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                       Registration / Acquisition Fee
                     </p>
                     <p className="text-sm font-semibold text-foreground">
@@ -467,7 +467,7 @@ const OrganizationSettingsPage = () => {
                     )}
                   </div>
                   <div className="space-y-1">
-                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                    <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                       Late Payment Penalty
                     </p>
                     <p className="text-sm font-semibold text-foreground">
@@ -480,7 +480,7 @@ const OrganizationSettingsPage = () => {
                     </p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                    <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                       Grace Period
                     </p>
                     <p className="text-sm font-semibold text-foreground">
@@ -519,7 +519,7 @@ const OrganizationSettingsPage = () => {
                     },
                   ].map(({ label, value, hint }) => (
                     <div key={label} className="space-y-1">
-                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{label}</p>
+                      <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">{label}</p>
                       <p className="text-sm font-semibold text-foreground">{value}</p>
                       {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
                     </div>

@@ -220,7 +220,7 @@ export default function MemberProfilePage() {
               </div>
 
               <div className="text-right shrink-0">
-                <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Client since</p>
+                <p className="text-xs text-muted-foreground capitalize tracking-wide mb-1">Client since</p>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Calendar className="h-4 w-4 text-muted-foreground" />
                   {profileData.date_joined
@@ -294,7 +294,7 @@ export default function MemberProfilePage() {
                 {/* Locked fields — display only */}
                 {LOCKED_FIELDS.map(({ key, label, Icon }) => (
                   <div key={key}>
-                    <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">{label}</p>
+                    <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">{label}</p>
                     <div className="flex items-center gap-2">
                       <Icon className="h-4 w-4 text-muted-foreground shrink-0" />
                       <p className="text-sm text-foreground flex-1">{profileData[key] || "—"}</p>
@@ -305,7 +305,7 @@ export default function MemberProfilePage() {
 
                 {/* Address — not KYC-critical, shown but also read-only here */}
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Address</p>
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Address</p>
                   <div className="flex items-start gap-2">
                     <MapPin className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                     <p className="text-sm text-foreground">{profileData.address || "—"}</p>
@@ -328,7 +328,7 @@ export default function MemberProfilePage() {
 
               <CardContent className="pt-4 space-y-4">
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Role</p>
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Role</p>
                   <div className="flex items-center gap-2">
                     <Shield className="h-4 w-4 text-muted-foreground" />
                     <Badge className="bg-brand-primary/10 text-brand-primary border-brand-primary/20 border">
@@ -339,7 +339,7 @@ export default function MemberProfilePage() {
 
                 {profileData.membership_number && (
                   <div>
-                    <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Membership No.</p>
+                    <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Membership No.</p>
                     <div className="flex items-center gap-2">
                       <CreditCard className="h-4 w-4 text-muted-foreground" />
                       <p className="text-sm font-mono text-foreground">{profileData.membership_number}</p>
@@ -348,7 +348,7 @@ export default function MemberProfilePage() {
                 )}
 
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Status</p>
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Status</p>
                   <Badge className={cn(
                     "border",
                     profileData.is_active
@@ -362,7 +362,7 @@ export default function MemberProfilePage() {
                 </div>
 
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Date Joined</p>
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Date Joined</p>
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-muted-foreground" />
                     <p className="text-sm text-foreground">
@@ -377,7 +377,7 @@ export default function MemberProfilePage() {
 
                 {profileData.last_login && (
                   <div>
-                    <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Last Login</p>
+                    <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Last Login</p>
                     <div className="flex items-center gap-2">
                       <Clock className="h-4 w-4 text-muted-foreground" />
                       <p className="text-sm text-foreground">
@@ -392,7 +392,7 @@ export default function MemberProfilePage() {
 
                 {/* Verification status */}
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground mb-2 uppercase">Verification</p>
+                  <p className="text-xs font-semibold text-muted-foreground mb-2 capitalize">Verification</p>
                   <div className="space-y-2">
                     {[
                       { label: "Email",       verified: profileData.is_email_verified, Icon: Mail  },
@@ -552,7 +552,7 @@ export default function MemberProfilePage() {
                 </div>
 
                 <div className="pt-3 border-t border-amber-200 space-y-2">
-                  <p className="text-xs font-semibold text-amber-800 uppercase tracking-wide">
+                  <p className="text-xs font-semibold text-amber-800 capitalize tracking-wide">
                     How to request a change
                   </p>
                   <ul className="space-y-1.5 text-xs text-amber-700">

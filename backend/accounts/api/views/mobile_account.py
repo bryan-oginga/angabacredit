@@ -102,7 +102,7 @@ class DeleteAccountView(APIView):
                 # the institution.
                 return Response(
                     {"error": "You're the only admin. Make another staff member an admin first, "
-                              "or contact LendPoint support."},
+                              "or contact support."},
                     status=status.HTTP_400_BAD_REQUEST,
                 )
 

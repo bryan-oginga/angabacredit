@@ -672,7 +672,7 @@ export default function UpdateMember() {
 <div className="max-w-4xl mx-auto space-y-5">
         <div className="flex items-start justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Updating {memberLabel.toLowerCase()}</p>
+            <p className="text-xs font-semibold capitalize text-muted-foreground">Updating {memberLabel.toLowerCase()}</p>
             <h1 className="text-2xl font-bold text-foreground tracking-tight mt-0.5">
               {member.full_name
                 || [member.first_name, member.middle_name, member.last_name].filter(Boolean).join(" ")
@@ -1020,7 +1020,7 @@ export default function UpdateMember() {
                   {newGuarantors.map((g, gi) => (
                     <div key={gi} className="rounded-xl border border-border p-4 space-y-4 relative">
                       <button type="button" onClick={() => removeNewGuarantor(gi)} className="absolute top-3 right-3 text-muted-foreground hover:text-red-500 transition-colors"><X className="h-4 w-4" /></button>
-                      <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">New Guarantor #{gi + 1}</p>
+                      <p className="text-xs font-semibold text-muted-foreground capitalize tracking-wide">New Guarantor #{gi + 1}</p>
                       <NextOfKinFromClient excludeId={Number(id)} onFill={(c) =>
                       ["full_name", "phone_number", "id_number", "address"].forEach(k => updateNewGuarantorField(gi, k, c[k] || ""))} />
                       <div className="grid gap-3 sm:grid-cols-2">
@@ -1055,7 +1055,7 @@ export default function UpdateMember() {
                           onChange={e => updateNewGuarantorField(gi, "address", e.target.value)} />
                       </div>
                       <div>
-                        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2.5">Documents</p>
+                        <p className="text-xs font-semibold text-muted-foreground capitalize tracking-wide mb-2.5">Documents</p>
                         <div className="grid gap-3 md:grid-cols-3">
                           {GUARANTOR_DOC_SLOTS.map(slot => (
                             <div key={slot.key} className="space-y-1.5">
@@ -1167,7 +1167,7 @@ export default function UpdateMember() {
                   {newNextOfKin.map((k, ki) => (
                     <div key={ki} className="rounded-xl border border-border p-4 space-y-4 relative">
                       <button type="button" onClick={() => removeNewNextOfKin(ki)} className="absolute top-3 right-3 text-muted-foreground hover:text-red-500 transition-colors"><X className="h-4 w-4" /></button>
-                      <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">New Next of Kin #{ki + 1}</p>
+                      <p className="text-xs font-semibold text-muted-foreground capitalize tracking-wide">New Next of Kin #{ki + 1}</p>
                       <NextOfKinFromClient excludeId={Number(id)} onFill={(c) => {
                         setNewNextOfKin(prev => prev.map((row, idx) => idx !== ki ? row : {
                           ...row,

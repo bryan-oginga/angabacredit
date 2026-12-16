@@ -18,7 +18,7 @@ function StatCard({ label, value, icon: Icon }) {
       <CardContent className="pt-5 pb-4">
         <div className="flex items-center gap-3 mb-2">
           <Icon className="h-5 w-5 text-brand-primary dark:text-brand-secondary" />
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{label}</p>
+          <p className="text-xs font-semibold text-muted-foreground capitalize tracking-wide">{label}</p>
         </div>
         <p className="text-2xl font-bold text-brand-primary">{value}</p>
       </CardContent>
@@ -74,7 +74,7 @@ export default function AgentHome() {
 
         <Card className="border border-border shadow-sm overflow-hidden">
           <div className="flex items-center justify-between px-5 py-3.5 border-b border-border bg-muted/70">
-            <p className="text-xs font-bold text-muted-foreground uppercase tracking-wide">Recently registered</p>
+            <p className="text-xs font-bold text-muted-foreground capitalize tracking-wide">Recently registered</p>
             <button type="button" onClick={() => navigate("/members")}
               className="text-xs font-semibold text-brand-primary hover:underline">View all</button>
           </div>

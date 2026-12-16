@@ -147,7 +147,7 @@ const PaymentModal = ({ open, onClose, invoice, monthlyPrice, payment, onSuccess
           <div className="space-y-5">
             <div className="flex items-end justify-between border-b border-border pb-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Total</p>
+                <p className="text-xs font-semibold capitalize text-muted-foreground">Total</p>
                 <p className="text-3xl font-bold text-brand-primary dark:text-brand-secondary">
                   {money(amount, sym)}
                 </p>

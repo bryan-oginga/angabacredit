@@ -41,6 +41,11 @@ from encrypted_model_fields.fields import EncryptedCharField
 
 ZERO = Decimal("0.00")
 
+# Angaba's share structure; all three can be changed in Share settings.
+DEFAULT_TOTAL_SHARES = 100
+DEFAULT_MIN_PURCHASE = 5
+DEFAULT_SHARE_PRICE = Decimal("210000.00")
+
 
 def _money(**kw):
     return models.DecimalField(max_digits=16, decimal_places=2, default=ZERO, **kw)
@@ -78,10 +83,12 @@ METHOD_ACCOUNT = {"cash": "1010", "mobile_money": "1020", "airtel": "1022", "ban
 
 class ShareSettings(models.Model):
     """Singleton (pk=1)."""
-    par_value = models.DecimalField(max_digits=14, decimal_places=2, default=ZERO,
-                                    help_text="Nominal value of one share.")
-    authorised_shares = models.PositiveBigIntegerField(null=True, blank=True,
-                                                       help_text="Most shares the company may issue (optional).")
+    par_value = models.DecimalField(max_digits=14, decimal_places=2, default=DEFAULT_SHARE_PRICE,
+                                    help_text="Price of one share: the default when shares are issued.")
+    authorised_shares = models.PositiveBigIntegerField(null=True, blank=True, default=DEFAULT_TOTAL_SHARES,
+                                                       help_text="Total shares the company may issue (empty: no limit).")
+    min_purchase = models.PositiveIntegerField(default=DEFAULT_MIN_PURCHASE,
+                                               help_text="Fewest shares that can be bought in one issue (0: no minimum).")
     default_frequency = models.CharField(max_length=10, choices=Frequency.choices, default=Frequency.ANNUALLY)
     statement_note = models.CharField(max_length=255, blank=True, default="",
                                       help_text="Printed at the bottom of shareholder statements.")

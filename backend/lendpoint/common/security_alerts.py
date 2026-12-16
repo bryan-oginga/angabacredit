@@ -19,6 +19,7 @@ looking, once, promptly.
 import logging
 import re
 
+from django.conf import settings
 from django.core.cache import cache
 
 logger = logging.getLogger("security.alerts")
@@ -90,7 +91,7 @@ class SecurityAlertService:
             with schema_context(get_public_schema_name()):
                 SMSService().send_raw(
                     phone_number=ALERT_PHONE,
-                    message=f"[Lendpoint SECURITY] {event}: {detail}"[:300],
+                    message=f"[{settings.PLATFORM_NAME} SECURITY] {event}: {detail}"[:300],
                 )
         except Exception:
             # Alerting must never be why the caller's own request handling
@@ -110,7 +111,7 @@ def _call_in_background(event):
         if not call_configured():
             return
         what = CALL_EVENTS.get(event, event.replace("_", " "))
-        spoken = f"LendPoint security alert. {what}. Check your S M S for details."
+        spoken = f"{settings.PLATFORM_NAME} security alert. {what}. Check your S M S for details."
         threading.Thread(target=place_call, args=(spoken,), daemon=True).start()
     except Exception:
         logger.exception("[SecurityAlert] Failed to start alert call for event=%s", event)

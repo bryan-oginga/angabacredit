@@ -37,7 +37,7 @@ const STATUS_LABELS = {
   Written_Off: "Written Off",
 };
 
-const shortDateTz = (raw, timeZone = "Africa/Nairobi") => {
+const shortDateTz = (raw, timeZone = "Africa/Kampala") => {
   if (!raw) return "—";
   const d = new Date(raw);
   if (isNaN(d)) return raw;
@@ -235,7 +235,7 @@ export default function ClosedLoansReport() {
 
                 {/* Totals summary */}
                 <div className="p-4 bg-brand-primary/5">
-                  <p className="text-xs font-bold text-brand-primary uppercase tracking-wider mb-2">
+                  <p className="text-xs font-bold text-brand-primary capitalize mb-2">
                     Totals — {sorted.length} loans
                   </p>
                   <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">

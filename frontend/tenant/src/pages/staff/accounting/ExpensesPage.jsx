@@ -486,7 +486,7 @@ export default function ExpensesPage() {
       <header className="sticky top-0 z-20 border-b border-border/60 bg-background/90 backdrop-blur-sm">
         <div className="flex items-center justify-between px-4 sm:px-6 lg:px-16 xl:px-28 py-3.5">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Accounting</p>
+            <p className="text-[11px] font-semibold capitalize text-muted-foreground">Accounting</p>
             <h1 className="text-lg font-semibold leading-tight tracking-tight">Expenses</h1>
           </div>
           <div className="flex items-center gap-2">
@@ -514,7 +514,7 @@ export default function ExpensesPage() {
             <CardContent className="p-5 flex items-center gap-4">
               <ReceiptText className="h-6 w-6 shrink-0 text-white/80" />
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-white/60 mb-1">Total Expenses</p>
+                <p className="text-[11px] font-semibold capitalize text-white/60 mb-1">Total Expenses</p>
                 <p className="text-2xl font-semibold tracking-tight">{fmt(stats.total_amount)}</p>
               </div>
             </CardContent>
@@ -523,7 +523,7 @@ export default function ExpensesPage() {
             <CardContent className="p-5 flex items-center gap-4">
               <FileText className="h-6 w-6 shrink-0 text-brand-primary" />
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-primary/60 mb-1">Entries</p>
+                <p className="text-[11px] font-semibold capitalize text-brand-primary/60 mb-1">Entries</p>
                 <p className="text-2xl font-semibold tracking-tight text-foreground">{stats.entries}</p>
               </div>
             </CardContent>
@@ -532,7 +532,7 @@ export default function ExpensesPage() {
             <CardContent className="p-5 flex items-center gap-4">
               <Clock className="h-6 w-6 shrink-0 text-brand-primary" />
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-primary/60 mb-1">Pending Approval</p>
+                <p className="text-[11px] font-semibold capitalize text-brand-primary/60 mb-1">Pending Approval</p>
                 <p className="text-2xl font-semibold tracking-tight text-brand-primary">{stats.pending_approval}</p>
               </div>
             </CardContent>
@@ -577,7 +577,7 @@ export default function ExpensesPage() {
                   <TableHeader>
                     <TableRow className={HEAD_ROW}>
                       {["Date", "Category", ...(showBranch ? ["Branch"] : []), "Amount", "Description", "Recorded By", "Status", ""].map((h) => (
-                        <TableHead key={h} className="px-5 py-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                        <TableHead key={h} className="px-5 py-3 text-[11px] font-semibold capitalize text-muted-foreground">
                           {h}
                         </TableHead>
                       ))}
@@ -587,7 +587,7 @@ export default function ExpensesPage() {
                     {expenses.map((e) => (
                       <TableRow key={e.id} className="border-b border-border/40 last:border-0 hover:bg-muted/40 transition-colors">
                         <TableCell className="px-5 py-3.5 text-sm tabular-nums text-muted-foreground whitespace-nowrap">
-                          {new Date(e.incurred_on).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" })}
+                          {new Date(e.incurred_on).toLocaleDateString("en-UG", { day: "numeric", month: "short", year: "numeric" })}
                         </TableCell>
                         <TableCell className="px-5 py-3.5 text-sm font-medium">{e.category_name}</TableCell>
                         {showBranch && (
@@ -600,11 +600,11 @@ export default function ExpensesPage() {
                         <TableCell className="px-5 py-3.5 text-xs text-muted-foreground">{e.recorded_by || "—"}</TableCell>
                         <TableCell className="px-5 py-3.5">
                           {e.approved ? (
-                            <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+                            <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold capitalize text-emerald-700">
                               <CheckCircle className="h-3 w-3" /> Approved
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 rounded-md border border-brand-primary/20 bg-brand-primary/5 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-brand-primary/80">
+                            <span className="inline-flex items-center gap-1 rounded-md border border-brand-primary/20 bg-brand-primary/5 px-2 py-0.5 text-[11px] font-semibold capitalize text-brand-primary/80">
                               <Clock className="h-3 w-3" /> Pending
                             </span>
                           )}

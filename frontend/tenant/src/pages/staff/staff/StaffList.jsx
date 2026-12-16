@@ -65,7 +65,7 @@ function StatCard({ label, value, icon: Icon, accent = false }) {
       <CardContent className="pt-4 pb-3.5">
         <div className="flex items-center gap-3 mb-2.5">
           <Icon className={cn("h-4 w-4 shrink-0", accent ? "text-white/75" : "text-brand-primary")} />
-          <p className={cn("text-xs font-semibold uppercase tracking-wide", accent ? "text-white/50" : "text-muted-foreground")}>
+          <p className={cn("text-xs font-semibold capitalize tracking-wide", accent ? "text-white/50" : "text-muted-foreground")}>
             {label}
           </p>
         </div>
@@ -85,10 +85,10 @@ function RoleBadge({ role, roleDisplay }) {
   );
 }
 
-function StatusBadge({ isSuspended }) {
-  return isSuspended
-    ? <span className="text-sm font-medium text-red-600">Suspended</span>
-    : <span className="text-sm font-medium text-brand-primary">Active</span>;
+function StatusBadge({ isSuspended, loginEnabled = true }) {
+  if (isSuspended) return <span className="text-sm font-medium text-red-600">Suspended</span>;
+  if (!loginEnabled) return <span className="text-sm font-medium text-amber-700 dark:text-amber-400">Sign-in off</span>;
+  return <span className="text-sm font-medium text-brand-primary">Active</span>;
 }
 
 function formatLastLogin(dt) {
@@ -392,7 +392,7 @@ export default function StaffList() {
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
-                    <TableRow className="bg-brand-primary hover:bg-brand-primary border-b-0 [&>th]:text-white [&>th]:font-semibold [&>th]:uppercase [&>th]:tracking-wide">
+                    <TableRow className="bg-brand-primary hover:bg-brand-primary border-b-0 [&>th]:text-white [&>th]:font-semibold [&>th]:capitalize [&>th]:tracking-wide">
                       <TableHead className="text-xs font-medium px-4 py-3 pl-6 w-[130px]">Employee ID</TableHead>
                       <TableHead className="text-xs font-medium px-4 py-3 w-[200px]">Full Name</TableHead>
                       <TableHead className="text-xs font-medium px-4 py-3">Email</TableHead>
@@ -430,7 +430,7 @@ export default function StaffList() {
                           {formatLastLogin(s.last_login)}
                         </TableCell>
                         <TableCell className="px-4 py-3">
-                          <StatusBadge isSuspended={s.is_suspended} />
+                          <StatusBadge isSuspended={s.is_suspended} loginEnabled={s.login_enabled !== false} />
                         </TableCell>
                         <TableCell className="px-4 py-3 pr-6" onClick={(e) => e.stopPropagation()}>
                           <div className="flex items-center justify-end">

@@ -20,6 +20,8 @@ const FIELD_TYPES = [
 ];
 const EMPTY_FIELD = { label: "", entity: "loan", field_type: "text", options: "", required: false, unique: false,
                       help_text: "", only_this_product: true, item_types: [] };
+// Who a product's loans may be paid to (backend loans.services.payee.KINDS).
+const PAYEE_KINDS = [["borrower", "The borrower"], ["supplier", "A supplier (school, shop, garage…)"], ["individual", "Another person"]];
 const select = "mt-1 w-full rounded-md border border-input bg-background px-2 py-2 text-sm";
 // Saved fields carry options as a list; wizard drafts keep the form's one-per-line text.
 const optionList = (o) => (typeof o === "string" ? o.split("\n").map((x) => x.trim()).filter(Boolean) : o || []);
@@ -28,6 +30,7 @@ export const PRODUCT_FIELDS_DRAFT = {
   rule: { collateral_type: "", collateral_required: false, collateral_cap: false },
   settle: { settlement_interest_mode: "prorata", settlement_fee_mode: "all", daily_interest: false, min_interest_days: "" },
   checkoff: { checkoff: false, affordability_check: "off" },
+  payee: { payee_options: ["borrower", "supplier", "individual"] },
   template: "",   // applied template key
   fields: [],     // template fields (fromTemplate) and fields added by hand
 };
@@ -88,6 +91,7 @@ export default function ProductFieldsSection({ productId, productName, draft, on
   const [rule, setRule] = useState(draft?.rule ?? PRODUCT_FIELDS_DRAFT.rule);
   const [settle, setSettle] = useState(draft?.settle ?? PRODUCT_FIELDS_DRAFT.settle);
   const [checkoff, setCheckoff] = useState(draft?.checkoff ?? PRODUCT_FIELDS_DRAFT.checkoff);
+  const [payee, setPayee] = useState(draft?.payee ?? PRODUCT_FIELDS_DRAFT.payee);
   const [fields, setFields] = useState(draft?.fields ?? []);
   const [applied, setApplied] = useState(draft?.template ?? "");
   const [templates, setTemplates] = useState([]);
@@ -111,6 +115,7 @@ export default function ProductFieldsSection({ productId, productName, draft, on
     setTypes(cats);
     setRule({ collateral_type: p.collateral_type || "", collateral_required: !!p.collateral_required, collateral_cap: !!p.collateral_cap });
     setCheckoff({ checkoff: !!p.checkoff, affordability_check: p.affordability_check || "off" });
+    setPayee({ payee_options: p.payee_options?.length ? p.payee_options : PRODUCT_FIELDS_DRAFT.payee.payee_options });
     setSettle({ settlement_interest_mode: p.settlement_interest_mode || "prorata",
                 settlement_fee_mode: p.settlement_fee_mode || "all",
                 daily_interest: !!p.daily_interest, min_interest_days: p.min_interest_days ?? "" });
@@ -122,8 +127,8 @@ export default function ProductFieldsSection({ productId, productName, draft, on
   }, [productId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (isDraft) onDraftChange?.({ rule, settle, checkoff, template: applied, fields });
-  }, [rule, settle, checkoff, applied, fields]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (isDraft) onDraftChange?.({ rule, settle, checkoff, payee, template: applied, fields });
+  }, [rule, settle, checkoff, payee, applied, fields]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const saveRule = async (next) => {
     setRule(next);
@@ -140,6 +145,19 @@ export default function ProductFieldsSection({ productId, productName, draft, on
     setBusy("checkoff"); setMessage(null);
     try { await LoanService.updateProductCollateralRule(productId, next); setMessage({ text: "Check-off settings saved." }); }
     catch { setMessage({ error: true, text: "Could not save the check-off settings." }); }
+    finally { setBusy(null); }
+  };
+
+  const togglePayee = async (kind, on) => {
+    const chosen = new Set(payee.payee_options);
+    if (on) chosen.add(kind); else chosen.delete(kind);
+    if (!chosen.size) { setMessage({ error: true, text: "Leave at least one: who would the money go to?" }); return; }
+    const next = { payee_options: PAYEE_KINDS.map(([k]) => k).filter((k) => chosen.has(k)) };
+    setPayee(next);
+    if (isDraft) return;
+    setBusy("payee"); setMessage(null);
+    try { await LoanService.updateProductCollateralRule(productId, next); setMessage({ text: "Payment options saved." }); }
+    catch { setMessage({ error: true, text: "Could not save the payment options." }); }
     finally { setBusy(null); }
   };
 
@@ -282,7 +300,7 @@ export default function ProductFieldsSection({ productId, productName, draft, on
 
       <div>
         <div className="flex items-center justify-between mb-1">
-          <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground flex items-center gap-1.5">
+          <p className="text-xs font-bold capitalize tracking-wide text-muted-foreground flex items-center gap-1.5">
             <Tags className="h-3.5 w-3.5 text-brand-primary" /> Item types
           </p>
           {/* The electronics starter set only fits products for electronics (or with no collateral yet):
@@ -363,8 +381,25 @@ export default function ProductFieldsSection({ productId, productName, draft, on
         </label>
       </div>
 
+      <div className="space-y-2">
+        <p className="text-xs font-bold capitalize tracking-wide text-muted-foreground">Pay the loan money to</p>
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
+          {PAYEE_KINDS.map(([k, label]) => (
+            <label key={k} className="flex items-center gap-2 text-xs font-medium">
+              <input type="checkbox" className="h-4 w-4 accent-brand-primary" disabled={busy === "payee"}
+                checked={payee.payee_options.includes(k)} onChange={(e) => togglePayee(k, e.target.checked)} />
+              {label}
+            </label>
+          ))}
+        </div>
+        <p className="text-[11px] text-muted-foreground">
+          The loan form offers only these. For a supplier or another person, staff enter their name and how they're paid
+          (MTN, Airtel, bank, cash or other).
+        </p>
+      </div>
+
       <div className="grid gap-3 sm:grid-cols-2">
-        <p className="sm:col-span-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">Payslip loans</p>
+        <p className="sm:col-span-2 text-xs font-bold capitalize tracking-wide text-muted-foreground">Payslip loans</p>
         <label className="text-xs font-medium">One-third rule
           <select className={select} value={checkoff.affordability_check} disabled={busy === "checkoff"}
             onChange={(e) => saveCheckoff({ ...checkoff, affordability_check: e.target.value })}>
@@ -381,7 +416,7 @@ export default function ProductFieldsSection({ productId, productName, draft, on
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <p className="sm:col-span-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+        <p className="sm:col-span-2 text-xs font-bold capitalize tracking-wide text-muted-foreground">
           Early settlement
         </p>
         <label className="text-xs font-medium">Interest
@@ -422,7 +457,7 @@ export default function ProductFieldsSection({ productId, productName, draft, on
       <div>
         <div className="flex items-center justify-between mb-2">
           <button type="button" onClick={() => setShowFields((v) => !v)} aria-expanded={showFields}
-            className="flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-muted-foreground hover:text-brand-primary">
+            className="flex items-center gap-1 text-xs font-bold capitalize tracking-wide text-muted-foreground hover:text-brand-primary">
             <ChevronDown className={`h-3.5 w-3.5 transition-transform ${showFields ? "" : "-rotate-90"}`} />
             Fields{fields.length > 0 && ` (${fields.length})`}
           </button>
@@ -436,8 +471,8 @@ export default function ProductFieldsSection({ productId, productName, draft, on
               <li key={f.id} className="flex items-center gap-3 px-3 py-2">
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium">{f.label}
-                    {f.required && <span className="ml-1.5 text-[10px] font-bold uppercase text-destructive">required</span>}
-                    {f.unique && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-600">unique</span>}
+                    {f.required && <span className="ml-1.5 text-[10px] font-bold capitalize text-destructive">required</span>}
+                    {f.unique && <span className="ml-1.5 text-[10px] font-bold capitalize text-amber-600">unique</span>}
                   </p>
                   <p className="text-[11px] text-muted-foreground">
                     {f.entity === "collateral" ? "Collateral" : "Loan"} · {FIELD_TYPES.find(([k]) => k === f.field_type)?.[1]}

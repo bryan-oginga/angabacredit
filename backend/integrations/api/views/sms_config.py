@@ -1,3 +1,4 @@
+from django.conf import settings
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -66,7 +67,7 @@ class SMSConfigTestView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        message = request.data.get("message") or "This is a test SMS from Lendpoint to confirm your SMS configuration is working."
+        message = request.data.get("message") or f"This is a test SMS from {settings.PLATFORM_NAME} to confirm your SMS configuration is working."
 
         from notifications.services.sms_service import SMSService
         from integrations.exceptions import IntegrationNotConfigured

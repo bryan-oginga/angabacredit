@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import LoanService from "@/services/api/LoanService";
-import { useLocalization } from "@/contexts/localization/LocalizationContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AmountInput } from "@/components/ui/amount-input";
@@ -13,7 +12,6 @@ const field = "mt-1 w-full rounded-md border border-input bg-background px-2 py-
 /* Record a repayment from a list of loans. Mount it only while open, so it starts blank.
    loan: { id, ref, client, outstanding }. onDone(message) after it posts. */
 export default function RecordRepaymentDialog({ loan, fmt, onClose, onDone }) {
-  const { countryCode } = useLocalization();
   const [form, setForm] = useState({ amount: "", payment_date: todayISO(), payment_method: "mpesa", reference: "" });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
@@ -50,7 +48,7 @@ export default function RecordRepaymentDialog({ loan, fmt, onClose, onDone }) {
           <div className="grid grid-cols-2 gap-3">
             <label className="block text-xs font-medium">Paid by
               <select className={field} value={form.payment_method} onChange={set("payment_method")}>
-                <option value="mpesa">{countryCode === "KE" ? "M-Pesa / mobile money" : "MTN Mobile Money"}</option>
+                <option value="mpesa">MTN Mobile Money</option>
                 <option value="airtel">Airtel Money</option>
                 <option value="bank">Bank</option>
                 <option value="cash">Cash</option>

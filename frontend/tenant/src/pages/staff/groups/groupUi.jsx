@@ -21,7 +21,7 @@ export const today = () => new Date().toISOString().slice(0, 10);
 
 export function useMoney() {
   const localization = useLocalization();
-  const currency = localization?.currencySymbol || "KES";
+  const currency = localization?.currencySymbol || "UGX";
   return (n) => `${currency} ${Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 }
 
@@ -41,7 +41,7 @@ export function Box({ title, icon: Icon, action, children }) {
   return (
     <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
       <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/70">
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground flex items-center gap-2">
+        <p className="text-[11px] font-bold capitalize text-muted-foreground flex items-center gap-2">
           {Icon && <Icon className="h-3.5 w-3.5 text-brand-primary/60" />} {title}
         </p>
         {action}
@@ -58,7 +58,7 @@ export function Stat({ label, value, tone, onDark = false }) {
     : (onDark ? "text-white" : "text-foreground");
   return (
     <div>
-      <p className={`text-[11px] uppercase tracking-wide ${onDark ? "text-white/70" : "text-muted-foreground"}`}>{label}</p>
+      <p className={`text-[11px] capitalize tracking-wide ${onDark ? "text-white/70" : "text-muted-foreground"}`}>{label}</p>
       <p className={`text-lg font-bold ${valueTone}`}>{value}</p>
     </div>
   );

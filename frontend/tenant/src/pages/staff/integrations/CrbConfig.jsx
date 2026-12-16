@@ -186,7 +186,7 @@ function BureauCard({ spec, conn, onChanged, showToast }) {
         ) : (
           spec.setup_steps?.length > 0 && (
             <div className="space-y-2">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
+              <p className="text-[11px] font-bold capitalize text-muted-foreground flex items-center gap-1.5">
                 <ListChecks className="h-3.5 w-3.5 text-brand-primary dark:text-brand-secondary" />
                 Setup checklist
               </p>

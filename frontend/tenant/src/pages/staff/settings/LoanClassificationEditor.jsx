@@ -32,14 +32,14 @@ export default function LoanClassificationEditor({ value, onChange, defaults }) 
         <div>
           <p className="text-sm font-semibold text-foreground">Loan Classification &amp; Provisioning</p>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Used by the CBK reports and the System Audit Report. Starts as CBK Prudential Guideline CBK/PG/04;
+            Used by the regulatory reports and the System Audit Report. Starts with standard prudential bands;
             change it to match the return you file.
           </p>
         </div>
         {!isDefault && (
           <button type="button" onClick={() => onChange(defaults)}
                   className="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold text-brand-primary hover:underline">
-            <RotateCcw className="h-3 w-3" /> CBK default
+            <RotateCcw className="h-3 w-3" /> Default
           </button>
         )}
       </div>

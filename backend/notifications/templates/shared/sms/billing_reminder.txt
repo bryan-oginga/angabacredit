@@ -1,1 +1,1 @@
-Hi {{ client_name }}, your Lendpoint invoice {{ invoice_number }} of {{ currency|default:"KES" }} {{ amount_due }} is ready, due {{ due_date }}. Pay under Billing in your dashboard. Thank you!
+Hi {{ client_name }}, your {{ platform_name }} invoice {{ invoice_number }} of {{ currency|default:"KES" }} {{ amount_due }} is ready, due {{ due_date }}. Pay under Billing in your dashboard. Thank you!

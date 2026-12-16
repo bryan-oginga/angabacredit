@@ -36,7 +36,7 @@ export default function MemberAccountsTab({ memberId, fmt, fmtDate, canMove }) {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">
-          Money held for this client outside their loans. A plain ID number on the paybill pays their loan;
+          Money held for this client outside their loans. A plain ID number as the payment reference pays their loan;
           ID#CODE pays into that account.
         </p>
         {canMove && (
@@ -62,7 +62,7 @@ export default function MemberAccountsTab({ memberId, fmt, fmtDate, canMove }) {
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {a.paybill_account ? <>Pays in with account number <span className="font-mono text-foreground">{a.paybill_account}</span></>
-                    : a.account_type ? "Add the client's ID number to pay in through the paybill" : "Loan overpayments land here"}
+                    : a.account_type ? "Add the client's ID number so they can pay into it" : "Loan overpayments land here"}
                 </p>
               </div>
               <div className="text-right">

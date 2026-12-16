@@ -227,7 +227,7 @@ export function ManualJournalPage() {
 
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-sm">
-                <thead className="text-xs uppercase tracking-wide text-muted-foreground">
+                <thead className="text-xs capitalize tracking-wide text-muted-foreground">
                   <tr><th className="p-2 text-left">Account</th><th className="p-2 text-left">Line note</th>
                     <th className="p-2 text-right w-36">Debit</th><th className="p-2 text-right w-36">Credit</th><th className="w-8" /></tr>
                 </thead>

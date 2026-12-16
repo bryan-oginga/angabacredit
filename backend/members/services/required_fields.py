@@ -152,7 +152,7 @@ def missing(source, keys=None, country=None):
         keys = required_keys(country)
     gaps = []
     for k in keys:
-        label, attrs = entry(k, country or "KE")
+        label, attrs = entry(k, country or "UG")
         if k in KIN_KEYS:
             if any(not _filled(_value(kin, attrs[0])) for kin in _kin(source)):
                 gaps.append(label)

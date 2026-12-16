@@ -107,7 +107,7 @@ export default function NotificationTemplateModal({ open, onClose, eventPref, on
             </RadioGroup>
 
             <div className="space-y-2">
-              <Label className="text-xs uppercase tracking-wide text-muted-foreground">Subject</Label>
+              <Label className="text-xs capitalize tracking-wide text-muted-foreground">Subject</Label>
               <Input
                 value={emailMode === "custom" ? emailSubject : eventPref.default_email_subject}
                 onChange={(e) => setEmailSubject(e.target.value)}
@@ -116,7 +116,7 @@ export default function NotificationTemplateModal({ open, onClose, eventPref, on
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-xs uppercase tracking-wide text-muted-foreground">Body</Label>
+              <Label className="text-xs capitalize tracking-wide text-muted-foreground">Body</Label>
               <Textarea
                 rows={8}
                 value={emailMode === "custom" ? emailBody : eventPref.default_email_body}
@@ -146,7 +146,7 @@ export default function NotificationTemplateModal({ open, onClose, eventPref, on
             </RadioGroup>
 
             <div className="space-y-2">
-              <Label className="text-xs uppercase tracking-wide text-muted-foreground">Message</Label>
+              <Label className="text-xs capitalize tracking-wide text-muted-foreground">Message</Label>
               <Textarea
                 rows={5}
                 maxLength={480}
@@ -171,7 +171,7 @@ export default function NotificationTemplateModal({ open, onClose, eventPref, on
                     </div>
                     {preview && (
                       <div className="rounded-md border border-border bg-muted/40 p-3">
-                        <p className="mb-1 text-[11px] uppercase tracking-wide text-muted-foreground">
+                        <p className="mb-1 text-[11px] capitalize tracking-wide text-muted-foreground">
                           Message preview
                         </p>
                         <p className="whitespace-pre-wrap text-xs text-foreground">{preview}</p>

@@ -1,20 +1,21 @@
 """
-Upload a file of payments received (M-Pesa paybill statement, bank statement,
-or a sheet a cashier kept) and post each one as a repayment.
+Upload a file of payments received (an MTN MoMo or Airtel Money statement, a
+bank statement, or a sheet a cashier kept) and post each one as a repayment.
 
 Unlike the loan-book import (loan_bulk_import, for migrating history), this
-is for day-to-day money that came in outside the automatic M-Pesa callback:
+is for day-to-day money that came in outside the automatic payment callbacks:
 
   - A row finds its loan with the same rules as a live paybill payment
-    (repayment_allocation.open_loan_for_payment): the Account column (an
-    M-Pesa statement's A/C No.) as loan ref, ID, membership number or phone,
-    then the payer's number. Several clients fitting means no match — the
+    (repayment_allocation.open_loan_for_payment): the Account column (the
+    reference / message the payer typed) as loan ref, ID, membership number or
+    phone, then the payer's number (an MTN statement's "From", e.g.
+    "FRI:256772123456/MSISDN"). Several clients fitting means no match — the
     row is reported, never guessed. A client with several open loans pays them
     in the organisation's repayment order; any excess follows spill-over.
   - Each payment goes through record_manual_repayment — the same path as
     "Record repayment" on the loan page — so the schedule, ledger, wallet
     spill-over, audit log and the borrower's SMS receipt all behave the same.
-  - Re-uploading the same file is safe: a reference (M-Pesa code / bank ref)
+  - Re-uploading the same file is safe: a reference (MoMo transaction ID / bank ref)
     already on the ledger is skipped.
   - dry_run=True validates and previews; dry_run=False posts the valid rows.
 """
@@ -41,43 +42,47 @@ KIND = "payments"
 PAYMENT_COLUMNS = [
     Column("account", "Account", False,
            ("loan number", "loan no", "loan ref", "loan reference", "loan id", "loan account",
-            "a c no", "ac no", "account no", "account number", "bill ref number", "billrefnumber",
-            "bill reference", "account reference"),
-           "Loan Number, ID number, phone or membership number — whatever the borrower paid with."),
+            "a c no", "ac no", "account no", "account number", "account reference",
+            "note", "message", "note message", "payer note", "payer message", "reason", "narration",
+            "description", "remarks", "details"),
+           "Loan Number, ID number, phone or membership number — whatever the borrower typed as the "
+           "reference / message. MTN MoMo's 'Note' or 'Message' column works."),
     Column("phone", "Phone", False,
-           ("phone number", "mobile", "mobile number", "msisdn", "other party info", "sender phone",
-            "paid by", "customer phone"),
-           "Used when Account doesn't match. M-Pesa's 'Other Party Info' works if the number isn't masked."),
-    Column("id_number", "ID Number", False, ("id no", "national id", "national id number")),
+           ("phone number", "mobile", "mobile number", "msisdn", "sender phone", "sender", "sender number",
+            "sender msisdn", "sender mobile number", "from", "from msisdn", "from number", "payer",
+            "payer number", "payer msisdn", "paid by", "customer phone", "customer number", "subscriber"),
+           "Who paid. Used when Account doesn't match. MTN MoMo's 'From' (FRI:2567…/MSISDN) works."),
+    Column("id_number", "ID Number", False, ("id no", "national id", "national id number", "nin")),
     Column("amount", "Amount", True,
            ("amount paid", "paid in", "credit", "credit amount", "paid", "payment amount", "deposit",
-            "deposits", "money in", "trans amount", "transamount"),
-           "Rows with no amount (e.g. withdrawals on a statement) are skipped."),
+            "deposits", "money in", "amount ugx", "transaction amount", "received"),
+           "Rows with no amount paid in (withdrawals, or negative amounts on a MoMo statement) are skipped."),
     Column("payment_date", "Payment Date", True,
-           ("date", "completion time", "transaction date", "trans time", "value date", "paid on",
-            "payment date", "posting date", "initiation time"),
+           ("date", "date time", "transaction date", "transaction date time", "transaction time",
+            "value date", "paid on", "payment date", "posting date"),
            "YYYY-MM-DD or DD/MM/YYYY; a time after the date is ignored."),
     Column("reference", "Reference", False,
-           ("receipt", "receipt no", "receipt number", "mpesa code", "m pesa code", "transaction id",
-            "trans id", "transid", "transaction code", "transaction ref", "ref", "bank ref",
-            "bank reference", "cheque no"),
-           "M-Pesa code or bank reference. Strongly recommended: it's how re-uploads are detected."),
+           ("id", "financial transaction id", "external transaction id", "transaction id", "txn id",
+            "receipt", "receipt no", "receipt number", "trans id", "transaction code", "transaction ref",
+            "ref", "bank ref", "bank reference", "cheque no"),
+           "MoMo transaction ID or bank reference. Strongly recommended: it's how re-uploads are detected."),
     Column("method", "Method", False, ("payment method", "mode", "payment mode", "channel"),
            "MTN, Airtel, Bank or Cash. Blank uses the method chosen on upload."),
-    Column("status", "Transaction Status", False, ("transaction status",),
+    Column("status", "Transaction Status", False, ("transaction status", "status"),
            "If present, only 'Completed' rows are posted."),
 ]
 
 COLUMNS_BY_KIND[KIND] = PAYMENT_COLUMNS
 SAMPLE_ROWS[KIND] = {
-    "account": "1000001", "phone": "0712345678", "id_number": "", "amount": 1500,
-    "payment_date": "2026-11-05", "reference": "TK51AB2CDE", "method": "M-Pesa", "status": "",
+    "account": "1000001", "phone": "0772123456", "id_number": "", "amount": 50000,
+    "payment_date": "2026-11-05", "reference": "12345678901", "method": "MTN", "status": "",
 }
 
-METHODS = {"mpesa": "mpesa", "m pesa": "mpesa", "m-pesa": "mpesa", "paybill": "mpesa", "till": "mpesa",
-           "bank": "bank", "eft": "bank", "rtgs": "bank", "cheque": "bank", "transfer": "bank",
+# "mpesa" is the engine's stored value for the main mobile-money account: MTN Mobile Money here.
+METHODS = {"bank": "bank", "eft": "bank", "rtgs": "bank", "cheque": "bank", "transfer": "bank",
            "bank transfer": "bank", "cash": "cash",
            "mtn": "mpesa", "mtn momo": "mpesa", "momo": "mpesa", "mtn mobile money": "mpesa", "mobile money": "mpesa",
+           "momopay": "mpesa", "momo pay": "mpesa",
            "airtel": "airtel", "airtel money": "airtel"}
 
 
@@ -99,16 +104,17 @@ def _date_loose(text, errors, date_order):
 
 def _msisdn_from(text):
     """
-    The payer's number from a Phone / 'Other Party Info' cell ('254712345678 - JOHN DOE'),
-    or Safaricom's SHA-256 hash of it. Masked numbers ('2547****678') are useless → None.
+    The payer's number from a Phone / From cell: MTN MoMo's 'FRI:256772123456/MSISDN' or
+    'ID:256772123456/MSISDN', '256772123456 - JOHN DOE', or plain '0772123456'.
+    Masked numbers ('2567****456') are useless → None.
     """
     text = (text or "").strip()
     if not text:
         return None
-    hashed = re.search(r"\b[0-9a-fA-F]{64}\b", text)
-    if hashed:
-        return hashed.group(0)
-    number = text.split(" - ")[0]
+    momo = re.search(r"(?:FRI|ID):\+?(\d{9,15})", text, re.IGNORECASE)
+    if momo:
+        return momo.group(1)
+    number = text.split(" - ")[0].strip()
     return None if "*" in number else number
 
 

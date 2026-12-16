@@ -15,8 +15,20 @@ def _name(user):
 class HRSettingsSerializer(serializers.ModelSerializer):
     class Meta:
         model = HRSettings
-        fields = ["saturday_is_workday", "review_criteria", "updated_at"]
+        fields = ["saturday_is_workday", "review_criteria", "departments", "updated_at"]
         read_only_fields = ["updated_at"]
+
+    def validate_departments(self, value):
+        if not isinstance(value, list):
+            raise serializers.ValidationError("A list of departments.")
+        clean = []
+        for v in value:
+            name = str(v).strip()[:100]
+            if name and name.lower() not in {c.lower() for c in clean}:
+                clean.append(name)
+        if not clean:
+            raise serializers.ValidationError("Add at least one department.")
+        return clean
 
     def validate_review_criteria(self, value):
         if not isinstance(value, list):

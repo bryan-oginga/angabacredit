@@ -32,7 +32,7 @@ import { AmountInput } from "@/components/ui/amount-input";
 
 /* ─────────────────────────────── utils ─────────────────────────────── */
 const useCurrency = () => {
-  try { return useLocalization().currencySymbol; } catch { return "KES"; }
+  try { return useLocalization().currencySymbol; } catch { return "UGX"; }
 };
 
 // Local calendar date, NOT toISOString() (which is always UTC) — using UTC
@@ -49,7 +49,7 @@ const todayISO = () => {
 };
 
 const fmtMoney = (n, symbol) =>
-  `${symbol} ${Number(n || 0).toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  `${symbol} ${Number(n || 0).toLocaleString("en-UG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 // Both helpers below trust the backend's own persisted fee values
 // (loan.legal_fee / loan.processing_fee) whenever they're present, rather
@@ -143,7 +143,7 @@ const STATUS_DOT = {
 const StatusPill = ({ status }) => {
   const display = normalizeStatus(status);
   return (
-    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white">
+    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold capitalize text-white">
       <span className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT[display] ?? "bg-white/50"}`} />
       {display?.replace(/_/g, " ")}
     </span>
@@ -206,7 +206,7 @@ function KeyDatesCard({ loan, fmtDate, applied, due, paidTo }) {
             <li key={st.label} className="relative flex flex-col items-center text-center">
               <span className={cn("h-[11px] w-[11px] rounded-full border-2",
                 st.done ? "border-brand-primary bg-brand-primary" : "border-brand-primary/40 bg-card")} />
-              <span className="mt-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{st.label}</span>
+              <span className="mt-2 text-[10px] font-bold capitalize text-muted-foreground">{st.label}</span>
               <span className="mt-0.5 text-xs font-semibold text-foreground">{st.date ? fmtDate(st.date) : "Not yet"}</span>
             </li>
           ))}
@@ -237,7 +237,7 @@ function InfoCard({ title, icon: Icon, children, action, className = "" }) {
       <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/70">
         <div className="flex items-center gap-2">
           {Icon && <Icon className="h-3.5 w-3.5 text-brand-primary/50" />}
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">{title}</p>
+          <p className="text-[11px] font-bold capitalize text-muted-foreground">{title}</p>
         </div>
         {action}
       </div>
@@ -250,7 +250,7 @@ function InfoRow({ label, value, mono = false, last = false, accent = false, hig
   return (
     <div className={`flex items-start gap-3 px-4 py-2.5 ${!last ? "border-b border-border" : ""} ${highlight ? "bg-brand-primary/5" : ""}`}>
       <div className="flex-1 min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{label}</p>
+        <p className="text-[10px] font-bold capitalize text-muted-foreground">{label}</p>
         <p className={`text-sm font-semibold mt-0.5 ${accent ? "text-brand-primary" : "text-foreground"} ${mono ? "font-mono text-brand-primary text-xs" : ""}`}>
           {value || <span className="text-muted-foreground font-normal italic text-xs">Not set</span>}
         </p>
@@ -458,7 +458,7 @@ function AutoDisburseModal({ open, onClose, onConfirm, loan, applicant, loading,
     >
       {(banks.length > 0 || k2 || thirdParty) && (
         <div className="space-y-1.5">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Send via</p>
+          <p className="text-[10px] font-bold capitalize text-muted-foreground">Send via</p>
           <div role="radiogroup" className="grid gap-2">
             {!thirdParty && (
               <button type="button" role="radio" aria-checked={via === "mpesa"} onClick={() => setVia("mpesa")}
@@ -492,7 +492,7 @@ function AutoDisburseModal({ open, onClose, onConfirm, loan, applicant, loading,
             ))}
             {thirdParty && !k2 && !banks.some((b) => b.can_send_bank) && (
               <p className="text-xs text-muted-foreground">
-                This loan is paid to {loan?.payee_name || "a third party"}. Connect Kopo Kopo (paybill or till) or a bank under Integrations to send it automatically, or record a manual disbursement.
+                This loan is paid to {loan?.payee_name || "a third party"}. Connect a bank under Integrations to send it automatically, or record a manual disbursement.
               </p>
             )}
           </div>
@@ -502,12 +502,12 @@ function AutoDisburseModal({ open, onClose, onConfirm, loan, applicant, loading,
       {viaK2 ? (
         thirdParty ? (
           <div className="rounded-xl border border-border px-4 py-3 text-xs text-foreground">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Paid to</p>
+            <p className="text-[10px] font-bold capitalize text-muted-foreground mb-1">Paid to</p>
             {payeeLine(loan)}
           </div>
         ) : (
           <div className="rounded-xl border border-border p-3 space-y-1">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Mobile money number</label>
+            <label className="text-[10px] font-bold capitalize text-muted-foreground">Mobile money number</label>
             <input value={dest.phone} onChange={(e) => setD("phone", e.target.value)} className={cn(inputCls, "font-mono")} />
           </div>
         )
@@ -525,24 +525,24 @@ function AutoDisburseModal({ open, onClose, onConfirm, loan, applicant, loading,
           )}
           {dest.channel === "mobile" ? (
             <div className="space-y-1">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Mobile money number</label>
+              <label className="text-[10px] font-bold capitalize text-muted-foreground">Mobile money number</label>
               <input value={dest.phone} onChange={(e) => setD("phone", e.target.value)} className={cn(inputCls, "font-mono")} />
             </div>
           ) : (
             <div className="grid gap-2 sm:grid-cols-2">
               <div className="space-y-1 sm:col-span-2">
-                <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Bank</label>
+                <label className="text-[10px] font-bold capitalize text-muted-foreground">Bank</label>
                 <select value={dest.bank_code} onChange={(e) => setD("bank_code", e.target.value)} className={inputCls}>
                   <option value="">Choose the receiving bank…</option>
                   {(bankOptions?.banks || []).map((x) => <option key={x.code} value={x.code}>{x.name}</option>)}
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Account number</label>
+                <label className="text-[10px] font-bold capitalize text-muted-foreground">Account number</label>
                 <input value={dest.account_number} onChange={(e) => setD("account_number", e.target.value)} className={cn(inputCls, "font-mono")} />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Account name</label>
+                <label className="text-[10px] font-bold capitalize text-muted-foreground">Account name</label>
                 <input value={dest.name} onChange={(e) => setD("name", e.target.value)} className={inputCls} placeholder="As the bank has it" />
               </div>
             </div>
@@ -567,15 +567,15 @@ function AutoDisburseModal({ open, onClose, onConfirm, loan, applicant, loading,
   );
 }
 
+const PAYEE_KIND_LABEL = { supplier: "supplier", individual: "another person" };
 const payeeLine = (loan) => {
-  const how = { paybill: "Paybill", till: "Till", bank: "Bank", other: "" }[loan?.payee_channel] || "";
+  const how = { mtn: "MTN MoMo", airtel: "Airtel Money", cash: "Cash", paybill: "Paybill", till: "Till", bank: "Bank", other: "" }[loan?.payee_channel] || "";
   return [loan?.payee_name, [how, loan?.payee_account, loan?.payee_bank].filter(Boolean).join(" "),
           loan?.payee_reference && `acc ${loan.payee_reference}`].filter(Boolean).join(" · ");
 };
 
 function ManualDisburseModal({ open, onClose, onConfirm, loan, loading, fmt, disburseDate, setDisburseDate, reference, setReference,
   method, setMethod, account, setAccount, correcting = false, reason = "", setReason }) {
-  const { countryCode } = useLocalization();
   const input = "w-full rounded-xl border border-border bg-muted px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-primary/25 focus:border-brand-primary/40 transition-all";
   const missing = correcting ? !reason.trim() : (!method || (loan?.payee_type === "third_party" && !reference?.trim()));
   return (
@@ -593,29 +593,29 @@ function ManualDisburseModal({ open, onClose, onConfirm, loan, loading, fmt, dis
       <DisbursementAmountBox loan={loan} fmt={fmt} />
       {loan?.payee_type === "third_party" && (
         <div className="rounded-xl bg-brand-primary/5 border border-brand-primary/20 px-4 py-3 text-xs">
-          <p className="font-bold text-brand-primary">Paid to: {loan.payee_name}</p>
+          <p className="font-bold text-brand-primary">Paid to: {loan.payee_name}{PAYEE_KIND_LABEL[loan.payee_kind] ? ` (${PAYEE_KIND_LABEL[loan.payee_kind]})` : ""}</p>
           <p className="text-muted-foreground mt-0.5">{payeeLine(loan)}</p>
         </div>
       )}
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Sent by {!correcting && "*"}</label>
+          <label className="text-[10px] font-bold capitalize text-muted-foreground">Sent by {!correcting && "*"}</label>
           <select value={method} onChange={(e) => setMethod(e.target.value)} className={input}>
             <option value="">{correcting ? "Leave as it is" : "Choose…"}</option>
-            <option value="mpesa">{countryCode === "KE" ? "M-Pesa / mobile money" : "MTN Mobile Money"}</option>
+            <option value="mpesa">MTN Mobile Money</option>
             <option value="airtel">Airtel Money</option>
             <option value="bank">Bank</option>
             <option value="cash">Cash</option>
           </select>
         </div>
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">From account</label>
-          <input value={account} onChange={(e) => setAccount(e.target.value)} maxLength={60} placeholder="Account or paybill no."
+          <label className="text-[10px] font-bold capitalize text-muted-foreground">From account</label>
+          <input value={account} onChange={(e) => setAccount(e.target.value)} maxLength={60} placeholder="Account or merchant code"
             disabled={!method} className={`${input} disabled:opacity-50`} />
         </div>
       </div>
       <div className="space-y-1.5">
-        <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+        <label className="text-[10px] font-bold capitalize text-muted-foreground">
           Payment reference {loan?.payee_type === "third_party" && <span className="text-red-500">*</span>}
         </label>
         <input
@@ -624,7 +624,7 @@ function ManualDisburseModal({ open, onClose, onConfirm, loan, loading, fmt, dis
         />
       </div>
       <div className="space-y-1.5">
-        <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+        <label className="text-[10px] font-bold capitalize text-muted-foreground">
           Disbursement date
         </label>
         <input
@@ -638,7 +638,7 @@ function ManualDisburseModal({ open, onClose, onConfirm, loan, loading, fmt, dis
       </div>
       {correcting && (
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Reason *</label>
+          <label className="text-[10px] font-bold capitalize text-muted-foreground">Reason *</label>
           <input value={reason} onChange={(e) => setReason(e.target.value)} className={input} />
         </div>
       )}
@@ -646,9 +646,12 @@ function ManualDisburseModal({ open, onClose, onConfirm, loan, loading, fmt, dis
   );
 }
 
-/* Staff sends an M-Pesa STK prompt; the borrower enters their PIN on their phone.
-   Nothing is posted until M-Pesa confirms — the callback records the repayment. */
+/* Staff sends a payment prompt; the borrower enters their PIN on their phone.
+   With a mobile money API set up for prompts (Integrations → Bank → MTN MoMo)
+   it goes through that (banking request-to-pay), otherwise M-Pesa STK. Nothing
+   is posted until the provider confirms the payment. */
 function SendStkPromptModal({ open, onClose, loanId, phone, fmt, outstanding_balance, onPaid }) {
+  const [momo, setMomo]       = useState(null);     // { id, name, wallet_name } when prompts go via a mobile money API
   const [amount, setAmount]   = useState("");
   const [toOther, setToOther] = useState(false);
   const [other, setOther]     = useState("");
@@ -663,6 +666,11 @@ function SendStkPromptModal({ open, onClose, loanId, phone, fmt, outstanding_bal
 
   useEffect(() => {
     if (open) { setAmount(outstanding ? String(outstanding) : ""); setToOther(!phone); setOther(""); setStage("form"); setResult(null); setError(""); }
+    if (open) {
+      BankingService.getRequestOptions()
+        .then((r) => setMomo(r?.connections?.[0] || null))
+        .catch(() => setMomo(null));   // no bank integrations in the plan, or none set up: M-Pesa
+    }
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Poll every 3s while the prompt is on the borrower's phone.
@@ -671,7 +679,7 @@ function SendStkPromptModal({ open, onClose, loanId, phone, fmt, outstanding_bal
     let stopped = false;
     const tick = async () => {
       try {
-        const s = await LoanService.getStkPushStatus(result.id);
+        const s = momo ? await BankingService.getPaymentRequest(result.id) : await LoanService.getStkPushStatus(result.id);
         if (stopped) return;
         if (s.status !== "processing") {
           setResult((r) => ({ ...r, ...s }));
@@ -682,12 +690,15 @@ function SendStkPromptModal({ open, onClose, loanId, phone, fmt, outstanding_bal
     };
     const timer = setInterval(tick, 3000);
     return () => { stopped = true; clearInterval(timer); };
-  }, [stage, result?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [stage, result?.id, momo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const send = async () => {
     setStage("sending"); setError("");
     try {
-      const res = await LoanService.sendStkPush(loanId, { amount: amountNum, phone: toOther ? other.trim() : "" });
+      const to = toOther ? other.trim() : "";
+      const res = momo
+        ? await BankingService.sendPaymentRequest({ loan: loanId, amount: amountNum, phone: to, connection: momo.id })
+        : await LoanService.sendStkPush(loanId, { amount: amountNum, phone: to });
       setResult(res);
       setStage("waiting");
     } catch (e) {
@@ -704,7 +715,7 @@ function SendStkPromptModal({ open, onClose, loanId, phone, fmt, outstanding_bal
   return (
     <ModalShell
       open={open} onClose={close} loading={busy}
-      Icon={Smartphone} title="Send payment prompt"
+      Icon={Smartphone} title={momo ? `Send ${momo.wallet_name} prompt` : "Send payment prompt"}
       subtitle={`Outstanding: ${fmt(outstanding_balance)}`}
       iconBg="" iconColor="text-brand-primary dark:text-brand-secondary"
       footer={stage === "form" || stage === "sending" ? <>
@@ -716,7 +727,7 @@ function SendStkPromptModal({ open, onClose, loanId, phone, fmt, outstanding_bal
     >
       {(stage === "form" || stage === "sending") && <>
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Amount *</label>
+          <label className="text-[10px] font-bold capitalize text-muted-foreground">Amount *</label>
           <AmountInput unstyled decimals={0}
             step="1" min="1" value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))}
             className="w-full rounded-xl border border-border bg-muted px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-primary/25 focus:border-brand-primary/40 transition-all"
@@ -724,7 +735,7 @@ function SendStkPromptModal({ open, onClose, loanId, phone, fmt, outstanding_bal
           <p className="text-[10px] text-muted-foreground">Whole shillings only. Up to the outstanding balance.</p>
         </div>
         <div className="space-y-2">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Send to</label>
+          <label className="text-[10px] font-bold capitalize text-muted-foreground">Send to</label>
           {phone && (
             <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
               <input type="radio" checked={!toOther} onChange={() => setToOther(false)} className="accent-brand-primary" />
@@ -755,7 +766,7 @@ function SendStkPromptModal({ open, onClose, loanId, phone, fmt, outstanding_bal
         <div className="flex flex-col items-center text-center gap-3 py-4">
           <Loader2 className="h-8 w-8 animate-spin text-brand-primary dark:text-brand-secondary" />
           <p className="text-sm font-bold text-foreground">Waiting for the client to enter their PIN…</p>
-          <p className="text-xs text-muted-foreground">Prompt sent to {result?.phone_hint || "the phone"}. It expires in about a minute.</p>
+          <p className="text-xs text-muted-foreground">Prompt sent to {result?.phone_hint || "the phone"}. It expires in {momo ? "a few minutes" : "about a minute"}.</p>
         </div>
       )}
 
@@ -766,7 +777,7 @@ function SendStkPromptModal({ open, onClose, loanId, phone, fmt, outstanding_bal
             : <AlertCircle className="h-9 w-9 text-amber-500" />}
           <p className="text-sm font-bold text-foreground">{paid ? "Payment received" : (result?.title || "Not paid")}</p>
           <p className="text-xs text-muted-foreground">
-            {paid ? `${fmt(result?.amount)} has been received and applied to this loan.` : (result?.message || "The client didn't complete the payment.")}
+            {paid ? `${fmt(result?.amount)} has been received. ${momo ? (result?.message || "") : "It was applied to this loan."}` : (result?.message || "The client didn't complete the payment.")}
           </p>
         </div>
       )}
@@ -810,7 +821,7 @@ function RecordRepaymentModal({ open, onClose, onConfirm, loading, fmt, outstand
     >
       <div className="flex items-center justify-between rounded-xl border border-border bg-muted/60 px-4 py-3">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Outstanding balance</p>
+          <p className="text-[10px] font-bold capitalize text-muted-foreground">Outstanding balance</p>
           <p className="mt-0.5 text-xl font-bold tabular-nums text-brand-primary dark:text-brand-secondary">{fmt(outstanding_balance)}</p>
         </div>
         {outstanding > 0 && (
@@ -821,7 +832,7 @@ function RecordRepaymentModal({ open, onClose, onConfirm, loading, fmt, outstand
         )}
       </div>
       <div className="space-y-1.5">
-        <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Amount *</label>
+        <label className="text-[10px] font-bold capitalize text-muted-foreground">Amount *</label>
         <AmountInput unstyled
           step="0.01" min="0.01" value={amount}
           onChange={(e) => setAmount(e.target.value)}
@@ -835,7 +846,7 @@ function RecordRepaymentModal({ open, onClose, onConfirm, loading, fmt, outstand
         )}
       </div>
       <div className="space-y-1.5">
-        <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1">
+        <label className="text-[10px] font-bold capitalize text-muted-foreground flex items-center gap-1">
           <Calendar className="h-3 w-3" /> Payment date *
         </label>
         <input
@@ -845,7 +856,7 @@ function RecordRepaymentModal({ open, onClose, onConfirm, loading, fmt, outstand
         />
       </div>
       <div className="space-y-1.5">
-        <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Payment method *</label>
+        <label className="text-[10px] font-bold capitalize text-muted-foreground">Payment method *</label>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {methods.map(({ value, label, Icon }) => (
             <button
@@ -864,7 +875,7 @@ function RecordRepaymentModal({ open, onClose, onConfirm, loading, fmt, outstand
         </div>
       </div>
       <div className="space-y-1.5">
-        <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Reference no.</label>
+        <label className="text-[10px] font-bold capitalize text-muted-foreground">Reference no.</label>
         <input
           type="text" value={reference}
           onChange={(e) => setReference(e.target.value)}
@@ -946,7 +957,7 @@ function RolloverModal({
       <div className="grid grid-cols-2 gap-3">
         {/* Cumulative Interest rate override */}
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1">
+          <label className="text-[10px] font-bold capitalize text-muted-foreground flex items-center gap-1">
             <Percent className="h-2.5 w-2.5" /> Cumulative Interest (%)
           </label>
           <div className="relative">
@@ -966,7 +977,7 @@ function RolloverModal({
         </div>
         {/* Rollover processing fee — flat amount, default 500 */}
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1">
+          <label className="text-[10px] font-bold capitalize text-muted-foreground flex items-center gap-1">
             <HandCoins className="h-2.5 w-2.5" /> Rollover Processing Fee
           </label>
           <div className="relative">
@@ -987,7 +998,7 @@ function RolloverModal({
       </div>
 
       <div className="space-y-1.5">
-        <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1">
+        <label className="text-[10px] font-bold capitalize text-muted-foreground flex items-center gap-1">
           <Timer className="h-2.5 w-2.5" /> Duration
         </label>
         <div className="flex gap-2">
@@ -996,7 +1007,7 @@ function RolloverModal({
               key={d} type="button"
               disabled={loading}
               onClick={() => setDurationDays(String(d))}
-              className={`flex-1 rounded-xl py-2.5 text-[11px] font-bold uppercase tracking-widest border transition-all disabled:opacity-50 ${
+              className={`flex-1 rounded-xl py-2.5 text-[11px] font-bold capitalize border transition-all disabled:opacity-50 ${
                 durationDays === String(d)
                   ? "bg-brand-primary text-white border-brand-primary"
                   : "bg-card text-muted-foreground border-border hover:border-brand-primary/30 hover:text-brand-primary"
@@ -1018,7 +1029,7 @@ function RolloverModal({
 
       <div className="rounded-xl bg-brand-primary/5 border border-brand-primary/15 overflow-hidden">
         <div className="px-4 py-2.5 border-b border-brand-primary/10">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-brand-primary/50">Rollover preview</p>
+          <p className="text-[10px] font-bold capitalize text-brand-primary/50">Rollover preview</p>
         </div>
         <div className="px-4 py-3 space-y-2">
           {preview.map(([label, value]) => (
@@ -1048,7 +1059,7 @@ function DisbursementFailureBanner({ loan, fmt, onRetry, retryLoading }) {
         )}
         {loan.disbursement_failed_at && (
           <p className="text-[10px] text-red-400 mt-1 flex items-center gap-1">
-            <Clock className="h-3 w-3" /> Failed at {new Date(loan.disbursement_failed_at).toLocaleString("en-KE")}
+            <Clock className="h-3 w-3" /> Failed at {new Date(loan.disbursement_failed_at).toLocaleString("en-UG")}
           </p>
         )}
       </div>
@@ -1056,7 +1067,7 @@ function DisbursementFailureBanner({ loan, fmt, onRetry, retryLoading }) {
         <button
           onClick={onRetry}
           disabled={retryLoading}
-          className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[11px] font-bold uppercase tracking-widest bg-red-600 text-white hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed shrink-0 transition-all active:scale-[.97]"
+          className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[11px] font-bold capitalize bg-red-600 text-white hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed shrink-0 transition-all active:scale-[.97]"
         >
           {retryLoading
             ? <><Loader2 className="h-3 w-3 animate-spin" />Retrying…</>
@@ -1090,7 +1101,7 @@ function RetryDisbursementModal({ open, onClose, onConfirm, loan, loading, fmt }
       </p>
       {loan?.disbursement_error_message && (
         <div className="rounded-xl bg-red-50 border border-red-200 px-4 py-3">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-red-400 mb-1">Previous failure reason</p>
+          <p className="text-[10px] font-bold capitalize text-red-400 mb-1">Previous failure reason</p>
           <p className="text-xs text-red-600">{loan.disbursement_error_message}</p>
         </div>
       )}
@@ -1981,7 +1992,7 @@ export default function LoanApplicationDetailPage() {
         <div className="space-y-1.5">
           {defaultedSubs.length > 0 && (
             <>
-              <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Sub-status</label>
+              <label className="text-[10px] font-bold capitalize text-muted-foreground">Sub-status</label>
               <select value={writeOffSub} onChange={(e) => setWriteOffSub(e.target.value)} disabled={writeOffLoading}
                       className="w-full rounded-xl border border-border bg-muted px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-red-300 disabled:opacity-50">
                 <option value="">None</option>
@@ -1989,7 +2000,7 @@ export default function LoanApplicationDetailPage() {
               </select>
             </>
           )}
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Reason *</label>
+          <label className="text-[10px] font-bold capitalize text-muted-foreground">Reason *</label>
           <textarea
             value={writeOffReason}
             onChange={(e) => setWriteOffReason(e.target.value)}
@@ -2019,13 +2030,13 @@ export default function LoanApplicationDetailPage() {
         </>}
       >
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Sub-status</label>
+          <label className="text-[10px] font-bold capitalize text-muted-foreground">Sub-status</label>
           <select value={subChoice} onChange={(e) => setSubChoice(e.target.value)} disabled={subLoading}
                   className="w-full rounded-xl border border-border bg-muted px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-primary/25 disabled:opacity-50">
             <option value="">None</option>
             {subOptions.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Note</label>
+          <label className="text-[10px] font-bold capitalize text-muted-foreground">Note</label>
           <textarea value={subNote} onChange={(e) => setSubNote(e.target.value)} rows={2} disabled={subLoading}
                     placeholder="e.g. Demand letter sent by the advocate on 12 Nov"
                     className="w-full rounded-xl border border-border bg-muted px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-brand-primary/25 resize-none disabled:opacity-50" />
@@ -2047,7 +2058,7 @@ export default function LoanApplicationDetailPage() {
         </>}
       >
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Rejection reason *</label>
+          <label className="text-[10px] font-bold capitalize text-muted-foreground">Rejection reason *</label>
           <textarea
             value={rejectReason}
             onChange={(e) => setRejectReason(e.target.value)}
@@ -2074,7 +2085,7 @@ export default function LoanApplicationDetailPage() {
         </>}
       >
         <div className="space-y-1.5">
-          <label htmlFor="correct-reason" className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">What needs correcting? *</label>
+          <label htmlFor="correct-reason" className="text-[10px] font-bold capitalize text-muted-foreground">What needs correcting? *</label>
           <textarea
             id="correct-reason"
             value={correctReason}
@@ -2102,7 +2113,7 @@ export default function LoanApplicationDetailPage() {
         </>}
       >
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Staff member</label>
+          <label className="text-[10px] font-bold capitalize text-muted-foreground">Staff member</label>
           <select
             value={selectedOfficerId}
             onChange={(e) => setSelectedOfficerId(e.target.value)}
@@ -2132,7 +2143,7 @@ export default function LoanApplicationDetailPage() {
         </>}
       >
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Review reason *</label>
+          <label className="text-[10px] font-bold capitalize text-muted-foreground">Review reason *</label>
           <textarea
             value={reviewReason}
             onChange={(e) => setReviewReason(e.target.value)}
@@ -2230,7 +2241,7 @@ export default function LoanApplicationDetailPage() {
       >
         {loan_product?.early_repayment_discount_enabled && (
           <div className="rounded-xl bg-brand-secondary/10 border border-brand-secondary/30 p-4 space-y-2">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-brand-primary/60 mb-2">Discount terms</p>
+            <p className="text-[10px] font-bold capitalize text-brand-primary/60 mb-2">Discount terms</p>
             {[
               ["Threshold",     `${loan_product.early_repayment_threshold_days} days from disbursement`],
               ["Reduced rate",  `${loan_product.early_repayment_rate}% (vs ${interest_rate}% standard)`],
@@ -2407,7 +2418,7 @@ export default function LoanApplicationDetailPage() {
           <div className="col-span-2 bg-brand-accent relative px-6 py-4 flex flex-col justify-between overflow-hidden">
             <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle, rgba(154,209,71,0.15) 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
             <div className="relative space-y-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/40">{loan_product?.name || "Loan Application"}</p>
+              <p className="text-[10px] font-bold capitalize text-white/40">{loan_product?.name || "Loan Application"}</p>
               <h1 className="font-dm-mono text-2xl font-bold text-white leading-tight tracking-tight">{application_ref}</h1>
               <p className="text-[11px] text-white/35 mt-1 flex items-center gap-1.5">
                 <Calendar className="h-3 w-3" /> {fmtDate(application_date)}
@@ -2420,30 +2431,30 @@ export default function LoanApplicationDetailPage() {
               <RestructureLoanDialog loan={loan} open={restructureOpen} onClose={() => setRestructureOpen(false)}
                 onDone={fetchLoan} fmt={fmt} fmtDate={fmtDate} />
               {loan?.restructured_on && (
-                <span className="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wide"
+                <span className="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white capitalize tracking-wide"
                       title={`Restructured on ${fmtDate(loan.restructured_on)}`}>
                   {loan.charges_frozen ? "Restructured · Zero-rated" : "Restructured"}
                 </span>
               )}
               {loan?.sub_status && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wide"
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white capitalize tracking-wide"
                       title="Sub-status">
                   <span className={`h-1.5 w-1.5 rounded-full ${subStatusStyle(loan.sub_status.colour).dot}`} />
                   {loan.sub_status.name}
                 </span>
               )}
               {due_date && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white/60 uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white/60 capitalize tracking-wide">
                   <Clock className="h-2.5 w-2.5" /> Due {fmtDate(due_date)}
                 </span>
               )}
               {topup && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-brand-secondary/20 border border-brand-secondary/30 px-2.5 py-0.5 text-[10px] font-bold text-brand-secondary uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1 rounded-full bg-brand-secondary/20 border border-brand-secondary/30 px-2.5 py-0.5 text-[10px] font-bold text-brand-secondary capitalize tracking-wide">
                   <PlusCircle className="h-2.5 w-2.5" /> Top-up
                 </span>
               )}
               {has_rollover && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-brand-secondary/20 border border-brand-secondary/30 px-2.5 py-0.5 text-[10px] font-bold text-brand-secondary uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1 rounded-full bg-brand-secondary/20 border border-brand-secondary/30 px-2.5 py-0.5 text-[10px] font-bold text-brand-secondary capitalize tracking-wide">
                   <RefreshCw className="h-2.5 w-2.5" /> Rolled Over
                 </span>
               )}
@@ -2476,7 +2487,7 @@ export default function LoanApplicationDetailPage() {
                 { label: "Loan ID",     value: `#${loan.id}`,                             mono:   true  },
               ].map((s) => (
                 <div key={s.label} className="border-l-2 border-border pl-3">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{s.label}</p>
+                  <p className="text-[10px] font-bold capitalize text-muted-foreground">{s.label}</p>
                   <p className={`text-base font-bold leading-tight mt-0.5 ${s.accent ? "text-brand-primary" : "text-foreground"} ${s.mono ? "font-dm-mono text-sm" : ""}`}>
                     {s.value}
                   </p>
@@ -2563,7 +2574,7 @@ export default function LoanApplicationDetailPage() {
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
                     {cells.map((c, i) => (
                       <div key={`${c.label}-${i}`} className={cn("min-w-0 break-words px-4 py-3 border-b border-border", c.strong && "bg-brand-primary/5")}>
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{c.label}</p>
+                        <p className="text-[10px] font-bold capitalize text-muted-foreground">{c.label}</p>
                         <p className={cn("mt-1 font-bold", c.strong ? "text-lg text-brand-primary dark:text-brand-secondary" : "text-sm text-foreground")}>{c.value}</p>
                       </div>
                     ))}
@@ -2583,7 +2594,7 @@ export default function LoanApplicationDetailPage() {
                     { label: "Total outstanding", value: outstanding_balance, strong: true },
                   ].filter(Boolean).map((c) => (
                     <div key={c.label} className={cn("px-4 py-3 border-border lg:border-l lg:first:border-l-0", c.strong && "bg-brand-primary/5")}>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{c.label}</p>
+                      <p className="text-[10px] font-bold capitalize text-muted-foreground">{c.label}</p>
                       <p className={cn("mt-1 font-bold", c.strong ? "text-lg text-brand-primary dark:text-brand-secondary" : "text-sm text-foreground")}>{fmt(c.value)}</p>
                     </div>
                   ))}

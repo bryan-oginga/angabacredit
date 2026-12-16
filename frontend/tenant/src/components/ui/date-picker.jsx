@@ -102,7 +102,7 @@ export function DatePicker({ value, onChange, placeholder = "Pick a date", class
         {view === "days" && (
           <div className="grid grid-cols-7 gap-0.5 text-center">
             {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d) => (
-              <span key={d} className="py-1 text-[10px] font-semibold uppercase text-muted-foreground">{d}</span>
+              <span key={d} className="py-1 text-[10px] font-semibold capitalize text-muted-foreground">{d}</span>
             ))}
             {days.map((d) => {
               const active = selected && isSameDay(d, selected);

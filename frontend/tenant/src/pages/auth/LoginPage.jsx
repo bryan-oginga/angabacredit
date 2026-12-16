@@ -12,7 +12,7 @@ import { homePath } from '@/config/roles';
 const STAFF = isStaffSite();
 const OWNERS = isShareholderSite();
 import {
-  AUTH_WIDTH, BUTTON, CARD, ErrorBox, FORM, HEADER, INPUT, INPUT_ICON, LABEL, LINK_BUTTON, OtpInput, SUBTITLE, TITLE,
+  AUTH_WIDTH, AuthMessage, BUTTON, CARD, FORM, HEADER, INPUT, INPUT_ICON, LABEL, LINK_BUTTON, OtpInput, SUBTITLE, TITLE,
 } from '@/components/auth/authUi';
 
 
@@ -62,6 +62,13 @@ export default function LoginPage() {
       .catch(() => setLogo(false));
   }, []);
 
+  // Why the app signed them out (e.g. their working hours ended): shown once.
+  const [signedOutReason] = useState(() => {
+    const reason = sessionStorage.getItem('signout_reason');
+    sessionStorage.removeItem('signout_reason');
+    return reason;
+  });
+
   const { handleLogin, loading, error, clearError, otpRequired, otpMessage, handleVerifyOtp, cancelOtp } = useLogin();
 
   // useAuth owns the session: only used here for the redirect check
@@ -105,7 +112,7 @@ export default function LoginPage() {
             <Building2 className="w-8 h-8 text-[#c81e21] dark:text-[#ff9a9c]" />
             <div className="text-left">
               <h1 className="text-xl font-bold text-foreground">Angaba Credit</h1>
-              <p className="text-muted-foreground text-[10px] uppercase font-bold tracking-widest">{STAFF ? "Management Suite" : OWNERS ? "Shareholder Portal" : "Client Portal"}</p>
+              <p className="text-muted-foreground text-[10px] capitalize font-bold">{STAFF ? "Management Suite" : OWNERS ? "Shareholder Portal" : "Client Portal"}</p>
             </div>
           </div>
 
@@ -126,7 +133,7 @@ export default function LoginPage() {
                 </div>
 
                 <form onSubmit={handleOtpSubmit} className={FORM}>
-                  {error && <ErrorBox>{error}</ErrorBox>}
+                  {error && <AuthMessage>{error}</AuthMessage>}
 
                   <div>
                     <label className={LABEL}>Verification code</label>
@@ -181,7 +188,7 @@ export default function LoginPage() {
                 </div>
 
                 <form onSubmit={handleSubmit} className={FORM}>
-                  {error && <ErrorBox>{error}</ErrorBox>}
+                  {error ? <AuthMessage>{error}</AuthMessage> : signedOutReason && <AuthMessage>{signedOutReason}</AuthMessage>}
 
                   <div className="space-y-6">
                     <div>
@@ -252,7 +259,7 @@ export default function LoginPage() {
             )}
           </div>
 
-          <p className="mt-10 text-center text-[11px] text-muted-foreground/80 font-semibold uppercase tracking-[0.18em]">
+          <p className="mt-10 text-center text-[11px] text-muted-foreground/80 font-semibold capitalize">
             {STAFF ? "Encrypted · Audited · Isolated per institution" : "Your details are private and secure"}
           </p>
         </div>

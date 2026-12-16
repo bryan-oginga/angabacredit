@@ -320,8 +320,7 @@ class LoanDisbursementService:
                 raise ValidationError(
                     f"This loan is paid to {loan.payee_name or 'a third party'}, not the borrower. "
                     "Pay them, then record a manual disbursement with the payment reference, "
-                    "send it to their bank account through a bank integration, "
-                    "or to their paybill or till through Kopo Kopo."
+                    "or send it to their bank account through a bank integration."
                 )
 
             if enqueue:

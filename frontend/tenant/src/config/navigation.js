@@ -254,7 +254,7 @@ export const STAFF_NAVIGATION = [
     ],
   },
   MOBILE_APP_ITEM,
-  { path: '/support', label: 'Support', icon: Headset, type: 'single', feature_key: null },
+  { path: '/support', label: 'Customer Inquiries', icon: Headset, type: 'single', feature_key: null, perm: 'inquiries.view' },
 ];
 
 // Investors don't use the staff portal's pages — just their dashboard and insights.

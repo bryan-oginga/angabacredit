@@ -46,10 +46,16 @@ class TenantJWTAuthentication(JWTAuthentication):
         if not tenant_user:
             raise AuthenticationFailed("User not linked to tenant")
 
+        # ❌ Staff sign-in switched off, or their working hours ended, after this
+        # token was issued: out at once.
+        blocked = tenant_user.sign_in_block_message()
+        if blocked:
+            raise AuthenticationFailed(blocked)
+
         # ❌ Institution switched off for the mobile app after this token was
         # issued (Client.mobile_app_enabled) — staff and clients alike.
         if validated_token.get("channel") == "MOBILE" and not getattr(connection.tenant, "mobile_app_enabled", True):
-            raise AuthenticationFailed("Your institution doesn't use the LendPoint app.")
+            raise AuthenticationFailed("Your institution doesn't use the mobile app.")
 
         # ❌ Member's channel disabled after the token was issued — revoke
         # access immediately rather than waiting for the token to expire

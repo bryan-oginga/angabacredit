@@ -30,8 +30,10 @@ class _ShareFixture(_LoanFixture):
 
     def setUp(self):
         super().setUp()
-        from shareholders.models import Shareholder
+        from shareholders.models import Shareholder, ShareSettings
         self.factory = APIRequestFactory()
+        # The tests below issue thousands of shares, one at a time in places: lift Angaba's limits.
+        ShareSettings.objects.update_or_create(pk=1, defaults={"authorised_shares": None, "min_purchase": 0})
 
         def holder(name, freq, phone):
             return Shareholder.objects.create(
@@ -83,6 +85,35 @@ class RegisterTests(_ShareFixture):
         svc.transfer(self.ben, self.amy, shares=450, day=date(2026, 3, 2))
         with self.assertRaisesMessage(svc.ShareError, "since sold"):
             svc.undo(out)
+
+
+class ShareStructureTests(_ShareFixture):
+
+    def test_defaults_minimum_purchase_and_total(self):
+        from shareholders import services as svc
+        from shareholders.api.serializers import ShareSettingsSerializer
+        from shareholders.models import ShareSettings
+        ShareSettings.objects.all().delete()
+        s = ShareSettings.get()
+        self.assertEqual((s.authorised_shares, s.min_purchase, s.par_value), (100, 5, D("210000.00")))
+
+        with self.assertRaisesMessage(svc.ShareError, "minimum purchase is 5"):
+            svc.issue(self.amy, shares=4, price=s.par_value, day=date(2026, 1, 1))
+        svc.issue(self.amy, shares=60, price=s.par_value, day=date(2026, 1, 1))
+        with self.assertRaisesMessage(svc.ShareError, "past its 100 authorised shares"):
+            svc.issue(self.ben, shares=41, price=s.par_value, day=date(2026, 1, 1))
+        t = svc.issue(self.ben, shares=40, price=s.par_value, day=date(2026, 1, 1))
+        self.assertEqual(t.amount, D("8400000.00"))
+
+        # The total can't drop below what's issued; the minimum can't exceed the total.
+        self.assertFalse(ShareSettingsSerializer(s, data={"authorised_shares": 99}, partial=True).is_valid())
+        self.assertFalse(ShareSettingsSerializer(s, data={"min_purchase": 101}, partial=True).is_valid())
+        ser = ShareSettingsSerializer(s, data={"authorised_shares": 200, "min_purchase": 10, "par_value": "250000"},
+                                      partial=True)
+        self.assertTrue(ser.is_valid(), ser.errors)
+        ser.save()
+        with self.assertRaisesMessage(svc.ShareError, "minimum purchase is 10"):
+            svc.issue(self.ben, shares=5, price=D("250000"), day=date(2026, 2, 1))
 
 
 class DividendTests(_ShareFixture):

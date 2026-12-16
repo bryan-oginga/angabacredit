@@ -151,7 +151,7 @@ export default function CollateralTypesCard() {
                       <li key={f.field} className="flex items-center gap-2 text-xs text-muted-foreground">
                         <Lock className="h-3 w-3 shrink-0" />
                         <span>{f.label}</span>
-                        {f.required && <span className="text-[10px] font-bold uppercase text-destructive">required on loans</span>}
+                        {f.required && <span className="text-[10px] font-bold capitalize text-destructive">required on loans</span>}
                       </li>
                     ))}
                     {custom.map((f) => (
@@ -164,8 +164,8 @@ export default function CollateralTypesCard() {
                             {!f.collateral_type && " · every type"}
                             {(f.products || []).length > 0 && " · some products only"}
                           </span>
-                          {f.required && <span className="ml-1.5 text-[10px] font-bold uppercase text-destructive">required on loans</span>}
-                          {f.unique && <span className="ml-1.5 text-[10px] font-bold uppercase text-amber-600">unique</span>}
+                          {f.required && <span className="ml-1.5 text-[10px] font-bold capitalize text-destructive">required on loans</span>}
+                          {f.unique && <span className="ml-1.5 text-[10px] font-bold capitalize text-amber-600">unique</span>}
                         </span>
                         <button type="button" className="text-xs text-brand-primary hover:underline"
                           onClick={() => setForm({ ...EMPTY_FIELD, ...f, options: (f.options || []).join("\n"), typeKey: t.key })}>Edit</button>

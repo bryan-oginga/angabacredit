@@ -111,7 +111,10 @@ def issue(holder: Shareholder, *, shares: int, price: Decimal, day: date, method
     if price < 0:
         raise ShareError("The price can't be negative.")
     from shareholders.models import ShareSettings
-    cap = ShareSettings.get().authorised_shares
+    s = ShareSettings.get()
+    if s.min_purchase and shares < s.min_purchase:
+        raise ShareError(f"The minimum purchase is {s.min_purchase:,} shares.")
+    cap = s.authorised_shares
     if cap and total_shares() + shares > cap:
         raise ShareError(f"That takes the company past its {cap:,} authorised shares "
                          f"({total_shares():,} already issued).")

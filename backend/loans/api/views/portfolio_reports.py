@@ -15,6 +15,7 @@ reports need cbk_reporting (Professional and up) plus the organisation's switch.
 branch/officer scoped via lendpoint.common.scoping, like the other reports.
 """
 from collections import Counter, defaultdict
+from functools import lru_cache
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -1141,6 +1142,25 @@ _OTHER_SOURCE = {"SAVINGS": "Group savings", "PAYROLL": "Payroll deduction", "bu
                  "reconciliation": "Reconciliation"}
 
 
+@lru_cache(maxsize=256)
+def _integration_channel_for(schema, origin):
+    from finance.services.accounting_service import AIRTEL, MPESA, _bank_connection_for
+    conn = _bank_connection_for(origin)
+    cls = conn.provider_class if conn else None
+    account = getattr(cls, "ledger_account", "") if cls else ""
+    # A connection's provider never changes, so this is safe to keep per schema.
+    if account == MPESA:
+        return "mtn", f"{cls.short_name} API"
+    if account == AIRTEL:
+        return "airtel", f"{cls.short_name} API"
+    return "bank", "Bank integration"
+
+
+def _integration_channel(origin):
+    from django.db import connection
+    return _integration_channel_for(connection.schema_name, origin)
+
+
 def _payment_channel(entry):
     """
     (channel key, detail) for one repayment: how the money came in. Follows
@@ -1151,7 +1171,7 @@ def _payment_channel(entry):
     from finance.services.accounting_service import manual_method
     origin = entry.ledger_origin or ""
     if origin.startswith("bank:"):
-        return "bank", "Bank integration"
+        return _integration_channel(origin)
     if origin.startswith("kopokopo") or any(k in origin for k in ("mpesa", "stk", "ussd")):
         return "mtn", "Automatic"
     if origin in ("manual_repayment", "manual"):

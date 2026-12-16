@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% firstof subject "LendPoint" %}</title>
+  <title>{% firstof subject platform_name %}</title>
   <style>
     /* Clients that honour <style> get these; the inline styles below cover the rest. */
     .lp-body p { margin: 0 0 14px; }
@@ -28,7 +28,7 @@
       <td align="center" class="lp-outer" style="padding:40px 16px;">
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:580px;">
 
-          <!-- Header: the lender's logo and name when sent on its behalf (brand), else LendPoint's. -->
+          <!-- Header: the lender's logo and name when sent on its behalf (brand), else the platform's. -->
           <tr>
             <td style="padding:0 0 16px;">
               <table role="presentation" cellpadding="0" cellspacing="0" border="0">
@@ -37,8 +37,7 @@
                   {% if brand.logo_url %}<td style="padding:0 10px 0 0; vertical-align:middle;"><img src="{{ brand.logo_url }}" height="36" alt="" style="display:block; height:36px; width:auto; max-width:140px; border:0;"></td>{% endif %}
                   <td style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; vertical-align:middle; font-size:20px; line-height:28px; font-weight:800; letter-spacing:-0.3px; color:{{ brand.color }};">{{ brand.name }}</td>
                   {% else %}
-                  <td style="padding:0 8px 0 0; vertical-align:middle;"><img src="https://www.lendpoint.africa/static/lassets/images/email/logo-mark.png" width="28" height="28" alt="" style="display:block; border:0;"></td>
-                  <td style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; vertical-align:middle; font-size:22px; line-height:28px; font-weight:800; letter-spacing:-0.5px; color:#194335;">LendPoint</td>
+                  <td style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; vertical-align:middle; font-size:22px; line-height:28px; font-weight:800; letter-spacing:-0.5px; color:#194335;">{{ platform_name }}</td>
                   {% endif %}
                 </tr>
               </table>
@@ -56,7 +55,7 @@
                   </td>
                 </tr>
                 <!-- Footer, inside the card. A lender's emails carry its own contacts;
-                     LendPoint's carry our socials and contacts. Icons are PNGs in staticfiles/lassets/images/email/. -->
+                     the platform's carry its name and site. Icons are PNGs in staticfiles/lassets/images/email/. -->
                 <tr>
                   <td align="center" class="lp-foot" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding:18px 40px 16px; background-color:{% if brand %}{{ brand.color }}{% else %}#194335{% endif %};">
                     {% if brand %}
@@ -64,28 +63,15 @@
                     {% if brand.phone or brand.email %}
                     <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="lp-stack" style="margin-top:8px; font-size:12px; line-height:15px; color:#d7e6dd;">
                       <tr>
-                        {% if brand.phone %}<td style="padding:0 8px; white-space:nowrap;"><img src="https://www.lendpoint.africa/static/lassets/images/email/ic-phone.png" width="12" height="12" alt="" style="display:inline-block; vertical-align:-1px; border:0; margin-right:5px;"><a href="tel:{{ brand.phone }}" style="color:#d7e6dd; text-decoration:none; font-weight:400;">{{ brand.phone }}</a></td>{% endif %}
-                        {% if brand.email %}<td style="padding:0 8px; white-space:nowrap;"><img src="https://www.lendpoint.africa/static/lassets/images/email/ic-mail-muted.png" width="12" height="12" alt="" style="display:inline-block; vertical-align:-1px; border:0; margin-right:5px;"><a href="mailto:{{ brand.email }}" style="color:#d7e6dd; text-decoration:none; font-weight:400;">{{ brand.email }}</a></td>{% endif %}
+                        {% if brand.phone %}<td style="padding:0 8px; white-space:nowrap;"><img src="{{ platform_url }}/static/lassets/images/email/ic-phone.png" width="12" height="12" alt="" style="display:inline-block; vertical-align:-1px; border:0; margin-right:5px;"><a href="tel:{{ brand.phone }}" style="color:#d7e6dd; text-decoration:none; font-weight:400;">{{ brand.phone }}</a></td>{% endif %}
+                        {% if brand.email %}<td style="padding:0 8px; white-space:nowrap;"><img src="{{ platform_url }}/static/lassets/images/email/ic-mail-muted.png" width="12" height="12" alt="" style="display:inline-block; vertical-align:-1px; border:0; margin-right:5px;"><a href="mailto:{{ brand.email }}" style="color:#d7e6dd; text-decoration:none; font-weight:400;">{{ brand.email }}</a></td>{% endif %}
                       </tr>
                     </table>
                     {% endif %}
                     <p style="margin:8px 0 0; font-size:11px; line-height:1.5; color:#d7e6dd; opacity:0.8;">&copy; {% firstof year current_year %} {{ brand.name }}{% if brand.website %} &middot; <a href="{% if '://' not in brand.website %}https://{% endif %}{{ brand.website }}" style="color:#d7e6dd; text-decoration:none; font-weight:400;">{{ brand.website }}</a>{% endif %}</p>
                     {% else %}
-                    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-                      <tr>
-                        <td style="padding:0 9px;"><a href="https://www.facebook.com/briliotechnologies" target="_blank"><img src="https://www.lendpoint.africa/static/lassets/images/email/social-facebook.png" width="18" height="18" alt="Facebook" style="display:block; border:0;"></a></td>
-                        <td style="padding:0 9px;"><a href="https://www.linkedin.com/company/brilio-technologies" target="_blank"><img src="https://www.lendpoint.africa/static/lassets/images/email/social-linkedin.png" width="18" height="18" alt="LinkedIn" style="display:block; border:0;"></a></td>
-                        <td style="padding:0 9px;"><a href="https://www.youtube.com/@brilio-technologies" target="_blank"><img src="https://www.lendpoint.africa/static/lassets/images/email/social-youtube.png" width="18" height="18" alt="YouTube" style="display:block; border:0;"></a></td>
-                        <td style="padding:0 9px;"><a href="https://wa.me/254799043853" target="_blank"><img src="https://www.lendpoint.africa/static/lassets/images/email/social-whatsapp.png" width="18" height="18" alt="WhatsApp" style="display:block; border:0;"></a></td>
-                      </tr>
-                    </table>
-                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="lp-stack" style="margin-top:12px; font-size:12px; line-height:15px; color:#d7e6dd;">
-                      <tr>
-                        <td style="padding:0 8px; white-space:nowrap;"><img src="https://www.lendpoint.africa/static/lassets/images/email/ic-phone.png" width="12" height="12" alt="" style="display:inline-block; vertical-align:-1px; border:0; margin-right:5px;"><a href="tel:+254799043853" style="color:#d7e6dd; text-decoration:none; font-weight:400;">+254 799 043 853</a></td>
-                        <td style="padding:0 8px; white-space:nowrap;"><img src="https://www.lendpoint.africa/static/lassets/images/email/ic-mail-muted.png" width="12" height="12" alt="" style="display:inline-block; vertical-align:-1px; border:0; margin-right:5px;"><a href="mailto:info@briliotechnologies.com" style="color:#d7e6dd; text-decoration:none; font-weight:400;">info@briliotechnologies.com</a></td>
-                      </tr>
-                    </table>
-                    <p style="margin:8px 0 0; font-size:11px; line-height:1.5; color:#9fbcae;">&copy; {% firstof year current_year %} {% firstof platform_name "LendPoint" %} by Brilio Technologies &middot; <a href="https://www.lendpoint.africa" style="color:#9fbcae; text-decoration:none; font-weight:400;">lendpoint.africa</a></p>
+                    <p style="margin:0; font-size:14px; line-height:20px; font-weight:700; color:#ffffff;">{{ platform_name }}</p>
+                    <p style="margin:8px 0 0; font-size:11px; line-height:1.5; color:#9fbcae;">&copy; {% firstof year current_year %} {{ platform_name }} &middot; <a href="{{ platform_url }}" style="color:#9fbcae; text-decoration:none; font-weight:400;">{{ platform_url|cut:"https://" }}</a></p>
                     {% endif %}
                   </td>
                 </tr>

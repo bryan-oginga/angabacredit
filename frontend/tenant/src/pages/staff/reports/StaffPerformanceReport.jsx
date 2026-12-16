@@ -185,7 +185,7 @@ export default function StaffPerformanceReport() {
               <Card className="border shadow-sm bg-brand-primary border-brand-primary">
                 <CardContent className="pt-4 pb-3.5">
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-white/60">Org Target</p>
+                    <p className="text-xs font-semibold capitalize tracking-wide text-white/60">Org Target</p>
                     {!targetEditing && !portfolio && canSetTargets && (
                       <button onClick={startEditingTarget} className="text-white/60 hover:text-white transition-colors" title="Edit target">
                         <Pencil className="h-3 w-3" />
@@ -226,7 +226,7 @@ export default function StaffPerformanceReport() {
               ].map((s) => (
                 <Card key={s.label} className="border shadow-sm border-border">
                   <CardContent className="pt-4 pb-3.5">
-                    <p className="text-xs font-semibold uppercase tracking-wide mb-2 text-muted-foreground">{s.label}</p>
+                    <p className="text-xs font-semibold capitalize tracking-wide mb-2 text-muted-foreground">{s.label}</p>
                     <p className="text-2xl font-bold tabular-nums text-brand-primary">{s.value}</p>
                   </CardContent>
                 </Card>
@@ -293,7 +293,7 @@ export default function StaffPerformanceReport() {
                   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                     {weekly.map((w) => (
                       <div key={w.label} className="rounded-xl border border-border p-3.5">
-                        <p className="text-xs font-bold text-muted-foreground uppercase tracking-wide">{w.label}</p>
+                        <p className="text-xs font-bold text-muted-foreground capitalize tracking-wide">{w.label}</p>
                         <p className="text-[10px] text-muted-foreground mb-2">
                           {new Date(w.start_date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                           {" – "}
@@ -326,13 +326,13 @@ export default function StaffPerformanceReport() {
                     <table className="w-full text-sm">
                       <thead>
                         <tr className={HEAD_ROW}>
-                          <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wide">Employee ID</th>
-                          <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wide">Full Name</th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wide">Target</th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wide">Collected</th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wide">Pending</th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wide">Collection Rate</th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-muted-foreground uppercase tracking-wide">New Clients</th>
+                          <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground capitalize tracking-wide">Employee ID</th>
+                          <th className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground capitalize tracking-wide">Full Name</th>
+                          <th className="px-4 py-3 text-right text-xs font-semibold text-muted-foreground capitalize tracking-wide">Target</th>
+                          <th className="px-4 py-3 text-right text-xs font-semibold text-muted-foreground capitalize tracking-wide">Collected</th>
+                          <th className="px-4 py-3 text-right text-xs font-semibold text-muted-foreground capitalize tracking-wide">Pending</th>
+                          <th className="px-4 py-3 text-right text-xs font-semibold text-muted-foreground capitalize tracking-wide">Collection Rate</th>
+                          <th className="px-4 py-3 text-right text-xs font-semibold text-muted-foreground capitalize tracking-wide">New Clients</th>
                           {canSetTargets && <th className="px-4 py-3" />}
                         </tr>
                       </thead>
@@ -376,7 +376,7 @@ export default function StaffPerformanceReport() {
                           );
                         })}
                         <tr className="bg-brand-primary/5 border-t-2 border-brand-primary/20 font-bold">
-                          <td colSpan={2} className="px-4 py-3 text-brand-primary uppercase tracking-wide text-xs">TOTALS</td>
+                          <td colSpan={2} className="px-4 py-3 text-brand-primary capitalize tracking-wide text-xs">TOTALS</td>
                           <td className="px-4 py-3 text-right tabular-nums">{fmtMoney(data?.totals?.target_amount, sym)}</td>
                           <td className="px-4 py-3 text-right tabular-nums text-brand-primary">{fmtMoney(data?.totals?.collected_amount, sym)}</td>
                           <td className="px-4 py-3 text-right tabular-nums text-amber-600">{fmtMoney(data?.totals?.pending_amount, sym)}</td>

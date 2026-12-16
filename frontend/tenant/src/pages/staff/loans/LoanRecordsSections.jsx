@@ -31,7 +31,7 @@ function Card({ title, icon: Icon, action, children }) {
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-border bg-muted/70">
         <div className="flex items-center gap-2">
           <Icon className="h-3.5 w-3.5 text-brand-primary/50" />
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">{title}</p>
+          <p className="text-[11px] font-bold capitalize text-muted-foreground">{title}</p>
         </div>
         {action}
       </div>
@@ -304,7 +304,7 @@ export function CollateralCard({ loanId, loanCategory, productId, canEdit, fmt, 
                 <div className="flex items-start gap-3">
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-foreground truncate">{c.name}</p>
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{c.type_label || c.type}{c.category_name && ` · ${c.category_name}`}</p>
+                    <p className="text-[11px] font-medium capitalize tracking-wide text-muted-foreground">{c.type_label || c.type}{c.category_name && ` · ${c.category_name}`}</p>
                   </div>
                   {canEdit && (
                     <div className="flex items-center gap-0.5 shrink-0">
@@ -325,7 +325,7 @@ export function CollateralCard({ loanId, loanCategory, productId, canEdit, fmt, 
                 {/* value and custody — the two things that matter most */}
                 <div className="flex items-end justify-between gap-3 rounded-lg bg-muted/50 px-3 py-2.5">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Second-hand value</p>
+                    <p className="text-[10px] font-semibold capitalize tracking-wide text-muted-foreground">Second-hand value</p>
                     <p className="text-base font-bold text-brand-primary tabular-nums">
                       {c.valuation != null ? fmt(c.valuation) : <span className="text-xs font-normal italic text-muted-foreground">Not set</span>}
                     </p>
@@ -342,7 +342,7 @@ export function CollateralCard({ loanId, loanCategory, productId, canEdit, fmt, 
                   <dl className="grid grid-cols-2 gap-x-4 gap-y-2">
                     {specs.map(([k, v]) => (
                       <div key={k} className="min-w-0">
-                        <dt className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{k}</dt>
+                        <dt className="text-[10px] font-semibold capitalize tracking-wide text-muted-foreground">{k}</dt>
                         <dd className="text-xs font-medium text-foreground truncate" title={String(v)}>{v}</dd>
                       </div>
                     ))}
@@ -479,7 +479,7 @@ export function PenaltiesCard({ loanId, canWaive, canCharge, fmt, fmtDate, onCha
                 <thead>
                   <tr className="bg-brand-primary text-white">
                     {["Date", "Penalty", "Charged", "Paid", "Owing", ""].map((h, i) => (
-                      <th key={i} className={`px-4 py-2 text-[10px] font-bold uppercase tracking-wide whitespace-nowrap ${i >= 2 ? "text-right" : "text-left"}`}>{h}</th>
+                      <th key={i} className={`px-4 py-2 text-[10px] font-bold capitalize tracking-wide whitespace-nowrap ${i >= 2 ? "text-right" : "text-left"}`}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -621,13 +621,13 @@ export function LoanDetailsCard({ loan, canEdit, onSaved }) {
         <div className="grid sm:grid-cols-2">
           {loan.product_category && (
             <div className="px-4 py-2.5 border-b border-border">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Item type</p>
+              <p className="text-[10px] font-bold capitalize text-muted-foreground">Item type</p>
               <p className="text-sm font-semibold mt-0.5">{loan.product_category.name}</p>
             </div>
           )}
           {defs.map((f) => (
             <div key={f.key} className="px-4 py-2.5 border-b border-border">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{f.label}</p>
+              <p className="text-[10px] font-bold capitalize text-muted-foreground">{f.label}</p>
               <p className="text-sm font-semibold mt-0.5">
                 {formatCustomValue(f, loan.custom_fields?.[f.key]) || <span className="text-muted-foreground/50 font-normal italic text-xs">—</span>}
               </p>
@@ -661,7 +661,7 @@ function Field({ label, children }) {
 export function NotesCard({ loanId, memberId, canEdit, fmt, fmtDate, split = false }) {
   const [notes, setNotes] = useState(null);
   const [form, setForm] = useState({ text: "", contact_method: "", promise_date: "", promise_amount: "" });
-  const { currencySymbol: currency = "KSh" } = useLocalization();
+  const { currencySymbol: currency = "USh" } = useLocalization();
   const [saving, setSaving] = useState(false);
   const load = () => (memberId ? LoanService.listMemberNotes(memberId) : LoanService.listLoanNotes(loanId))
     .then(setNotes).catch(() => setNotes([]));
@@ -737,7 +737,7 @@ export function NotesCard({ loanId, memberId, canEdit, fmt, fmtDate, split = fal
             {fmtDate(n.created_at)} · {n.author || "—"}
             {n.contact_method && <> · {label(CONTACT, n.contact_method)}</>}
             {memberId && n.loan_ref && <> · Loan {n.loan_ref}</>}
-            {n.imported_from && <span className="ml-1.5 rounded bg-muted px-1 py-0.5 text-[9px] font-bold uppercase">{n.imported_from}</span>}
+            {n.imported_from && <span className="ml-1.5 rounded bg-muted px-1 py-0.5 text-[9px] font-bold capitalize">{n.imported_from}</span>}
           </p>
           <p className="text-sm whitespace-pre-line">{n.text}</p>
           {(n.promise_date || n.promise_amount) && (
@@ -904,7 +904,7 @@ export function SourceRecordDialog({ open, onClose, kind, id, title }) {
               <div key={r.external_ref} className="space-y-3">
                 {tables(r).map(([name, values]) => (
                   <div key={name} className="rounded-lg border">
-                    <p className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground bg-muted/60">{name.replace(/_/g, " ")}</p>
+                    <p className="px-3 py-1.5 text-[11px] font-bold capitalize tracking-wide text-muted-foreground bg-muted/60">{name.replace(/_/g, " ")}</p>
                     <div className="grid sm:grid-cols-2 text-xs">
                       {Object.entries(values).filter(([, v]) => v !== "" && v != null).map(([k, v]) => (
                         <div key={k} className="flex gap-2 border-t px-3 py-1.5">
@@ -919,7 +919,7 @@ export function SourceRecordDialog({ open, onClose, kind, id, title }) {
             ))}
             {data.records.some((r) => r.entity === "repayment") && (
               <div className="rounded-lg border overflow-x-auto">
-                <p className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground bg-muted/60">Repayments with their split</p>
+                <p className="px-3 py-1.5 text-[11px] font-bold capitalize tracking-wide text-muted-foreground bg-muted/60">Repayments with their split</p>
                 <table className="w-full text-xs">
                   <thead><tr className="text-muted-foreground">{["Date", "Paid", "Principal", "Interest", "Fees", "Penalty", "Description"].map((h) => <th key={h} className="px-3 py-1.5 text-left">{h}</th>)}</tr></thead>
                   <tbody>
@@ -937,7 +937,7 @@ export function SourceRecordDialog({ open, onClose, kind, id, title }) {
             )}
             {data.activity.length > 0 && (
               <div className="rounded-lg border">
-                <p className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground bg-muted/60">Activity log in the old system</p>
+                <p className="px-3 py-1.5 text-[11px] font-bold capitalize tracking-wide text-muted-foreground bg-muted/60">Activity log in the old system</p>
                 <div className="divide-y text-xs max-h-64 overflow-y-auto">
                   {data.activity.map((a, i) => (
                     <div key={i} className="px-3 py-1.5 flex gap-3">

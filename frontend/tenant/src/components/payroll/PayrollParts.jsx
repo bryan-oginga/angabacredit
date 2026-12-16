@@ -24,11 +24,11 @@ export function Pill({ status, label }) {
   );
 }
 
-/* Kenya gets PAYE / NSSF / SHIF / housing levy, P9s and KRA returns; everywhere else
-   the organisation's own statutory deductions (Payroll → Settings). */
+/* The organisation's own statutory deductions (Payroll → Settings), e.g. Uganda's PAYE
+   and NSSF. The Kenyan rule set is only for a workspace set to Kenya. */
 export function useKenyaPayroll() {
   const { countryCode, countryName } = useLocalization() || {};
-  return { kenya: (countryCode || "KE") === "KE", countryName: countryName || "your country" };
+  return { kenya: countryCode === "KE", countryName: countryName || "your country" };
 }
 
 export function useMoney() {
@@ -78,7 +78,7 @@ export function SummaryStrip({ items }) {
       <div className={cn("grid grid-cols-2 divide-border", items.length >= 4 && "md:grid-cols-4 md:divide-x")}>
         {items.map(({ label, value, icon: Icon, hint, tone }) => (
           <div key={label} className="px-5 py-4">
-            <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold capitalize tracking-wide text-muted-foreground">
               {Icon && <Icon className="h-3.5 w-3.5 text-brand-primary dark:text-brand-secondary" />}{label}
             </p>
             <p className={cn("mt-1.5 text-lg font-bold tabular-nums", tone === "brand" ? "text-brand-primary dark:text-brand-secondary" : "text-foreground")}>{value}</p>

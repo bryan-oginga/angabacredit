@@ -201,6 +201,35 @@ class PayeeTests(_Fixture):
                          ("third_party", "522533", "KB/2231"))
         self.assertEqual(loan.payee_label(), "Kisumu Boys (M-Pesa paybill 522533, acc KB/2231)")
 
+    def test_mobile_money_payee_and_kind(self):
+        s, ok = self.apply(self.members[2], self.school, custom_fields=self.SCHOOL,
+                           payee={"kind": "individual", "name": "Jane Akello", "channel": "mtn", "account": "12345"})
+        self.assertFalse(ok)
+        self.assertIn("mobile money", str(s.errors["payee"]))
+        s, ok = self.apply(self.members[2], self.school, custom_fields=self.SCHOOL,
+                           payee={"kind": "individual", "name": "Jane Akello", "channel": "mtn",
+                                  "account": "0772 123 456"})
+        self.assertTrue(ok, s.errors)
+        loan = s.save()
+        self.assertEqual((loan.payee_type, loan.payee_kind, loan.payee_account),
+                         ("third_party", "individual", "256772123456"))
+        self.assertEqual(loan.payee_label(), "Jane Akello (MTN Mobile Money 256772123456)")
+
+    def test_product_limits_who_can_be_paid(self):
+        self.school.payee_options = ["supplier"]
+        self.school.save(update_fields=["payee_options"])
+        s, ok = self.apply(self.members[2], self.school, custom_fields=self.SCHOOL)
+        self.assertFalse(ok)
+        self.assertIn("not the borrower", str(s.errors["payee"]))
+        s, ok = self.apply(self.members[2], self.school, custom_fields=self.SCHOOL,
+                           payee={"kind": "individual", "name": "Jane", "channel": "cash"})
+        self.assertFalse(ok)
+        self.assertIn("another person", str(s.errors["payee"]))
+        s, ok = self.apply(self.members[2], self.school, custom_fields=self.SCHOOL,
+                           payee={"kind": "supplier", "name": "Kisumu Boys", "channel": "cash"})
+        self.assertTrue(ok, s.errors)
+        self.assertEqual(s.save().payee_kind, "supplier")
+
     def test_third_party_loans_cannot_go_by_b2c_and_record_the_reference(self):
         from django.core.exceptions import ValidationError
         from loans.services.approval_service import LoanApprovalService

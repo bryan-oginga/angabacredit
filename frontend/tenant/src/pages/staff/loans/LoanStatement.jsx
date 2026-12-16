@@ -24,10 +24,10 @@ import { StatCard, StatGrid, SearchField, FilterSelect, ClearFilters, ListTitle 
 import { ArrowLeft, ChevronDown, Loader2 } from "lucide-react";
 
 const fmtDate = (v) =>
-  v ? new Date(v).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" }) : "—";
+  v ? new Date(v).toLocaleDateString("en-UG", { day: "numeric", month: "short", year: "numeric" }) : "—";
 
 const fmtMoney = (v, sym) =>
-  `${sym} ${Number(v ?? 0).toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  `${sym} ${Number(v ?? 0).toLocaleString("en-UG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 // Overdue / due today come from the server, the same as on the loan page and lists.
 const statusLabel = (loan) => {
@@ -116,7 +116,7 @@ const exportPDF = async ({ loan, transactions, currencySymbol, biz, statementDat
   // ── Title + meta ──────────────────────────────────────────────────────────
   let y = hb + 7;
   doc.setFontSize(12); doc.setFont("helvetica", "bold"); doc.setTextColor(25, 67, 53);
-  doc.text("LOAN STATEMENT", m, y);
+  doc.text("Loan Statement", m, y);
   doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(70);
   [
     ["Client:",         clientName],
@@ -152,7 +152,7 @@ const exportPDF = async ({ loan, transactions, currencySymbol, biz, statementDat
 
   // ── Loan details row ──────────────────────────────────────────────────────
   doc.setFontSize(9); doc.setFont("helvetica", "bold"); doc.setTextColor(25, 67, 53);
-  doc.text("LOAN DETAILS", m, y); y += 2;
+  doc.text("Loan Details", m, y); y += 2;
   autoTable(doc, {
     startY: y,
     columns: [
@@ -177,7 +177,7 @@ const exportPDF = async ({ loan, transactions, currencySymbol, biz, statementDat
   // ── Transaction history ───────────────────────────────────────────────────
   y = doc.lastAutoTable.finalY + 10;
   doc.setFontSize(9); doc.setFont("helvetica", "bold"); doc.setTextColor(25, 67, 53);
-  doc.text("TRANSACTION HISTORY", m, y); y += 2;
+  doc.text("Transaction History", m, y); y += 2;
 
   const sorted = [...transactions].sort((a, b) => new Date(a.date) - new Date(b.date));
   autoTable(doc, {
@@ -276,7 +276,7 @@ export default function LoanStatementPage() {
   }, [txns, typeFilt, search]);
 
   const totalRepaid   = useMemo(() => txns.filter(t => t.type === "Repayment").reduce((s, t) => s + Number(t.amount ?? 0), 0), [txns]);
-  const statementDate = new Date().toLocaleDateString("en-KE", { day: "numeric", month: "long", year: "numeric" });
+  const statementDate = new Date().toLocaleDateString("en-UG", { day: "numeric", month: "long", year: "numeric" });
 
   if (loading) return <div className="flex items-center justify-center min-h-[60vh]"><Loader2 className="h-8 w-8 animate-spin text-brand-primary" /></div>;
   if (error)   return <div className="p-6 text-red-500">Error loading statement: {error.message}</div>;
@@ -382,7 +382,7 @@ export default function LoanStatementPage() {
                   <tr>
                     {["Date", "Type", "Method", "Reference", "Amount", "Notes", ""].map(h => (
                       <th key={h}
-                          className={cn("px-3 py-3 text-[11px] font-semibold uppercase tracking-wider text-white whitespace-nowrap",
+                          className={cn("px-3 py-3 text-[11px] font-semibold capitalize text-white whitespace-nowrap",
                             h === "Amount" ? "text-right" : "text-left")}>
                         {h}
                       </th>

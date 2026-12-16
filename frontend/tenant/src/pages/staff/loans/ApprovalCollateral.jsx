@@ -19,7 +19,7 @@ export default function ApprovalCollateral({ loanId, fmt }) {
 
   return (
     <div className="space-y-2">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Collateral</p>
+      <p className="text-[10px] font-bold capitalize text-muted-foreground">Collateral</p>
       {items.map((c) => {
         const photos = docs.filter((d) => d.collateral === c.id && isPhoto(d));
         return (

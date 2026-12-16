@@ -27,11 +27,11 @@ import { cn } from "@/lib/utils";
 
 const formatDate = (value) =>
   value
-    ? new Date(value).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" })
+    ? new Date(value).toLocaleDateString("en-UG", { day: "numeric", month: "short", year: "numeric" })
     : "—";
 
 const formatDateTime = (value) =>
-  new Date(value).toLocaleString("en-KE", {
+  new Date(value).toLocaleString("en-UG", {
     day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
   });
 
@@ -48,7 +48,7 @@ const timeAgo = (value) => {
 
 const NameTile = ({ label, value }) => (
   <div className="rounded-xl bg-muted/50 px-4 py-3">
-    <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
+    <p className="text-[11px] font-medium capitalize text-muted-foreground">{label}</p>
     <p className="mt-1 text-[15px] font-semibold text-foreground truncate">{value || "—"}</p>
   </div>
 );
@@ -57,7 +57,7 @@ const InfoRow = ({ icon: Icon, label, value, href, emptyHint, onAdd }) => (
   <div className="flex items-center gap-4 px-4 py-3.5">
     <Icon className="h-4 w-4 shrink-0 text-brand-primary" />
     <div className="min-w-0 flex-1">
-      <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
+      <p className="text-[11px] font-medium capitalize text-muted-foreground">{label}</p>
       {value ? (
         href ? (
           <a href={href} className="mt-0.5 block truncate text-sm font-medium text-foreground hover:text-brand-primary">
@@ -90,7 +90,7 @@ const DetailTile = ({ icon: Icon, label, children, hint, wide, tone = "brand" })
   <div className={cn("rounded-xl border border-border bg-muted/30 p-3.5", wide && "col-span-2")} title={hint}>
     <div className="flex items-center gap-2">
       <Icon className={cn("h-3.5 w-3.5 shrink-0", TILE_TONES[tone])} />
-      <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
+      <p className="text-[11px] font-medium capitalize text-muted-foreground">{label}</p>
     </div>
     <div className="mt-2 text-sm font-semibold text-foreground truncate">{children}</div>
   </div>
@@ -386,7 +386,7 @@ const ProfilePage = () => {
               </div>
 
               <div className="text-right">
-                <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Date Joined</p>
+                <p className="text-xs text-muted-foreground capitalize tracking-wide mb-1">Date Joined</p>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Calendar className="h-4 w-4 text-muted-foreground" />
                   {profileData.date_joined

@@ -30,7 +30,7 @@ SCANNER_PATH_RE = re.compile(
 
 BLOCKED_MESSAGE = (
     "Access from your network has been temporarily blocked after repeated failed "
-    "sign-in attempts. Please contact LendPoint support to restore access."
+    "sign-in attempts. Please contact support to restore access."
 )
 
 

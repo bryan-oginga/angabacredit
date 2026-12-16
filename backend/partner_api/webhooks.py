@@ -18,7 +18,7 @@ from django.utils import timezone
 
 logger = logging.getLogger("partner_api.webhooks")
 
-SIGNATURE_HEADER = "X-LendPoint-Signature"
+SIGNATURE_HEADER = "X-Angaba-Signature"
 
 
 class UnsafeWebhookUrl(ValueError):
@@ -61,9 +61,9 @@ def build_request(delivery):
     body = json.dumps(delivery.payload, separators=(",", ":"), default=str)
     headers = {
         "Content-Type": "application/json",
-        "User-Agent": "LendPoint-Webhooks/1.0",
-        "X-LendPoint-Event": delivery.event,
-        "X-LendPoint-Delivery": str(delivery.id),
+        "User-Agent": "Angaba-Webhooks/1.0",
+        "X-Angaba-Event": delivery.event,
+        "X-Angaba-Delivery": str(delivery.id),
         SIGNATURE_HEADER: sign(delivery.endpoint.secret, body, int(time.time())),
     }
     return body, headers

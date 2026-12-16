@@ -17,9 +17,7 @@ import {
   AlertCircle,
   Clock,
   KeyRound,
-  Wallet,
   FileSearch,
-  SmartphoneNfc,
   BadgeCheck,
   Plus,
   Star,
@@ -29,7 +27,6 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import IntegrationsService from "@/services/api/IntegrationsService";
 import CrbConfig from "./CrbConfig";
 import PaymentProviderDialog from "./PaymentProviderDialog";
-import { useLocalization } from "@/contexts/localization/LocalizationContext";
 
 const STATUS_BADGES = {
   active: {
@@ -101,7 +98,6 @@ const Integrations = ({ embedded = false }) => {
   const [status, setStatus] = useState(null);
   const [reload, setReload] = useState(0);
   const [providerDialog, setProviderDialog] = useState(null);   // null | "new" | provider row
-  const { countryCode } = useLocalization();
 
   useEffect(() => {
     let cancelled = false;
@@ -123,33 +119,12 @@ const Integrations = ({ embedded = false }) => {
       icon: CreditCard,
       items: [
         {
-          id: "mpesa",
-          kenyaOnly: true,
-          title: "M-Pesa",
-          description: "Daraja paybills and Buy Goods tills",
-          icon: SmartphoneNfc,
-          route: "/integrations/mpesa-config",
-          features: ["Paybill & till collections", "STK Push", "B2C Payments", "Status Check"],
-        },
-        {
           id: "bank",
-          kenyaOnly: true,
-          title: "Bank Integration",
-          description: "Automatic bank feeds: repayments in, loan payouts out (Equity, Absa)",
+          title: "Bank & Mobile Money APIs",
+          description: "Live links: repayments in, loan payouts out (MTN MoMo, banks)",
           icon: Building2,
           route: "/integrations/bank-config",
-          features: ["Paybill repayments", "Auto-posting to loans", "Loan payouts", "Unmatched to Reconciliation"],
-        },
-        {
-          id: "kopokopo",
-          kenyaOnly: true,
-          // Added from "Add payment provider"; a card only once it's set up.
-          onlyWhenConnected: true,
-          title: "Kopo Kopo",
-          description: "M-Pesa till, repayment prompts and payouts through Kopo Kopo",
-          icon: Wallet,
-          route: "/integrations/kopokopo",
-          features: ["Till repayments", "STK Push", "Loan payouts", "School & supplier paybills"],
+          features: ["Payment prompts", "Auto-posting to loans", "Loan payouts", "Unmatched to Reconciliation"],
         },
       ],
     },
@@ -206,13 +181,13 @@ const Integrations = ({ embedded = false }) => {
     },
   };
 
-  // Payments: M-Pesa (Daraja), Equity and Kopo Kopo are Kenyan, so other
-  // countries only see them once set up; the lender's own providers (MTN MoMo,
-  // Airtel Money…) follow as cards.
+  // Payments: the bank & mobile money APIs card shows once one is set up (they're
+  // added from "Add payment provider"); the organisation's own payment
+  // instructions (MTN MoMo merchant code, Airtel Money…) follow as cards.
   const visibleItems = (key, items) => {
     if (key !== "payments") return [...items];
     const connected = (i) => resolveStatusKey(status?.[i.id]) === "active";
-    const kenyan = items.filter((i) => (i.onlyWhenConnected ? connected(i) : countryCode === "KE" || connected(i)));
+    const builtIn = items.filter((i) => connected(i));
     const providers = (status?.payment_providers ?? []).map((p) => ({
       id: `provider-${p.id}`,
       provider: true,
@@ -221,7 +196,7 @@ const Integrations = ({ embedded = false }) => {
       isPrimary: p.is_primary,
       onClick: () => setProviderDialog(p),
     }));
-    return [...kenyan, ...providers];
+    return [...builtIn, ...providers];
   };
 
   const IntegrationCard = ({ item }) => {

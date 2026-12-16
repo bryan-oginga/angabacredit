@@ -121,6 +121,7 @@ class SummaryView(APIView):
             "holders": Shareholder.objects.filter(status="active").count(),
             "par_value": str(s.par_value),
             "authorised_shares": s.authorised_shares,
+            "min_purchase": s.min_purchase,
             "paid_in_capital": str((ShareTransaction.objects.filter(kind="issue").aggregate(s=Sum("amount"))["s"] or 0)
                                    - (ShareTransaction.objects.filter(kind="buyback").aggregate(s=Sum("amount"))["s"] or 0)),
             "issued_capital": str(svc.q(s.par_value * ctx["total"])),

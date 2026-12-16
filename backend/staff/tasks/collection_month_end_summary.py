@@ -1,3 +1,4 @@
+from django.conf import settings
 import logging
 from datetime import date, timedelta
 
@@ -60,7 +61,7 @@ def send_collection_month_end_summary_task(self):
 
                     profile = OrganizationProfile.objects.filter(id=1).first()
                     organization_name = (
-                        (profile.trading_name or profile.organization_name) if profile else "Lendpoint"
+                        (profile.trading_name or profile.organization_name) if profile else settings.PLATFORM_NAME
                     )
                     brand_signature = get_brand_signature()
                     month_label = closed_month.strftime("%B %Y")

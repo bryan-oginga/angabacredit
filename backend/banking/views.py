@@ -3,6 +3,11 @@ Notifications from banks.
 
   /banking/hooks/<schema>/<callback token>/                    money received
   /banking/hooks/<schema>/<callback token>/payout/<secret>/    result of a payout we sent
+  /banking/hooks/<schema>/<callback token>/request/<uuid>/     result of a payment prompt (MTN MoMo)
+
+Payout and prompt results from providers that can be asked (MTN MoMo) are not
+taken from the callback body: the callback makes us ask the provider's API.
+Some providers call back with PUT, so both methods are accepted.
 
 The token picks the BankConnection (unguessable, one per bank account); the
 provider then checks the bank's own authentication (Basic Auth for Equity) and
@@ -97,7 +102,7 @@ class BankNotificationView(View):
             for p in payments:
                 try:
                     txn, created = record_incoming(conn, p)
-                    logger.info("[Bank webhook] %s KES %s → %s (new=%s)", txn.bank_reference, txn.amount,
+                    logger.info("[Bank webhook] %s %s %s → %s (new=%s)", txn.bank_reference, txn.currency, txn.amount,
                                 txn.status, created)
                 except Exception:
                     # The bank will retry; the unique reference keeps that safe.
@@ -135,3 +140,34 @@ class BankPayoutCallbackView(View):
                 logger.exception("[Payout callback] Could not apply result for %s", payout.reference)
                 return JsonResponse({"status": "error"}, status=500)
         return JsonResponse({"status": "received"})
+
+    put = post
+
+
+@method_decorator(csrf_exempt, name="dispatch")
+class CollectionRequestCallbackView(View):
+    """The provider says a payment prompt has an outcome; we ask its API what it is."""
+
+    def post(self, request, schema_slug, token, request_id):
+        if not Client.objects.filter(schema_name=schema_slug).exists():
+            return JsonResponse({"status": "error"}, status=404)
+
+        with schema_context(schema_slug):
+            from banking.models import CollectionRequest
+            from banking.services.collection_requests import refresh
+
+            req = (CollectionRequest.objects.select_related("connection")
+                   .filter(pk=request_id, connection__callback_token=token).first())
+            if req is None:
+                _alert("Payment prompt callback for unknown request", f"tenant={schema_slug}", schema_slug)
+                return JsonResponse({"status": "error"}, status=404)
+            if not _feature_on():
+                return JsonResponse({"status": "received"})
+            try:
+                refresh(req)
+            except Exception:
+                logger.exception("[Request callback] Could not check %s", req.pk)
+                return JsonResponse({"status": "error"}, status=500)
+        return JsonResponse({"status": "received"})
+
+    put = post

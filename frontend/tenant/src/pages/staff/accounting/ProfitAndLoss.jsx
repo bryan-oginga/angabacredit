@@ -114,7 +114,7 @@ export default function ProfitAndLoss() {
               <table className="w-full text-sm">
                 <tbody>
                   <tr className="border-b border-border bg-muted/60">
-                    <td colSpan={2} className="px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Income</td>
+                    <td colSpan={2} className="px-5 py-2 text-[11px] font-bold capitalize text-muted-foreground">Income</td>
                   </tr>
                   <tr className="border-b border-border">
                     <td className="px-5 py-3 text-muted-foreground">Loan Yield (Interest)</td>
@@ -129,12 +129,12 @@ export default function ProfitAndLoss() {
                     <td className="px-5 py-3 text-right font-semibold tabular-nums text-emerald-700">{fmt(data.income.processing_fees)}</td>
                   </tr>
                   <tr className="border-b border-border bg-brand-primary/5">
-                    <td className="px-5 py-3 font-bold text-brand-primary uppercase text-xs tracking-wider">Total Income</td>
+                    <td className="px-5 py-3 font-bold text-brand-primary capitalize text-xs">Total Income</td>
                     <td className="px-5 py-3 text-right font-bold tabular-nums text-brand-primary">{fmt(data.income.total_income)}</td>
                   </tr>
 
                   <tr className="border-b border-border bg-muted/60">
-                    <td colSpan={2} className="px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Expenses</td>
+                    <td colSpan={2} className="px-5 py-2 text-[11px] font-bold capitalize text-muted-foreground">Expenses</td>
                   </tr>
                   {data.expenses.length === 0 ? (
                     <tr>
@@ -147,12 +147,12 @@ export default function ProfitAndLoss() {
                     </tr>
                   ))}
                   <tr className="border-b border-border bg-red-50">
-                    <td className="px-5 py-3 font-bold text-red-700 uppercase text-xs tracking-wider">Total Expenses</td>
+                    <td className="px-5 py-3 font-bold text-red-700 capitalize text-xs">Total Expenses</td>
                     <td className="px-5 py-3 text-right font-bold tabular-nums text-red-700">{fmt(data.total_expenses)}</td>
                   </tr>
 
                   <tr className={cn(netProfit >= 0 ? "bg-emerald-50" : "bg-red-50")}>
-                    <td className={cn("px-5 py-4 font-bold uppercase text-sm tracking-wider", netProfit >= 0 ? "text-emerald-700" : "text-red-700")}>
+                    <td className={cn("px-5 py-4 font-bold capitalize text-sm", netProfit >= 0 ? "text-emerald-700" : "text-red-700")}>
                       Net Profit
                     </td>
                     <td className={cn("px-5 py-4 text-right font-bold tabular-nums text-lg", netProfit >= 0 ? "text-emerald-700" : "text-red-700")}>

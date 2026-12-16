@@ -58,7 +58,7 @@ COLUMNS = [
     Column("middle_name", "Middle Name", "Personal", width=16),
     Column("last_name", "Last Name", "Personal", True, width=16),
     Column("phone_number", "Phone Number", "Personal", True,
-           "07XXXXXXXX or +2547XXXXXXXX. Must be unique in the organization.", width=18),
+           "07XXXXXXXX or +2567XXXXXXXX. Must be unique in the organization.", width=18),
     Column("email", "Email", "Personal", note="Optional. Must be unique if given.", width=26),
     Column("id_number", "ID Number", "Personal", width=14),
     Column("city", "City", "Personal", width=14),
@@ -135,16 +135,16 @@ GROUP_FILLS = {
 }
 
 SAMPLE_ROW = {
-    "first_name": "Jane", "middle_name": "Wanjiku", "last_name": "Doe",
-    "phone_number": "0712345678", "email": "jane.doe@example.com", "id_number": "12345678",
-    "city": "Nairobi", "town": "Kasarani", "landmark": "Near Mwiki stage",
+    "first_name": "Jane", "middle_name": "Nakato", "last_name": "Doe",
+    "phone_number": "0772123456", "email": "jane.doe@example.com", "id_number": "CF90010100ABCD",
+    "city": "Kampala", "town": "Ntinda", "landmark": "Near Ntinda market",
     "registration_fee_paid": "No",
-    "employment_type": "self_employed", "employer_name": "Jane's Salon", "monthly_income": 30000,
-    "nok_full_name": "John Doe", "nok_relationship": "Spouse", "nok_phone": "0722000000",
-    "nok_address": "Kasarani",
-    "guarantor_full_name": "Mary Atieno", "guarantor_phone": "0733000000",
-    "guarantor_relationship": "Friend", "guarantor_id_number": "23456789",
-    "guarantor_address": "Roysambu",
+    "employment_type": "self_employed", "employer_name": "Jane's Salon", "monthly_income": 800000,
+    "nok_full_name": "John Doe", "nok_relationship": "Spouse", "nok_phone": "0752000000",
+    "nok_address": "Ntinda",
+    "guarantor_full_name": "Mary Achieng", "guarantor_phone": "0701000000",
+    "guarantor_relationship": "Friend", "guarantor_id_number": "CM85020200EFGH",
+    "guarantor_address": "Kireka",
 }
 
 
@@ -388,7 +388,7 @@ class MemberBulkImportService:
             if nok_phone:
                 normalized = normalize_phone(nok_phone)
                 if normalized.startswith("Invalid"):
-                    errors.append("Next of kin phone: enter a valid phone number, e.g. 0712345678.")
+                    errors.append("Next of kin phone: enter a valid phone number, e.g. 0772123456.")
                 else:
                     nok_phone = normalized
             payload["next_of_kin"] = [{

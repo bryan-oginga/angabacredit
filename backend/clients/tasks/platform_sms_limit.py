@@ -39,10 +39,10 @@ def notify_platform_sms_limit(client_id: int, tenant_schema: str, allowance: dic
 
     title = "SMS limit reached" if kind == "limit_reached" else "SMS allowance almost used"
     message = (
-        f"You've used {allowance.get('used')} of {allowance.get('limit')} SMS on LendPoint's SMS account "
+        f"You've used {allowance.get('used')} of {allowance.get('limit')} SMS on the shared SMS account "
         f"({allowance.get('period_label')}). "
         + ("Client messages are paused. " if kind == "limit_reached" else "")
-        + "Contact LendPoint to raise your limit, or add your own SMS account and sender ID under Integrations → SMS to keep sending without limits."
+        + "Contact support to raise your limit, or add your own SMS account and sender ID under Integrations → SMS to keep sending without limits."
     )
     try:
         with schema_context(tenant_schema):

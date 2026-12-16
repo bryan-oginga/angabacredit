@@ -27,7 +27,7 @@ import ChangePlanDialog from "./ChangePlanDialog";
 import BillingService from "@/services/api/BillingService";
 
 const fmtDate = (d) =>
-  d ? new Date(d).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" }) : "—";
+  d ? new Date(d).toLocaleDateString("en-UG", { day: "numeric", month: "short", year: "numeric" }) : "—";
 
 const STATUS_TEXT = {
   Paid: "text-emerald-700 dark:text-emerald-400",
@@ -37,7 +37,7 @@ const STATUS_TEXT = {
 
 function StatusText({ status }) {
   return (
-    <span className={cn("text-xs font-bold uppercase tracking-wider", STATUS_TEXT[status] ?? STATUS_TEXT.Pending)}>
+    <span className={cn("text-xs font-bold capitalize", STATUS_TEXT[status] ?? STATUS_TEXT.Pending)}>
       {status === "Pending" ? "Not paid" : status}
     </span>
   );
@@ -70,7 +70,7 @@ function CopyValue({ value }) {
 function Stat({ label, children, tone }) {
   return (
     <div className="space-y-1">
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
+      <p className="text-[11px] font-semibold capitalize text-muted-foreground">{label}</p>
       <div className={cn("text-sm font-semibold text-foreground", tone)}>{children}</div>
     </div>
   );
@@ -144,10 +144,10 @@ function InvoiceTable({ rows, sym, money, onView, onPay, onDownload }) {
 }
 
 const fmtMonth = (period) =>
-  new Date(`${period}-01T00:00:00`).toLocaleDateString("en-KE", { month: "long", year: "numeric" });
-const kes = (v) => `KES ${Number(v).toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  new Date(`${period}-01T00:00:00`).toLocaleDateString("en-UG", { month: "long", year: "numeric" });
+const kes = (v) => `KES ${Number(v).toLocaleString("en-UG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-/** SMS sent on LendPoint's SMS account: this month so far, what it costs, and past months. */
+/** SMS sent on the shared SMS account: this month so far, what it costs, and past months. */
 function SmsUsageCard({ sms, onView }) {
   // On their own SMS account with nothing sent through ours: nothing to show.
   if (!sms || (!sms.on_platform && !sms.history.some((h) => h.sent > 0))) return null;
@@ -162,8 +162,8 @@ function SmsUsageCard({ sms, onView }) {
           <h3 className="font-semibold text-foreground">SMS usage</h3>
           <p className="text-sm text-muted-foreground">
             {sms.trial ? "SMS included in your free trial."
-              : showCost ? `${kes(sms.rate)} per SMS, added to your LendPoint invoice. Long messages count as 2 or more.`
-              : "SMS sent through LendPoint."}
+              : showCost ? `${kes(sms.rate)} per SMS, added to your invoice. Long messages count as 2 or more.`
+              : "SMS sent on the shared SMS account."}
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
@@ -442,7 +442,7 @@ const BillingPage = () => {
                     <>
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div>
-                          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Current plan</p>
+                          <p className="text-[11px] font-semibold capitalize text-muted-foreground">Current plan</p>
                           <h2 className="text-2xl font-bold text-foreground mt-1">
                             {subscription.plan_name}
                             {isTrial && <span className="ml-2 text-sm font-semibold text-amber-700">Free trial</span>}

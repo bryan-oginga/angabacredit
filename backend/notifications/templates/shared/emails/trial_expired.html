@@ -1,7 +1,7 @@
 {% extends "shared/emails/_branded_layout.html" %}
 {% block body %}
 <h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">Your trial has ended</h1>
-<p style="margin:0 0 16px;">Hi {{ first_name }}, your LendPoint trial for <strong style="color:#0f1f1a;">{{ organization_name }}</strong> ended today ({{ trial_end_date }}), and your workspace ({{ subdomain }}) has been paused.</p>
+<p style="margin:0 0 16px;">Hi {{ first_name }}, your {{ platform_name }} trial for <strong style="color:#0f1f1a;">{{ organization_name }}</strong> ended today ({{ trial_end_date }}), and your workspace ({{ subdomain }}) has been paused.</p>
 <p style="margin:0 0 16px;">You can still log in. You'll be taken straight to a page where you can choose a plan and pay by card or M&#8209;Pesa to restore full access immediately.</p>
 {% include "shared/emails/_field.html" with label="Account reference" value=account_number %}
 {% endblock %}

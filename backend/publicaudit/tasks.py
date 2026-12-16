@@ -4,6 +4,7 @@ Weekly IP-ban summary SMS — Sundays 22:00 EAT (CELERY_BEAT_SCHEDULE).
 Scanner bans don't SMS when they happen (publicaudit/services/ip_ban.py);
 this one message covers the whole week instead.
 """
+from django.conf import settings
 import logging
 from collections import Counter
 from datetime import timedelta
@@ -57,7 +58,7 @@ def weekly_ban_summary():
     logger.warning("[IPBan] %s", message)
     try:
         with schema_context(get_public_schema_name()):
-            SMSService().send_raw(phone_number=ALERT_PHONE, message=f"[Lendpoint SECURITY] {message}"[:300])
+            SMSService().send_raw(phone_number=ALERT_PHONE, message=f"[{settings.PLATFORM_NAME} SECURITY] {message}"[:300])
     except Exception:
         logger.exception("[IPBan] Weekly summary SMS failed")
     return message

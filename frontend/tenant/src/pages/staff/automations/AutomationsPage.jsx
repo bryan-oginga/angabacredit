@@ -79,7 +79,7 @@ const AutomationItem = ({ name, desc, when, on }) => {
       <Icon className="h-3.5 w-3.5 mt-0.5 shrink-0 text-muted-foreground" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground truncate">{name}</p>
+          <p className="text-[10px] font-semibold capitalize tracking-wide text-muted-foreground truncate">{name}</p>
           <OnPill on={on} />
         </div>
         <p className={cn("text-sm font-semibold mt-0.5", on ? "text-foreground" : "text-muted-foreground")}>{when || "—"}</p>
@@ -111,7 +111,7 @@ const GroupPanel = ({ groupKey, items, loading, footer, children }) => {
         <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-border bg-muted/70">
           <div className="flex items-center gap-2 min-w-0">
             <g.icon className="h-3.5 w-3.5 shrink-0 text-brand-primary" />
-            <p className="text-xs font-bold text-muted-foreground uppercase tracking-wide truncate">{g.label}</p>
+            <p className="text-xs font-bold text-muted-foreground capitalize tracking-wide truncate">{g.label}</p>
             <span className="hidden sm:inline text-xs text-muted-foreground truncate">· {g.desc}</span>
           </div>
           {!loading && <span className="text-xs font-semibold tabular-nums text-muted-foreground shrink-0">{on} of {items.length} on</span>}

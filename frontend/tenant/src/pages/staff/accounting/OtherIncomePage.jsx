@@ -221,15 +221,15 @@ export default function OtherIncomePage() {
 
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-border bg-card px-4 py-3">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Total received</p>
+          <p className="text-[11px] font-bold capitalize text-muted-foreground">Total received</p>
           <p className="text-xl font-bold text-brand-primary">{fmt(stats?.total_amount || 0)}</p>
         </div>
         <div className="rounded-xl border border-border bg-card px-4 py-3">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Entries</p>
+          <p className="text-[11px] font-bold capitalize text-muted-foreground">Entries</p>
           <p className="text-xl font-bold text-foreground">{stats?.entries ?? 0}</p>
         </div>
         <div className="rounded-xl border border-border bg-card px-4 py-3">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">By type</p>
+          <p className="text-[11px] font-bold capitalize text-muted-foreground">By type</p>
           <div className="mt-1 space-y-0.5 text-xs">
             {(stats?.by_category || []).slice(0, 3).map((c) => (
               <div key={c.category} className="flex justify-between gap-2"><span className="truncate text-muted-foreground">{c.category}</span><span className="font-semibold">{fmt(c.total)}</span></div>

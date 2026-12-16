@@ -221,7 +221,7 @@ export default function PackReport({ report: fixedReport }) {
             ]
           ).map((s) => (
             <div key={s.label} className="min-w-0 rounded-xl border border-border bg-card px-3 py-2.5">
-              <p className="truncate text-[10px] font-bold uppercase tracking-wider text-muted-foreground" title={s.label}>{s.label}</p>
+              <p className="truncate text-[10px] font-bold capitalize text-muted-foreground" title={s.label}>{s.label}</p>
               <p className="mt-1 truncate text-lg font-bold tabular-nums text-brand-primary" title={String(s.value)}>{s.value}</p>
             </div>
           ))}

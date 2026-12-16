@@ -177,7 +177,7 @@ A typical "Apply now" form takes two calls from your server: find or register th
 $base = "https://api.angabalokolumcredit.com/api/v1/partner";
 $headers = [
     "X-Tenant: yourcode",
-    "Authorization: Api-Key " . getenv("LENDPOINT_API_KEY"),
+    "Authorization: Api-Key " . getenv("ANGABA_API_KEY"),
     "Content-Type: application/json",
 ];
 
@@ -228,7 +228,7 @@ Add a URL under **Webhooks** and pick the events you want. Angaba Credit POSTs J
 - `loan.created`, `loan.approved`, `loan.rejected`, `loan.disbursed`, `loan.disbursement_failed`, `loan.overdue`, `loan.closed`, `loan.written_off`
 - `repayment.received` (from any channel, including Paybill)
 
-**Verify every message.** The header `X-Angaba Credit-Signature: t=<unix time>,v1=<hex>` is an HMAC-SHA256 of `"<t>.<raw body>"` using your webhook's signing secret:
+**Verify every message.** The header `X-Angaba-Signature: t=<unix time>,v1=<hex>` is an HMAC-SHA256 of `"<t>.<raw body>"` using your webhook's signing secret:
 
 ```python
 import hmac, hashlib, time
@@ -244,6 +244,6 @@ def verify(secret, raw_body, header):
 - Anything else is retried after 1 minute, 5 minutes, 30 minutes, 2 hours and 6 hours, then marked failed.
 - After 50 failed deliveries in a row, the webhook is paused automatically.
 - You can resend any failed delivery from the Deliveries screen.
-- Use `X-Angaba Credit-Delivery` (the delivery id) to ignore duplicates.
+- Use `X-Angaba-Delivery` (the delivery id) to ignore duplicates.
 
 Webhook URLs must be `https` and point to a public address.

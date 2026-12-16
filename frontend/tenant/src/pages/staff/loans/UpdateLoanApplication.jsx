@@ -71,7 +71,7 @@ const mapLoanPreview = (data) => {
 };
 
 const fmt = (n) =>
-  Number(n).toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  Number(n).toLocaleString('en-UG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const fmtDuration = (product) =>
   product?.repayment_cycle ? product.term_label
@@ -149,7 +149,7 @@ const ReviewRow = ({ label, value, overridden }) => (
     <span className="text-xs text-muted-foreground flex items-center gap-1">
       {label}
       {overridden && (
-        <span className="inline-flex items-center rounded px-1 py-0 text-[9px] font-bold uppercase tracking-wider bg-amber-100 text-amber-700 border border-amber-200">
+        <span className="inline-flex items-center rounded px-1 py-0 text-[9px] font-bold capitalize bg-amber-100 text-amber-700 border border-amber-200">
           adjusted
         </span>
       )}

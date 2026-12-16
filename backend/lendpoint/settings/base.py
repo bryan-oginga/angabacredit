@@ -41,7 +41,7 @@ ALLOWED_HOSTS = []
 # default. Left unset, Django falls back to its own default ("America/Chicago"),
 # which silently breaks every "today" boundary (__date lookups, dashboard
 # stats) for tenants operating in East Africa.
-TIME_ZONE = "Africa/Nairobi"
+TIME_ZONE = "Africa/Kampala"
 USE_TZ    = True
 
 # =================== DATABASE ====================
@@ -551,7 +551,8 @@ CELERY_BEAT_SCHEDULE = {
         "schedule": 6 * 3600.0,
     },
     # Every 5 min — banks with no push notification (Absa): read new credits
-    # from the statement API; each connection has its own interval. banking/tasks.py
+    # from the statement API; each connection has its own interval. Also settles
+    # open MTN MoMo payment prompts and payouts from MTN's status API. banking/tasks.py
     "poll-bank-collections": {
         "task": "banking.poll_bank_collections",
         "schedule": 300.0,
@@ -699,8 +700,9 @@ BASE_DOMAIN       = os.getenv("BASE_DOMAIN", "angabalokolumcredit.com")
 # Angaba is one organisation: its workspace schema (see `manage.py setup_angaba`).
 SINGLE_TENANT_SCHEMA = os.getenv("SINGLE_TENANT_SCHEMA", "angaba")
 SITE_URL          = os.getenv("SITE_URL")
-SUPPORT_EMAIL     = os.getenv("SUPPORT_EMAIL", "info@briliotechnologies.com")
-SUPPORT_PHONE     = os.getenv("SUPPORT_PHONE", "+254700000000")
+# Angaba's address, verified in Brevo: the sender of every email and the contact shown publicly.
+SUPPORT_EMAIL     = os.getenv("SUPPORT_EMAIL", f"support@{BASE_DOMAIN}")
+SUPPORT_PHONE     = os.getenv("SUPPORT_PHONE", "")
 PLATFORM_NAME     = os.getenv("PLATFORM_NAME", "Angaba Credit")
 
 # =================== INDEXNOW ====================
@@ -740,7 +742,7 @@ EMAIL_PORT         = int(os.getenv("EMAIL_PORT", 587))
 EMAIL_USE_TLS      = os.getenv("EMAIL_USE_TLS", "True") == "True"
 EMAIL_HOST_USER    = os.getenv("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", SUPPORT_EMAIL)
 EMAIL_TIMEOUT      = 20
 BREVO_API_KEY      = os.getenv("BREVO_API_KEY")
 
@@ -751,6 +753,11 @@ SMS_API_URL      = os.getenv("SMS_API_URL", "")
 SMS_API_KEY      = os.getenv("SMS_API_KEY", "")
 SMS_API_USERNAME = os.getenv("SMS_API_USERNAME", "")
 SMS_SENDER_NAME  = os.getenv("SMS_SENDER_NAME", "BRILIOTECH")
+
+# Staff working hours (TenantUser.shift_*). Off under `manage.py test`, so the
+# suite doesn't depend on the clock; the working-hours tests switch it on.
+import sys as _sys
+STAFF_WORKING_HOURS_ENFORCED = not (len(_sys.argv) > 1 and _sys.argv[1] == "test")
 SMS_PROVIDER_NAME = os.getenv("SMS_PROVIDER_NAME", "intouchvas")
 # Caps on SMS units a tenant sends on LendPoint's own SMS account (tenants
 # with their own gateway are never capped) — clients.services.platform_sms.

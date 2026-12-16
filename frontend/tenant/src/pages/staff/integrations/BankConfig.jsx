@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,7 +8,7 @@ import { Switch } from "@/components/ui/switch";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   Building2, Plus, Loader2, Check, Copy, CheckCircle2, AlertCircle, X, Pencil, PlugZap,
-  RefreshCw, ListChecks, Trash2, Minus, FlaskConical, ShieldCheck, ChevronDown, Search, Send,
+  RefreshCw, ListChecks, Trash2, Minus, FlaskConical, ShieldCheck, ChevronDown, Search, Send, Smartphone, Layers,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCurrency } from "@/hooks/useCurrency";
@@ -19,9 +19,17 @@ import SupportService from "@/services/api/support.service";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useLocalization } from "@/contexts/localization/LocalizationContext";
 
-// Bank Integrations — one page for every bank. The bank list and each bank's
-// setup fields come from the backend (banking.providers), so a lender only
-// ever sees the fields for the bank they picked.
+// Bank & mobile money integrations — one page for every bank and payment API
+// (MTN MoMo, Centenary, Equity…). The list and each provider's setup fields
+// come from the backend (banking.providers), so a lender only ever sees the
+// fields for the one they picked.
+
+const KINDS = [
+  { kind: "mobile_money", label: "Mobile money", icon: Smartphone },
+  { kind: "bank", label: "Banks", icon: Building2 },
+  { kind: "aggregator", label: "Payment aggregators", icon: Layers },
+];
+const kindIcon = (kind) => KINDS.find((k) => k.kind === kind)?.icon || Building2;
 
 const errorText = (e, fallback) => {
   const d = e?.response?.data;
@@ -40,6 +48,7 @@ const errorText = (e, fallback) => {
 
 const CAPABILITY_LABELS = {
   collections: "Repayments posted automatically",
+  collections_request: "Payment prompts to clients' phones",
   payout_mobile: "Loans to mobile money",
   payout_bank: "Loans to any bank",
 };
@@ -75,6 +84,7 @@ function bankSummary(p) {
   const caps = p.capabilities || [];
   const parts = [];
   if (caps.includes("collections") || caps.includes("collections_poll")) parts.push("Repayments");
+  if (caps.includes("collections_request")) parts.push("Payment prompts");
   const mobile = caps.includes("payout_mobile");
   const bank = caps.includes("payout_bank");
   if (mobile && bank) parts.push("Mobile money & bank payouts");
@@ -83,7 +93,7 @@ function bankSummary(p) {
   return parts.join(" · ");
 }
 
-function ConnectionForm({ providers, existing, onCancel, onSaved, showToast }) {
+function ConnectionForm({ providers, existing, initial = "", onCancel, onSaved, showToast }) {
   const [provider, setProvider] = useState(existing?.provider || "");
   const [form, setForm] = useState(() => ({
     label: existing?.label || "",
@@ -103,13 +113,17 @@ function ConnectionForm({ providers, existing, onCancel, onSaved, showToast }) {
   const { user } = useAuth();
   const { countryCode } = useLocalization();
 
-  // Live banks first, then banks in the lender's country, then the rest A–Z.
-  const sortedBanks = useMemo(() => {
+  // The lender's country first (live ones first), then other live ones, then the rest A–Z;
+  // grouped as mobile money, banks, aggregators.
+  const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const rank = (p) => (p.available ? 0 : (p.countries || []).includes(countryCode) ? 1 : 2);
-    return providers
+    const mine = (p) => (p.countries || []).includes(countryCode);
+    const rank = (p) => (mine(p) ? (p.available ? 0 : 1) : p.available ? 2 : 3);
+    const sorted = providers
       .filter((p) => !q || p.name.toLowerCase().includes(q) || (p.short_name || "").toLowerCase().includes(q))
       .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+    return KINDS.map((k) => ({ ...k, items: sorted.filter((p) => (p.kind || "bank") === k.kind) }))
+      .filter((g) => g.items.length);
   }, [providers, query, countryCode]);
 
   const sendRequest = async () => {
@@ -133,7 +147,17 @@ function ConnectionForm({ providers, existing, onCancel, onSaved, showToast }) {
     }
   };
 
+  // Opened from "Add payment provider" (?provider=mtn_momo): go straight to it.
+  useEffect(() => {
+    if (existing || !initial) return;
+    const p = providers.find((x) => x.key === initial);
+    if (p) pick(p);
+  }, [initial, providers]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const spec = providers.find((p) => p.key === provider);
+  // A business short code (CODE#ref) only means something where clients pay into the account themselves.
+  const usesShortCode = spec && (spec.capabilities.includes("collections") || spec.capabilities.includes("collections_poll"));
+  const isMobile = spec?.kind === "mobile_money";
   const canPay = spec && (spec.capabilities.includes("payout_mobile") || spec.capabilities.includes("payout_bank"));
   const [showMore, setShowMore] = useState(false);
   const mainFields = spec ? spec.fields.filter((f) => !f.advanced) : [];
@@ -193,10 +217,10 @@ function ConnectionForm({ providers, existing, onCancel, onSaved, showToast }) {
       const saved = existing
         ? await BankingService.updateConnection(existing.id, payload)
         : await BankingService.createConnection({ ...payload, provider });
-      showToast("success", existing ? "Bank account updated." : "Bank account connected. Finish the setup below.");
+      showToast("success", existing ? "Account updated." : "Account connected. Finish the setup below.");
       onSaved(saved);
     } catch (err) {
-      showToast("error", errorText(err, "Couldn't save the bank account."));
+      showToast("error", errorText(err, "Couldn't save the account."));
     } finally {
       setSaving(false);
     }
@@ -207,14 +231,14 @@ function ConnectionForm({ providers, existing, onCancel, onSaved, showToast }) {
       <CardHeader className="pb-3">
         <CardTitle className="text-base flex items-center gap-2">
           <Building2 className="h-4 w-4 text-brand-primary dark:text-brand-secondary" />
-          {existing ? `Edit ${existing.provider_name}` : "Connect a bank account"}
+          {existing ? `Edit ${existing.provider_name}` : "Connect a bank or mobile money account"}
         </CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={save} className="space-y-6">
           {/* 1. Choose the bank */}
           <div className="space-y-2">
-            <Label>Bank</Label>
+            <Label>Provider</Label>
             {spec ? (
               // Chosen: just this bank, one compact row.
               <div className="flex items-center gap-3 rounded-lg border border-brand-primary ring-1 ring-brand-primary px-3 py-2">
@@ -265,26 +289,33 @@ function ConnectionForm({ providers, existing, onCancel, onSaved, showToast }) {
               <div className="space-y-2">
                 <div className="relative">
                   <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search banks across Africa"
+                  <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search MTN, Centenary, Stanbic, Equity…"
                          className="pl-9" />
                 </div>
-                <div role="radiogroup" className="grid max-h-80 gap-2 overflow-y-auto pr-1 grid-cols-2 sm:grid-cols-3">
-                {sortedBanks.map((p) => (
-                  <button
-                    key={p.key} type="button" role="radio" aria-checked={false}
-                    onClick={() => pick(p)} title={p.description || p.name}
-                    className="text-left rounded-lg border border-border px-3 py-2 transition-colors hover:border-brand-primary/60"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="h-3 w-3 rounded-full border-2 border-muted-foreground/40 shrink-0" />
-                      <span className="text-sm font-semibold text-foreground truncate">{p.short_name}</span>
+                <div role="radiogroup" className="max-h-96 space-y-4 overflow-y-auto pr-1">
+                {groups.map((g) => (
+                  <section key={g.kind} className="space-y-2">
+                    <h3 className="text-[11px] font-semibold tracking-wide text-muted-foreground">{g.label}</h3>
+                    <div className="grid gap-2 grid-cols-2 sm:grid-cols-3">
+                      {g.items.map((p) => (
+                        <button
+                          key={p.key} type="button" role="radio" aria-checked={false}
+                          onClick={() => pick(p)} title={p.description || p.name}
+                          className="text-left rounded-lg border border-border px-3 py-2 transition-colors hover:border-brand-primary/60"
+                        >
+                          <div className="flex items-center gap-2">
+                            <span className="h-3 w-3 rounded-full border-2 border-muted-foreground/40 shrink-0" />
+                            <span className="text-sm font-semibold text-foreground truncate">{p.short_name}</span>
+                          </div>
+                          <p className="text-[10px] text-muted-foreground mt-0.5 truncate">{bankSummary(p)}</p>
+                        </button>
+                      ))}
                     </div>
-                    <p className="text-[10px] text-muted-foreground mt-0.5 truncate">{bankSummary(p)}</p>
-                  </button>
+                  </section>
                 ))}
-                {sortedBanks.length === 0 && (
-                  <p className="col-span-full py-4 text-center text-sm text-muted-foreground">
-                    No bank matches. Pick a close one and tell us your bank in the request.
+                {groups.length === 0 && (
+                  <p className="py-4 text-center text-sm text-muted-foreground">
+                    Nothing matches. Pick a close one and tell us yours in the request.
                   </p>
                 )}
                 </div>
@@ -298,14 +329,15 @@ function ConnectionForm({ providers, existing, onCancel, onSaved, showToast }) {
               {/* 2. The account (same for every bank) */}
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="account_number">Account number *</Label>
+                  <Label htmlFor="account_number">{isMobile ? "Account / merchant number *" : "Account number *"}</Label>
                   <Input id="account_number" value={form.account_number} required
-                         onChange={(e) => set("account_number", e.target.value)} placeholder="0170299999999" />
+                         onChange={(e) => set("account_number", e.target.value)}
+                         placeholder={isMobile ? "Your MoMo merchant or business number" : "e.g. 3100012345"} />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="account_name">Account name</Label>
                   <Input id="account_name" value={form.account_name}
-                         onChange={(e) => set("account_name", e.target.value)} placeholder="As registered with the bank" />
+                         onChange={(e) => set("account_name", e.target.value)} placeholder="As registered with the provider" />
                 </div>
               </div>
 
@@ -315,14 +347,14 @@ function ConnectionForm({ providers, existing, onCancel, onSaved, showToast }) {
                 <p className="text-sm font-semibold text-foreground">{spec.short_name} settings</p>
                 <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
                   {mainFields.filter((f) => f.type !== "pem").map(renderField)}
-                  <div className="space-y-1.5 min-w-0">
+                  {usesShortCode && <div className="space-y-1.5 min-w-0">
                     <Label htmlFor="short_code">Business short code</Label>
                     <Input id="short_code" value={form.short_code}
                            onChange={(e) => set("short_code", e.target.value)} placeholder="e.g. MINT" />
                     <p className="text-[11px] text-muted-foreground truncate">
                       Clients pay with <span className="font-mono">{(form.short_code || "CODE").toUpperCase()}#&lt;ID or loan number&gt;</span>
                     </p>
-                  </div>
+                  </div>}
                   {mainFields.filter((f) => f.type === "pem").map(renderField)}
                 </div>
               </div>
@@ -351,8 +383,14 @@ function ConnectionForm({ providers, existing, onCancel, onSaved, showToast }) {
               <div className="space-y-3">
                 <label className="flex items-center justify-between gap-4 rounded-lg border border-border p-3">
                   <span>
-                    <span className="text-sm font-medium text-foreground block">Post repayments automatically</span>
-                    <span className="text-[11px] text-muted-foreground">Payments that match a client go to their loan; the rest wait in Reconciliation.</span>
+                    <span className="text-sm font-medium text-foreground block">
+                      {spec.capabilities.includes("collections_request") ? "Take repayments with payment prompts" : "Post repayments automatically"}
+                    </span>
+                    <span className="text-[11px] text-muted-foreground">
+                      {spec.capabilities.includes("collections_request")
+                        ? "Adds the prompt to the loan page. Paid prompts post to the loan once the provider confirms them."
+                        : "Payments that match a client go to their loan; the rest wait in Reconciliation."}
+                    </span>
                   </span>
                   <Switch checked={form.collections_enabled} onCheckedChange={(v) => set("collections_enabled", v)} />
                 </label>
@@ -360,7 +398,7 @@ function ConnectionForm({ providers, existing, onCancel, onSaved, showToast }) {
                   <label className="flex items-center justify-between gap-4 rounded-lg border border-border p-3">
                     <span>
                       <span className="text-sm font-medium text-foreground block">Send loans from this account</span>
-                      <span className="text-[11px] text-muted-foreground">Adds this bank to Auto Disburse. Approval, maker-checker and the daily cap still apply.</span>
+                      <span className="text-[11px] text-muted-foreground">Adds this account to Auto Disburse. Approval, maker-checker, the daily cap and the payout code still apply.</span>
                     </span>
                     <Switch checked={form.payouts_enabled} onCheckedChange={(v) => set("payouts_enabled", v)} />
                   </label>
@@ -452,6 +490,8 @@ function ConnectionCard({ conn, provider, onEdit, onChanged, showToast }) {
   const [showSteps, setShowSteps] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const polled = (conn.capabilities || []).includes("collections_poll");
+  const prompts = (conn.capabilities || []).includes("collections_request");
+  const KindIcon = kindIcon(provider?.kind);
 
   const sync = async () => {
     setSyncing(true);
@@ -472,7 +512,7 @@ function ConnectionCard({ conn, provider, onEdit, onChanged, showToast }) {
       const r = await BankingService.testConnection(conn.id);
       showToast("success", r.detail || "Connected.");
     } catch (e) {
-      showToast("error", errorText(e, "The bank didn't accept the credentials."));
+      showToast("error", errorText(e, "The provider didn't accept the credentials."));
     } finally {
       setTesting(false);
     }
@@ -495,7 +535,7 @@ function ConnectionCard({ conn, provider, onEdit, onChanged, showToast }) {
     setBusy(true);
     try {
       const r = await BankingService.deleteConnection(conn.id);
-      showToast("success", r?.detail || "Bank account disconnected.");
+      showToast("success", r?.detail || "Account disconnected.");
       onChanged(null, conn.id);
     } catch (e) {
       showToast("error", errorText(e, "Couldn't disconnect."));
@@ -510,7 +550,7 @@ function ConnectionCard({ conn, provider, onEdit, onChanged, showToast }) {
       {/* One-row dark green header: name, account, status, actions. */}
       <CardHeader className="bg-brand-primary px-5 py-2.5 space-y-0">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <Building2 className="h-4 w-4 shrink-0 text-white" />
+          <KindIcon className="h-4 w-4 shrink-0 text-white" />
           <CardTitle className="text-sm font-semibold text-white">{conn.label || conn.provider_name}</CardTitle>
           <span className="text-[11px] font-mono text-white/60">
             {conn.account_number}{conn.short_code && ` · ${conn.short_code}#…`}
@@ -538,7 +578,19 @@ function ConnectionCard({ conn, provider, onEdit, onChanged, showToast }) {
         {/* Values to paste into the bank's portal. */}
         <div className="divide-y divide-border">
           <UsedFor conn={conn} />
-          {polled ? (
+          {prompts ? (
+            <>
+              <div className="flex items-start gap-3 py-2">
+                <span className="w-24 shrink-0 pt-1 text-xs text-muted-foreground">Payments</span>
+                <p className="flex-1 min-w-0 pt-1 text-xs text-foreground">
+                  Sent as payment prompts from the loan page. Results are checked every few minutes as well as on callback.
+                </p>
+              </div>
+              {conn.public_details?.callback_host && (
+                <CopyRow label="Callback host" value={conn.public_details.callback_host} />
+              )}
+            </>
+          ) : polled ? (
             <SyncRow conn={conn} syncing={syncing} onSync={sync} />
           ) : (
             <>
@@ -623,7 +675,7 @@ function DataTable({ columns, rows, empty }) {
   );
 }
 
-const when = (v) => (v ? new Date(v).toLocaleString("en-KE", { dateStyle: "medium", timeStyle: "short" }) : "—");
+const when = (v) => (v ? new Date(v).toLocaleString("en-UG", { dateStyle: "medium", timeStyle: "short" }) : "—");
 
 function ResolvePayout({ payout, onDone, showToast, fmt }) {
   const [outcome, setOutcome] = useState(null);   // null | "completed" | "failed"
@@ -674,6 +726,8 @@ function ResolvePayout({ payout, onDone, showToast, fmt }) {
 
 const BankConfig = () => {
   const { fmt } = useCurrency();
+  const [searchParams] = useSearchParams();
+  const initialProvider = searchParams.get("provider") || "";
   const [providers, setProviders] = useState([]);
   const [connections, setConnections] = useState([]);
   const [payouts, setPayouts] = useState([]);
@@ -692,8 +746,11 @@ const BankConfig = () => {
 
   useEffect(() => {
     Promise.all([BankingService.getProviders(), BankingService.getConnections()])
-      .then(([p, c]) => { setProviders(p); setConnections(c); })
-      .catch((e) => showToast("error", errorText(e, "Couldn't load bank integrations.")))
+      .then(([p, c]) => {
+        setProviders(p); setConnections(c);
+        if (initialProvider) setEditing("new");
+      })
+      .catch((e) => showToast("error", errorText(e, "Couldn't load the integrations.")))
       .finally(() => setLoading(false));
     loadActivity();
   }, []);
@@ -736,10 +793,10 @@ const BankConfig = () => {
       <div className="max-w-4xl mx-auto space-y-4">
         <BackToIntegrations section="payments" />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-xl font-bold text-foreground">Bank Integrations</h1>
+          <h1 className="text-xl font-bold text-foreground">Bank & Mobile Money APIs</h1>
           {!editing && (
             <Button size="sm" onClick={() => setEditing("new")} className="bg-brand-primary hover:bg-brand-primary/90 text-white">
-              <Plus className="h-4 w-4 mr-1.5" /> Connect a bank
+              <Plus className="h-4 w-4 mr-1.5" /> Connect an account
             </Button>
           )}
         </div>
@@ -748,6 +805,7 @@ const BankConfig = () => {
           <ConnectionForm
             providers={providers}
             existing={editing === "new" ? null : editing}
+            initial={editing === "new" ? initialProvider : ""}
             onCancel={() => setEditing(null)}
             onSaved={onSaved}
             showToast={showToast}
@@ -758,9 +816,9 @@ const BankConfig = () => {
           <Card className="border border-dashed border-border">
             <CardContent className="flex flex-col items-center py-10 text-center">
               <Building2 className="mb-3 h-7 w-7 text-brand-primary dark:text-brand-secondary" />
-              <p className="text-sm text-muted-foreground mb-4">No bank connected yet.</p>
+              <p className="text-sm text-muted-foreground mb-4">No bank or mobile money account connected yet.</p>
               <Button onClick={() => setEditing("new")} className="bg-brand-primary hover:bg-brand-primary/90 text-white">
-                <Plus className="h-4 w-4 mr-2" /> Connect a bank
+                <Plus className="h-4 w-4 mr-2" /> Connect an account
               </Button>
             </CardContent>
           </Card>

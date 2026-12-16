@@ -1,8 +1,8 @@
 JAZZMIN_SETTINGS = {
-    "site_title": "LendPoint Admin",
-    "site_header": "LendPoint Dashboard",
-    "welcome_sign": "Welcome to LendPoint Admin",
-    "copyright": "© 2025 LendPoint",
+    "site_title": "Angaba Credit Admin",
+    "site_header": "Angaba Credit Dashboard",
+    "welcome_sign": "Welcome to Angaba Credit Admin",
+    "copyright": "© Angaba Credit",
     "show_ui_builder": True,
 
     "topmenu_links": [

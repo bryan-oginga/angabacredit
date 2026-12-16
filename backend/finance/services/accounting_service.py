@@ -50,6 +50,12 @@ DEFAULT_ACCOUNTS = [
     ("1020", "MTN Mobile Money", "asset", True, "MTN MoMo collections / payout float"),
     ("1022", "Airtel Money", "asset", True, "Airtel Money collections / payout float"),
     ("1030", "Bank", "asset", True, "Main bank account"),
+    # Angaba's banks (Uganda), each its own cash account so it reconciles against its own statement.
+    # 1031–1039 stay free for bank integrations (bank_account_code).
+    ("1040", "Equity Bank", "asset", True, "Equity Bank Uganda account"),
+    ("1041", "KCB Bank", "asset", True, "KCB Bank Uganda account"),
+    ("1042", "Centenary Bank", "asset", True, "Centenary Bank account"),
+    ("1043", "Stanbic Bank", "asset", True, "Stanbic Bank Uganda account"),
     ("1210", "Loans Receivable - Principal", "asset", False, "Principal owed by borrowers"),
     ("1290", "Loan Loss Allowance", "asset", False, "Contra-asset: provision against bad loans"),
     ("2010", "Member Wallets & Overpayments", "liability", False, "Money held for members"),
@@ -374,6 +380,10 @@ def bank_account_code(connection) -> str:
     statement. Created the first time the books need it.
     """
     from django.db import IntegrityError
+    # Mobile money APIs post to their wallet's account (MTN MoMo → 1020 MTN Mobile Money).
+    fixed = getattr(connection.provider_class, "ledger_account", "") if connection.provider_class else ""
+    if fixed and Account.objects.filter(code=fixed).exists():
+        return fixed
     if connection.ledger_account_code and Account.objects.filter(code=connection.ledger_account_code).exists():
         return connection.ledger_account_code
     code = connection.ledger_account_code or next_code(1031, 1100)

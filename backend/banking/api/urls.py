@@ -13,4 +13,7 @@ urlpatterns = [
     path("payouts/", views.PayoutListView.as_view()),
     path("payouts/<int:pk>/resolve/", views.PayoutResolveView.as_view()),
     path("payout-options/", views.PayoutOptionsView.as_view()),
+    path("request-options/", views.RequestOptionsView.as_view()),
+    path("requests/", views.RequestCreateView.as_view()),
+    path("requests/<uuid:pk>/", views.RequestStatusView.as_view()),
 ]

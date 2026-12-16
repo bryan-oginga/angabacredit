@@ -38,13 +38,13 @@ const SAMPLE_VALUES = {
   till_number: "123456",
   paybill_number: "123456",
   account_number: "LN26001",
-  contact_phone: "0712345678",
+  contact_phone: "0772123456",
   otp_code: "123456",
   passcode: "1234",
   raw_password: "Ab3xY9kQ",
   missed_count: "2",
   field_label: "Phone number",
-  app_download_link: "https://play.google.com/store/apps/details?id=com.lendpoint.app",
+  app_download_link: "https://play.google.com/store/apps/details?id=com.example.app",
 };
 const UNKNOWN_PLACEHOLDER = "xxxxxxxxxx"; // 10 chars for anything not listed
 

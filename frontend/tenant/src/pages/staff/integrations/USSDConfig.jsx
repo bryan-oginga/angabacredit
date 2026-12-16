@@ -27,7 +27,7 @@ const StatusPill = ({ on, children }) => (
 
 const Detail = ({ label, wide, children }) => (
   <div className={cn("min-w-0", wide && "sm:col-span-2")}>
-    <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground mb-1">{label}</dt>
+    <dt className="text-xs font-medium capitalize tracking-wide text-muted-foreground mb-1">{label}</dt>
     <dd className="text-sm text-foreground">{children}</dd>
   </div>
 );
@@ -221,7 +221,7 @@ const USSDConfig = () => {
                 </Detail>
                 <Detail label="Last updated">
                   {config.updated_at
-                    ? new Date(config.updated_at).toLocaleDateString("en-KE", { month: "short", day: "numeric", year: "numeric" })
+                    ? new Date(config.updated_at).toLocaleDateString("en-UG", { month: "short", day: "numeric", year: "numeric" })
                     : "—"}
                 </Detail>
                 <Detail label="Callback URL" wide>

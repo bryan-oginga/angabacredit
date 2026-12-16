@@ -2,11 +2,12 @@ from tenant_accounts.models.tenant_user import TenantUser
 
 
 def last_active_admin_guard(tenant_user):
-    """Error message if removing/suspending/demoting `tenant_user` would leave
-    the organization with no active Business Admin; otherwise None."""
+    """Error message if removing/suspending/demoting `tenant_user` (or switching
+    off their sign-in) would leave the organization with no Business Admin who
+    can sign in; otherwise None."""
     if tenant_user.role != "business_admin":
         return None
-    others = TenantUser.objects.filter(role="business_admin", is_active=True).exclude(pk=tenant_user.pk)
+    others = TenantUser.objects.filter(role="business_admin", is_active=True, login_enabled=True).exclude(pk=tenant_user.pk)
     if not others.exclude(staff_profile__is_suspended=True).exists():
         return "This is the only active Business Admin — add another one first."
     return None
@@ -62,7 +63,7 @@ def last_admin_manager_guard(target, after_role=None, after_restrictions=None, r
     still_manager = not removing and role == "business_admin" and "admins.manage" not in restrictions
     if still_manager:
         return None
-    others = (TenantUser.objects.filter(role="business_admin", is_active=True).exclude(pk=target.pk)
+    others = (TenantUser.objects.filter(role="business_admin", is_active=True, login_enabled=True).exclude(pk=target.pk)
               .exclude(staff_profile__is_suspended=True))
     if not any(o.can_manage_admins for o in others):
         return "This is the only admin who can manage admins. Give another admin that right first."

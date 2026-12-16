@@ -60,7 +60,7 @@ export function BalanceTable({ balances }) {
         <div key={b.leave_type} className="rounded-xl border border-border bg-card p-4 shadow-sm">
           <div className="flex items-start justify-between gap-2">
             <p className="text-sm font-semibold">{b.name}</p>
-            {!b.is_paid && <span className="text-[10px] font-semibold uppercase text-amber-700">Unpaid</span>}
+            {!b.is_paid && <span className="text-[10px] font-semibold capitalize text-amber-700">Unpaid</span>}
           </div>
           {b.has_balance ? (
             <>

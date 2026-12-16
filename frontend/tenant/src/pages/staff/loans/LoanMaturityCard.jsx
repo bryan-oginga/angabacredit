@@ -49,7 +49,7 @@ export default function LoanMaturityCard({ loanId, canEdit, canWriteOff, fmtDate
       <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-border bg-muted/70">
         <div className="flex items-center gap-2">
           <CalendarClock className="h-3.5 w-3.5 text-brand-primary/50" />
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">At maturity</p>
+          <p className="text-[11px] font-bold capitalize text-muted-foreground">At maturity</p>
         </div>
         {canEdit && !editing && !info.actioned_on && (
           <Button variant="outline" size="sm" className="h-7 gap-1 text-[11px]"

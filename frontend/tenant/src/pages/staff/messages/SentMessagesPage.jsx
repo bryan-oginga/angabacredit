@@ -97,7 +97,7 @@ export default function SentMessagesPage() {
                         <TableCell className="whitespace-nowrap text-xs">{fmtDateTime(c.created_at)}</TableCell>
                         <TableCell className="text-sm font-medium">
                           {c.audience_label}
-                          {c.kind === "promotional" && <span className="ml-1.5 text-[10px] font-semibold uppercase text-muted-foreground">promo</span>}
+                          {c.kind === "promotional" && <span className="ml-1.5 text-[10px] font-semibold capitalize text-muted-foreground">promo</span>}
                         </TableCell>
                         <TableCell className="max-w-[320px] truncate text-xs text-muted-foreground" title={c.message}>{c.message}</TableCell>
                         <TableCell className="text-right tabular-nums">{c.total_recipients.toLocaleString()}</TableCell>

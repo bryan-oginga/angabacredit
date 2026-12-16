@@ -30,7 +30,7 @@ const errorText = (e, fallback) => {
   return `${key.replace(/_/g, " ")}: ${Array.isArray(val) ? val[0] : val}`;
 };
 
-const when = (v) => (v ? new Date(v).toLocaleString("en-KE", { dateStyle: "medium", timeStyle: "short" }) : "—");
+const when = (v) => (v ? new Date(v).toLocaleString("en-UG", { dateStyle: "medium", timeStyle: "short" }) : "—");
 
 function CopyRow({ label, value }) {
   const [copied, setCopied] = useState(false);
@@ -43,7 +43,7 @@ function CopyRow({ label, value }) {
   };
   return (
     <div className="space-y-1">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{label}</p>
+      <p className="text-[10px] font-bold capitalize text-muted-foreground">{label}</p>
       <div className="flex items-start gap-2">
         <code className="flex-1 text-xs font-mono bg-muted rounded-md px-3 py-2 break-all">{value}</code>
         <Button type="button" variant="outline" size="sm" onClick={copy} className="shrink-0">

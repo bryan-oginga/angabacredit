@@ -18,7 +18,7 @@
               </table>
               <div style="padding: 36px 40px 32px;">
 
-                <p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #6b8c7a; text-transform: uppercase; letter-spacing: 1.5px;">Missed payment</p>
+                <p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #6b8c7a; text-transform: capitalize;">Missed payment</p>
                 <h1 style="margin: 0 0 20px; font-size: 24px; font-weight: 700; color: #0f1f1a; line-height: 1.3;">
                   Dear {{ member_name }}, your loan is behind
                 </h1>
@@ -32,9 +32,6 @@
                 <p style="margin: 0 0 24px; font-size: 15px; color: #3d5248; line-height: 1.7;">
                   {% if payment_instructions %}Please pay via <strong style="color: #0f1f1a;">{{ payment_instructions }}</strong>{% if payment_needs_account %},
                   Account: <strong style="color: #0f1f1a;">{{ account_number }}</strong>{% endif %}.
-                  {% elif is_till %}Please pay via M-Pesa Till no: <strong style="color: #0f1f1a;">{{ till_number }}</strong>.
-                  {% elif paybill_number %}Please pay via M-Pesa Paybill <strong style="color: #0f1f1a;">{{ paybill_number }}</strong>,
-                  Account: <strong style="color: #0f1f1a;">{{ account_number }}</strong>.
                   {% else %}Please pay on time.{% endif %}
                 </p>
 

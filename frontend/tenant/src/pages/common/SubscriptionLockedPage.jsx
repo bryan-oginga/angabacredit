@@ -90,7 +90,7 @@ function ContactSupportScreen({ reason, supportEmail, supportPhone, accountNumbe
 
           {accountNumber && (
             <div className="mt-5 bg-muted rounded-lg p-3 border border-border">
-              <span className="text-xs font-semibold text-muted-foreground uppercase">Account Number</span>
+              <span className="text-xs font-semibold text-muted-foreground capitalize">Account Number</span>
               <p className="font-mono font-bold text-lg text-foreground">{accountNumber}</p>
             </div>
           )}
@@ -362,7 +362,7 @@ export default function SubscriptionLockedPage() {
                     <button
                       key={plan.id}
                       onClick={() => customPricing
-                        ? window.location.assign(`mailto:${supportEmail || "info@briliotechnologies.com"}`)
+                        ? window.location.assign(`mailto:${supportEmail}`)
                         : choosePlan(plan)}
                       className={cn(
                         "text-left rounded-xl border-2 border-border hover:border-brand-primary hover:bg-brand-primary/5 transition-all p-5",

@@ -125,11 +125,8 @@ import StaffDetail from '@/pages/staff/staff/StaffDetailPage';
 import BranchesPage from '@/pages/staff/branches/BranchesPage';
 import OrganizationSettingsPage from '@/pages/staff/settings/OrganizationSettings';
 import OrganizationSettingsModal from '@/pages/staff/settings/OrganizationSettingsModal';
-import MpesaConfig from '@/pages/staff/integrations/MpesaConfigPage';
-import MpesaConfigModal from '@/pages/staff/integrations/MpesaConfigModal';
 import BankConfig from '@/pages/staff/integrations/BankConfig';
 import CrbConfig from '@/pages/staff/integrations/CrbConfig';
-import KopoKopoConfig from '@/pages/staff/integrations/KopoKopoConfig';
 import SMSConfig from '@/pages/staff/integrations/SMSConfig';
 import SMSConfigModal from '@/pages/staff/integrations/SMSConfigModal';
 import USSDConfig from '@/pages/staff/integrations/USSDConfig';
@@ -286,8 +283,8 @@ export const staffRoutes = (
     {/* Profile */}
     <Route path="/profile" element={<ProfilePage />} />
 
-    {/* Support */}
-    <Route path="/support" element={<SupportPage />} />
+    {/* Support: customer inquiries from the website contact form */}
+    <Route path="/support" element={<Perm perm="inquiries.view"><SupportPage /></Perm>} />
 
     {/* Reports */}
  
@@ -319,10 +316,7 @@ export const staffRoutes = (
 
     {/* Integrations */}
     <Route path="/integrations/" element={<Navigate to="/settings?tab=integrations" replace />} />
-    <Route path="/integrations/mpesa-config" element={<AdminRoute><MpesaConfig /></AdminRoute>} />
-    <Route path="/integrations/mpesa-config/add" element={<AdminRoute><MpesaConfigModal /></AdminRoute>} />
     <Route path="/integrations/bank-config" element={<AdminRoute><BankConfig /></AdminRoute>} />
-    <Route path="/integrations/kopokopo" element={<AdminRoute><KopoKopoConfig /></AdminRoute>} />
     <Route path="/integrations/crb" element={<AdminRoute><CrbConfig /></AdminRoute>} />
     <Route path="/integrations/bank-config/add" element={<Navigate to="/integrations/bank-config" replace />} />
     <Route path="/integrations/sms-config" element={<AdminRoute><SMSConfig /></AdminRoute>} />

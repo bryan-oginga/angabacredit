@@ -11,7 +11,7 @@ const fmtDate = (d) =>
     : "—";
 
 const money = (v) =>
-  Number(v || 0).toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  Number(v || 0).toLocaleString("en-UG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const STATUS = {
   Paid: { label: "Paid", className: "text-brand-primary dark:text-brand-secondary" },
@@ -28,13 +28,13 @@ const BrandRule = ({ className }) => (
 );
 
 const Label = ({ children, className }) => (
-  <p className={cn("text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground mb-2", className)}>
+  <p className={cn("text-[11px] font-bold capitalize text-muted-foreground mb-2", className)}>
     {children}
   </p>
 );
 
 const Section = ({ children }) => (
-  <p className="mt-10 mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-brand-primary dark:text-brand-secondary">
+  <p className="mt-10 mb-3 flex items-center gap-2 text-xs font-bold capitalize text-brand-primary dark:text-brand-secondary">
     <span className="h-2 w-2 bg-brand-secondary" />
     {children}
   </p>
@@ -55,7 +55,7 @@ const PayCard = ({ title, tag, rows, note }) => (
   <div className="flex flex-col border border-border bg-brand-secondary/5">
     <div className="flex items-center justify-between bg-brand-primary px-4 py-2.5 text-sm font-bold text-white">
       <span>{title}</span>
-      {tag && <span className="text-[10px] font-bold uppercase tracking-wider text-brand-secondary">{tag}</span>}
+      {tag && <span className="text-[10px] font-bold capitalize text-brand-secondary">{tag}</span>}
     </div>
     <dl className="text-sm">
       {rows.filter(Boolean).map(([k, v, big]) => (
@@ -180,7 +180,7 @@ const InvoiceDetailPage = () => {
           <header className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="text-2xl font-bold tracking-tight text-brand-primary dark:text-brand-secondary">
-                {issuer.name || "LendPoint"}
+                {issuer.name || "Angaba Credit"}
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                 {issuer.company && <>A product of {issuer.company}<br /></>}
@@ -188,13 +188,13 @@ const InvoiceDetailPage = () => {
               </p>
             </div>
             <div className="sm:text-right">
-              <h1 className="text-3xl font-bold uppercase leading-none tracking-[0.08em] text-brand-primary dark:text-brand-secondary">
+              <h1 className="text-3xl font-bold capitalize leading-none text-brand-primary dark:text-brand-secondary">
                 {paid ? "Receipt" : "Invoice"}
               </h1>
               <p className="mt-2 font-mono text-sm font-bold tracking-wide text-foreground">
                 {invoice.invoice_number}
               </p>
-              <p className={cn("mt-2 text-sm font-bold uppercase tracking-[0.14em]", status.className)}>
+              <p className={cn("mt-2 text-sm font-bold capitalize", status.className)}>
                 {status.label}
               </p>
             </div>
@@ -366,10 +366,10 @@ const InvoiceDetailPage = () => {
             <div className="flex flex-col justify-between gap-2 pt-3 text-xs text-muted-foreground sm:flex-row">
               <p>
                 <span className="font-bold text-brand-primary dark:text-brand-secondary">
-                  {issuer.name || "LendPoint"}{issuer.company ? ` by ${issuer.company}` : ""}
+                  {issuer.name || "Angaba Credit"}{issuer.company ? ` by ${issuer.company}` : ""}
                 </span>
                 <br />
-                {paid ? "Thank you for your payment." : `Thank you for choosing ${issuer.name || "LendPoint"}.`}
+                {paid ? "Thank you for your payment." : `Thank you for choosing ${issuer.name || "Angaba Credit"}.`}
               </p>
               <p className="sm:text-right">
                 Questions?{" "}

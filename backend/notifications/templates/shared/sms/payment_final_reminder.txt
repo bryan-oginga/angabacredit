@@ -1,1 +1,1 @@
-Hi {{ first_name }}, last reminder: please pay {{ currency|default:"KES" }} {{ amount_due }} today under Billing to keep your Lendpoint workspace running. Thank you!
+Hi {{ first_name }}, last reminder: please pay {{ currency|default:"KES" }} {{ amount_due }} today under Billing to keep your {{ platform_name }} workspace running. Thank you!

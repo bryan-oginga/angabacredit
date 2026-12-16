@@ -1,3 +1,4 @@
+from django.conf import settings
 import logging
 
 from accounts.models.global_user import GlobalUser
@@ -198,7 +199,7 @@ class SuperAdminUserAdmin(UserAdmin):
 
 class SuperAdminSite(AdminSite):
     from super_admin.forms import GlobalUserLoginForm
-    site_header = "Lendpoint Super Admin"
+    site_header = f"{settings.PLATFORM_NAME} Super Admin"
     site_title = "Super Admin Portal"
     index_title = "System Management"
     index_template = "admin/super_admin.html"

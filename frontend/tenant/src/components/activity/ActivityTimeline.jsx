@@ -7,7 +7,7 @@ import { ChevronDown, Cpu, Globe, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const fmtWhen = (d) =>
-  new Date(d).toLocaleString("en-KE", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  new Date(d).toLocaleString("en-UG", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
 // Area labels: coloured text, no pill background.
 const AREA_TONE = {

@@ -1,6 +1,7 @@
+from django.conf import settings
 from django.db import connection
 
-PLATFORM_SIGNATURE = "by LendPoint Team"
+PLATFORM_SIGNATURE = f"by {settings.PLATFORM_NAME} Team"
 PUBLIC_SCHEMA = "public"
 
 # Not used for the signature below anymore (see get_brand_signature) — kept

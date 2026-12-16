@@ -383,7 +383,7 @@ class WebhookTests(_PartnerFixture):
         self.assertEqual((d.status, d.attempts, d.response_code), ("succeeded", 1, 200))
 
         kwargs = post.call_args.kwargs
-        sig = kwargs["headers"]["X-LendPoint-Signature"]
+        sig = kwargs["headers"]["X-Angaba-Signature"]
         t = sig.split(",")[0][2:]
         expected = hmac.new(b"whsec_test", f"{t}.{kwargs['data']}".encode(), hashlib.sha256).hexdigest()
         self.assertEqual(sig, f"t={t},v1={expected}")

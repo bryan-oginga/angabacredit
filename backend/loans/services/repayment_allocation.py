@@ -86,11 +86,11 @@ def open_loan_by_id_number(id_number):
 #   1. account = loan ref (LN26006)              → that loan
 #   2. account = national ID, alone or with a short tag (22835019LN) → member
 #   3. account = membership number (PR0012)      → member
-#   4. account = a phone number (0712…, 0112…, 254…, +254…) → member
-#      (Kenyan formats — Safaricom paybills are Kenyan)
+#   4. account = a phone number (0772…, 0752…, 256…, +256…) → member
+#      (Ugandan formats)
 #   5. account = one of the organisation's custom formats ({id}#REPO, LN-{id}…)
 #                → that member (or, with {loan}, that loan)
-#   6. MSISDN  = the payer's number, or Safaricom's SHA-256 hash of it → member
+#   6. MSISDN  = the payer's number (or a SHA-256 hash of it) → member
 #
 # Steps 1–4 each run only if the organisation has that format switched on
 # (Settings → Payments; all on by default) — see loans.services.payment_accounts.
@@ -130,14 +130,13 @@ def _members_by_id_number(id_number):
 def phone_from_reference(reference):
     """
     The 9 subscriber digits if `reference` is written as a phone number
-    (0712345678, 0112345678, 254712345678, +254712345678 — optionally with a
-    short letter tag after it, e.g. 0712345678LN), else None.
+    (0772123456, 256772123456, +256772123456 — optionally with a short letter
+    tag after it, e.g. 0772123456LN), else None.
 
-    A bare 9-digit number is NOT treated as a phone — that's what a Maisha
-    Namba ID looks like.
+    A bare 9-digit number is NOT treated as a phone.
     """
     text = _clean(reference)
-    # A phone with a short letter tag after it — "0712345678LN", "0712345678-ln"
+    # A phone with a short letter tag after it — "0772123456LN", "0772123456-ln"
     # (how some lenders' previous systems told clients to pay) — is still that phone.
     tagged = re.fullmatch(r"(\+?\d{9,12})[-_.#/]?[A-Za-z]{1,4}", text)
     if tagged:
@@ -147,7 +146,7 @@ def phone_from_reference(reference):
         return None
     if len(digits) == 10 and digits[0] == "0":
         return digits[1:]
-    if len(digits) == 12 and digits.startswith("254"):
+    if len(digits) == 12 and digits.startswith("256"):
         return digits[3:]
     return None
 
@@ -162,12 +161,12 @@ def msisdn_is_hashed(msisdn):
 
 
 def _phone_hashes(phone):
-    """Hashes Safaricom may have sent for this phone — the forms its number is written in."""
+    """Hashes a payment provider may send for this phone — the forms its number is written in."""
     digits = _NON_DIGITS.sub("", phone or "")
     if len(digits) < 9:
         return set()
     nine = digits[-9:]
-    return {hashlib.sha256(form.encode()).hexdigest() for form in (f"254{nine}", f"+254{nine}", f"0{nine}")}
+    return {hashlib.sha256(form.encode()).hexdigest() for form in (f"256{nine}", f"+256{nine}", f"0{nine}")}
 
 
 def members_by_msisdn(msisdn, limit=2):

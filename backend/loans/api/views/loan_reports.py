@@ -51,6 +51,7 @@ class _PDFRenderer(BaseRenderer):
 from loans.models import LoanApplication, LoanRepayment, LoanRepaymentSchedule
 from finance.models.general_ledger import GeneralLedger
 from lendpoint.common.scoping import scope_request, GL_LOOKUPS, SCHEDULE_LOOKUPS
+from lendpoint.pdf.reportlab_kit import title_case
 
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
@@ -308,7 +309,7 @@ def _excel_response(
     for c in range(1, n_cols + 1):  # a thin brand rule under the contacts
         ws.cell(row=2, column=c).border = Border(bottom=Side(style="thin", color=p6))
     ws.row_dimensions[3].height = 10
-    block(4, title.upper(), Font(bold=True, size=13, color=p6), height=22)
+    block(4, title_case(title), Font(bold=True, size=13, color=p6), height=22)
     block(5, subtitle, Font(size=9.5, color=muted), height=16)
     header_row = 7
 

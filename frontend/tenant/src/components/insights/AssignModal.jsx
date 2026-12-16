@@ -159,7 +159,7 @@ const AssignModal = ({ analysis, onClose, onAssigned }) => {
           {/* Score + AI Loan Limit — NO decision/rejected label */}
           <div className="flex gap-2 mt-2">
             <div className="flex-1 rounded-lg bg-brand-primary/5 border border-brand-primary/15 px-3 py-2 text-center">
-              <p className="text-[10px] text-slate-500 uppercase tracking-wide">Credit Score</p>
+              <p className="text-[10px] text-slate-500 capitalize tracking-wide">Credit Score</p>
               <p className="text-xl font-bold text-brand-primary">
                 {creditScore || "—"}
               </p>
@@ -168,7 +168,7 @@ const AssignModal = ({ analysis, onClose, onAssigned }) => {
               "flex-1 rounded-lg border px-3 py-2 text-center",
               aiLoanLimit > 0 ? "bg-brand-secondary/10 border-brand-secondary/30" : "bg-slate-50 border-slate-200"
             )}>
-              <p className="text-[10px] text-slate-500 uppercase tracking-wide flex items-center justify-center gap-1">
+              <p className="text-[10px] text-slate-500 capitalize tracking-wide flex items-center justify-center gap-1">
                 <Coins className="h-3 w-3 text-brand-primary" /> AI Loan Limit
               </p>
               <p className={cn("text-sm font-bold", aiLoanLimit > 0 ? "text-brand-primary" : "text-slate-400")}>

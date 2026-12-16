@@ -1,7 +1,7 @@
 # loans/tests/test_lender_requests.py
 """
 Features asked for by lenders: staff-sent M-Pesa prompts, uploading a file of
-payments (M-Pesa statement / template), the CBK reports and the downloadable
+payments (MTN MoMo statement / template), the CBK reports and the downloadable
 System Audit & Compliance Report.
 """
 from datetime import timedelta
@@ -71,7 +71,8 @@ class StaffSTKPushTests(_ApiMixin, _ReconFixture):
             push.side_effect = lambda **kw: self._fake_tx(loan, kw["phone_number"], kw["amount"])
             res = self._push(loan, amount="500", phone="0711222333")
         self.assertEqual(res.status_code, 202, res.data)
-        self.assertEqual(push.call_args.kwargs["phone_number"], "+254711222333")
+        # A local number reads with the workspace's dial code: Uganda's by default.
+        self.assertEqual(push.call_args.kwargs["phone_number"], "+256711222333")
         self.assertTrue(LoanAuditLog.objects.get(loan=loan, event_type="stk_push_sent").metadata["other_number"])
 
     def test_rejects_bad_requests(self):
@@ -93,19 +94,15 @@ class StaffSTKPushTests(_ApiMixin, _ReconFixture):
 
 # ── Payment upload ────────────────────────────────────────────────────────────
 
-MPESA_STATEMENT = """Account Holder:,Test Lender
-Short Code:,600000
-Account:,Utility Account
-Time Period:,01-11-2026 - 05-11-2026
-Operator:,admin
-Report Time:,05-11-2026 18:00:00
+MTN_STATEMENT = """Statement for:,Test Lender
+Period:,01-11-2026 - 05-11-2026
 
-Receipt No.,Completion Time,Initiation Time,Details,Transaction Status,Paid In,Withdrawn,Balance,Reason Type,Other Party Info,Linked Transaction ID,A/C No.
-TKA0000001,{d} 10:00:00,{d} 10:00:00,Pay Bill from 2547***091,Completed,"1,000.00",,5000,Pay Bill,2547****091 - ACC BORROWER,,{ref}
-TKA0000002,{d} 11:00:00,{d} 11:00:00,Pay Bill,Completed,500.00,,5500,Pay Bill,2547****092 - GRACE,,12345678
-TKA0000003,{d} 12:00:00,{d} 12:00:00,Withdrawal,Completed,,2000.00,3500,Business Pay,,,
-TKA0000004,{d} 13:00:00,{d} 13:00:00,Pay Bill,Failed,700.00,,3500,Pay Bill,,,{ref}
-TKA0000005,{d} 14:00:00,{d} 14:00:00,Pay Bill,Completed,300.00,,3800,Pay Bill,,,NOBODY99
+Id,External Transaction Id,Date,Status,Type,Provider Category,Note,From,From Name,To,To Name,Amount,Currency,Fee,Balance
+5000000001,,{d} 10:00:00,SUCCESSFUL,PAYMENT,,{ref},FRI:256700000091/MSISDN,ACC BORROWER,FRI:256700000001/MSISDN,Test Lender,"1,000.00",UGX,0,5000
+5000000002,,{d} 11:00:00,SUCCESSFUL,PAYMENT,,12345678,FRI:256700000092/MSISDN,GRACE,FRI:256700000001/MSISDN,Test Lender,500.00,UGX,0,5500
+5000000003,,{d} 12:00:00,SUCCESSFUL,TRANSFER,,,FRI:256700000001/MSISDN,Test Lender,FRI:256700000555/MSISDN,SUPPLIER,-2000.00,UGX,0,3500
+5000000004,,{d} 13:00:00,FAILED,PAYMENT,,{ref},FRI:256700000091/MSISDN,ACC BORROWER,FRI:256700000001/MSISDN,Test Lender,700.00,UGX,0,3500
+5000000005,,{d} 14:00:00,SUCCESSFUL,PAYMENT,,NOBODY99,,,FRI:256700000001/MSISDN,Test Lender,300.00,UGX,0,3800
 """
 
 
@@ -118,9 +115,9 @@ class PaymentUploadTests(_ApiMixin, _ReconFixture):
                           {"file": f, "dry_run": "true" if dry_run else "false"}, fmt="multipart")
 
     def _statement(self, loan):
-        return MPESA_STATEMENT.format(d=tenant_localdate().strftime("%d-%m-%Y"), ref=loan.application_ref)
+        return MTN_STATEMENT.format(d=tenant_localdate().isoformat(), ref=loan.application_ref)
 
-    def test_mpesa_statement_preview_post_and_reupload(self):
+    def test_mtn_momo_statement_preview_post_and_reupload(self):
         loan = self._disbursed_loan("10000")
         other_loan = self._other_loan("5000")
         text = self._statement(loan)
@@ -140,7 +137,7 @@ class PaymentUploadTests(_ApiMixin, _ReconFixture):
         self.assertEqual(posted.data["summary"]["imported"], 2, posted.data["rows"])
         self.assertEqual(self._paid(loan), D("1000"))
         self.assertEqual(self._paid(other_loan), D("500"))
-        self.assertTrue(GeneralLedger.objects.filter(loan_application=loan, reference="TKA0000001").exists())
+        self.assertTrue(GeneralLedger.objects.filter(loan_application=loan, reference="5000000001").exists())
 
         again = self._upload(text, dry_run=False)
         self.assertEqual(again.data["summary"]["imported"], 0)

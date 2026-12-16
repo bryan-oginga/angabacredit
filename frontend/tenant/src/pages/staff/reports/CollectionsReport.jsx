@@ -223,7 +223,7 @@ export default function CollectionsReport() {
                   ))}
 
                   <TableRow className="bg-brand-primary/5 border-t-2 border-brand-primary/20">
-                    <TableCell colSpan={7} className="px-4 py-3 text-xs font-bold text-brand-primary uppercase tracking-wider">
+                    <TableCell colSpan={7} className="px-4 py-3 text-xs font-bold text-brand-primary capitalize">
                       TOTALS — {sorted.length} instalments
                     </TableCell>
                     <TableCell className="px-4 py-3 text-sm font-bold tabular-nums whitespace-nowrap">{fmt(sumOf(sorted, "amount_due"))}</TableCell>
@@ -247,7 +247,7 @@ export default function CollectionsReport() {
                     <SortTh label="Amount Paid"   field="amount"           {...sortProps} />
                     <SortTh label="Method"        field="repayment_method" {...sortProps} />
                     <SortTh label="Type"          field="repayment_type"   {...sortProps} />
-                    <TableHead className="px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-white">Receipt #</TableHead>
+                    <TableHead className="px-4 py-3 text-[11px] font-semibold capitalize text-white">Receipt #</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -271,7 +271,7 @@ export default function CollectionsReport() {
 
                   {/* Totals */}
                   <TableRow className="bg-brand-primary/5 border-t-2 border-brand-primary/20">
-                    <TableCell colSpan={5} className="px-4 py-3 text-xs font-bold text-brand-primary uppercase tracking-wider">
+                    <TableCell colSpan={5} className="px-4 py-3 text-xs font-bold text-brand-primary capitalize">
                       TOTALS — {sorted.length} payments
                     </TableCell>
                     <TableCell className="px-4 py-3 text-sm font-bold text-green-700 tabular-nums whitespace-nowrap">

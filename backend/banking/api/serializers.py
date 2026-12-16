@@ -102,6 +102,11 @@ class BankConnectionSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError({"credentials": errors})
         attrs["_credentials"] = cls.prepare_credentials(stored)
 
+        payouts_on = attrs.get("payouts_enabled", self.instance.payouts_enabled if self.instance else False)
+        missing = cls.check_settings(attrs["_credentials"], payouts_on)
+        if missing:
+            raise serializers.ValidationError({"credentials": missing})
+
         if attrs.get("payouts_enabled") and "payout_mobile" not in cls.capabilities \
                 and "payout_bank" not in cls.capabilities:
             raise serializers.ValidationError({"payouts_enabled": f"{cls.name} can't send money yet."})

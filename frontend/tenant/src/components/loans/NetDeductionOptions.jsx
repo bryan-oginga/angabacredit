@@ -20,7 +20,7 @@ const FEE_PLACEMENTS = [
   { value: "release_date", icon: CalendarClock, title: "Due on release date",      desc: "Its own row in the schedule, due the day the loan goes out.", legacy: true },
   { value: "first",        icon: StepBack,      title: "With the first installment", desc: "Added in full to installment 1." },
   { value: "last",         icon: StepForward,   title: "With the last installment",  desc: "Added in full to the final installment." },
-  { value: "upfront",      icon: Smartphone,    title: "Paid before disbursement", desc: "Client pays it first, e.g. to the paybill. Not in the schedule." },
+  { value: "upfront",      icon: Smartphone,    title: "Paid before disbursement", desc: "Client pays it first, e.g. by mobile money. Not in the schedule." },
 ];
 
 /** Where the processing fee goes when it isn't taken off the payout. Used for NET and FULL products. */
@@ -60,7 +60,7 @@ export function FeePlacementSelect({ value, onChange }) {
         <div className="flex items-start gap-2 rounded-lg border border-amber-300/60 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-700/50 dark:bg-amber-950/30 dark:text-amber-200">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>
-            Paybill payments from a client whose loan is waiting are recorded against it. The loan
+            Mobile money payments from a client whose loan is waiting are recorded against it. The loan
             can&apos;t be disbursed until the fee is paid, unless the officer confirms.
           </span>
         </div>

@@ -41,7 +41,7 @@ import { AmountInput } from "@/components/ui/amount-input";
 
 const errorText = (e, fallback) => e?.response?.data?.detail || fallback;
 const fmtDate = (d) =>
-  d ? new Date(d).toLocaleString("en-KE", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
+  d ? new Date(d).toLocaleString("en-UG", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
 const REFUND_METHODS = [["MPESA", "MTN Mobile Money"], ["AIRTEL", "Airtel Money"], ["BANK", "Bank"], ["CASH", "Cash"]];
 
 function useMoney() {
@@ -329,7 +329,7 @@ function ResolvePaymentDialog({ itemId, canCapital, onClose, onDone }) {
 
             {mode === "capital" && (
               <p className="rounded-lg bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
-                The owner put their own money into the paybill. It's recorded as Owner's Capital, not as a client payment or income.
+                The owner put their own money into the mobile money account. It's recorded as Owner's Capital, not as a client payment or income.
               </p>
             )}
 
@@ -1073,7 +1073,7 @@ function SummaryTile({ icon: Icon, label, value, hint, onClick, active }) {
         active ? "border-brand-primary shadow-sm ring-1 ring-brand-primary/30" : "border-border hover:border-brand-primary/40")}>
       <div className="flex items-center gap-2 text-muted-foreground">
         <Icon className="h-4 w-4 text-brand-primary" />
-        <span className="text-xs font-medium uppercase tracking-wider">{label}</span>
+        <span className="text-xs font-medium capitalize">{label}</span>
       </div>
       <p className="mt-2 text-2xl font-bold text-foreground tabular-nums">{value}</p>
       <p className="text-xs text-muted-foreground">{hint}</p>

@@ -50,7 +50,7 @@ CODES_PER_PHONE_PER_HOUR = 5
 PIN_LENGTH = 4
 MEMBER_CATEGORY = "business_member"
 
-SENT_MESSAGE = "If this number is registered with a lender on LendPoint, we've sent it a code."
+SENT_MESSAGE = "If this number is registered with us, we've sent it a code."
 
 # PINs people pick first. Plus every repeated digit and run (see weak_pin_reason).
 COMMON_PINS = {"1212", "2580", "0852", "1122", "1313", "2323", "6969", "1004", "2000", "1010", "0007", "1984", "4321"}

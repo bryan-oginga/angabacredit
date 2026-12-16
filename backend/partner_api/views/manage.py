@@ -2,6 +2,7 @@
 Admin screens for the partner API — /api/v1/partner/manage/. Staff JWT,
 business admin only, and the tenant's plan must include "api_access".
 """
+from django.conf import settings
 import ipaddress
 
 from django.db import connection
@@ -231,7 +232,7 @@ class WebhookTestView(ManageAPIView):
             "event": "ping",
             "created_at": timezone.now().isoformat(),
             "tenant": connection.schema_name,
-            "data": {"message": "Test event from LendPoint."},
+            "data": {"message": f"Test event from {settings.PLATFORM_NAME}."},
         }
         delivery.save()
         deliver_webhook.delay(connection.schema_name, str(delivery.id))

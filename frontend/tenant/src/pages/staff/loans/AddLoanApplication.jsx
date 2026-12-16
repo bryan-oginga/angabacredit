@@ -97,7 +97,7 @@ const mapLoanPreview = (data) => {
 };
 
 const fmt = (n) =>
-  Number(n).toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  Number(n).toLocaleString('en-UG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const fmtDuration = (product) =>
   product?.repayment_cycle ? product.term_label
@@ -147,7 +147,7 @@ StepBar.displayName = 'StepBar';
 /** Form field wrapper */
 const Field = React.memo(({ label, icon: Icon, required, error, hint, children }) => (
   <div className="space-y-1.5">
-    <Label className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+    <Label className="flex items-center gap-2 text-xs font-bold capitalize text-muted-foreground">
       {label}
       {required && <span className="text-red-400 font-bold">*</span>}
     </Label>
@@ -169,10 +169,10 @@ Field.displayName = 'Field';
 /** Review row — used in step 4 and member card */
 const ReviewRow = ({ label, value, overridden }) => (
   <div>
-    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+    <span className="text-[10px] font-bold capitalize text-muted-foreground flex items-center gap-1">
       {label}
       {overridden && (
-        <span className="inline-flex items-center rounded px-1 py-0 text-[9px] font-bold uppercase tracking-wider bg-brand-primary/10 text-brand-primary border border-brand-primary/20 ml-1">
+        <span className="inline-flex items-center rounded px-1 py-0 text-[9px] font-bold capitalize bg-brand-primary/10 text-brand-primary border border-brand-primary/20 ml-1">
           adjusted
         </span>
       )}
@@ -1034,7 +1034,7 @@ const AddLoanApplication = () => {
                             Rates & charges
                           </span>
                           {anyAdjusted && (
-                            <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-bold bg-brand-primary/10 text-brand-primary border border-brand-primary/20 uppercase tracking-wider">
+                            <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-bold bg-brand-primary/10 text-brand-primary border border-brand-primary/20 capitalize">
                               OVERRIDDEN
                             </span>
                           )}
@@ -1156,7 +1156,7 @@ const AddLoanApplication = () => {
                                   <div className="flex items-center gap-2">
                                     <p className={cn('text-sm font-medium', regFeeSkip && 'text-muted-foreground')}>Registration fee (one-time)</p>
                                     {regFeeSkip && (
-                                      <span className="rounded-full border border-border px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Not on this loan</span>
+                                      <span className="rounded-full border border-border px-1.5 py-px text-[10px] font-semibold capitalize tracking-wide text-muted-foreground">Not on this loan</span>
                                     )}
                                   </div>
                                   <p className="text-xs text-muted-foreground mt-0.5">
@@ -1191,13 +1191,13 @@ const AddLoanApplication = () => {
                             <div className="rounded-xl border border-brand-primary/20 bg-card overflow-hidden text-xs">
                               <div className="grid grid-cols-3 text-center bg-brand-primary [&_*]:text-white">
                                 <div className="px-3 py-2 border-r border-white/20">
-                                  <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Field</p>
+                                  <p className="text-[9px] font-bold capitalize text-muted-foreground">Field</p>
                                 </div>
                                 <div className="px-3 py-2 border-r border-white/20">
-                                  <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Product default</p>
+                                  <p className="text-[9px] font-bold capitalize text-muted-foreground">Product default</p>
                                 </div>
                                 <div className="px-3 py-2">
-                                  <p className="text-[9px] font-bold uppercase tracking-wider text-brand-primary">Applied to loan</p>
+                                  <p className="text-[9px] font-bold capitalize text-brand-primary">Applied to loan</p>
                                 </div>
                               </div>
                               {[
@@ -1236,7 +1236,7 @@ const AddLoanApplication = () => {
                         {loanDetailsLoading && <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />}
                       </div>
                       {anyAdjusted && (
-                        <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[9px] font-bold bg-brand-primary/10 text-brand-primary border border-brand-primary/20 uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[9px] font-bold bg-brand-primary/10 text-brand-primary border border-brand-primary/20 capitalize">
                           <SlidersHorizontal className="h-2.5 w-2.5" /> Adjusted rates
                         </span>
                       )}
@@ -1304,7 +1304,7 @@ const AddLoanApplication = () => {
                         },
                       ].map(({ label, value, cls, white }) => (
                         <div key={label} className={cn('rounded-xl border p-3', cls)}>
-                          <p className={cn('text-[10px] font-bold uppercase tracking-wider', white ? 'text-white/60' : 'text-muted-foreground')}>{label}</p>
+                          <p className={cn('text-[10px] font-bold capitalize', white ? 'text-white/60' : 'text-muted-foreground')}>{label}</p>
                           <p className={cn('text-base font-bold mt-0.5', white ? 'text-white' : 'text-foreground')}>{value}</p>
                         </div>
                       ))}
@@ -1400,7 +1400,7 @@ const AddLoanApplication = () => {
                       Loan Details
                     </span>
                     {anyAdjusted && (
-                      <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-bold bg-brand-primary/10 text-brand-primary border border-brand-primary/20 uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-bold bg-brand-primary/10 text-brand-primary border border-brand-primary/20 capitalize">
                         <SlidersHorizontal className="h-2.5 w-2.5" /> Custom rates applied
                       </span>
                     )}
@@ -1418,7 +1418,7 @@ const AddLoanApplication = () => {
                     {/* Disbursement highlight */}
                     {loanDetails && (
                       <div className="col-span-2 rounded-xl border border-brand-primary/20 bg-brand-primary/5 px-4 py-3">
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-brand-primary/50 mb-1">
+                        <p className="text-[10px] font-bold capitalize text-brand-primary/50 mb-1">
                           Client will receive
                         </p>
                         <p className="text-lg font-bold text-brand-primary">
@@ -1465,7 +1465,7 @@ const AddLoanApplication = () => {
                         <ReviewRow label={loanDetails.equalInstallments ? 'Per Installment' : loanDetails.declining ? '1st Installment (declining)' : '1st Installment'} value={`${currencySymbol} ${fmt(loanDetails.installmentAmount)}`} />
                         {loanDetails.installmentSchedule.length > 0 && (
                           <div className="col-span-2 mt-1 overflow-hidden rounded-xl border border-border">
-                            <p className="bg-brand-primary px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white">
+                            <p className="bg-brand-primary px-3 py-2 text-[10px] font-bold capitalize text-white">
                               Schedule if disbursed today
                             </p>
                             <table className="w-full text-xs">
@@ -1489,7 +1489,7 @@ const AddLoanApplication = () => {
                           </div>
                         )}
                         <div className="col-span-2 mt-1 rounded-xl bg-brand-primary border border-brand-primary p-4">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-white/60">Total Repayment</p>
+                          <p className="text-[10px] font-bold capitalize text-white/60">Total Repayment</p>
                           <p className="text-xl font-bold text-white mt-0.5">{currencySymbol} {fmt(loanDetails.total)}</p>
                         </div>
                       </>

@@ -9,6 +9,10 @@ BankConnection   a lender's account at one bank: which provider (Equity, KCB…)
 BankTransaction  money that came in: every provider's notification turned into
                  the same row, matched to a loan or left in Suspense.
 BankPayout       money sent out (a loan disbursement) through a bank's API.
+CollectionRequest
+                 a request-to-pay we sent to a payer's wallet (MTN MoMo):
+                 once the provider confirms it, it becomes a BankTransaction
+                 and posts like any other incoming payment.
 """
 import json
 import secrets
@@ -139,7 +143,7 @@ class BankTransaction(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.bank_reference} KES {self.amount} ({self.status})"
+        return f"{self.bank_reference} {self.currency} {self.amount} ({self.status})"
 
     @property
     def ledger_receipt(self) -> str:
@@ -194,11 +198,60 @@ class BankPayout(models.Model):
         ordering = ["-created_at", "-id"]
 
     def __str__(self):
-        return f"{self.reference} {self.loan_id} KES {self.amount} ({self.status})"
+        return f"{self.reference} {self.loan_id} {self.amount} ({self.status})"
 
     @property
     def destination_label(self) -> str:
         if self.channel == self.Channel.MOBILE:
-            return f"M-Pesa {self.destination_phone}"
+            cls = self.connection.provider_class
+            return f"{cls.wallet_name if cls else 'Mobile money'} {self.destination_phone}"
         from banking.bank_codes import bank_name
         return f"{bank_name(self.destination_bank_code)} {self.destination_account}"
+
+
+class CollectionRequest(models.Model):
+    """
+    A request-to-pay (collections_request): the payer gets a prompt on their
+    phone and approves it with their PIN. The id is sent to the provider as
+    its reference (MTN's X-Reference-Id), so it must be a random UUID.
+
+    Nothing is posted from the request itself: when the provider's own API
+    says it succeeded, banking.services.collection_requests records a
+    BankTransaction, which posts to the loan like any other payment.
+    """
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "Waiting for the payer"
+        COMPLETED = "completed", "Paid"
+        FAILED = "failed", "Not paid"
+        EXPIRED = "expired", "No answer"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    connection = models.ForeignKey(BankConnection, on_delete=models.PROTECT, related_name="collection_requests")
+    loan = models.ForeignKey("loans.LoanApplication", on_delete=models.SET_NULL, null=True, blank=True,
+                             related_name="collection_requests")
+    phone = models.CharField(max_length=20)
+    amount = models.DecimalField(max_digits=14, decimal_places=2)
+    currency = models.CharField(max_length=3)
+    account_reference = models.CharField(max_length=64, help_text="What the payment posts against, e.g. the loan number")
+
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING, db_index=True)
+    provider_transaction_id = models.CharField(max_length=64, blank=True)
+    result_code = models.CharField(max_length=40, blank=True)
+    result_message = models.TextField(blank=True)
+    transaction = models.ForeignKey(BankTransaction, on_delete=models.SET_NULL, null=True, blank=True,
+                                    related_name="+")
+    raw = models.JSONField(default=dict, blank=True)
+
+    requested_by = models.ForeignKey(
+        "tenant_accounts.TenantUser", on_delete=models.SET_NULL, null=True, blank=True, related_name="+",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    checked_at = models.DateTimeField(null=True, blank=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.id} {self.phone} {self.currency} {self.amount} ({self.status})"

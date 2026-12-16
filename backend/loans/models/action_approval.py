@@ -16,7 +16,7 @@ class ActionApproval(models.Model):
         WRITE_OFF           = "write_off",           "Write off a loan"
         WAIVE_PENALTY       = "waive_penalty",       "Waive penalties"
         CHARGE              = "charge",              "Add a penalty or fee by hand"
-        MANUAL_DISBURSEMENT = "manual_disbursement", "Mark a loan as disbursed (cash/bank sent outside LendPoint)"
+        MANUAL_DISBURSEMENT = "manual_disbursement", "Mark a loan as disbursed (cash/bank sent outside the system)"
         COLLATERAL_SALE     = "collateral_sale",     "Record a collateral sale"
         COLLATERAL_RELEASE  = "collateral_release",  "Release collateral to the client"
         LIMIT_CHANGE        = "limit_change",        "Change a client's loan limit or credit score"

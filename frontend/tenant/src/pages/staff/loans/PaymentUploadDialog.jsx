@@ -14,13 +14,13 @@ const errorMessage = (err, fallback) =>
   err?.response?.data?.message || err?.response?.data?.detail || fallback;
 
 /*
- * Upload payments received: an M-Pesa paybill statement, a bank statement export,
- * or our template. Choose file → preview (nothing saved) → post repayments.
+ * Upload payments received: an MTN MoMo or Airtel Money statement, a bank statement
+ * export, or our template. Choose file → preview (nothing saved) → post repayments.
  * Each row goes through the same path as "Record Repayment" on a loan, so the
  * client gets their SMS receipt and re-uploading the same file is safe.
  */
 export default function PaymentUploadDialog({ open, onOpenChange, onPosted }) {
-  const { currencySymbol, countryCode } = useLocalization();
+  const { currencySymbol } = useLocalization();
   const [file, setFile] = useState(null);
   const [dateOrder, setDateOrder] = useState("dmy");
   const [defaultMethod, setDefaultMethod] = useState("mpesa");
@@ -72,7 +72,7 @@ export default function PaymentUploadDialog({ open, onOpenChange, onPosted }) {
   const shown = result || preview;
   const summary = shown?.summary;
   const rows = shown?.rows || [];
-  const money = (v) => `${currencySymbol || "KES"} ${Number(v || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const money = (v) => `${currencySymbol || "UGX"} ${Number(v || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const plural = (n) => `payment${n === 1 ? "" : "s"}`;
   const select = "mt-1 w-full rounded-md border border-input bg-background px-2 py-1.5 text-sm";
 
@@ -94,9 +94,8 @@ export default function PaymentUploadDialog({ open, onOpenChange, onPosted }) {
               <div className="rounded-lg border border-border p-4">
                 <p className="text-sm font-medium">Which file?</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  {countryCode === "KE"
-                    ? "Upload your M-Pesa statement (CSV or Excel), or fill in our template:"
-                    : "Fill in our template and upload it:"}
+                  Upload your MTN MoMo statement as exported (CSV or Excel), an Airtel Money or bank
+                  statement, or fill in our template:
                 </p>
                 <Button variant="outline" size="sm" className="mt-3 gap-1.5" onClick={downloadTemplate} disabled={!!busy}>
                   {busy === "template" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
@@ -169,7 +168,7 @@ export default function PaymentUploadDialog({ open, onOpenChange, onPosted }) {
           {rows.length > 0 && (
             <div className="overflow-x-auto rounded-lg border">
               <table className="w-full text-sm">
-                <thead className="bg-brand-primary text-xs uppercase tracking-wide text-white">
+                <thead className="bg-brand-primary text-xs capitalize tracking-wide text-white">
                   <tr>
                     <th className="p-2 text-left font-semibold">Row</th>
                     <th className="p-2 text-left font-semibold">Loan #</th>

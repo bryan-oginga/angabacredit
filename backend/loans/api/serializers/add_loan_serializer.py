@@ -403,7 +403,7 @@ class AddLoanApplicationSerializer(serializers.ModelSerializer):
         if loan is None or "payee" in attrs:
             from loans.services.payee import clean_payee
             try:
-                attrs.update(clean_payee(attrs.pop("payee", None)))
+                attrs.update(clean_payee(attrs.pop("payee", None), product))
             except ValueError as exc:
                 raise serializers.ValidationError({"payee": str(exc)})
 

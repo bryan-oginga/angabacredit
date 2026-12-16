@@ -4,7 +4,7 @@ Money in from any bank: one path for every provider.
     record_incoming(connection, payment)
       1. store a BankTransaction — unique per (connection, bank reference), so a
          notification the bank sends twice is recorded once
-      2. failed / non-KES / collections off → kept, nothing posted
+      2. failed / not in the lender's currency / collections off → kept, nothing posted
       3. the reference (part after '#') names an open loan, or the national ID
          of a client with one → posted as a repayment, exactly like the M-Pesa
          paybill (schedule, spill-over, wallet, ledger, receipt SMS, partner
@@ -21,6 +21,11 @@ from banking.services.references import loan_for_reference, parse_reference
 
 logger = logging.getLogger("banking.collections")
 
+
+def tenant_currency():
+    from settings.utils import tenant_currency_code
+    return tenant_currency_code()
+
 ZERO = Decimal("0.00")
 OPEN = ("Disbursed", "Active")
 
@@ -36,7 +41,7 @@ def record_incoming(connection, payment):
                 defaults={
                     "secondary_reference": (payment.secondary_reference or "")[:64],
                     "amount": payment.amount,
-                    "currency": (payment.currency or "KES")[:3],
+                    "currency": (payment.currency or tenant_currency())[:3],
                     "received_at": payment.received_at,
                     "account_reference": (payment.account_reference or "")[:100],
                     "parsed_reference": reference[:64],
@@ -54,11 +59,13 @@ def record_incoming(connection, payment):
         logger.info("[Bank] Duplicate notification %s on connection %s — ignored", txn.bank_reference, connection.pk)
         return txn, False
 
+    from settings.utils import tenant_currency_code
+    currency = tenant_currency_code()
     skip = None
     if not payment.successful:
         skip = "The bank reported this transaction as failed."
-    elif txn.currency != "KES":
-        skip = f"Received in {txn.currency}; only KES payments are posted automatically."
+    elif txn.currency != currency:
+        skip = f"Received in {txn.currency}; only {currency} payments are posted automatically."
     elif txn.amount <= ZERO:
         skip = "Zero or negative amount."
     elif not connection.collections_enabled or not connection.is_active:
@@ -139,7 +146,7 @@ def post_repayment(txn, loan):
         txn.status = BankTransaction.Status.POSTED
         txn.note = ""
         txn.save(update_fields=["loan", "status", "note"])
-    logger.info("[Bank] %s KES %s posted to %s", txn.bank_reference, txn.amount, loan.application_ref)
+    logger.info("[Bank] %s %s %s posted to %s", txn.bank_reference, txn.currency, txn.amount, loan.application_ref)
     return txn
 
 
@@ -161,7 +168,7 @@ def post_to_account(txn, reference, account_type):
             description=f"{connection.display_name} payment into {label(account_type)} from {payer} ({txn.bank_reference})",
         )
         _set(txn, BankTransaction.Status.POSTED, note=f"Paid into {member.full_name}'s {label(account_type)} account.")
-    logger.info("[Bank] %s KES %s paid into member %s's %s account", txn.bank_reference, txn.amount, member.pk,
+    logger.info("[Bank] %s %s %s paid into member %s's %s account", txn.bank_reference, txn.currency, txn.amount, member.pk,
                 account_type.code)
     return True
 

@@ -108,11 +108,11 @@ class LeadViewSet(viewsets.ModelViewSet):
         stamp = timezone.localtime().strftime("%Y-%m-%d")
         if fmt == "pdf":
             resp = HttpResponse(build_pdf(leads), content_type="application/pdf")
-            resp["Content-Disposition"] = f'attachment; filename="lendpoint-leads-{stamp}.pdf"'
+            resp["Content-Disposition"] = f'attachment; filename="leads-{stamp}.pdf"'
         else:
             resp = HttpResponse(
                 build_xlsx(leads),
                 content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             )
-            resp["Content-Disposition"] = f'attachment; filename="lendpoint-leads-{stamp}.xlsx"'
+            resp["Content-Disposition"] = f'attachment; filename="leads-{stamp}.xlsx"'
         return resp

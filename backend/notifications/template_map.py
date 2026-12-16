@@ -1,3 +1,7 @@
+from django.conf import settings
+
+PLATFORM_NAME = settings.PLATFORM_NAME
+
 TEMPLATE_MAP = {
 
     # ✅ Self-serve signup — email address verification
@@ -5,7 +9,7 @@ TEMPLATE_MAP = {
         "scope": "shared",
         "email_template": "shared/emails/email_verification.html",
         "sms_template": None,
-        "default_subject": "Verify your email — Lendpoint"
+        "default_subject": f"Verify your email — {PLATFORM_NAME}"
     },
 
     # ✅ Existing welcome flow (if no verification needed)
@@ -33,7 +37,7 @@ TEMPLATE_MAP = {
         "scope": "tenant",
         "email_template": "tenants/emails/staff_credentials.html",
         "sms_template": None,
-        "default_subject": "Your Lendpoint Staff Account Credentials"
+        "default_subject": f"Your {PLATFORM_NAME} Staff Account Credentials"
     },
 
     # A business_admin set/updated the monthly collection target — sent to
@@ -137,7 +141,7 @@ TEMPLATE_MAP = {
         "scope": "shared",
         "email_template": "shared/emails/client_welcome.html",
         "sms_template": "shared/sms/client_welcome.txt",
-        "default_subject": "Welcome to Lendpoint!"
+        "default_subject": f"Welcome to {PLATFORM_NAME}!"
     },
 
 
@@ -297,7 +301,7 @@ TEMPLATE_MAP = {
         "scope": "shared",
         "email_template": "shared/emails/trial_expiring_soon.html",
         "sms_template": "shared/sms/trial_expiring_soon.txt",
-        "default_subject": "Your Lendpoint trial expires in 2 days"
+        "default_subject": f"Your {PLATFORM_NAME} trial expires in 2 days"
     },
     "platform_sms_limit_warning": {
         "scope": "shared",
@@ -315,19 +319,19 @@ TEMPLATE_MAP = {
         "scope": "shared",
         "email_template": "shared/emails/trial_expired.html",
         "sms_template": "shared/sms/trial_expired.txt",
-        "default_subject": "Your Lendpoint trial has ended"
+        "default_subject": f"Your {PLATFORM_NAME} trial has ended"
     },
     "account_suspended": {
         "scope": "shared",
         "email_template": "shared/emails/account_suspended.html",
         "sms_template": "shared/sms/account_suspended.txt",
-        "default_subject": "Your Lendpoint workspace has been paused"
+        "default_subject": f"Your {PLATFORM_NAME} workspace has been paused"
     },
     "account_reactivated": {
         "scope": "shared",
         "email_template": "shared/emails/account_reactivated.html",
         "sms_template": "shared/sms/account_reactivated.txt",
-        "default_subject": "Your Lendpoint account has been reactivated"
+        "default_subject": f"Your {PLATFORM_NAME} account has been reactivated"
     },
     "payment_overdue": {
         "scope": "shared",
@@ -342,13 +346,13 @@ TEMPLATE_MAP = {
         "scope": "shared",
         "email_template": "shared/emails/payment_due_today.html",
         "sms_template": "shared/sms/payment_due_today.txt",
-        "default_subject": "Friendly reminder: your Lendpoint payment is due today"
+        "default_subject": f"Friendly reminder: your {PLATFORM_NAME} payment is due today"
     },
     "payment_final_reminder": {
         "scope": "shared",
         "email_template": "shared/emails/payment_final_reminder.html",
         "sms_template": "shared/sms/payment_final_reminder.txt",
-        "default_subject": "Last reminder: keep your Lendpoint workspace running"
+        "default_subject": f"Last reminder: keep your {PLATFORM_NAME} workspace running"
     },
     "invoice_generated": {
         "scope": "shared",

@@ -1,5 +1,5 @@
 /**
- * SMS allowance on LendPoint's own SMS account (backend:
+ * SMS allowance on the platform's shared SMS account (backend:
  * clients/services/platform_sms.py). Organisations with their own SMS
  * gateway get { on_platform: false } and see nothing here.
  */
@@ -22,10 +22,10 @@ export function SmsAllowanceCard({ allowance, needed = 0 }) {
     return (
       <div className="rounded-lg border border-border px-3 py-2.5 text-xs space-y-2 text-muted-foreground">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="font-semibold">LendPoint SMS this month</span>
+          <span className="font-semibold">Shared SMS this month</span>
           <span className="tabular-nums">{used.toLocaleString()} sent</span>
         </div>
-        {billed && <p>SMS are KES {rate} each, added to your LendPoint invoice.</p>}
+        {billed && <p>SMS are KES {rate} each, added to your invoice.</p>}
       </div>
     );
   }
@@ -39,7 +39,7 @@ export function SmsAllowanceCard({ allowance, needed = 0 }) {
       tone === "amber" && "border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200 dark:border-amber-500/30",
       tone === "muted" && "border-border text-muted-foreground")}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="font-semibold">{trial ? "Free trial SMS" : "LendPoint SMS this month"}</span>
+        <span className="font-semibold">{trial ? "Free trial SMS" : "Shared SMS this month"}</span>
         <span className="tabular-nums">{used.toLocaleString()} / {limit.toLocaleString()} used</span>
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
@@ -50,8 +50,8 @@ export function SmsAllowanceCard({ allowance, needed = 0 }) {
         {out ? "Used up — client SMS are paused. "
           : short ? `This send needs ${needed.toLocaleString()} SMS but only ${remaining.toLocaleString()} are left. `
           : `${remaining.toLocaleString()} left. `}
-        {billed && `SMS are KES ${rate} each, added to your LendPoint invoice. `}
-        {billed && (out || short) && "Contact LendPoint to raise your limit. "}
+        {billed && `SMS are KES ${rate} each, added to your invoice. `}
+        {billed && (out || short) && "Contact support to raise your limit. "}
         <Link to="/integrations" className="font-semibold underline">Add your own SMS account</Link> to send under your own name with no limit.
       </p>
     </div>
@@ -89,8 +89,8 @@ export function SmsAllowanceBanner() {
       <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
       <p className="flex-1">
         {out
-          ? `You've used all ${limit.toLocaleString()} ${trial ? "free trial" : "monthly"} SMS on LendPoint's SMS account — reminders, receipts and other client SMS are paused. Sign-in codes still work. `
-          : `You've used ${used.toLocaleString()} of ${limit.toLocaleString()} ${trial ? "free trial" : "monthly"} SMS on LendPoint's SMS account. `}
+          ? `You've used all ${limit.toLocaleString()} ${trial ? "free trial" : "monthly"} SMS on the shared SMS account — reminders, receipts and other client SMS are paused. Sign-in codes still work. `
+          : `You've used ${used.toLocaleString()} of ${limit.toLocaleString()} ${trial ? "free trial" : "monthly"} SMS on the shared SMS account. `}
         <Link to="/integrations" className="font-semibold underline">Add your own SMS account and sender ID</Link> to keep sending with no limit.
       </p>
       <button type="button" onClick={dismiss} aria-label="Dismiss" className="shrink-0 opacity-70 hover:opacity-100">

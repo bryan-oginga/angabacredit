@@ -1,6 +1,7 @@
 import json
 from unittest.mock import MagicMock, patch
 
+from django.conf import settings
 from django.test import Client as HttpClient, TestCase
 
 from accounts.models import GlobalUser
@@ -32,7 +33,7 @@ class ConversationTests(TestCase):
             msg = conv.send_email(lead=self.lead, subject="Getting in", body="Hi Thabo,\n\nTry this.", sent_by=self.admin)
         self.assertEqual(msg.status, "sent")
         sent = svc.return_value.client.send_transac_email.call_args.args[0]
-        self.assertEqual(sent.sender["email"], "brian@lendpoint.africa")
+        self.assertEqual(sent.sender["email"], settings.DEFAULT_FROM_EMAIL)
         self.assertEqual(sent.reply_to["email"], f"reply+{msg.reply_token}@reply.lendpoint.africa")
         self.assertIn("WhatsApp 0799 043 853", sent.text_content)
         self.assertEqual(sent.to[0]["email"], "thabo@testsacco.co.ke")

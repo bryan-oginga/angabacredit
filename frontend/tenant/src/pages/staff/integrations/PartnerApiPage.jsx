@@ -347,7 +347,7 @@ const NewWebhookDialog = ({ open, onOpenChange, events, onCreated }) => {
           </DialogHeader>
           <div className="space-y-1.5">
             <Label>URL</Label>
-            <Input required type="url" placeholder="https://your-system.co.ke/lendpoint-webhook" value={form.url}
+            <Input required type="url" placeholder="https://your-system.co.ke/loans-webhook" value={form.url}
               onChange={(e) => setForm({ ...form, url: e.target.value })} />
           </div>
           <div className="space-y-1.5">

@@ -24,7 +24,7 @@ function Period({ title, p, fmt }) {
   return (
     <div className="space-y-2">
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{title}</p>
+        <p className="text-xs font-bold capitalize tracking-wide text-muted-foreground">{title}</p>
         <p className="text-lg font-bold tabular-nums text-brand-primary dark:text-brand-secondary">
           {Number(p.expected_rate || 0).toFixed(1)}%
         </p>

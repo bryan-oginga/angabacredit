@@ -19,9 +19,9 @@ import {
 
 const STARTERS = [
   { name: "Payment due reminder", kind: "service",
-    body: "Hi {first_name}, your loan payment of {currency} {amount_due} is due on {due_date}. Pay via paybill {paybill}, account {account_number}. {org_name}" },
+    body: "Hi {first_name}, your loan payment of {currency} {amount_due} is due on {due_date}. Pay via mobile money to {paybill}, reference {account_number}. {org_name}" },
   { name: "Overdue notice", kind: "service",
-    body: "Dear {first_name}, your loan {loan_ref} is {days_overdue} days overdue. Please pay {currency} {amount_due} today via paybill {paybill}, account {account_number}. {org_name}" },
+    body: "Dear {first_name}, your loan {loan_ref} is {days_overdue} days overdue. Please pay {currency} {amount_due} today via mobile money to {paybill}, reference {account_number}. {org_name}" },
   { name: "Win-back offer", kind: "promotional",
     body: "Hi {first_name}, we miss you! You can apply for a new loan with {org_name} today. Reply or call us to get started." },
 ];
@@ -109,7 +109,7 @@ export default function SMSTemplatesPage() {
                   <div className="min-w-0 flex-1 space-y-1">
                     <p className="text-sm font-semibold text-foreground">
                       {t.name}
-                      {t.kind === "promotional" && <span className="ml-2 text-[10px] font-semibold uppercase text-muted-foreground">promo</span>}
+                      {t.kind === "promotional" && <span className="ml-2 text-[10px] font-semibold capitalize text-muted-foreground">promo</span>}
                     </p>
                     <p className="whitespace-pre-line text-sm text-muted-foreground break-words">{t.body}</p>
                   </div>

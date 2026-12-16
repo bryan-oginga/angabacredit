@@ -12,8 +12,28 @@ def _name(user):
 class ShareSettingsSerializer(serializers.ModelSerializer):
     class Meta:
         model = ShareSettings
-        fields = ["par_value", "authorised_shares", "default_frequency", "statement_note", "updated_at"]
+        fields = ["par_value", "authorised_shares", "min_purchase", "default_frequency", "statement_note",
+                  "updated_at"]
         read_only_fields = ["updated_at"]
+
+    def validate_par_value(self, value):
+        if value < 0:
+            raise serializers.ValidationError("The price can't be negative.")
+        return value
+
+    def validate_authorised_shares(self, value):
+        from shareholders.models import total_shares
+        issued = total_shares()
+        if value and value < issued:
+            raise serializers.ValidationError(f"{issued:,} shares are already issued: the total can't be less.")
+        return value
+
+    def validate(self, data):
+        total = data.get("authorised_shares", getattr(self.instance, "authorised_shares", None))
+        minimum = data.get("min_purchase", getattr(self.instance, "min_purchase", 0))
+        if total and minimum and minimum > total:
+            raise serializers.ValidationError({"min_purchase": "The minimum purchase can't be more than the total shares."})
+        return data
 
 
 class ShareholderSerializer(serializers.ModelSerializer):

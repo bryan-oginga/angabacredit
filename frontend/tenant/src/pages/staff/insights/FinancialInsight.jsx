@@ -181,7 +181,6 @@ const FinancialInsight = () => {
   const fmt = (v, opts) => (stmtCurrency && stmtCurrency !== homeCurrency
     ? formatCurrency(v, { ...loc, currencyCode: stmtCurrency, currencySymbol: stmtCurrency }, opts)
     : fmtHome(v, opts));
-  const kenyan = (stmtCurrency || homeCurrency) === "KES" && loc.countryCode === "KE";
 
   // Dev only: ?preview=1 (short statement) or ?preview=month (3 months) shows
   // the results page with sample data — no statement or AI key needed.
@@ -295,7 +294,7 @@ const FinancialInsight = () => {
                   )}
 
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                    <Label className="text-xs font-semibold text-muted-foreground capitalize tracking-wide">
                       Statement Document
                     </Label>
 
@@ -351,7 +350,7 @@ const FinancialInsight = () => {
                   {file && isPdf(file) && (
                     <div className="space-y-1.5">
                       <Label className={cn(
-                        "text-xs font-semibold uppercase tracking-wide flex items-center gap-1.5",
+                        "text-xs font-semibold capitalize tracking-wide flex items-center gap-1.5",
                         pwdIncorrect ? "text-red-600" : pwdRequired ? "text-brand-primary" : "text-muted-foreground",
                       )}>
                         <Lock className="h-3 w-3" />
@@ -468,7 +467,7 @@ const FinancialInsight = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="border-border shadow-brand">
             <CardHeader className="pb-1 pt-3 px-4">
-              <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wide flex items-center gap-1.5">
+              <CardTitle className="text-xs font-semibold text-muted-foreground capitalize tracking-wide flex items-center gap-1.5">
                 <TrendingUp className="h-3.5 w-3.5 text-brand-primary" /> Credit Score
               </CardTitle>
             </CardHeader>
@@ -479,7 +478,7 @@ const FinancialInsight = () => {
 
           <Card className="border-border shadow-brand">
             <CardHeader className="pb-1 pt-3 px-4">
-              <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wide flex items-center gap-1.5">
+              <CardTitle className="text-xs font-semibold text-muted-foreground capitalize tracking-wide flex items-center gap-1.5">
                 Assessment
               </CardTitle>
             </CardHeader>
@@ -489,7 +488,7 @@ const FinancialInsight = () => {
                 <div className="mt-3 rounded-lg border border-brand-secondary/30 bg-brand-secondary/8 px-3 py-2 flex items-center gap-2">
                   <Coins className="h-3.5 w-3.5 text-brand-primary shrink-0" />
                   <div>
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-wide">AI Loan Recommendation</p>
+                    <p className="text-[10px] text-muted-foreground capitalize tracking-wide">AI Loan Recommendation</p>
                     <p className="text-xs font-semibold text-brand-primary">{analysis.loan_amount}</p>
                   </div>
                 </div>
@@ -513,7 +512,7 @@ const FinancialInsight = () => {
               { label: "Income", icon: ArrowUpRight,
                 val: fmt(t.real_income ?? totals.totalIncome),
                 note: t.real_income_monthly != null ? `≈ ${fmt(t.real_income_monthly)} / month`
-                  : t.real_income != null ? (t.source === "bank" ? `Excl. loans & ${kenyan ? "M-Pesa" : "mobile money"} top-ups` : `Excl. loans & ${kenyan ? "Fuliza" : "overdrafts"}`) : "Money in" },
+                  : t.real_income != null ? (t.source === "bank" ? "Excl. loans & mobile money top-ups" : "Excl. loans & overdrafts") : "Money in" },
               { label: "Expenses", icon: ArrowDownRight, val: fmt(totals.totalExpenses), note: "All money out" },
               { label: "Net Flow", icon: Coins, val: fmt(totals.netFlow), note: "In minus out" },
             ];
@@ -527,7 +526,7 @@ const FinancialInsight = () => {
               <div className="flex items-center gap-1.5">
                 <item.icon className={cn("h-3.5 w-3.5 shrink-0",
                   item.lead ? "text-brand-secondary" : "text-brand-primary dark:text-brand-secondary")} />
-                <span className={cn("text-[11px] font-semibold uppercase tracking-wide",
+                <span className={cn("text-[11px] font-semibold capitalize tracking-wide",
                   item.lead ? "text-white/80" : "text-muted-foreground")}>{item.label}</span>
               </div>
               <p className={cn("mt-1 truncate text-base font-bold tabular-nums",
@@ -544,7 +543,7 @@ const FinancialInsight = () => {
         {analysis.riskFactors?.length > 0 && (
           <Card className="border-border shadow-brand">
             <CardHeader className="pb-2 pt-3 px-4">
-              <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+              <CardTitle className="text-xs font-semibold text-muted-foreground capitalize tracking-wide">
                 Risk Factors
               </CardTitle>
             </CardHeader>

@@ -210,7 +210,7 @@ export default function LoandiskMigrationDialog({ open, onOpenChange, onImported
               {(rec.mismatches?.length > 0 || rec.known_differences?.length > 0) && (
                 <div className="overflow-x-auto rounded-lg border">
                   <table className="w-full text-sm">
-                    <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
+                    <thead className="bg-muted text-xs capitalize tracking-wide text-muted-foreground">
                       <tr>
                         <th className="p-2 text-left font-semibold">Loan / client</th>
                         <th className="p-2 text-left font-semibold">Check</th>
@@ -236,7 +236,7 @@ export default function LoandiskMigrationDialog({ open, onOpenChange, onImported
               {issues.length > 0 && (
                 <div className="overflow-x-auto rounded-lg border">
                   <table className="w-full text-sm">
-                    <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
+                    <thead className="bg-muted text-xs capitalize tracking-wide text-muted-foreground">
                       <tr>
                         <th className="p-2 text-left font-semibold"></th>
                         <th className="p-2 text-left font-semibold">What</th>

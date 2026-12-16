@@ -1,5 +1,5 @@
 """
-The LendPoint PDF look for reportlab documents (table reports, exports, the
+The house PDF look for reportlab documents (table reports, exports, the
 compliance report): the same letterhead, lime-and-green brand rule, dark green
 table heads and "Page X of Y" footer as templates/pdf/base.html.
 
@@ -17,6 +17,26 @@ from reportlab.pdfgen import canvas as pdf_canvas
 from reportlab.platypus import Image, Paragraph, Spacer, Table, TableStyle
 
 from . import brand
+
+_SMALL_WORDS = {"a", "an", "and", "as", "at", "by", "for", "in", "of", "on", "or", "per", "the", "to", "vs", "via"}
+
+
+def title_case(text):
+    """
+    "loan book by officer" → "Loan Book by Officer". House style for report
+    titles and headings: Title Case, never ALL CAPS. Words already holding
+    capitals (KES, M-Pesa, PAR30) are kept as written.
+    """
+    words = str(text or "").split(" ")
+    out = []
+    for i, w in enumerate(words):
+        if not w or any(c.isupper() for c in w):
+            out.append(w)
+        elif i and w.lower() in _SMALL_WORDS:
+            out.append(w.lower())
+        else:
+            out.append(w[0].upper() + w[1:])
+    return " ".join(out)
 
 GREEN = colors.HexColor(brand.GREEN)
 GREEN_DEEP = colors.HexColor(brand.GREEN_DEEP)
@@ -154,7 +174,7 @@ def letterhead(lh, title, meta_lines, width):
         except Exception:
             left = details  # an unreadable logo never stops the document
 
-    right = [Paragraph(escape(title).upper(), st["title"].clone("lp_title_brand", textColor=primary))]
+    right = [Paragraph(escape(title_case(title)), st["title"].clone("lp_title_brand", textColor=primary))]
     if meta_lines:
         right += [Spacer(1, 3), Paragraph("<br/>".join(meta_lines), st["meta"])]
 
@@ -164,9 +184,9 @@ def letterhead(lh, title, meta_lines, width):
 
 
 def section(text):
-    """A section heading: small lime square, uppercase green label."""
+    """A section heading: small lime square, green label in Title Case."""
     return Paragraph(
-        f'<font color="{brand.LIME}">&#9632;</font>&nbsp;&nbsp;{escape(text).upper()}', styles()["h2"],
+        f'<font color="{brand.LIME}">&#9632;</font>&nbsp;&nbsp;{escape(title_case(text))}', styles()["h2"],
     )
 
 

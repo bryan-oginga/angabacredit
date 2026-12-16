@@ -162,7 +162,7 @@ export default function MemberSupportPage() {
 
         {/* Contact */}
         <div>
-          <h2 className="text-sm font-bold text-muted-foreground uppercase tracking-wide mb-3">Contact {orgName}</h2>
+          <h2 className="text-sm font-bold text-muted-foreground capitalize tracking-wide mb-3">Contact {orgName}</h2>
           <Card className="border-border bg-card shadow-sm">
             <CardContent className="p-5">
               {phone || email ? (
@@ -171,7 +171,7 @@ export default function MemberSupportPage() {
                     <a href={`tel:${phone}`} className="flex items-start gap-3 group">
                       <Phone className="h-4 w-4 mt-0.5 text-brand-primary dark:text-brand-secondary" />
                       <div>
-                        <p className="text-xs font-semibold text-muted-foreground uppercase">Phone</p>
+                        <p className="text-xs font-semibold text-muted-foreground capitalize">Phone</p>
                         <p className="text-sm font-semibold text-foreground mt-0.5 group-hover:text-brand-primary">{phone}</p>
                       </div>
                     </a>
@@ -180,7 +180,7 @@ export default function MemberSupportPage() {
                     <a href={`mailto:${email}`} className="flex items-start gap-3 group min-w-0">
                       <Mail className="h-4 w-4 mt-0.5 text-brand-primary dark:text-brand-secondary" />
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-muted-foreground uppercase">Email</p>
+                        <p className="text-xs font-semibold text-muted-foreground capitalize">Email</p>
                         <p className="text-sm font-semibold text-foreground mt-0.5 break-all group-hover:text-brand-primary">{email}</p>
                       </div>
                     </a>
@@ -200,7 +200,7 @@ export default function MemberSupportPage() {
 
         {/* How-to guides */}
         <div>
-          <h2 className="text-sm font-bold text-muted-foreground uppercase tracking-wide mb-3">How-to Guides</h2>
+          <h2 className="text-sm font-bold text-muted-foreground capitalize tracking-wide mb-3">How-to Guides</h2>
           <Accordion
             items={guides}
             renderBody={(guide) => (
@@ -230,7 +230,7 @@ export default function MemberSupportPage() {
 
         {/* FAQ */}
         <div>
-          <h2 className="text-sm font-bold text-muted-foreground uppercase tracking-wide mb-3">Frequently Asked Questions</h2>
+          <h2 className="text-sm font-bold text-muted-foreground capitalize tracking-wide mb-3">Frequently Asked Questions</h2>
           <Accordion
             items={faqs.map((f) => ({ title: f.q, a: f.a }))}
             renderBody={(faq) => <p className="text-sm text-muted-foreground leading-relaxed">{faq.a}</p>}

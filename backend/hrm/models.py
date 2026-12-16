@@ -38,12 +38,25 @@ def hr_file_path(instance, filename):
     return tenant_prefixed_path(connection.schema_name, "hr_documents", f"{uuid.uuid4()}{ext}")
 
 
+DEFAULT_DEPARTMENTS = [
+    "Recovery", "Collections", "Credit", "Finance & Accounts", "Operations", "Customer Service",
+    "Marketing & Sales", "Human Resources", "Administration", "ICT", "Audit & Compliance", "Management",
+]
+
+
+def default_departments():
+    return list(DEFAULT_DEPARTMENTS)
+
+
 class HRSettings(models.Model):
     """Singleton (pk=1)."""
     saturday_is_workday = models.BooleanField(
         default=False, help_text="Count Saturdays as leave days (a six-day week).")
     review_criteria = models.JSONField(
         default=list, blank=True, help_text="What every performance review rates, 1 to 5.")
+    departments = models.JSONField(
+        default=default_departments, blank=True,
+        help_text="The departments staff and employees are picked from (Staff and Payroll forms).")
     updated_at = models.DateTimeField(auto_now=True)
 
     DEFAULT_CRITERIA = [

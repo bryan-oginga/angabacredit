@@ -10,10 +10,14 @@
   payouts/                         loans sent through banks
   payouts/<id>/resolve/            settle an unconfirmed payout after checking the statement
   payout-options/                  for the disburse dialog: bank accounts that can send, and the bank list
+  request-options/                 for the loan page: accounts that can send a payment prompt (MTN MoMo)
+  requests/                        send a payment prompt to a client's phone for a loan
+  requests/<uuid>/                 its outcome (asks the provider while it's open)
 """
 from django.core.exceptions import ValidationError
 from django.db.models import ProtectedError
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -182,3 +186,64 @@ class PayoutOptionsView(APIView):
                 "can_send_bank": "payout_bank" in cls.capabilities,
             })
         return Response({"connections": options, "banks": [{"code": c, "name": n} for c, n in KENYA_BANKS]})
+
+
+REPAY = [IsAuthenticated, HasTenantProfile, can("loans", "repay"), requires_feature("bank_integrations")]
+
+
+class RequestOptionsView(APIView):
+    """Loan page — staff who can take repayments."""
+    permission_classes = REPAY
+
+    def get(self, request):
+        from banking.services.collection_requests import request_connections
+        return Response({"connections": [
+            {"id": c.pk, "name": c.display_name, "wallet_name": c.provider_class.wallet_name}
+            for c in request_connections()
+        ]})
+
+
+class RequestCreateView(APIView):
+    permission_classes = REPAY
+    throttle_scope = "staff_stk_push"
+
+    def post(self, request):
+        from banking.services import collection_requests as cr
+        from loans.api.permissions.loan_permissions import CanViewLoan
+        from loans.models.loan_application import LoanApplication
+
+        loan = get_object_or_404(LoanApplication.objects.select_related("applicant"), pk=request.data.get("loan"))
+        if not CanViewLoan().has_object_permission(request, self, loan):
+            return Response({"detail": "Loan not found."}, status=status.HTTP_404_NOT_FOUND)
+        options = cr.request_connections()
+        conn_id = request.data.get("connection")
+        conn = next((c for c in options if str(c.pk) == str(conn_id)), None) if conn_id else \
+            (options[0] if options else None)
+        if conn is None:
+            return Response({"detail": "No mobile money account is set up for payment prompts."},
+                            status=status.HTTP_400_BAD_REQUEST)
+        try:
+            req = cr.start(conn, loan, amount=request.data.get("amount"), phone=request.data.get("phone") or "",
+                           requested_by=getattr(request, "tenant_user", None))
+        except ValidationError as e:
+            return Response({"detail": e.messages[0]}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({**cr.status_payload(req), "expires_in": conn.provider_class.request_expiry_minutes * 60},
+                        status=status.HTTP_202_ACCEPTED)
+
+
+class RequestStatusView(APIView):
+    permission_classes = REPAY
+
+    def get(self, request, pk):
+        from banking.models import CollectionRequest
+        from banking.services import collection_requests as cr
+        from loans.api.permissions.loan_permissions import CanViewLoan
+
+        req = CollectionRequest.objects.select_related("connection", "loan", "transaction").filter(pk=pk).first()
+        if req is None or (req.loan and not CanViewLoan().has_object_permission(request, self, req.loan)):
+            return Response({"detail": "Payment request not found."}, status=status.HTTP_404_NOT_FOUND)
+        # Ask the provider while it's open — sandbox never calls back, and a callback can be missed.
+        if req.status in (CollectionRequest.Status.PENDING, CollectionRequest.Status.EXPIRED) and (
+                req.checked_at is None or (timezone.now() - req.checked_at).total_seconds() >= 3):
+            req = cr.refresh(req)
+        return Response(cr.status_payload(req))

@@ -9,6 +9,7 @@ The password lives on the GlobalUser, which can be shared across tenants
 (identity reuse by phone), so a reset changes it everywhere that person
 logs in — callers show `other_tenants` before resetting.
 """
+from django.conf import settings
 import logging
 import secrets
 import string
@@ -58,7 +59,7 @@ def send_new_credentials(tenant_user):
     email = tenant_user.email or auth_user.email
     phone = tenant_user.phone_number
     profile = OrganizationProfile.objects.filter(id=1).first()
-    organization_name = (profile.trading_name or profile.organization_name) if profile else "LendPoint"
+    organization_name = (profile.trading_name or profile.organization_name) if profile else settings.PLATFORM_NAME
 
     email_sent = False
     if email:
@@ -88,7 +89,7 @@ def send_new_credentials(tenant_user):
         try:
             SMSService().send_raw(
                 phone,
-                f"Hi {tenant_user.first_name}, your LendPoint login for {organization_name}: {login_url} "
+                f"Hi {tenant_user.first_name}, your staff login for {organization_name}: {login_url} "
                 f"Email: {email} Password: {password} Please change your password after you log in.",
                 essential=True,
             )

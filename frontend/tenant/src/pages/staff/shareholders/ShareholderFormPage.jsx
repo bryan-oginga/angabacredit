@@ -87,7 +87,8 @@ export default function ShareholderFormPage() {
         {!id && (
           <Card className="border-border shadow-sm"><CardContent className="space-y-3 pt-5">
             <div><h2 className="text-sm font-semibold">Shares on joining</h2>
-              <p className="text-xs text-muted-foreground">Leave at 0 to add shares later (issue, or transfer from another owner).</p></div>
+              <p className="text-xs text-muted-foreground">Leave at 0 to add shares later (issue, or transfer from another owner).
+                {options.settings.min_purchase > 1 && ` The minimum purchase is ${options.settings.min_purchase.toLocaleString()} shares.`}</p></div>
             <div className="grid gap-3 sm:grid-cols-3">
               <F label="Shares"><Input type="number" min="0" step="1" value={form.initial_shares} onChange={set("initial_shares")} /></F>
               <F label="Price per share"><Input type="number" min="0" step="0.01" value={form.price_per_share} onChange={set("price_per_share")} /></F>

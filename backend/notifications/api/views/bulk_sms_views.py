@@ -192,7 +192,7 @@ class BulkSMSCampaignListView(generics.ListAPIView):
         if _over(allowance, parts):
             return Response({"detail": (
                 f"This send needs {parts:,} SMS but only {allowance['remaining']:,} are left on your "
-                f"{allowance['period_label']} on LendPoint's SMS account. Add your own SMS account under "
+                f"{allowance['period_label']} on the shared SMS account. Add your own SMS account under "
                 f"Integrations → SMS to send without limits, or send to fewer clients."
             ), "allowance": allowance}, status=status.HTTP_400_BAD_REQUEST)
 

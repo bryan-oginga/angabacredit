@@ -264,6 +264,15 @@ class GovernanceSettings(models.Model):
         validators=[MinValueValidator(Decimal('0.00'))],
         help_text="Earned by the loan's staff owner when a loan is fully repaid (amount, or % of the principal).",
     )
+    # Interest commission: on every repayment, the loan's staff owner (same rule
+    # as above) earns this % of the interest that payment collected, at once —
+    # no month-end run. A reversed repayment cancels it while it's still unpaid.
+    interest_commission_enabled = models.BooleanField(default=False)
+    interest_commission_percent = models.DecimalField(
+        max_digits=5, decimal_places=2, default=Decimal('0.00'),
+        validators=[MinValueValidator(Decimal('0.00')), MaxValueValidator(Decimal('100.00'))],
+        help_text="% of the interest in each repayment, earned by the loan's staff owner.",
+    )
 
     # Client details that must be filled in (members.services.required_fields):
     # checked when staff register a client on the web, and before any client

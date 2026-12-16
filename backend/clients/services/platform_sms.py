@@ -37,8 +37,8 @@ class PlatformSMSLimitReached(Exception):
     def __init__(self, allowance):
         self.allowance = allowance
         super().__init__(
-            f"SMS limit reached: {allowance.used}/{allowance.limit} units on LendPoint's SMS account "
-            f"({allowance.period_label}). Contact LendPoint to raise it, or add your own SMS account under Integrations."
+            f"SMS limit reached: {allowance.used}/{allowance.limit} units on the shared SMS account "
+            f"({allowance.period_label}). Contact support to raise it, or add your own SMS account under Integrations."
         )
 
 

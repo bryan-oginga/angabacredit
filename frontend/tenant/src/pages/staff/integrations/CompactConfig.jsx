@@ -218,7 +218,7 @@ const CompactConfigPage = ({
                   <CardContent className="pt-4 space-y-3">
                     {section.fields.map((field) => (
                       <div key={field.key}>
-                        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                        <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide mb-1">
                           {field.label}
                         </p>
                         <p className={cn("text-sm", field.bold ? "font-semibold text-brand-primary" : "text-foreground")}>

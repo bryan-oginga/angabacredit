@@ -104,6 +104,12 @@
   body {
     @apply bg-background text-foreground font-sans;
   }
+  /* Angaba house style: page titles, section headings and table headers in
+     Title Case ("Loan Applications"), never ALL CAPS. A `normal-case` class
+     on an element opts it out. */
+  h1, h2, h3, h4, h5, h6, th, legend {
+    text-transform: capitalize;
+  }
 }
 
 /* Client portal headings (src/portal/portal.css). :where() keeps them below

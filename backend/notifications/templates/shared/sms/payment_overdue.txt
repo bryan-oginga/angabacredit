@@ -1,1 +1,1 @@
-Hi {{ first_name }}, your Lendpoint payment for {{ organization_name }} was due {{ due_date }} and is unpaid. You have {{ grace_days }} days to pay before your workspace is paused. Ref: {{ account_number }}.
+Hi {{ first_name }}, your {{ platform_name }} payment for {{ organization_name }} was due {{ due_date }} and is unpaid. You have {{ grace_days }} days to pay before your workspace is paused. Ref: {{ account_number }}.

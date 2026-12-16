@@ -457,6 +457,14 @@ PERMISSION_CATALOG = [
         ],
     },
     {
+        "key": "inquiries", "label": "Customer inquiries", "feature": None,
+        "description": "Messages sent from the website's contact form (Support page), answered by email from the support address.",
+        "actions": [
+            ("view", "Read inquiries"),
+            ("reply", "Reply to, close & reopen inquiries"),
+        ],
+    },
+    {
         "key": "tenantaudit", "label": "Audit trail", "feature": None,
         "description": "Organisation-wide activity and access logs. Everyone still sees the history on records they can open.",
         "actions": [

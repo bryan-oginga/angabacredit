@@ -4,8 +4,8 @@ there, sent from the system, replies captured back into the same thread, and
 delivered / opened / clicked / bounced shown on every message. Replaces
 copy-pasting drafts into Gmail (asked for 2026-12-07).
 
-Sending: Brevo, From CONVERSATION_FROM_EMAIL ("Brian from LendPoint"
-<brian@lendpoint.africa>), Reply-To reply+<token>@CONVERSATION_INBOUND_DOMAIN.
+Sending: Brevo, From CONVERSATION_FROM_EMAIL (default: PLATFORM_NAME
+<DEFAULT_FROM_EMAIL>, Angaba's support@ address), Reply-To reply+<token>@CONVERSATION_INBOUND_DOMAIN.
 Tracking: Brevo's transactional webhook → apply_brevo_event().
 Replies: Brevo Inbound Parsing on CONVERSATION_INBOUND_DOMAIN (MX records
 point it at Brevo) → handle_inbound() files the reply under the conversation
@@ -42,8 +42,9 @@ def _env(name, default=""):
 
 
 def sender():
-    return (_env("CONVERSATION_FROM_NAME", "Brian from LendPoint"),
-            _env("CONVERSATION_FROM_EMAIL", "brian@lendpoint.africa"))
+    from django.conf import settings
+    return (_env("CONVERSATION_FROM_NAME", settings.PLATFORM_NAME),
+            _env("CONVERSATION_FROM_EMAIL", settings.DEFAULT_FROM_EMAIL))
 
 
 def reply_to_for(message: EmailMessage) -> str:

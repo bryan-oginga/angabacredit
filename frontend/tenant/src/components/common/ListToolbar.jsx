@@ -87,7 +87,7 @@ export function FilterSelect({ label, value, onChange, options }) {
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="min-w-[180px] rounded-xl p-1.5">
-        <DropdownMenuLabel className="px-2 pb-1 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+        <DropdownMenuLabel className="px-2 pb-1 pt-0.5 text-[10px] font-bold capitalize text-muted-foreground">
           {label}
         </DropdownMenuLabel>
         {options.map((o) => (

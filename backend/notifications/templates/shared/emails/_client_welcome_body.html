@@ -7,16 +7,16 @@
 <h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">Welcome to {{ platform_name }}</h1>
 <p style="margin:0 0 24px;">Hi {{ admin_name }}, <strong style="color:#0f1f1a;">{{ client_name }}</strong> is ready. Here are your login details. Please change your password after your first sign-in.</p>
 
-<p style="margin:0 0 2px; font-size:12px; line-height:16px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#6b8c7a;">Your login email</p>
+<p style="margin:0 0 2px; font-size:12px; line-height:16px; font-weight:700; text-transform: capitalize; color:#6b8c7a;">Your login email</p>
 <p style="margin:0 0 16px; font-size:16px; line-height:22px; font-weight:600; color:#0f1f1a;">{{ admin_email }}</p>
 
-<p style="margin:0 0 2px; font-size:12px; line-height:16px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#6b8c7a;">Temporary password</p>
+<p style="margin:0 0 2px; font-size:12px; line-height:16px; font-weight:700; text-transform: capitalize; color:#6b8c7a;">Temporary password</p>
 <p style="margin:0 0 26px; font-size:16px; line-height:22px; font-weight:600; letter-spacing:0.5px; color:#0f1f1a;">{{ temporary_password }}</p>
 
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto 28px;">
   <tr>
     <td align="center" style="background-color:#194335; border-radius:8px; box-shadow:0 2px 6px rgba(25,67,53,0.25);">
-      <a href="{{ tenant_dashboard_link }}" style="display:block; padding:14px 34px; color:#ffffff; text-decoration:none; font-size:15px; font-weight:600; line-height:18px;"><img src="https://www.lendpoint.africa/static/lassets/images/email/ic-signin.png" width="16" height="16" alt="" style="display:inline-block; vertical-align:-2px; border:0; margin-right:10px;">Log in to workspace</a>
+      <a href="{{ tenant_dashboard_link }}" style="display:block; padding:14px 34px; color:#ffffff; text-decoration:none; font-size:15px; font-weight:600; line-height:18px;"><img src="{{ platform_url }}/static/lassets/images/email/ic-signin.png" width="16" height="16" alt="" style="display:inline-block; vertical-align:-2px; border:0; margin-right:10px;">Log in to workspace</a>
     </td>
   </tr>
 </table>
@@ -28,8 +28,8 @@
       <p style="margin:0 0 12px; font-size:14px; line-height:20px; color:#3d5248; text-align:center;">Watch the setup video and download the mobile app.</p>
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="lp-stack lp-center">
         <tr>
-          {% if setup_video_link %}<td style="padding:0 4px;"><a href="{{ setup_video_link }}" target="_blank"><img src="https://www.lendpoint.africa/static/lassets/images/email/badge-youtube.png" width="128" height="38" alt="Watch the setup video on YouTube" style="display:block; border:0;"></a></td>{% endif %}
-          {% if play_store_link %}<td style="padding:0 4px;"><a href="{{ play_store_link }}" target="_blank"><img src="https://www.lendpoint.africa/static/lassets/images/email/badge-google-play.png" width="128" height="38" alt="Get it on Google Play" style="display:block; border:0;"></a></td>{% endif %}
+          {% if setup_video_link %}<td style="padding:0 4px;"><a href="{{ setup_video_link }}" target="_blank"><img src="{{ platform_url }}/static/lassets/images/email/badge-youtube.png" width="128" height="38" alt="Watch the setup video on YouTube" style="display:block; border:0;"></a></td>{% endif %}
+          {% if play_store_link %}<td style="padding:0 4px;"><a href="{{ play_store_link }}" target="_blank"><img src="{{ platform_url }}/static/lassets/images/email/badge-google-play.png" width="128" height="38" alt="Get it on Google Play" style="display:block; border:0;"></a></td>{% endif %}
         </tr>
       </table>
     </td>

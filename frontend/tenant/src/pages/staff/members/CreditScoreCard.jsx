@@ -71,7 +71,7 @@ export default function CreditScoreCard({ member, canEdit, onApplied }) {
     <Card className="border-border shadow-sm rounded-2xl overflow-hidden">
       <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-muted/70">
         <TrendingUp className="h-3.5 w-3.5 text-brand-primary" />
-        <p className="text-xs font-bold text-muted-foreground uppercase tracking-wide">Credit Score & Track Record</p>
+        <p className="text-xs font-bold text-muted-foreground capitalize tracking-wide">Credit Score & Track Record</p>
       </div>
 
       <CardContent className="p-0">
@@ -121,7 +121,7 @@ export default function CreditScoreCard({ member, canEdit, onApplied }) {
                   ["Active loans", tr.loans_active],
                 ].map(([label, value, note]) => (
                   <div key={label}>
-                    <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">{label}</p>
+                    <p className="text-[10px] font-semibold text-muted-foreground capitalize tracking-wide">{label}</p>
                     <p className="text-sm font-semibold text-foreground">
                       {value}
                       {note && <span className="ml-1.5 text-[11px] font-normal text-muted-foreground">{note}</span>}
@@ -142,14 +142,14 @@ export default function CreditScoreCard({ member, canEdit, onApplied }) {
             suggestion under the track record. */}
         <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-4 border-t border-border bg-muted/40 px-4 py-3">
           <div className="md:w-[220px] shrink-0 flex items-baseline md:justify-center gap-1.5 whitespace-nowrap">
-            <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">Current limit</span>
+            <span className="text-[10px] font-semibold text-muted-foreground capitalize tracking-wide">Current limit</span>
             <span className="text-sm font-bold text-foreground">{money(member.loan_limit)}</span>
           </div>
 
           {review && review.action !== "no_history" && (
             <div className="flex-1 min-w-0 flex flex-wrap md:flex-nowrap items-center gap-x-4 gap-y-2 md:border-l md:border-border md:pl-5">
               <div className="shrink-0 flex items-baseline gap-1.5 whitespace-nowrap">
-                <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">Suggested limit</span>
+                <span className="text-[10px] font-semibold text-muted-foreground capitalize tracking-wide">Suggested limit</span>
                 <span className="text-sm font-bold text-foreground">{money(review.suggested_limit)}</span>
                 {changes && (
                   <span className={cn("text-[11px] font-semibold tabular-nums", meta.text)}>

@@ -161,7 +161,7 @@ class AddMemberSerializer(serializers.Serializer):
         normalized = normalize_phone(value)
         if normalized.startswith("Invalid"):
             raise serializers.ValidationError(
-                "Invalid phone number format. Please use +2547XXXXXXXX or 07XXXXXXXX."
+                "Invalid phone number format. Please use +2567XXXXXXXX or 07XXXXXXXX."
             )
         if TenantUser.objects.filter(phone_number=normalized).exists():
             raise serializers.ValidationError(

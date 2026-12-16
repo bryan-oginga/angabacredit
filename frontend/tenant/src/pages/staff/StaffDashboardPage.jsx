@@ -84,7 +84,7 @@ const CustomTooltip = ({ active, payload, label, fmt }) => {
       fontSize: 13,
       minWidth: 160,
     }}>
-      <p style={{ fontWeight: 600, color: 'hsl(var(--foreground))', marginBottom: 8, fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{label}</p>
+      <p style={{ fontWeight: 600, color: 'hsl(var(--foreground))', marginBottom: 8, fontSize: 12, textTransform: 'capitalize', letterSpacing: '0.05em' }}>{label}</p>
       {payload.map((entry) => (
         <div key={entry.dataKey} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
           <span style={{ width: 8, height: 8, borderRadius: '50%', background: entry.color, display: 'inline-block', flexShrink: 0 }} />

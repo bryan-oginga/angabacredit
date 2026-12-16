@@ -134,7 +134,7 @@ function ActivationModal({ open, member, onConfirm, onCancel, loading, error, fe
             </ul>
           ) : (
             <div className="space-y-2">
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Login details will be sent to</p>
+              <p className="text-xs font-medium capitalize tracking-wide text-muted-foreground">Login details will be sent to</p>
               {member.email && (
                 <div className="flex items-center gap-2.5 text-sm text-foreground">
                   <Mail className="h-4 w-4 text-brand-primary shrink-0" />
@@ -192,7 +192,7 @@ function SortTh({ label, field, sortField, sortDir, onSort }) {
   return (
     <th
       onClick={() => onSort(field)}
-      className="p-3 text-left text-xs font-semibold text-white uppercase tracking-wide whitespace-nowrap cursor-pointer select-none hover:text-brand-secondary transition-colors"
+      className="p-3 text-left text-xs font-semibold text-white capitalize tracking-wide whitespace-nowrap cursor-pointer select-none hover:text-brand-secondary transition-colors"
     >
       <span className="inline-flex items-center gap-1">
         {label}
@@ -574,7 +574,7 @@ export default function MembersList() {
                       <SortTh label="Fee"          field="registration_fee_paid" sortField={sortField} sortDir={sortDir} onSort={handleSort} />
                       <SortTh label="Loan Limit"   field="loan_limit"            sortField={sortField} sortDir={sortDir} onSort={handleSort} />
                       <SortTh label="Joined"       field="created_at"            sortField={sortField} sortDir={sortDir} onSort={handleSort} />
-                      <th className="p-3 text-left text-xs font-semibold text-white uppercase tracking-wide whitespace-nowrap">Actions</th>
+                      <th className="p-3 text-left text-xs font-semibold text-white capitalize tracking-wide whitespace-nowrap">Actions</th>
                     </tr>
                   </thead>
                   <tbody>

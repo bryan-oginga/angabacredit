@@ -291,7 +291,7 @@ export default function LoanApplicationsPage() {
         <td className="p-3 font-mono text-xs font-semibold text-foreground whitespace-nowrap">
           {app.application_ref}
           {loanType(app) !== "new" && (
-            <span className="ml-1.5 rounded-full border border-brand-primary/25 px-1.5 py-0.5 font-sans text-[9px] font-bold uppercase text-brand-primary dark:border-brand-secondary/30 dark:text-brand-secondary">
+            <span className="ml-1.5 rounded-full border border-brand-primary/25 px-1.5 py-0.5 font-sans text-[9px] font-bold capitalize text-brand-primary dark:border-brand-secondary/30 dark:text-brand-secondary">
               {loanType(app) === "topup" ? "Top-up" : "Rollover"}
             </span>
           )}
@@ -464,7 +464,7 @@ export default function LoanApplicationsPage() {
                       {[...shownColumns.map((c) => c.label), "Actions"].map((h) => (
                         <th
                           key={h}
-                          className="p-3 text-left text-xs font-semibold text-white uppercase tracking-wide whitespace-nowrap"
+                          className="p-3 text-left text-xs font-semibold text-white capitalize tracking-wide whitespace-nowrap"
                         >
                           {h}
                         </th>
@@ -515,7 +515,7 @@ export default function LoanApplicationsPage() {
                   <tfoot>
                     <tr className="border-t-2 border-brand-primary/30 bg-muted/50 font-semibold text-foreground">
                       {labelSpan > 0 && (
-                        <td colSpan={labelSpan} className="p-3 whitespace-nowrap text-xs uppercase tracking-wide">
+                        <td colSpan={labelSpan} className="p-3 whitespace-nowrap text-xs capitalize tracking-wide">
                           Total · {totalled.length.toLocaleString()} {totalled.length === 1 ? "loan" : "loans"}
                           {leftOut > 0 && (
                             <span className="block text-[11px] font-normal normal-case tracking-normal text-muted-foreground">

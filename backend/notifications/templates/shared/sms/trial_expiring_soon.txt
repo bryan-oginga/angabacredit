@@ -1,1 +1,1 @@
-Hi {{ first_name }}, your Lendpoint trial for {{ organization_name }} expires on {{ trial_end_date }} (2 days left). Log in and choose a plan to avoid interruption. Ref: {{ account_number }}.
+Hi {{ first_name }}, your {{ platform_name }} trial for {{ organization_name }} expires on {{ trial_end_date }} (2 days left). Log in and choose a plan to avoid interruption. Ref: {{ account_number }}.

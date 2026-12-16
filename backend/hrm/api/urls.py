@@ -6,6 +6,7 @@ urlpatterns = [
     path("summary/", v.SummaryView.as_view(), name="hrm-summary"),
     path("options/", v.OptionsView.as_view(), name="hrm-options"),
     path("settings/", v.SettingsView.as_view(), name="hrm-settings"),
+    path("departments/", v.DepartmentsView.as_view(), name="hrm-departments"),
 
     path("leave-types/", v.LeaveTypeListView.as_view(), name="hrm-leave-types"),
     path("leave-types/load-defaults/", v.LeaveTypeDefaultsView.as_view(), name="hrm-leave-types-defaults"),

@@ -1,7 +1,7 @@
 {% extends "shared/emails/_branded_layout.html" %}
 {% block body %}
 <h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">You are close to your SMS limit</h1>
-<p style="margin:0 0 16px;">Hi {{ first_name }}, <strong style="color:#0f1f1a;">{{ organization_name }}</strong> has sent {{ used }} of its limit of {{ limit }} SMS on LendPoint's SMS account ({{ period_label }}).</p>
+<p style="margin:0 0 16px;">Hi {{ first_name }}, <strong style="color:#0f1f1a;">{{ organization_name }}</strong> has sent {{ used }} of its limit of {{ limit }} SMS on {{ platform_name }}'s SMS account ({{ period_label }}).</p>
 <p style="margin:0 0 16px;">At the limit, SMS to your clients (reminders, receipts, bulk messages) pause. Sign-in codes keep working.</p>
 <p style="margin:0 0 16px;">{% if not trial %}We can raise your limit if you ask. {% endif %}To send without limits under your own name, add your own SMS account and sender ID in your workspace under <strong>Integrations → SMS</strong>. We can set it up for you — reply to this email or WhatsApp us on 0799043853.</p>
 {% include "shared/emails/_field.html" with label="Account reference" value=account_number %}

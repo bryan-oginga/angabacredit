@@ -313,7 +313,7 @@ const ProfileUpdatePage = () => {
 
               {/* Join date */}
               <div className="text-right">
-                <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Date Joined</p>
+                <p className="text-xs text-muted-foreground capitalize tracking-wide mb-1">Date Joined</p>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Calendar className="h-4 w-4 text-muted-foreground" />
                   {profileData.date_joined
@@ -434,30 +434,30 @@ const ProfileUpdatePage = () => {
                   <div className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">First Name</p>
+                        <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">First Name</p>
                         <p className="text-sm text-foreground">{profileData.first_name || "—"}</p>
                       </div>
                       <div>
-                        <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Last Name</p>
+                        <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Last Name</p>
                         <p className="text-sm text-foreground">{profileData.last_name || "—"}</p>
                       </div>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Email Address</p>
+                      <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Email Address</p>
                       <div className="flex items-center gap-2">
                         <Mail className="h-4 w-4 text-muted-foreground" />
                         <p className="text-sm text-foreground">{profileData.email || "—"}</p>
                       </div>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Phone Number</p>
+                      <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Phone Number</p>
                       <div className="flex items-center gap-2">
                         <Phone className="h-4 w-4 text-muted-foreground" />
                         <p className="text-sm text-foreground">{profileData.phone_number || "—"}</p>
                       </div>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Address</p>
+                      <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Address</p>
                       <div className="flex items-start gap-2">
                         <MapPin className="h-4 w-4 text-muted-foreground mt-0.5" />
                         <p className="text-sm text-foreground">{profileData.address || "—"}</p>
@@ -479,14 +479,14 @@ const ProfileUpdatePage = () => {
               </CardHeader>
               <CardContent className="pt-4 space-y-4">
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Username</p>
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Username</p>
                   <div className="flex items-center gap-2">
                     <User className="h-4 w-4 text-muted-foreground" />
                     <p className="text-sm text-foreground font-mono">{profileData.username || "—"}</p>
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Role</p>
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Role</p>
                   <div className="flex items-center gap-2">
                     <Shield className="h-4 w-4 text-muted-foreground" />
                     <Badge className="bg-brand-primary/10 text-brand-primary border-brand-primary/20 border">
@@ -496,7 +496,7 @@ const ProfileUpdatePage = () => {
                 </div>
                 {profileData.membership_number && (
                   <div>
-                    <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Membership Number</p>
+                    <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Membership Number</p>
                     <div className="flex items-center gap-2">
                       <CreditCard className="h-4 w-4 text-muted-foreground" />
                       <p className="text-sm text-foreground font-mono">{profileData.membership_number}</p>
@@ -505,7 +505,7 @@ const ProfileUpdatePage = () => {
                 )}
                 {profileData.organization && (
                   <div>
-                    <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Organization</p>
+                    <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Organization</p>
                     <div className="flex items-center gap-2">
                       <Building className="h-4 w-4 text-muted-foreground" />
                       <p className="text-sm text-foreground">{profileData.organization}</p>
@@ -513,7 +513,7 @@ const ProfileUpdatePage = () => {
                   </div>
                 )}
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Account Status</p>
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Account Status</p>
                   <Badge className={cn("border",
                     profileData.is_active
                       ? "bg-green-50 border-green-200 text-green-700"
@@ -524,7 +524,7 @@ const ProfileUpdatePage = () => {
                   </Badge>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Date Joined</p>
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Date Joined</p>
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-muted-foreground" />
                     <p className="text-sm text-foreground">
@@ -539,7 +539,7 @@ const ProfileUpdatePage = () => {
                 </div>
                 {profileData.last_login && (
                   <div>
-                    <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">Last Login</p>
+                    <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">Last Login</p>
                     <div className="flex items-center gap-2">
                       <Clock className="h-4 w-4 text-muted-foreground" />
                       <p className="text-sm text-foreground">

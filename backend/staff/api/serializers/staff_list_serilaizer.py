@@ -15,6 +15,7 @@ class StaffListSerializer(serializers.ModelSerializer):
     branch_id = serializers.IntegerField(source="tenant_user.branch_id", read_only=True)
     branch_name = serializers.CharField(source="tenant_user.branch.name", read_only=True, default=None)
     is_active = serializers.BooleanField(read_only=True)
+    login_enabled = serializers.BooleanField(source="tenant_user.login_enabled", read_only=True)
     last_login = serializers.DateTimeField(source="tenant_user.user.last_login", read_only=True)
     # Staff.profile_picture is a CloudinaryField: as a plain model field DRF
     # sends its storage path ("image/upload/v…/x.jpg"), which no <img> can load.
@@ -40,6 +41,7 @@ class StaffListSerializer(serializers.ModelSerializer):
             "date_joined",
             "profile_picture",
             "is_suspended",
+            "login_enabled",
             "is_active",
             "last_login",
         ]

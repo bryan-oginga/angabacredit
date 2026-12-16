@@ -53,7 +53,7 @@ const toNumber = (value) => {
 
 const formatDate = (value) => {
   if (!value) return "—";
-  return new Date(value).toLocaleDateString("en-KE", {
+  return new Date(value).toLocaleDateString("en-UG", {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -274,7 +274,7 @@ const LoanScheduleDetail = () => {
           <Card className="border-0 bg-brand-primary text-white shadow-sm">
             <CardContent className="pt-5 pb-4">
               <div className="flex items-center gap-3 mb-2">
-                <p className="text-xs font-semibold text-white/70 uppercase tracking-wide">
+                <p className="text-xs font-semibold text-white/70 capitalize tracking-wide">
                   Progress
                 </p>
               </div>
@@ -299,7 +299,7 @@ const LoanScheduleDetail = () => {
           <Card className="border border-brand-primary/15 bg-brand-primary/5 shadow-none">
             <CardContent className="pt-5 pb-4">
               <div className="flex items-center gap-3 mb-2">
-                <p className="text-xs font-semibold text-brand-primary/70 dark:text-brand-secondary uppercase tracking-wide">
+                <p className="text-xs font-semibold text-brand-primary/70 dark:text-brand-secondary capitalize tracking-wide">
                   Total Paid
                 </p>
               </div>
@@ -314,7 +314,7 @@ const LoanScheduleDetail = () => {
           <Card className="border border-brand-primary/15 bg-brand-primary/5 shadow-none">
             <CardContent className="pt-5 pb-4">
               <div className="flex items-center gap-3 mb-2">
-                <p className="text-xs font-semibold text-brand-primary/70 dark:text-brand-secondary uppercase tracking-wide">
+                <p className="text-xs font-semibold text-brand-primary/70 dark:text-brand-secondary capitalize tracking-wide">
                   Outstanding
                 </p>
               </div>
@@ -327,7 +327,7 @@ const LoanScheduleDetail = () => {
           <Card className="border border-brand-primary/15 bg-brand-primary/5 shadow-none">
             <CardContent className="pt-5 pb-4">
               <div className="flex items-center gap-3 mb-2">
-                <p className="text-xs font-semibold text-brand-primary/70 dark:text-brand-secondary uppercase tracking-wide">
+                <p className="text-xs font-semibold text-brand-primary/70 dark:text-brand-secondary capitalize tracking-wide">
                   Penalties
                 </p>
               </div>
@@ -348,7 +348,7 @@ const LoanScheduleDetail = () => {
             <CardContent className="pt-4">
               <div className="grid md:grid-cols-3 gap-6">
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">
                     Principal Amount
                   </p>
                   <p className="text-lg font-bold text-brand-primary">
@@ -356,7 +356,7 @@ const LoanScheduleDetail = () => {
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">
                     Interest Rate
                   </p>
                   <p className="text-lg font-bold text-foreground">
@@ -364,14 +364,14 @@ const LoanScheduleDetail = () => {
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">
                     Loan Status
                   </p>
                   <LoanStatusPill status={loanInfo.loan_status} />
                 </div>
                 {/* ── NEW: Application Date ── */}
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">
                     Application Date
                   </p>
                   <p className="text-sm font-semibold text-foreground flex items-center gap-1.5">
@@ -381,7 +381,7 @@ const LoanScheduleDetail = () => {
                 </div>
                 {/* ── NEW: Due Date ── */}
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground mb-1 uppercase">
+                  <p className="text-xs font-semibold text-muted-foreground mb-1 capitalize">
                     Due Date
                   </p>
                   <p className="text-sm font-semibold text-foreground flex items-center gap-1.5">
@@ -455,7 +455,7 @@ const LoanScheduleDetail = () => {
                             <TableCell className="px-4 text-sm text-foreground whitespace-nowrap">
                               {formatDate(s.due_date)}
                               {s.row_type && s.row_type !== "installment" && (
-                                <span className="ml-2 rounded bg-muted px-1.5 py-0.5 text-[10px] font-bold uppercase text-muted-foreground">
+                                <span className="ml-2 rounded bg-muted px-1.5 py-0.5 text-[10px] font-bold capitalize text-muted-foreground">
                                   {s.row_type}
                                 </span>
                               )}
@@ -532,7 +532,7 @@ const LoanScheduleDetail = () => {
                     </TableBody>
                     <TableFooter className="border-t-2 border-brand-primary/20 bg-brand-primary/5 hover:bg-brand-primary/5">
                       <TableRow className="hover:bg-transparent">
-                        <TableCell colSpan={2} className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-brand-primary dark:text-brand-secondary">
+                        <TableCell colSpan={2} className="px-4 py-3 text-xs font-semibold capitalize text-brand-primary dark:text-brand-secondary">
                           Total · {totalInstallments} installment{totalInstallments === 1 ? "" : "s"}
                         </TableCell>
                         <TableCell className="px-4 py-3 text-right font-bold text-foreground tabular-nums whitespace-nowrap">{fmt(totalDue)}</TableCell>

@@ -51,7 +51,7 @@ export default function AccountManagerCard({ member, canEdit, onSaved }) {
     <Card className="border-border shadow-sm rounded-2xl overflow-hidden">
       <div className="flex h-11 items-center gap-2 px-4 border-b border-border bg-muted/70">
         <UserCog className="h-3.5 w-3.5 text-brand-primary" />
-        <p className="text-xs font-bold text-muted-foreground uppercase tracking-wide">Account manager</p>
+        <p className="text-xs font-bold text-muted-foreground capitalize tracking-wide">Account manager</p>
       </div>
       <CardContent className="p-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

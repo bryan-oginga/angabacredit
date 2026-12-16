@@ -46,6 +46,15 @@ class StaffUpdateSerializer(serializers.ModelSerializer):
     id_document_front = serializers.FileField(required=False, allow_null=True)
     id_document_back = serializers.FileField(required=False, allow_null=True)
     is_suspended = serializers.BooleanField(required=False)
+    # Sign-in only (web and app); unlike suspension the account stays active.
+    login_enabled = serializers.BooleanField(source="tenant_user.login_enabled", required=False)
+    # Working hours (not for business admins): when they may be signed in.
+    shift_enabled = serializers.BooleanField(source="tenant_user.shift_enabled", required=False)
+    shift_start = serializers.TimeField(source="tenant_user.shift_start", required=False, format="%H:%M")
+    shift_end = serializers.TimeField(source="tenant_user.shift_end", required=False, format="%H:%M")
+    shift_days = serializers.ListField(
+        source="tenant_user.shift_days", child=serializers.IntegerField(min_value=0, max_value=6), required=False,
+    )
 
     # Read-only — needed for the staff detail view (this serializer backs
     # both the update endpoint and the GET detail endpoint). Without these
@@ -103,6 +112,11 @@ class StaffUpdateSerializer(serializers.ModelSerializer):
             "id_document_front",
             "id_document_back",
             "is_suspended",
+            "login_enabled",
+            "shift_enabled",
+            "shift_start",
+            "shift_end",
+            "shift_days",
             "is_active",
             "last_login",
             "date_joined",
@@ -187,6 +201,27 @@ class StaffUpdateSerializer(serializers.ModelSerializer):
             error = last_active_admin_guard(tu)
             if error:
                 raise serializers.ValidationError({"role": error})
+
+        shift = attrs.get("tenant_user", {})
+        if "shift_days" in shift:
+            shift["shift_days"] = sorted(set(shift["shift_days"]))
+        start = shift.get("shift_start", tu.shift_start)
+        end = shift.get("shift_end", tu.shift_end)
+        if any(k in shift for k in ("shift_start", "shift_end")) and start == end:
+            raise serializers.ValidationError({"shift_end": "The end time must differ from the start time."})
+        if shift.get("shift_enabled", tu.shift_enabled) and "shift_days" in shift and not shift["shift_days"]:
+            raise serializers.ValidationError({"shift_days": "Pick at least one working day, or switch working hours off."})
+        shift_changed = any(k in shift and shift[k] != getattr(tu, k)
+                            for k in ("shift_enabled", "shift_start", "shift_end", "shift_days"))
+        if is_self and shift_changed and tu.role != "business_admin":
+            raise serializers.ValidationError({"shift_enabled": "You can't change your own working hours."})
+
+        if attrs.get("tenant_user", {}).get("login_enabled") is False and tu.login_enabled:
+            if is_self:
+                raise serializers.ValidationError({"login_enabled": "You can't switch off your own sign-in."})
+            error = last_active_admin_guard(tu) or last_admin_manager_guard(tu, removing=True)
+            if error:
+                raise serializers.ValidationError({"login_enabled": error})
 
         if attrs.get("is_suspended") and not self.instance.is_suspended:
             if is_self:

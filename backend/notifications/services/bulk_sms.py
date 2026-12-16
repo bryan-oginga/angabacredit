@@ -49,7 +49,7 @@ PLACEHOLDERS = {
     "due_date": "Next due date (overdue: oldest missed date)",
     "days_overdue": "Days behind on payments",
     "loan_ref": "Open loan reference",
-    "paybill": "Your M-Pesa paybill / till number",
+    "paybill": "Your mobile money merchant code / number (Integrations → Payments)",
     "account_number": "Client's payment account number",
     "org_name": "Your organisation name",
 }
@@ -239,8 +239,11 @@ def _org_context():
     from settings.models.organization_profile import OrganizationProfile
     profile = OrganizationProfile.objects.filter(id=1).first()
     org = (profile.trading_name or profile.organization_name) if profile else ""
-    _, shortcode = payment_instruction(connection.schema_name)
-    return {"org_name": org or "", "paybill": shortcode or ""}
+    # The primary payment provider (e.g. MTN MoMo merchant code); a legacy M-Pesa config only if there's none.
+    from integrations.models.payment_provider import PaymentProvider
+    provider = PaymentProvider.primary()
+    number = provider.account_number if provider else payment_instruction(connection.schema_name)[1]
+    return {"org_name": org or "", "paybill": number or ""}
 
 
 def render(message, context):

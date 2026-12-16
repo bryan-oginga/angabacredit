@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import admin
 from django.contrib.admin import AdminSite
 from django.shortcuts import redirect
@@ -35,7 +36,7 @@ from .member_ledger_admin import GeneralLedgerAdmin
 # -------------------------------
 
 class TenantAdminSite(AdminSite):
-    site_header = "Lendpoint Client Admin"
+    site_header = f"{settings.PLATFORM_NAME} Client Admin"
     site_title = "Tenant Admin Portal"
     index_title = "System Management"
     index_template = 'admin/tenant_admin.html'

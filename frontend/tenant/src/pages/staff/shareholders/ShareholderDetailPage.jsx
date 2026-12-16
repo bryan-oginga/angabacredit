@@ -66,7 +66,8 @@ function MovementDialog({ holder, onClose, onSaved }) {
             )}
             <div className="grid grid-cols-3 gap-3">
               <div className="space-y-1.5"><Label>Date</Label><Input type="date" value={form.date} onChange={set("date")} required /></div>
-              <div className="space-y-1.5"><Label>Shares</Label><Input type="number" min="1" step="1" value={form.shares} onChange={set("shares")} required /></div>
+              <div className="space-y-1.5"><Label>Shares</Label><Input type="number" min={form.kind === "issue" ? (options.settings.min_purchase || 1) : 1} step="1" value={form.shares} onChange={set("shares")} required />
+                {form.kind === "issue" && options.settings.min_purchase > 1 && <p className="text-[11px] text-muted-foreground">At least {shares(options.settings.min_purchase)}</p>}</div>
               <div className="space-y-1.5"><Label>Price each</Label><Input type="number" min="0" step="0.01" value={form.price_per_share} onChange={set("price_per_share")} /></div>
             </div>
             {form.kind !== "transfer" && (

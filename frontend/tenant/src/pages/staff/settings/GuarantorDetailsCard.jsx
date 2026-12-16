@@ -48,7 +48,7 @@ export default function GuarantorDetailsCard() {
       <CardContent className="space-y-4">
         {info.catalog.filter((f) => RULES.includes(f.key)).map(option)}
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Required for each guarantor</p>
+          <p className="text-xs font-semibold capitalize tracking-wide text-muted-foreground">Required for each guarantor</p>
           <div className="grid gap-2 sm:grid-cols-2">{info.catalog.filter((f) => !RULES.includes(f.key)).map(option)}</div>
         </div>
         <p className="text-xs text-muted-foreground">

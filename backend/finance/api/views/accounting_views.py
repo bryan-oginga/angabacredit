@@ -25,6 +25,7 @@ from finance.models.accounting import Account, JournalLine, LedgerSettings
 from finance.services import accounting_service, financial_statements as fs
 from lendpoint.common.permissions.base import HasTenantProfile, IsAuthenticated, requires_feature
 from lendpoint.common.scoping import scope_request
+from lendpoint.pdf.reportlab_kit import title_case
 from tenant_accounts.permissions.base import can
 from loans.api.views.loan_reports import (
     _ExcelRenderer, _PDFRenderer, _date_str, _excel_response, _parse_dates, _pdf_response, _subtitle,
@@ -76,7 +77,7 @@ class _StatementView(APIView):
     def section_table(data, amount_header="Amount"):
         rows = []
         for sec in data["sections"]:
-            rows.append([sec["title"].upper(), "", ""])
+            rows.append([title_case(sec["title"]), "", ""])
             rows.extend([r["code"], r["name"], _f(r["amount"])] for r in sec["rows"])
             rows.append(["", f"Total {sec['title']}", _f(sec["total"])])
             rows.append(["", "", ""])
@@ -125,7 +126,7 @@ class CashFlowView(_StatementView):
         periods = d["periods"]
         rows = [["Opening cash", *map(_f, d["opening_cash"])]]
         for sec in d["sections"]:
-            rows.append([sec["title"].upper(), *[""] * len(periods)])
+            rows.append([title_case(sec["title"]), *[""] * len(periods)])
             rows.extend([r["name"], *map(_f, r["amounts"])] for r in sec["rows"])
             rows.append([f"Net {sec['title'].lower()}", *map(_f, sec["totals"])])
         rows.append(["Net change in cash", *map(_f, d["net_change"])])

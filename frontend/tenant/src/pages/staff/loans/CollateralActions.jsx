@@ -30,7 +30,7 @@ function PriceCheck({ rows, verdict }) {
       <div className="grid grid-cols-3 divide-x divide-border">
         {rows.map(([label, value, strong]) => (
           <div key={label} className="px-3 py-2.5">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
+            <p className="text-[10px] font-semibold capitalize tracking-wide text-muted-foreground">{label}</p>
             <p className={cn("text-sm tabular-nums mt-0.5", strong ? "font-bold text-foreground" : "font-semibold text-foreground/80")}>{value}</p>
           </div>
         ))}
@@ -53,7 +53,7 @@ export function CollateralActionBar({ item, canSell, onRepossess, onSell, onBuyB
   const repossessed = item.custody === "repossessed";
   return (
     <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-muted/40 px-3 py-2.5">
-      <span className="mr-auto text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+      <span className="mr-auto text-[11px] font-semibold capitalize tracking-wide text-muted-foreground">
         {repossessed ? "Repossessed — next step" : "Client in default"}
       </span>
       {!repossessed && (

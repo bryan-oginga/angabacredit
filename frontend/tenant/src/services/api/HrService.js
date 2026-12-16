@@ -12,6 +12,7 @@ const multipart = { headers: { 'Content-Type': 'multipart/form-data' } };
 const HrService = {
   summary: () => get('hrm/summary/'),
   options: () => get('hrm/options/'),
+  departments: () => get('hrm/departments/'),
   saveSettings: async (body) => (await apiClient.put('hrm/settings/', body)).data,
 
   leaveTypes: () => get('hrm/leave-types/'),

@@ -389,7 +389,7 @@ export default function DocumentsPage() {
                           {doc.category_display || categoryLabel(doc.category)}
                         </span>
                         {doc.uploaded_by_name && <span>· {doc.uploaded_by_name}</span>}
-                        <span>· {new Date(doc.created_at).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" })}</span>
+                        <span>· {new Date(doc.created_at).toLocaleDateString("en-UG", { day: "numeric", month: "short", year: "numeric" })}</span>
                       </div>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">

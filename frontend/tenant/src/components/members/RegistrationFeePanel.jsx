@@ -76,7 +76,7 @@ export default function RegistrationFeePanel({ memberId, sym: symProp, canEdit =
   return (
     <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
       <div className="flex h-11 items-center justify-between gap-2 px-4 border-b border-border bg-muted/70">
-        <p className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase tracking-wide">
+        <p className="flex items-center gap-2 text-xs font-bold text-muted-foreground capitalize tracking-wide">
           <ReceiptText className="h-3.5 w-3.5 text-brand-primary dark:text-brand-secondary" />
           Registration fee
         </p>

@@ -41,7 +41,7 @@ const STATUS_STYLES = {
 };
 
 const StatusBadge = ({ status }) => (
-  <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${STATUS_STYLES[status] ?? "bg-muted text-muted-foreground border-border"}`}>
+  <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold capitalize ${STATUS_STYLES[status] ?? "bg-muted text-muted-foreground border-border"}`}>
     {status}
   </span>
 );
@@ -55,7 +55,7 @@ function StatCard({ label, value, icon: Icon }) {
       <CardContent className="p-5">
         <div className="flex items-start justify-between">
           <div className="space-y-1">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">{label}</p>
+            <p className="text-[11px] font-semibold capitalize text-muted-foreground">{label}</p>
             <p className="text-2xl font-semibold tracking-tight">{value}</p>
           </div>
           {Icon && (
@@ -131,7 +131,7 @@ export default function LoanApplicationReport() {
       <header className="sticky top-0 z-20 border-b border-border/60 bg-background/90 backdrop-blur-sm">
         <div className="flex items-center justify-between px-4 sm:px-6 lg:px-16 xl:px-28 py-3.5">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Reports</p>
+            <p className="text-[11px] font-semibold capitalize text-muted-foreground">Reports</p>
             <h1 className="text-lg font-semibold leading-tight tracking-tight">Loan Applications</h1>
           </div>
           <div className="flex items-center gap-2">
@@ -233,7 +233,7 @@ export default function LoanApplicationReport() {
                   <TableHeader>
                     <TableRow className={HEAD_ROW}>
                       {["Ref", "Applicant", "Product", "Principal", "Outstanding", "Status", "Applied On"].map((h) => (
-                        <TableHead key={h} className="px-5 py-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                        <TableHead key={h} className="px-5 py-3 text-[11px] font-semibold capitalize text-muted-foreground">
                           {h}
                         </TableHead>
                       ))}
@@ -255,7 +255,7 @@ export default function LoanApplicationReport() {
                         <TableCell className="px-5 py-3.5 text-sm tabular-nums text-muted-foreground">{fmt(row.outstanding_balance)}</TableCell>
                         <TableCell className="px-5 py-3.5"><StatusBadge status={row.loan_status} /></TableCell>
                         <TableCell className="px-5 py-3.5 text-sm text-muted-foreground tabular-nums">
-                          {new Date(row.application_date).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Nairobi" })}
+                          {new Date(row.application_date).toLocaleDateString("en-UG", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Kampala" })}
                         </TableCell>
                       </TableRow>
                     ))}

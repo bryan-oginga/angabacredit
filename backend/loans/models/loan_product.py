@@ -7,6 +7,8 @@ from decimal import Decimal
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 
+from loans.services.payee import default_payee_options
+
 # Highest interest rate (%) a product may carry. Lenders quoting annual
 # rates on short loans (e.g. 329% p.a. on a one-month loan) go past 100.
 MAX_INTEREST_RATE = Decimal("1000")
@@ -331,6 +333,10 @@ class LoanProduct(models.Model):
     # Clauses printed on this product's loan agreement, with {placeholders}
     # (loans.services.agreement). Blank = the built-in default clauses.
     agreement_terms = models.TextField(blank=True, default="")
+
+    # Who this product's loans may be paid to: "borrower", "supplier" (school, shop,
+    # garage…), "individual" (another person). The application form offers these.
+    payee_options = models.JSONField(default=default_payee_options, blank=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

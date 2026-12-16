@@ -47,7 +47,7 @@ function BranchSwitcher() {
         {branches.map((b) => (
           <DropdownMenuItem key={b.id} onClick={() => setActiveBranchId(b.id)} className="cursor-pointer justify-between">
             <span>{b.name}</span>
-            {b.is_main && <span className="text-[10px] uppercase tracking-wide text-muted-foreground">Main</span>}
+            {b.is_main && <span className="text-[10px] capitalize tracking-wide text-muted-foreground">Main</span>}
           </DropdownMenuItem>
         ))}
         <DropdownMenuSeparator />
@@ -106,9 +106,7 @@ const timeAgo = (isoString) => {
 // Integration pages sit under Organization Settings → API Integrations, so
 // their trail runs through there instead of the bare /integrations path.
 const INTEGRATION_PAGES = {
-  'mpesa-config': ['M-Pesa', 'payments'],
   'bank-config': ['Bank', 'payments'],
-  kopokopo: ['Kopo Kopo', 'payments'],
   crb: ['Credit bureaus', 'credit'],
   'sms-config': ['SMS gateway', 'channels'],
   'ussd-config': ['USSD', 'channels'],

@@ -139,7 +139,7 @@ def build_compliance_report(request, start, end) -> bytes:
                             "Activity log entries cannot be edited or deleted from the system."],
             ["Financial integrity", "Every money movement (disbursements, repayments, fees, penalties) is posted to "
                                     "a general ledger recording the balance before and after each entry."],
-            ["Data protection", "LendPoint is registered with the Office of the Data Protection Commissioner (ODPC)."],
+            ["Data protection", "Passwords are hashed, integration secrets are encrypted, and all traffic is served over HTTPS."],
         ],
         [4.2, 12.8],
     )

@@ -81,7 +81,7 @@ export default function BulkDocumentsDialog({ open, onOpenChange }) {
               </p>
               <div className="overflow-x-auto rounded-lg border">
                 <table className="w-full text-xs">
-                  <thead className="bg-muted text-muted-foreground uppercase tracking-wide">
+                  <thead className="bg-muted text-muted-foreground capitalize tracking-wide">
                     <tr>{["File", "Client", "Loan", "Type", ""].map((h) => <th key={h} className="p-2 text-left font-semibold">{h}</th>)}</tr>
                   </thead>
                   <tbody>

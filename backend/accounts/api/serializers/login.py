@@ -151,6 +151,12 @@ class TenantTokenObtainPairSerializer(TokenObtainPairSerializer):
             raise AuthenticationFailed("This account is inactive. Contact support.")
 
         if connection.schema_name != get_public_schema_name():
+            tenant_user = getattr(user, "tenant_profile", None)
+            blocked = tenant_user.sign_in_block_message() if tenant_user is not None else None
+            if blocked:
+                reason = "login_disabled" if tenant_user.login_blocked else "outside_working_hours"
+                self._log_attempt("login", success=False, user=user, metadata={"reason": reason})
+                raise AuthenticationFailed(blocked)
             member_profile = self._get_member_profile(user)
             if member_profile is not None and not member_profile.can_use_web():
                 self._log_attempt("login", success=False, user=user, metadata={"reason": "web_channel_disabled"})

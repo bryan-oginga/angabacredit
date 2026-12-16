@@ -255,7 +255,7 @@ export function FlexibleTermsSection({ flex, setFlex, interestRate }) {
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="text-xs uppercase tracking-wide text-muted-foreground">
+                <thead className="text-xs capitalize tracking-wide text-muted-foreground">
                   <tr className="border-t border-border">
                     <th className="px-4 py-2 text-left">#</th><th className="px-4 py-2 text-left">Due</th>
                     <th className="px-4 py-2 text-right">Payment</th><th className="px-4 py-2 text-right">Principal</th>

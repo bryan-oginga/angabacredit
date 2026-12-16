@@ -38,7 +38,12 @@ What is different from LendPoint:
   public holidays, request → approve; approved unpaid leave comes off basic pay in
   `payroll_service.build_payslip`), staff documents, performance reviews and disciplinary records.
   It hangs off the payroll's `Employee` records (one staff list) and shares the `payroll` feature
-  switch. Permissions: `hrm.view / change / approve_leave`.
+  switch. Permissions: `hrm.view / change / approve_leave`. HR settings keep the department list
+  (`HRSettings.departments`) that the Staff and Employee forms pick from (`hrm/departments/`).
+- **Who a loan pays** (changed in the shared `loans` app): `LoanProduct.payee_options` limits a
+  product's loans to the borrower, a supplier and/or another person (`LoanApplication.payee_kind`),
+  and third parties are paid by MTN / Airtel mobile money, bank, cash or other
+  (`loans/services/payee.py`). LendPoint has only borrower / school-or-supplier with M-Pesa channels.
 - **Shareholders & dividends** (`backend/shareholders`, portal `/shareholders`): the share register
   (issue, transfer, buyback; issues and buybacks post to 3030 Share Capital), dividend declarations
   split by holdings on a record date (approval posts Dr 3040 Dividends Declared / Cr 2400 Dividends
@@ -46,6 +51,14 @@ What is different from LendPoint:
   paying posts Dr 2400 / Cr cash). Owners log in at `shareholders.<domain>` as role `investor`
   (staff give the login from the shareholder's page). Permissions: `shareholders.view / change /
   approve / pay`. No dividend tax is worked out.
+- **Uganda payment APIs** (changed in the shared `banking` app; worth taking back to LendPoint):
+  providers have a `kind` (bank / mobile money / aggregator) and can take payments by
+  request-to-pay (`collections_request`, `CollectionRequest`, `banking/services/collection_requests.py`).
+  **MTN MoMo** (`banking/providers/mtn_momo.py`, MoMo Open API) sends payment prompts from the loan
+  page and loans to MoMo wallets, settled only from MTN's own status API, and posts to 1020 MTN
+  Mobile Money. **Centenary** (`banking/providers/centenary.py`) is a slot waiting for the bank's API
+  spec. Bank payments are posted in the workspace currency (LendPoint: KES only). The directory lists
+  Uganda's banks, Airtel Money and the Uganda aggregators as "request to connect".
 - **Mobile app:** not yet. It will start from LendPoint's `mobile/` template.
 
 ## Local development
@@ -87,3 +100,9 @@ The landing page is served by Django at http://localhost:8000/.
 
 Organization settings: country Uganda, currency UGX, timezone, logo, SMS sender. Payroll uses the
 Uganda statutory preset. Mobile money: configure Angaba's own provider under Integrations.
+
+MTN MoMo API: Integrations → Payments → Add payment provider → "MTN MoMo (MoMo API)".
+For testing, subscribe to Collections and Disbursements on momodeveloper.mtn.com and make sandbox
+keys with `python manage.py momo_sandbox_user <subscription key>` (once per product); the sandbox
+only takes EUR and never calls back (results are checked by the `poll_bank_collections` beat task).
+For live, MTN Uganda issues the keys; register the callback host the setup card shows.

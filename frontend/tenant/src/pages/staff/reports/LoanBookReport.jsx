@@ -33,7 +33,7 @@ const STATUS_OPTIONS = ["All", "Active", "Disbursed", "Approved", "Pending", "Cl
 // browser/OS timezone, not the tenant's — silently rendering the wrong day.
 // The helper takes an explicit timeZone; the component below binds it to the
 // workspace's own timezone from useLocalization().
-const shortDateTz = (raw, timeZone = "Africa/Nairobi") => {
+const shortDateTz = (raw, timeZone = "Africa/Kampala") => {
   if (!raw) return "—";
   const d = new Date(raw);
   if (isNaN(d)) return raw;
@@ -256,7 +256,7 @@ export default function LoanBookReport() {
 
                 {/* Totals summary */}
                 <div className="p-4 bg-brand-primary/5">
-                  <p className="text-xs font-bold text-brand-primary uppercase tracking-wider mb-2">
+                  <p className="text-xs font-bold text-brand-primary capitalize mb-2">
                     Totals — {sorted.length} loans
                   </p>
                   <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">

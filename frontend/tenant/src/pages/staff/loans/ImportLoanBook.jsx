@@ -59,7 +59,7 @@ export default function ImportLoanBook() {
           </Button>
         </div>
 
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Or import step by step</p>
+        <p className="text-xs font-medium capitalize tracking-wide text-muted-foreground">Or import step by step</p>
         <ol className="space-y-3">
           {STEPS.map((step, i) => {
             const Icon = step.icon;

@@ -75,7 +75,7 @@ const todayISO = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 const fmtDate = (iso) =>
-  iso ? new Date(`${iso}T00:00:00`).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" }) : "—";
+  iso ? new Date(`${iso}T00:00:00`).toLocaleDateString("en-UG", { day: "numeric", month: "short", year: "numeric" }) : "—";
 const num = (v) => Number(v ?? 0);
 
 // First readable message from a DRF error body ({field: [msg]} or {detail}).
@@ -106,7 +106,7 @@ const waPhone = (phone, dialCode) => {
 function Field({ label, hint, children }) {
   return (
     <div className="space-y-1.5">
-      <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{label}</Label>
+      <Label className="text-xs font-bold capitalize text-muted-foreground">{label}</Label>
       {children}
       {hint && <p className="text-[11px] text-muted-foreground">{hint}</p>}
     </div>
@@ -233,8 +233,8 @@ export default function LoanCalculator() {
     if (mode !== "amount") return null;   // the backend reports limits when solving
     const a = parseFloat(amount);
     if (!product || !(a > 0)) return null;
-    if (product.min_amount != null && a < num(product.min_amount)) return `Below this product's minimum of ${num(product.min_amount).toLocaleString("en-KE")}.`;
-    if (product.max_amount != null && num(product.max_amount) > 0 && a > num(product.max_amount)) return `Above this product's maximum of ${num(product.max_amount).toLocaleString("en-KE")}.`;
+    if (product.min_amount != null && a < num(product.min_amount)) return `Below this product's minimum of ${num(product.min_amount).toLocaleString("en-UG")}.`;
+    if (product.max_amount != null && num(product.max_amount) > 0 && a > num(product.max_amount)) return `Above this product's maximum of ${num(product.max_amount).toLocaleString("en-UG")}.`;
     return null;
   }, [product, amount, mode]);
 
@@ -242,7 +242,7 @@ export default function LoanCalculator() {
   const q = useMemo(() => {
     if (!quote) return null;
     const cur = quote.currency || currencySymbol;
-    const money = (v) => `${cur} ${num(v).toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const money = (v) => `${cur} ${num(v).toLocaleString("en-UG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     const rows = quote.installments || [];
     // Rows that only collect fees (e.g. a processing fee due on the release
     // date) aren't installments — keep them out of the "N installments of" figure.
@@ -391,7 +391,7 @@ export default function LoanCalculator() {
                 </p>
               )}
               <div className="space-y-1.5">
-                <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Calculate from</Label>
+                <Label className="text-xs font-bold capitalize text-muted-foreground">Calculate from</Label>
                 <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Calculate from">
                   {MODES.map((m) => {
                     const Icon = m.icon;
@@ -418,7 +418,7 @@ export default function LoanCalculator() {
               {(() => {
                 const m = MODES.find((x) => x.key === mode);
                 const range = product && (product.min_amount != null || product.max_amount != null)
-                  ? `Product range: ${num(product.min_amount).toLocaleString("en-KE")} – ${num(product.max_amount) > 0 ? num(product.max_amount).toLocaleString("en-KE") : "no limit"}`
+                  ? `Product range: ${num(product.min_amount).toLocaleString("en-UG")} – ${num(product.max_amount) > 0 ? num(product.max_amount).toLocaleString("en-UG") : "no limit"}`
                   : null;
                 return (
                   <Field label={`${m.field}${quote?.currency ? ` (${quote.currency})` : ""}`} hint={m.hint || range}>
@@ -437,12 +437,12 @@ export default function LoanCalculator() {
                     ? <p className="flex items-center gap-2 text-xs text-muted-foreground"><Loader2 className="h-3 w-3 animate-spin" /> Working it out…</p>
                     : (
                       <>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                        <p className="text-[11px] font-bold capitalize text-muted-foreground">
                           {mode === "installment" ? "Client can borrow up to" : "Client should borrow"}
                         </p>
                         <div className="flex items-baseline justify-between gap-2">
                           <p className="text-lg font-bold text-brand-primary tabular-nums dark:text-brand-secondary">
-                            {quote?.currency || currencySymbol} {num(solved.amount).toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            {quote?.currency || currencySymbol} {num(solved.amount).toLocaleString("en-UG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                           </p>
                           <button type="button" onClick={applySolvedAmount}
                                   className="text-xs font-semibold text-muted-foreground hover:text-brand-primary">
@@ -602,7 +602,7 @@ export default function LoanCalculator() {
                   </div>
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="text-[13px] font-bold uppercase tracking-[0.18em]">Loan quotation</p>
+                  <p className="text-[13px] font-bold capitalize">Loan quotation</p>
                   <p className="text-[12px] font-semibold">{quote.product_name} · {quote.term}</p>
                   <p className="text-[11px] text-neutral-600">
                     {client.name ? `Prepared for ${client.name} · ` : "Prepared "}{fmtDate(todayISO())}
@@ -613,12 +613,12 @@ export default function LoanCalculator() {
               {/* Key figures — three equal tiles */}
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div className="rounded-lg bg-brand-primary px-4 py-3 text-white">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-white/70">Client receives</p>
+                  <p className="text-[10px] font-bold capitalize text-white/70">Client receives</p>
                   <p className="mt-0.5 text-xl font-bold tabular-nums">{q.money(quote.disbursement_amount)}</p>
                   <p className="text-[11px] text-white/70">on {fmtDate(quote.start_date)}</p>
                 </div>
                 <div className="rounded-lg border border-neutral-300 px-4 py-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
+                  <p className="text-[10px] font-bold capitalize text-neutral-500">
                     {q.regular.length === 1 ? "Single repayment" : q.equal ? `${q.regular.length} installments of` : `First of ${q.regular.length} installments`}
                   </p>
                   <p className="mt-0.5 text-xl font-bold tabular-nums">{q.first ? q.money(q.first.amount) : "—"}</p>
@@ -629,7 +629,7 @@ export default function LoanCalculator() {
                   </p>
                 </div>
                 <div className="rounded-lg border border-neutral-300 px-4 py-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">Total to repay</p>
+                  <p className="text-[10px] font-bold capitalize text-neutral-500">Total to repay</p>
                   <p className="mt-0.5 text-xl font-bold tabular-nums">{q.money(quote.total_repayment)}</p>
                   <p className="text-[11px] text-neutral-500">
                     {quote.apr != null ? `APR ${num(quote.apr).toFixed(2)}%` : `Cost of credit ${q.money(quote.total_cost_of_credit)}`}
@@ -640,7 +640,7 @@ export default function LoanCalculator() {
               {/* Breakdown | cost of credit — same row style both sides */}
               <section className="mt-5 grid gap-x-8 gap-y-4 md:grid-cols-2">
                 <div>
-                  <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-neutral-500">Loan breakdown</p>
+                  <p className="mb-1 text-[10px] font-bold capitalize text-neutral-500">Loan breakdown</p>
                   <SumRow label="Loan amount" value={q.money(quote.principal)} />
                   <SumRow label="Interest" value={q.money(quote.interest)}
                           note={[`${num(quote.interest_rate)}% ${RATE_PERIOD[quote.interest_rate_period] || ""}`.trim(),
@@ -652,7 +652,7 @@ export default function LoanCalculator() {
                   <SumRow label="Total to repay" value={q.money(quote.total_repayment)} strong />
                 </div>
                 <div>
-                  <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-neutral-500">Cost of credit</p>
+                  <p className="mb-1 text-[10px] font-bold capitalize text-neutral-500">Cost of credit</p>
                   <SumRow label="Cash received" value={q.money(quote.disbursement_amount)} />
                   <SumRow label="Total repaid" value={q.money(quote.total_repayment)} />
                   {quote.apr != null && (
@@ -665,7 +665,7 @@ export default function LoanCalculator() {
               {/* Schedule */}
               {q.rows.length > 0 && (
                 <section className="mt-5">
-                  <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-neutral-500">Repayment schedule</p>
+                  <p className="mb-2 text-[11px] font-bold capitalize text-neutral-500">Repayment schedule</p>
                   <div className="overflow-x-auto">
                     <table className="w-full text-[12px] tabular-nums">
                       <thead>

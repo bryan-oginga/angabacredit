@@ -232,6 +232,10 @@ class LoginOTPService:
 
         if not user.is_active:
             raise ValueError("This account has been deactivated.")
+        tenant_user = getattr(user, "tenant_profile", None) if connection.schema_name != "public" else None
+        blocked = tenant_user.sign_in_block_message() if tenant_user is not None else None
+        if blocked:
+            raise ValueError(blocked)
 
         logger.info(f"[LoginOTP] Verified — user={user.pk} schema={schema}")
         return user

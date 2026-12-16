@@ -52,9 +52,9 @@ def payroll_country() -> str:
     """The organisation's country (Settings → Localization), e.g. "KE", "UG"."""
     from settings.models.localization_settings import LocalizationSettings
     try:
-        return LocalizationSettings.objects.values_list("country_code", flat=True).first() or "KE"
+        return LocalizationSettings.objects.values_list("country_code", flat=True).first() or "UG"
     except Exception:
-        return "KE"
+        return "UG"
 
 
 def kenya_rules() -> bool:
@@ -109,11 +109,11 @@ PAYROLL_ACCOUNTS = [
     (NSSF, "NSSF Payable", "liability", "Employee and employer NSSF, owed to NSSF"),
     (SHIF, "SHIF Payable", "liability", "Deducted from salaries, owed to SHA"),
     (LEVY, "Housing Levy Payable", "liability", "Employee and employer Affordable Housing Levy, owed to KRA"),
-    (OTHER_DED, "Staff Deductions Payable", "liability", "SACCO, welfare, HELB and other salary deductions owed on"),
+    (OTHER_DED, "Staff Deductions Payable", "liability", "SACCO, welfare and other salary deductions owed on"),
     (STATUTORY, "Statutory Deductions Payable", "liability",
      "Income tax, social security and other statutory deductions owed to the authorities"),
     (SALARIES, "Salaries & Wages", "expense", "Gross pay"),
-    (EMPLOYER_COST, "Employer Payroll Contributions", "expense", "Employer NSSF and housing levy"),
+    (EMPLOYER_COST, "Employer Payroll Contributions", "expense", "Employer NSSF and other contributions"),
 ]
 PAY_FROM_ACCOUNT = {"cash": "1010", "mpesa": "1020", "bank": "1030"}
 

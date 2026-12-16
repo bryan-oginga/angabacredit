@@ -145,7 +145,7 @@ export default function BranchesPage() {
           ) : (
             <Table>
               <TableHeader>
-                <TableRow className="bg-brand-primary hover:bg-brand-primary border-b-0 [&>th]:h-11 [&>th]:text-xs [&>th]:font-semibold [&>th]:uppercase [&>th]:tracking-wide [&>th]:text-white">
+                <TableRow className="bg-brand-primary hover:bg-brand-primary border-b-0 [&>th]:h-11 [&>th]:text-xs [&>th]:font-semibold [&>th]:capitalize [&>th]:tracking-wide [&>th]:text-white">
                   <TableHead className="pl-6">Name</TableHead>
                   <TableHead>Code</TableHead>
                   <TableHead>Address</TableHead>

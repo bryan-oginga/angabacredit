@@ -43,7 +43,7 @@ def _payout_details(loan, method, data):
     (what the confirmation code is bound to, who it's going to in words).
     Anything here changing after the code is sent makes the code invalid.
     """
-    payee = {"type": loan.payee_type, "name": loan.payee_name, "channel": loan.payee_channel,
+    payee = {"type": loan.payee_type, "kind": loan.payee_kind, "name": loan.payee_name, "channel": loan.payee_channel,
              "account": loan.payee_account, "bank": loan.payee_bank, "reference": loan.payee_reference}
     borrower = loan.applicant.full_name or "the borrower"
     phone = loan.applicant.phone_number or ""

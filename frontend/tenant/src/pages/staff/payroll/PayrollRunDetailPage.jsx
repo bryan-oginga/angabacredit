@@ -361,7 +361,7 @@ export default function PayrollRunDetailPage() {
             <div className="flex items-start gap-3">
               <BriefcaseBusiness className="mt-1 h-6 w-6 text-brand-primary dark:text-brand-secondary" />
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Payroll</p>
+                <p className="text-[11px] font-semibold capitalize text-muted-foreground">Payroll</p>
                 <h1 className="text-2xl font-bold tracking-tight text-foreground">{monthLabel(run.period)}</h1>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   {run.employee_count} {run.employee_count === 1 ? "person" : "people"} · {STATUS_TEXT[status]}

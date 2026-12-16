@@ -149,7 +149,7 @@ function SectionRows({ section, fmt }) {
   return (
     <>
       <TableRow className="bg-muted/60 hover:bg-muted/60">
-        <TableCell colSpan={3} className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">{section.title}</TableCell>
+        <TableCell colSpan={3} className="px-4 py-2 text-xs font-bold capitalize text-muted-foreground">{section.title}</TableCell>
       </TableRow>
       {section.rows.length === 0 && (
         <TableRow><TableCell colSpan={3} className="px-4 py-2 text-sm text-muted-foreground">—</TableCell></TableRow>
@@ -332,7 +332,7 @@ function SectionCashRows({ section, Row }) {
   return (
     <>
       <TableRow className="hover:bg-transparent">
-        <TableCell colSpan={99} className="px-4 pt-4 pb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">{section.title}</TableCell>
+        <TableCell colSpan={99} className="px-4 pt-4 pb-1 text-xs font-bold capitalize text-muted-foreground">{section.title}</TableCell>
       </TableRow>
       {section.rows.map((r) => <Row key={r.name} label={r.name} values={r.amounts} muted />)}
       <Row label={`Net ${section.title.toLowerCase()}`} values={section.totals} bold />
@@ -384,8 +384,8 @@ export function BooksAccounts() {
                     <TableCell className="px-4 py-2 font-mono text-xs">{a.code}</TableCell>
                     <TableCell className="px-4 py-2 text-sm">
                       <Link className="font-medium hover:text-brand-primary hover:underline" to={`/accounting/books/ledger/${a.code}`}>{a.name}</Link>
-                      {a.is_system && <span className="ml-2 text-[10px] uppercase tracking-wide text-muted-foreground">system</span>}
-                      {a.is_active === false && <span className="ml-2 text-[10px] uppercase tracking-wide text-muted-foreground">inactive</span>}
+                      {a.is_system && <span className="ml-2 text-[10px] capitalize tracking-wide text-muted-foreground">system</span>}
+                      {a.is_active === false && <span className="ml-2 text-[10px] capitalize tracking-wide text-muted-foreground">inactive</span>}
                     </TableCell>
                     <TableCell className="px-4 py-2 text-xs capitalize text-muted-foreground">{a.type}</TableCell>
                     <TableCell className="px-4 py-2 text-right text-sm tabular-nums">{fmt(a.balance)}</TableCell>

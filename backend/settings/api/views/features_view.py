@@ -70,7 +70,8 @@ class TenantFeaturesView(APIView):
         from settings.models.governance_settings import GovernanceSettings
         gov = GovernanceSettings.objects.first()
         features["client_commissions"] = bool(gov and gov.client_commissions_enabled)
-        features["staff_commissions"] = bool(gov and (gov.staff_commissions_enabled or gov.loan_cleared_commission_enabled))
+        features["staff_commissions"] = bool(gov and (
+            gov.staff_commissions_enabled or gov.loan_cleared_commission_enabled or gov.interest_commission_enabled))
         features["commissions"] = features["client_commissions"] or features["staff_commissions"]
 
         return Response({
@@ -84,7 +85,7 @@ class TenantFeaturesView(APIView):
             # Platform (Lendpoint) support contact — used by the tenant-facing
             # lockout screen for suspensions the tenant can't pay their way out
             # of (admin_action / policy_violation).
-            "support_email":     getattr(dj_settings, "SUPPORT_EMAIL", "info@briliotechnologies.com"),
+            "support_email":     dj_settings.SUPPORT_EMAIL,
             "support_phone":     getattr(dj_settings, "SUPPORT_PHONE", ""),
         })
 

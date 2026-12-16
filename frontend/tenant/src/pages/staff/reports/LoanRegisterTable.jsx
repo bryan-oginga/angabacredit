@@ -77,7 +77,7 @@ export function LoanRegisterTable({ columns, rows, sortField, sortDir, onSort, f
             {columns.map((c, i) => (
               <td key={c.key} className={cn("px-4 py-3 tabular-nums whitespace-nowrap", c.totalCls)}>
                 {i === 0
-                  ? <span className="uppercase tracking-wider text-brand-primary">Totals — {rows.length} loans</span>
+                  ? <span className="capitalize text-brand-primary">Totals — {rows.length} loans</span>
                   : c.total ? fmt(c.total(rows)) : ""}
               </td>
             ))}

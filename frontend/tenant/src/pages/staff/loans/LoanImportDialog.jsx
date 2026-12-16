@@ -195,7 +195,7 @@ export default function LoanImportDialog({ kind, open, onOpenChange, onImported 
           {rows.length > 0 && (
             <div className="overflow-x-auto rounded-lg border">
               <table className="w-full text-sm">
-                <thead className="bg-muted text-xs uppercase tracking-wide text-muted-foreground">
+                <thead className="bg-muted text-xs capitalize tracking-wide text-muted-foreground">
                   <tr>
                     <th className="p-2 text-left font-semibold">Row</th>
                     <th className="p-2 text-left font-semibold">Loan #</th>

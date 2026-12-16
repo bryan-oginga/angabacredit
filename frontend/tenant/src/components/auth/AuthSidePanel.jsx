@@ -53,7 +53,7 @@ export default function AuthSidePanel({ variant = isStaffSite() ? 'staff' : isSh
           <Building2 className="w-8 h-8 shrink-0 text-[#ff9a9c]" />
           <div>
             <h1 className="text-2xl font-bold text-white tracking-tight">Angaba <span className="text-[#ff9a9c]">Credit</span></h1>
-            <p className="text-[#ff9a9c] text-[10px] uppercase font-bold tracking-widest">{c.tag}</p>
+            <p className="text-[#ff9a9c] text-[10px] capitalize font-bold">{c.tag}</p>
           </div>
         </div>
 
@@ -72,7 +72,7 @@ export default function AuthSidePanel({ variant = isStaffSite() ? 'staff' : isSh
       </div>
 
       <div className="absolute bottom-8 left-0 right-0 flex justify-center z-10">
-        <p className="text-blue-50/40 text-[10px] uppercase tracking-widest font-bold">{c.footer}</p>
+        <p className="text-blue-50/40 text-[10px] capitalize font-bold">{c.footer}</p>
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { DetailTabs, useTabParam } from "@/components/detail/DetailTabs";
 import LoanStatusPill from "@/components/loans/LoanStatusPill";
 
-function formatMoney(amount, sym = "KSh") {
+function formatMoney(amount, sym = "USh") {
   if (amount === null || amount === undefined) return "—";
   const n = Number(amount);
   if (Number.isNaN(n)) return "—";
@@ -50,7 +50,7 @@ function StatTile({ label, value, icon: Icon, tone = "default" }) {
     <div className="rounded-xl border border-border bg-card px-4 py-3.5">
       <div className="flex items-center gap-2 mb-1.5">
         <Icon className="h-3.5 w-3.5 text-brand-primary dark:text-brand-secondary" />
-        <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">{label}</p>
+        <p className="text-[11px] font-bold capitalize tracking-wide text-muted-foreground">{label}</p>
       </div>
       <p className={cn("text-xl font-bold tabular-nums", toneClass)}>{value}</p>
     </div>
@@ -239,7 +239,7 @@ export default function MyPerformancePage() {
                           <div className="h-20 w-full rounded-lg bg-muted overflow-hidden flex items-end mb-1.5">
                             <div className={cn("w-full rounded-t-md transition-all", c)} style={{ height: `${Math.max(Math.min(r, 100), 4)}%` }} />
                           </div>
-                          <p className="text-[10px] font-semibold text-muted-foreground uppercase">{label}</p>
+                          <p className="text-[10px] font-semibold text-muted-foreground capitalize">{label}</p>
                           <p className="text-xs font-bold text-foreground">{r.toFixed(0)}%</p>
                           {t.collected_amount != null && (
                             <p className="text-[10px] text-muted-foreground tabular-nums">{fmtMoney(t.collected_amount)}</p>
@@ -264,7 +264,7 @@ export default function MyPerformancePage() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {weekly.map((w) => (
                     <div key={w.label} className="rounded-xl border border-border px-3 py-3">
-                      <p className="text-[11px] font-bold uppercase text-muted-foreground">{w.label}</p>
+                      <p className="text-[11px] font-bold capitalize text-muted-foreground">{w.label}</p>
                       <p className="text-[11px] text-muted-foreground mb-2">{fmtDate(w.start_date)} – {fmtDate(w.end_date)}</p>
                       <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden mb-2">
                         <div className="h-full rounded-full bg-brand-primary/70" style={{ width: `${(Number(w.collected_amount) / maxWeekly) * 100}%` }} />

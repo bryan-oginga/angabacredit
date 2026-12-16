@@ -15,7 +15,7 @@ MUTED = "#6b8578"
 RED = "#b42318"
 AMBER = "#a15c07"
 
-PLATFORM_NAME = "LendPoint"
+PLATFORM_NAME = settings.PLATFORM_NAME
 PLATFORM_COMPANY = "Brilio Technologies"
 PLATFORM_PHONE = "+254 799 043 853"
 
@@ -52,12 +52,12 @@ def platform_site():
 
 
 def platform_email():
-    return getattr(settings, "SUPPORT_EMAIL", "info@briliotechnologies.com")
+    return settings.SUPPORT_EMAIL
 
 
 @lru_cache(maxsize=1)
 def mark_data_uri():
-    """The LendPoint mark as a data URI, or "" if the file isn't there (the letterhead then shows the name only)."""
+    """The legacy platform mark as a data URI, or "" if the file isn't there (the letterhead then shows the name only)."""
     try:
         return "data:image/png;base64," + base64.b64encode(_MARK_PATH.read_bytes()).decode()
     except OSError:
@@ -77,10 +77,10 @@ def qr_data_uri(text):
 
 
 def platform_letterhead():
-    """LendPoint's own letterhead: for invoices and receipts sent to lenders."""
+    """The platform's own letterhead (name only, no logo mark): invoices, receipts, lead exports."""
     return {
         "name": PLATFORM_NAME,
-        "mark": mark_data_uri(),
+        "mark": "",
         "lines": [
             f"A product of {PLATFORM_COMPANY}",
             f"{platform_site()}  ·  {platform_email()}  ·  {PLATFORM_PHONE}",

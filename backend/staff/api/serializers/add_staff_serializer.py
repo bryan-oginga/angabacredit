@@ -1,3 +1,4 @@
+from django.conf import settings
 import secrets
 import string
 import logging
@@ -29,7 +30,7 @@ def _send_credentials_sms(phone_number, first_name, password):
     try:
         from notifications.services.sms_service import SMSService
         message = (
-            f"Hi {first_name}, your Lendpoint staff account has been created. "
+            f"Hi {first_name}, your {settings.PLATFORM_NAME} staff account has been created. "
             f"Password: {password}. Please log in and change your password immediately."
         )
         SMSService().send_raw(phone_number, message, essential=True)
@@ -49,7 +50,7 @@ def _send_credentials_email(email, first_name, password, role_display=None):
         from staff.utils.tenant_login_url import build_tenant_login_url
 
         profile = OrganizationProfile.objects.filter(id=1).first()
-        organization_name = (profile.trading_name or profile.organization_name) if profile else "Lendpoint"
+        organization_name = (profile.trading_name or profile.organization_name) if profile else settings.PLATFORM_NAME
 
         NotificationDispatcher().trigger(
             event="staff_credentials",

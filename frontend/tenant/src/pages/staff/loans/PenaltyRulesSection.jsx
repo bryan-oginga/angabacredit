@@ -124,7 +124,7 @@ export default function PenaltyRulesSection({ productId, draft, onDraftChange })
             <li key={r.id} className="flex items-start gap-3 px-3 py-2.5">
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold">{r.name}
-                  {!r.is_active && <span className="ml-2 text-[10px] font-bold uppercase text-muted-foreground">off</span>}
+                  {!r.is_active && <span className="ml-2 text-[10px] font-bold capitalize text-muted-foreground">off</span>}
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {KINDS.find(([k]) => k === r.kind)?.[1]} · {r.summary}

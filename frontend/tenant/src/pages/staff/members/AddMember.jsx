@@ -869,7 +869,7 @@ const AddMember = () => {
                       </div>
                     )}
                     <button type="button" onClick={() => removeNok(index)} className="absolute top-3 right-3 text-muted-foreground hover:text-red-500 transition-colors"><X className="h-4 w-4" /></button>
-                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Contact #{index + 1}</p>
+                    <p className="text-xs font-semibold text-muted-foreground capitalize tracking-wide">Contact #{index + 1}</p>
                     <NextOfKinFromClient onFill={(c) => {
                       ["first_name", "middle_name", "last_name", "phone_number", "alt_phone", "address"].forEach(k =>
                         setValue(`next_of_kin.${index}.${k}`, c[k] || "", { shouldValidate: !!c[k], shouldDirty: true }));
@@ -947,7 +947,7 @@ const AddMember = () => {
                       </div>
                     )}
                     <button type="button" onClick={() => removeGuarantor(gi)} className="absolute top-3 right-3 text-muted-foreground hover:text-red-500 transition-colors"><X className="h-4 w-4" /></button>
-                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Guarantor #{gi + 1}</p>
+                    <p className="text-xs font-semibold text-muted-foreground capitalize tracking-wide">Guarantor #{gi + 1}</p>
                     <NextOfKinFromClient onFill={(c) =>
                       ["full_name", "phone_number", "id_number", "address"].forEach(k => updateGuarantorField(gi, k, c[k] || ""))} />
                     <div className="grid gap-3 sm:grid-cols-2">
@@ -982,7 +982,7 @@ const AddMember = () => {
                         onChange={e => updateGuarantorField(gi, "address", e.target.value)} />
                     </div>
                     {canEditDetails && <div>
-                      <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2.5">Documents</p>
+                      <p className="text-xs font-semibold text-muted-foreground capitalize tracking-wide mb-2.5">Documents</p>
                       <div className="grid gap-3 md:grid-cols-3">
                         {GUARANTOR_DOC_SLOTS.map(slot => (
                           <div key={slot.key} className="space-y-1.5">
@@ -1176,7 +1176,7 @@ const AddMember = () => {
 
                   {/* Summary */}
                   <div className="rounded-xl border border-border bg-muted p-4 space-y-2">
-                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Summary</p>
+                    <p className="text-xs font-semibold text-muted-foreground capitalize tracking-wide">Summary</p>
                     {feeRequired && <div className="flex items-center justify-between">
                       <span className="text-sm text-muted-foreground">Registration / Acquisition Fee</span>
                       <span className={cn("text-sm font-semibold", registrationFeePaid ? "text-brand-primary" : "text-foreground")}>

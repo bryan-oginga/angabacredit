@@ -1,3 +1,3 @@
 {% comment %}Label above value, as in the welcome email. Pass label, value and money=1 for an amount in the context's currency.{% endcomment %}
-<p style="margin:0 0 2px; font-size:12px; line-height:16px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#6b8c7a;">{{ label }}</p>
+<p style="margin:0 0 2px; font-size:12px; line-height:16px; font-weight:700; text-transform: capitalize; color:#6b8c7a;">{{ label }}</p>
 <p style="margin:0 0 16px; font-size:16px; line-height:22px; font-weight:600; color:#0f1f1a;">{% if money %}{{ currency|default:"KES" }} {% endif %}{{ value }}</p>

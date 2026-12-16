@@ -629,6 +629,8 @@ def _unwind_repayment(gl, action, by):
         gl, amount, user=getattr(by, "user", None),
         description=f"Repayment {gl.mpesa_receipt or gl.reference or '#' + str(gl.pk)} reversed — {action.reason}",
     )
+    from commissions.services.commission_service import CommissionService
+    CommissionService.on_repayment_reversed(gl)
     was_closed = loan.loan_status == LoanApplication.LoanStatus.CLOSED
     loan.recalculate_outstanding_balance()
     if loan.repayment_schedule.filter(is_paid=False).exists():

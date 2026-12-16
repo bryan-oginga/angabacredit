@@ -82,7 +82,7 @@ export default function ClientRegistrationCard() {
         </p>
         {groups.map((group) => (
           <div key={group} className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{group}</p>
+            <p className="text-xs font-semibold capitalize tracking-wide text-muted-foreground">{group}</p>
             <div className="divide-y divide-border rounded-lg border border-border">
               {info.catalog.filter((f) => f.group === group).map((f) => (
                 <div key={f.key} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
@@ -108,7 +108,7 @@ export default function ClientRegistrationCard() {
           </div>
         ))}
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Employment types offered</p>
+          <p className="text-xs font-semibold capitalize tracking-wide text-muted-foreground">Employment types offered</p>
           <div className="grid gap-2 sm:grid-cols-2">
             {info.employment_catalog.map((e) => (
               <label key={e.key} className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm cursor-pointer hover:bg-muted/40">
@@ -119,7 +119,7 @@ export default function ClientRegistrationCard() {
           </div>
         </div>
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Client types</p>
+          <p className="text-xs font-semibold capitalize tracking-wide text-muted-foreground">Client types</p>
           <p className="text-xs text-muted-foreground">A label staff pick for each client, such as Individual, Group or Business. Leave empty if you don't use them.</p>
           {form.accountTypes.length > 0 && (
             <div className="divide-y divide-border rounded-lg border border-border">

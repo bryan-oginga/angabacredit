@@ -53,15 +53,17 @@ def send_reset_link_email(user, reset_url: str):
     """Email the reset link, branded for the current schema's lender. Raises on failure."""
     from notifications.services.email_service import EmailService
     from notifications.services.branding import tenant_brand
+    from notifications.services.template_loader import platform_context
     brand = tenant_brand()  # a lender's staff/clients get the lender's branding
     body = render_to_string("shared/emails/password_reset_link.html", {
+        **platform_context(),
         "name": getattr(user, "first_name", None) or "there",
         "reset_url": reset_url,
         "expires_minutes": settings.PASSWORD_RESET_TIMEOUT // 60,
         "brand": brand,
     })
     EmailService().send_raw(
-        subject=f"Reset your {brand['name'] if brand else 'LendPoint'} password",
+        subject=f"Reset your {brand['name'] if brand else settings.PLATFORM_NAME} password",
         body=body,
         to_email=user.email,
     )

@@ -122,7 +122,7 @@ class Command(BaseCommand):
             profile = OrganizationProfile.objects.first()
             if profile is not None:
                 profile.client_sign_in_url = f"https://clients.{base}/login"
-                profile.notification_from_email = f"noreply@{base}"
+                profile.notification_from_email = settings.DEFAULT_FROM_EMAIL
                 profile.save(update_fields=["client_sign_in_url", "notification_from_email"])
             else:
                 self.stdout.write(self.style.WARNING(

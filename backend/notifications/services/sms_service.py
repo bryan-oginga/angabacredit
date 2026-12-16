@@ -47,8 +47,8 @@ class SMSService:
 
     Supported phone input formats (E.164, using the tenant's configured
     dial code — see LocalizationSettings.phone_country_code, defaults to
-    Kenya +254 when no tenant context is available):
-        0712345678, 254712345678, +254712345678, 712345678
+    Uganda +256 when no tenant context is available):
+        0772123456, 256772123456, +256772123456, 772123456
     """
 
     # ── Phone normalisation ────────────────────────────────────────────────────
@@ -56,7 +56,7 @@ class SMSService:
     def _get_dial_code(self) -> str:
         """
         Tenant's configured E.164 dial code (digits only, no '+'), e.g. "254"
-        for Kenya or "256" for Uganda. Falls back to Kenya when running in
+        for Kenya or "256" for Uganda. Falls back to Uganda when running in
         the public schema (LocalizationSettings is a tenant-app model) or
         when the tenant hasn't configured one.
         """
@@ -68,7 +68,7 @@ class SMSService:
                     return loc.phone_country_code.lstrip("+")
             except Exception:
                 pass
-        return "254"
+        return "256"
 
     def normalize_phone(self, phone: str) -> str:
         if not phone:

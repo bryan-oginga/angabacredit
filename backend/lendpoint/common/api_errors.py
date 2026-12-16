@@ -25,7 +25,7 @@ def server_error(exc, where=""):
     """Log exc with a new reference; the payload to answer with. Never the exception's own text."""
     ref = uuid.uuid4().hex[:8].upper()
     logger.error("[API ERROR %s] %s: %s", ref, where, exc, exc_info=exc)
-    message = f"LendPoint hit a server error. Send support this reference: {ref}"
+    message = f"The system hit a server error. Send support this reference: {ref}"
     return {"success": False, "message": message, "detail": message, "error_ref": ref}
 
 

@@ -4,6 +4,7 @@ import logging
 from sib_api_v3_sdk import ApiClient, Configuration
 from sib_api_v3_sdk.api.transactional_emails_api import TransactionalEmailsApi
 from sib_api_v3_sdk.models.send_smtp_email import SendSmtpEmail
+from django.conf import settings as dj_settings
 from django.db import connection
 from django_tenants.utils import get_public_schema_name
 
@@ -15,8 +16,8 @@ def _get_tenant_sender():
     Returns (sender_name, sender_email) from the current tenant's OrganizationProfile.
     Falls back to platform env vars when running in the public schema or on error.
     """
-    default_email = os.getenv('DEFAULT_FROM_EMAIL', f"noreply@{os.getenv('BASE_DOMAIN', 'angabalokolumcredit.com')}")
-    default_name  = "LendPoint"
+    default_email = dj_settings.DEFAULT_FROM_EMAIL
+    default_name  = dj_settings.PLATFORM_NAME
 
     if connection.schema_name == get_public_schema_name():
         return default_name, default_email
@@ -27,7 +28,8 @@ def _get_tenant_sender():
         if not profile:
             return default_name, default_email
 
-        sender_name  = profile.notification_from_name  or profile.organization_name or default_name
+        # The trading name, else the organization name (notification_from_name is no longer used).
+        sender_name  = (profile.trading_name or "").strip() or profile.organization_name or default_name
         sender_email = profile.notification_from_email or default_email
         return sender_name, sender_email
     except Exception:

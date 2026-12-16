@@ -52,7 +52,7 @@ const STEPS = [
   // Saves on its own too.
   { id: "collateral",    name: "Collateral Types", icon: Car     },
   { id: "clients",       name: "Clients",       icon: UserCheck },
-  { id: "cbk",           name: "CBK Reports",   icon: Landmark  },
+  { id: "cbk",           name: "Regulatory Reports", icon: Landmark },
   { id: "notifications", name: "Notifications", icon: Bell      },
 ];
 
@@ -126,10 +126,10 @@ const ToggleRow = ({ label, desc, field, watch, setValue }) => (
   </div>
 );
 
-// Small uppercase heading for a group inside a step.
+// Small heading for a group inside a step.
 const SubHead = ({ icon: Icon, children }) => (
   <div className="flex flex-wrap items-baseline gap-x-2 pt-1">
-    <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+    <p className="flex items-center gap-1.5 text-[11px] font-bold capitalize text-muted-foreground">
       {Icon && <Icon className="h-3.5 w-3.5 text-brand-primary dark:text-brand-secondary" />}{children}
     </p>
   </div>
@@ -376,9 +376,9 @@ const OrganizationSettingsModal = ({ open, onClose, existingSettings, refresh })
   // Country is the one localization choice: currency + symbol, phone format,
   // timezone and language all follow it (backend COUNTRIES via useCountries).
   const countries = useCountries();
-  const countryCode = watch("country_code") || existingSettings?.localization?.country_code || "KE";
+  const countryCode = watch("country_code") || existingSettings?.localization?.country_code || "UG";
   const country = countries.find((c) => c.iso === countryCode);
-  const currencyCode = country?.currency || existingSettings?.localization?.currency_code || "KES";
+  const currencyCode = country?.currency || existingSettings?.localization?.currency_code || "UGX";
   const phoneExample = getPhoneProfile(country?.phone_code || existingSettings?.localization?.phone_country_code).placeholder;
   const timezones = [...new Set([...countries.map((c) => c.timezone), watch("timezone")].filter(Boolean))].sort();
   const chooseCountry = (iso) => {
@@ -427,7 +427,7 @@ const OrganizationSettingsModal = ({ open, onClose, existingSettings, refresh })
       brand_accent_color:    hexaToHex(profile.brand_accent_color)    || "#042C22",
       // Localization
       country_code:     loc.country_code     || "KE",
-      timezone:         loc.timezone         || "Africa/Nairobi",
+      timezone:         loc.timezone         || "Africa/Kampala",
       default_language: loc.default_language || "en",
       // Financial
       default_loan_interest_rate: num(fin.default_loan_interest_rate, "12.00"),
@@ -498,6 +498,8 @@ const OrganizationSettingsModal = ({ open, onClose, existingSettings, refresh })
       loan_cleared_commission_enabled: gov.loan_cleared_commission_enabled ?? false,
       loan_cleared_commission_amount:  num(gov.loan_cleared_commission_amount, "0.00"),
       loan_cleared_commission_type:    gov.loan_cleared_commission_type    || "flat",
+      interest_commission_enabled:     gov.interest_commission_enabled     ?? false,
+      interest_commission_percent:     num(gov.interest_commission_percent, "0.00"),
       // Notifications — simple channel on/off
       email_enabled: notif.email_enabled ?? true,
       sms_enabled:   notif.sms_enabled   ?? true,
@@ -524,7 +526,7 @@ const OrganizationSettingsModal = ({ open, onClose, existingSettings, refresh })
     localization: ["timezone"],
     financial:    ["default_loan_interest_rate"],
     loans:        ["max_loan_amount", "min_loan_amount", "insights_first_loan_cap", "insights_monthly_interest_rate"],
-    clients:      ["client_commission_amount", "staff_commission_amount", "staff_monthly_client_target", "staff_target_bonus", "loan_cleared_commission_amount"],
+    clients:      ["client_commission_amount", "staff_commission_amount", "staff_monthly_client_target", "staff_target_bonus", "loan_cleared_commission_amount", "interest_commission_percent"],
   };
 
   // Which settings sections each step saves. Organization (incl. branding) and
@@ -653,6 +655,8 @@ const OrganizationSettingsModal = ({ open, onClose, existingSettings, refresh })
           loan_cleared_commission_enabled: data.loan_cleared_commission_enabled,
           loan_cleared_commission_amount:  data.loan_cleared_commission_amount || "0",
           loan_cleared_commission_type:    data.loan_cleared_commission_type,
+          interest_commission_enabled:     data.interest_commission_enabled,
+          interest_commission_percent:     data.interest_commission_percent || "0",
         },
         notifications: {
           email_enabled: data.email_enabled,
@@ -961,7 +965,7 @@ const OrganizationSettingsModal = ({ open, onClose, existingSettings, refresh })
                     {watch("registration_fee_collection") !== "loan" && (
                       <div className="grid gap-2 md:grid-cols-2 border-t border-border pt-3">
                         <ToggleRow label="Fee Only After KYC"
-                          desc="Staff can't record it, and paybill payments wait on Unmatched, until KYC is verified."
+                          desc="Staff can't record it, and mobile money payments wait on Unmatched, until KYC is verified."
                           field="registration_fee_after_kyc" watch={watch} setValue={setValue} />
                         <ToggleRow label="Paying the Fee Activates the Client"
                           desc="The payment that clears the fee activates the client and sends their login."
@@ -1083,9 +1087,8 @@ const OrganizationSettingsModal = ({ open, onClose, existingSettings, refresh })
                   <ToggleRow label="Approve Repayments by Staff"
                     desc="Staff entries wait. Automatic payments post themselves."
                     field="require_repayment_approval" watch={watch} setValue={setValue} />
-                  <ToggleRow label={countryCode === "KE" ? "M-Pesa Code Required" : "Transaction Code Required"}
-                    desc={countryCode === "KE" ? "For M-Pesa repayments and payouts staff record."
-                                               : "For mobile money repayments and payouts staff record."}
+                  <ToggleRow label="Transaction Code Required"
+                    desc="For mobile money repayments and payouts staff record."
                     field="require_mpesa_code" watch={watch} setValue={setValue} />
                   <ToggleRow label="Allow Multiple Active Loans"
                     desc="Off: one open loan per client."
@@ -1266,6 +1269,15 @@ const OrganizationSettingsModal = ({ open, onClose, existingSettings, refresh })
                         amountField="loan_cleared_commission_amount" typeField="loan_cleared_commission_type"
                         currency={cur} flatPlaceholder="250" percentPlaceholder="1" />
                     </FeeRow>
+                    <FeeRow label="Staff earn on interest collected"
+                      desc="A % of the interest in every repayment, credited to whoever the loan is assigned to as soon as it's paid."
+                      field="interest_commission_enabled" watch={watch} setValue={setValue} suffix="%">
+                      <Input type="number" step="0.01" min="0" max="100" placeholder="10" className="h-8 pr-7 text-right"
+                        {...register("interest_commission_percent", {
+                          min: { value: 0, message: "Can't be negative" },
+                          max: { value: 100, message: "Can't be more than 100%" },
+                        })} />
+                    </FeeRow>
 
                   {(clientOn || staffOn) && (
                     <div className="space-y-3 pt-1">
@@ -1311,13 +1323,13 @@ const OrganizationSettingsModal = ({ open, onClose, existingSettings, refresh })
             );
           })()}
 
-          {/* ── CBK Reports ── */}
+          {/* ── Regulatory Reports ── */}
           {currentStep === "cbk" && cbkOnPlan && (
             <Card className="border border-border shadow-sm">
               <CardContent className="p-4 space-y-4">
                 <ToggleRow
-                  label="CBK Reports"
-                  desc="CBK classification, loan register and return summary in Reports."
+                  label="Regulatory Reports"
+                  desc="Loan classification, loan register and return summary in Reports."
                   field="cbk_reports_enabled" watch={watch} setValue={setValue}
                 />
                 {watch("cbk_reports_enabled") ? (
@@ -1412,17 +1424,16 @@ null
                 <div>
                   <div className="flex items-center gap-2 mb-3 mt-1">
                     <div className="h-px flex-1 bg-border" />
-                    <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Email Sender Identity</span>
+                    <span className="text-[10px] font-semibold text-muted-foreground capitalize">Email Sender Identity</span>
                     <div className="h-px flex-1 bg-border" />
                   </div>
                   <div className="grid gap-4 md:grid-cols-2">
-                    <div className="space-y-1.5">
-                      <Label className="text-sm">From Name</Label>
-                      <Input
-                        placeholder={watch("organization_name") || "e.g. ABC Microfinance Support"}
-                        className="h-10"
-                        {...register("notification_from_name")}
-                      />
+                    <div className="space-y-1.5 md:col-span-2">
+                      <p className="text-xs text-muted-foreground">
+                        Emails are sent as <span className="font-medium text-foreground">
+                          {watch("trading_name")?.trim() || watch("organization_name") || "your organization"}
+                        </span>: your trading name, or the organization name if there's none.
+                      </p>
                     </div>
                     <div className="space-y-1.5">
                       <Label className="text-sm">From Email</Label>

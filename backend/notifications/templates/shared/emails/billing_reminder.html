@@ -1,7 +1,7 @@
 {% extends "shared/emails/_branded_layout.html" %}
 {% block body %}
 <h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">Your next invoice is ready</h1>
-<p style="margin:0 0 16px;">Hi {{ client_name }}, thank you for running <strong style="color:#0f1f1a;">{{ organization_name }}</strong> on LendPoint. Your invoice for next month is attached and it's due on {{ due_date }}.</p>
+<p style="margin:0 0 16px;">Hi {{ client_name }}, thank you for running <strong style="color:#0f1f1a;">{{ organization_name }}</strong> on {{ platform_name }}. Your invoice for next month is attached and it's due on {{ due_date }}.</p>
 {% include "shared/emails/_field.html" with label="Amount" value=amount_due money=1 %}
 {% include "shared/emails/_field.html" with label="Due date" value=due_date %}
 {% include "shared/emails/_field.html" with label="Invoice number" value=invoice_number %}

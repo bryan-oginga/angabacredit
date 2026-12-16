@@ -24,6 +24,7 @@ import os
 from xml.sax.saxutils import escape
 
 import requests
+from django.conf import settings
 from django.core.cache import cache
 from django.http import HttpResponse, HttpResponseNotFound
 from django.utils.crypto import constant_time_compare
@@ -104,5 +105,5 @@ def security_call_callback(request, secret):
     # AT also posts here when the call ends (isActive=0) — nothing to say then.
     if request.POST.get("isActive", "1") == "0":
         return HttpResponse("", content_type="application/xml")
-    message = cache.get(_MESSAGE_KEY) or "LendPoint security alert. Please check your SMS."
+    message = cache.get(_MESSAGE_KEY) or f"{settings.PLATFORM_NAME} security alert. Please check your SMS."
     return HttpResponse(_voice_xml(message), content_type="application/xml")

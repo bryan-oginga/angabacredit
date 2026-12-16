@@ -1,3 +1,4 @@
+from django.conf import settings
 from celery import shared_task
 import logging
 from django_tenants.utils import schema_context
@@ -63,9 +64,9 @@ def _organization_contact():
 
     profile = OrganizationProfile.objects.filter(id=1).first()
     if not profile:
-        return "LendPoint", None
+        return settings.PLATFORM_NAME, None
 
-    organization_name = profile.trading_name or profile.organization_name or "LendPoint"
+    organization_name = profile.trading_name or profile.organization_name or settings.PLATFORM_NAME
     enquiries_email = profile.support_email or profile.primary_email
     return organization_name, enquiries_email
 

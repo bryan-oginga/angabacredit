@@ -355,3 +355,101 @@ class LoanClearedTests(_Fixture):
         }, partial=True)
         self.assertFalse(ser.is_valid())
         self.assertIn("loan_cleared_commission_amount", ser.errors)
+
+
+class InterestCommissionTests(_Fixture):
+    """The loan's staff owner earns a % of the interest in each repayment, as it comes in."""
+
+    def setUp(self):
+        super().setUp()
+        self.gov.client_commissions_enabled = False
+        self.gov.staff_commissions_enabled = False
+        self.gov.interest_commission_enabled = True
+        self.gov.interest_commission_percent = D("10")
+        self.gov.save()
+
+    def _interest(self):
+        return Commission.objects.filter(kind=Commission.Kind.INTEREST)
+
+    def _assigned_loan(self, principal="10000"):
+        loan = self._disbursed_loan(principal)
+        loan.assigned_officer = self.officer
+        loan.save(update_fields=["assigned_officer"])
+        return loan
+
+    def test_each_repayment_earns_straight_away(self):
+        from commissions.services.commission_service import interest_paid_to_date
+        loan = self._assigned_loan()
+        first = self._repay(loan, "3000")
+        c = self._interest().get()
+        self.assertEqual((c.staff, c.loan, c.ledger_entry, c.referred_member), (self.officer, loan, first, self.member))
+        self.assertEqual(c.status, Commission.Status.PENDING)   # owed to them now, no month-end wait
+        self.assertGreater(c.base_amount, 0)
+        self.assertEqual(c.base_amount, interest_paid_to_date(loan))
+        self.assertEqual(c.amount, (c.base_amount * D("0.10")).quantize(D("0.01")))
+
+        self._repay(loan, loan.outstanding_balance)
+        self.assertEqual(self._interest().count(), 2)
+        total_interest = interest_paid_to_date(loan)
+        self.assertEqual(sum(x.base_amount for x in self._interest()), total_interest)
+        self.assertEqual(CommissionService.totals(Commission.objects.filter(staff=self.officer))["interest"],
+                         sum(x.amount for x in self._interest()))
+
+    def test_switched_off_earns_nothing(self):
+        self.gov.interest_commission_enabled = False
+        self.gov.save()
+        loan = self._assigned_loan()
+        self._repay(loan, "3000")
+        self.assertFalse(self._interest().exists())
+
+    def test_switched_on_mid_loan_counts_only_new_payments(self):
+        from commissions.services.commission_service import interest_paid_to_date
+        self.gov.interest_commission_enabled = False
+        self.gov.save()
+        loan = self._assigned_loan()
+        self._repay(loan, "3000")
+        before = interest_paid_to_date(loan)
+
+        self.gov.interest_commission_enabled = True
+        self.gov.save()
+        self._repay(loan, "3000")
+        self.assertEqual(self._interest().get().base_amount, interest_paid_to_date(loan) - before)
+
+    def test_imported_repayments_earn_nothing(self):
+        from finance.services.general_ledger_service import GeneralLedgerService
+        from loans.services.repayment_schedule_service import LoanScheduleService
+        loan = self._assigned_loan()
+        LoanScheduleService.allocate_payment(loan=loan, amount=D("3000"))
+        GeneralLedgerService.record_repayment(member=self.member, loan=loan, amount=D("3000"),
+                                              ledger_origin="bulk_import", notify=False)
+        self.assertFalse(self._interest().exists())
+
+    def test_reversed_repayment_cancels_it_and_paying_again_earns_once(self):
+        from finance.models.reconciliation import ReconciliationAction
+        from finance.services import reconciliation_service as recon
+        loan = self._assigned_loan()
+        entry = self._repay(loan, "3000")
+        earned = self._interest().get()
+
+        recon.request_action(kind=ReconciliationAction.Kind.REVERSE_REPAYMENT, ledger_entry=entry, amount=None,
+                             reason="wrong client", requested_by=self.admin)
+        earned.refresh_from_db()
+        self.assertEqual(earned.status, Commission.Status.REVERSED)
+
+        loan.refresh_from_db()
+        self._repay(loan, "3000")
+        live = self._interest().exclude(status=Commission.Status.REVERSED).get()
+        self.assertEqual(live.base_amount, earned.base_amount)
+
+    def test_failure_never_blocks_the_repayment(self):
+        loan = self._assigned_loan()
+        with mock.patch.object(CommissionService, "accrue_interest", side_effect=RuntimeError("boom")):
+            entry = self._repay(loan, "3000")
+        self.assertIsNotNone(entry.pk)
+        self.assertFalse(self._interest().exists())
+
+    def test_percent_over_100_rejected(self):
+        from settings.api.serializers.organization_serializer import GovernanceSettingsSerializer
+        ser = GovernanceSettingsSerializer(self.gov, data={"interest_commission_percent": "150"}, partial=True)
+        self.assertFalse(ser.is_valid())
+        self.assertIn("interest_commission_percent", ser.errors)

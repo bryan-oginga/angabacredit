@@ -16,6 +16,12 @@ const BankingService = {
     getPayouts: async (params = {}) => list((await apiClient.get('banking/payouts/', { params })).data),
     resolvePayout: async (id, payload) => (await apiClient.post(`banking/payouts/${id}/resolve/`, payload)).data,
     getPayoutOptions: async () => (await apiClient.get('banking/payout-options/')).data,
+    // Payment prompts to a client's phone (MTN MoMo Request to Pay).
+    getRequestOptions: async () => (await apiClient.get('banking/request-options/')).data,
+    // Returns { id, status, phone_hint, expires_in, ... }; poll getPaymentRequest(id).
+    sendPaymentRequest: async ({ loan, amount, phone = '', connection = null }) =>
+        (await apiClient.post('banking/requests/', { loan, amount, phone, connection })).data,
+    getPaymentRequest: async (id) => (await apiClient.get(`banking/requests/${id}/`)).data,
 };
 
 export default BankingService;

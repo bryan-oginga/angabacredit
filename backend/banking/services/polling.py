@@ -63,8 +63,13 @@ def poll_connection(conn):
 
 
 def poll_due():
-    """Poll every active connection that reads statements and is due. Returns (checked, new_payments)."""
+    """
+    Poll every active connection that reads statements and is due, and check
+    open payment prompts and payouts with providers that answer status
+    queries (MTN MoMo). Returns (checked, new_payments).
+    """
     checked = new = 0
+    new += _check_requests_and_payouts()
     for conn in BankConnection.objects.filter(is_active=True, collections_enabled=True):
         if not polls(conn) or not is_due(conn):
             continue
@@ -77,3 +82,23 @@ def poll_due():
             BankConnection.objects.filter(pk=conn.pk).update(sync_error=f"Unexpected error: {e}"[:1000])
             logger.exception("[Bank poll] Connection %s crashed", conn.pk)
     return checked, new
+
+
+def _check_requests_and_payouts():
+    from banking.providers.base import BankProvider
+    from banking.services.collection_requests import refresh_pending
+    from banking.services.payouts import refresh_open
+
+    paid = 0
+    for conn in BankConnection.objects.filter(is_active=True):
+        cls = conn.provider_class
+        if cls is None or not cls.available:
+            continue
+        try:
+            if "collections_request" in cls.capabilities:
+                paid += refresh_pending(conn)
+            if cls.check_payout is not BankProvider.check_payout:
+                refresh_open(conn)
+        except Exception:
+            logger.exception("[Bank poll] Checking requests/payouts on connection %s failed", conn.pk)
+    return paid

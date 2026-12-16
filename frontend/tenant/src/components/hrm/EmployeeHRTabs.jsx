@@ -155,7 +155,7 @@ export function LeaveTab({ employee, canChange, canApprove }) {
 
       {data.adjustments.length > 0 && (
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Adjustments in {year}</p>
+          <p className="text-xs font-semibold capitalize tracking-wide text-muted-foreground">Adjustments in {year}</p>
           {data.adjustments.map((a) => (
             <div key={a.id} className="flex items-center justify-between gap-2 border-b border-border py-1.5 text-sm last:border-0">
               <span>{a.leave_type_name}: <b>{Number(a.days) > 0 ? "+" : ""}{Number(a.days)}</b> · {a.note}

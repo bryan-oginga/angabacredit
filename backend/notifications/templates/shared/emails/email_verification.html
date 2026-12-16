@@ -1,7 +1,7 @@
 {% extends "shared/emails/_branded_layout.html" %}
 {% block body %}
 <h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">Confirm your email, {{ first_name }}</h1>
-<p style="margin:0 0 16px;">Thanks for signing up <strong style="color:#0f1f1a;">{{ org_name }}</strong> on LendPoint. Your workspace is being set up in the background. Verify your email to set your password.</p>
+<p style="margin:0 0 16px;">Thanks for signing up <strong style="color:#0f1f1a;">{{ org_name }}</strong> on {{ platform_name }}. Your workspace is being set up in the background. Verify your email to set your password.</p>
 {% include "shared/emails/_button.html" with href=verification_link label="Verify my email" %}
 <p style="margin:0 0 16px; font-size:13px; line-height:1.5; color:#6b8c7a;">This link expires in {{ expires_hours }} hours. If you did not create this account, you can safely ignore this email.</p>
 <p style="margin:0 0 16px; font-size:13px; line-height:1.5; color:#6b8c7a;">If the button does not work, paste this link into your browser:<br><a href="{{ verification_link }}" style="color:#194335; word-break:break-all;">{{ verification_link }}</a></p>

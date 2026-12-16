@@ -65,7 +65,7 @@ function DateFilter({ mode, label, preset, from, to, onChange, presets: own, fut
   const input = "h-8 rounded-md border border-input bg-background px-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary/20";
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{label}</span>
+      <span className="text-[11px] font-bold capitalize text-muted-foreground">{label}</span>
       <div className="flex flex-wrap gap-1.5">
         {presets.map((p) => (
           <button key={p.key} type="button" onClick={() => pick(p)}
@@ -285,11 +285,11 @@ export default function CollectionSheets() {
         {!loading && sorted.length > 0 && (
           <div className="rounded-xl border-2 border-brand-primary/20 bg-brand-primary/5 px-5 py-4 flex items-center justify-between">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-1">{config.total.label}</p>
+              <p className="text-[11px] font-bold capitalize text-muted-foreground mb-1">{config.total.label}</p>
               <p className="text-2xl font-bold text-brand-primary">{fmt(total)}</p>
             </div>
             <div className="text-right">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-1">Loans</p>
+              <p className="text-[11px] font-bold capitalize text-muted-foreground mb-1">Loans</p>
               <p className="text-2xl font-bold text-brand-primary">{sorted.length}</p>
             </div>
           </div>

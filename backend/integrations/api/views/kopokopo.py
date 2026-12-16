@@ -133,7 +133,7 @@ class RegisterWebhooksView(APIView):
             config.webhooks_registered_at = timezone.now()
         config.save(update_fields=["webhook_subscriptions", "webhooks_registered_at", "updated_at"])
         body = {"ok": not errors, "errors": errors, "config": KopoKopoConfigSerializer(config).data,
-                "detail": "Kopo Kopo will now send till payments to LendPoint." if not errors
+                "detail": "Kopo Kopo will now send till payments to this system." if not errors
                 else "Some subscriptions failed: " + "; ".join(f"{k}: {v}" for k, v in errors.items())}
         return Response(body, status=200 if not errors else 400)
 

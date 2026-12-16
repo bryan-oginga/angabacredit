@@ -33,7 +33,7 @@ export default function EmployerCard({ member, canEdit, onSaved }) {
       <div className="flex h-11 items-center justify-between gap-2 px-4 border-b border-border bg-muted/70">
         <div className="flex items-center gap-2">
           <Briefcase className="h-3.5 w-3.5 text-brand-primary" />
-          <p className="text-xs font-bold text-muted-foreground uppercase tracking-wide">Employer (check-off)</p>
+          <p className="text-xs font-bold text-muted-foreground capitalize tracking-wide">Employer (check-off)</p>
         </div>
         {canEdit && !editing && (
           <button type="button"

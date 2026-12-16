@@ -81,7 +81,7 @@ export default function IdleSessionGuard() {
                 urgent ? "text-red-600" : "text-brand-primary dark:text-brand-secondary")}>
                 {countdown}
               </span>
-              <span className="mt-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">sec</span>
+              <span className="mt-0.5 text-[10px] font-medium capitalize tracking-wide text-muted-foreground">sec</span>
             </div>
           </div>
 

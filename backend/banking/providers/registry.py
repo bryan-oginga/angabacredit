@@ -1,21 +1,25 @@
 """
-Every bank LendPoint knows about.
+Every bank and payment API LendPoint knows about.
 
-PROVIDERS are the banks with a live integration — add one by writing its
-BankProvider subclass and listing it here (no model or migration change).
+PROVIDERS have a BankProvider subclass — add one by writing the subclass and
+listing it here (no model or migration change). A subclass with
+`available = False` is wired up to the point of needing the provider's API
+spec (e.g. Centenary): it shows on the setup page but can't be saved yet.
 
-BANK_DIRECTORY is the rest of Africa's major banks. They're listed on the
-setup page so a lender anywhere finds their bank; picking one sends us a
-request to connect it (we build the integration with the lender's bank).
+BANK_DIRECTORY is the rest of Africa's major banks, mobile money operators and
+payment aggregators. They're listed on the setup page so a lender anywhere
+finds theirs; picking one sends us a request to connect it.
 """
 from banking.providers.absa import AbsaProvider
+from banking.providers.centenary import CentenaryProvider
 from banking.providers.equity import EquityJengaProvider
+from banking.providers.mtn_momo import MtnMomoProvider
 
-PROVIDERS = {cls.key: cls for cls in (EquityJengaProvider, AbsaProvider)}
+PROVIDERS = {cls.key: cls for cls in (MtnMomoProvider, CentenaryProvider, EquityJengaProvider, AbsaProvider)}
 
 
-def _b(key, name, countries, short_name=None):
-    return {"key": key, "name": name, "short_name": short_name or name, "countries": countries}
+def _b(key, name, countries, short_name=None, kind="bank"):
+    return {"key": key, "name": name, "short_name": short_name or name, "countries": countries, "kind": kind}
 
 
 # Major banks by market. Countries are ISO codes (settings.models.localization_settings.COUNTRIES).
@@ -51,7 +55,6 @@ BANK_DIRECTORY = [
     _b("im_bank", "I&M Bank", ["KE", "UG", "TZ", "RW"]),
     _b("dtb", "Diamond Trust Bank", ["KE", "UG", "TZ", "BI"], "DTB"),
     _b("family_bank", "Family Bank", ["KE"]),
-    _b("centenary", "Centenary Bank", ["UG"]),
     _b("dfcu", "dfcu Bank", ["UG"]),
     _b("crdb", "CRDB Bank", ["TZ", "BI", "CD"], "CRDB"),
     _b("nmb", "NMB Bank", ["TZ"], "NMB"),
@@ -59,6 +62,22 @@ BANK_DIRECTORY = [
     _b("cbe", "Commercial Bank of Ethiopia", ["ET"], "CBE"),
     _b("dashen", "Dashen Bank", ["ET"]),
     _b("awash", "Awash Bank", ["ET"]),
+    # Uganda (Centenary has its own provider; KCB, Stanbic, DTB, NCBA, I&M, Ecobank,
+    # UBA, GTBank, Bank of Africa and Letshego are listed above)
+    _b("equity_ug", "Equity Bank Uganda", ["UG"]),
+    _b("absa_ug", "Absa Bank Uganda", ["UG"]),
+    _b("stanchart_ug", "Standard Chartered Uganda", ["UG"], "Standard Chartered"),
+    _b("housing_finance_ug", "Housing Finance Bank", ["UG"]),
+    _b("postbank_ug", "PostBank Uganda", ["UG"], "PostBank"),
+    _b("bank_of_baroda_ug", "Bank of Baroda Uganda", ["UG"], "Bank of Baroda"),
+    _b("exim_ug", "Exim Bank Uganda", ["UG"], "Exim Bank"),
+    _b("tropical_ug", "Tropical Bank", ["UG"]),
+    _b("cairo_ug", "Cairo Bank Uganda", ["UG"], "Cairo Bank"),
+    _b("citibank_ug", "Citibank Uganda", ["UG"], "Citibank"),
+    _b("finance_trust_ug", "Finance Trust Bank", ["UG"]),
+    _b("opportunity_ug", "Opportunity Bank Uganda", ["UG"], "Opportunity Bank"),
+    _b("pride_ug", "Pride Bank", ["UG"]),
+    _b("abc_capital_ug", "ABC Capital Bank", ["UG"]),
     # West & Central Africa
     _b("first_bank", "First Bank", ["NG", "GH", "SL", "GM", "GN", "CD", "SN"]),
     _b("zenith_bank", "Zenith Bank", ["NG", "GH", "SL", "GM"]),
@@ -71,6 +90,20 @@ BANK_DIRECTORY = [
     _b("banque_misr", "Banque Misr", ["EG"]),
     _b("cib", "CIB", ["EG"]),
     _b("bank_of_africa_ma", "BMCE Bank of Africa", ["MA"]),
+    # Mobile money APIs (MTN MoMo has its own provider)
+    _b("airtel_money_api", "Airtel Money (Airtel Africa API)", ["UG", "KE", "TZ", "RW", "ZM", "MW", "CD", "CG", "GA",
+                                                               "MG", "NE", "TD", "SC", "NG"], "Airtel Money",
+       kind="mobile_money"),
+    _b("orange_money_api", "Orange Money API", ["CI", "SN", "CM", "ML", "BF", "GN", "MG", "CD", "SL", "LR"],
+       "Orange Money", kind="mobile_money"),
+    # Payment aggregators: one connection, several wallets and banks
+    _b("flutterwave", "Flutterwave", ["NG", "GH", "KE", "UG", "TZ", "RW", "ZM", "CM", "CI", "SN", "ZA", "EG"],
+       kind="aggregator"),
+    _b("yo_payments", "Yo! Payments", ["UG"], kind="aggregator"),
+    _b("pegasus", "Pegasus Technologies", ["UG"], "Pegasus", kind="aggregator"),
+    _b("relworx", "Relworx", ["UG", "KE", "TZ", "RW"], kind="aggregator"),
+    _b("onafriq", "Onafriq (MFS Africa / Beyonic)", ["UG", "KE", "GH", "NG", "CI", "SN", "CM", "TZ", "RW"],
+       "Onafriq", kind="aggregator"),
 ]
 
 
@@ -83,7 +116,7 @@ def all_providers():
 
 
 def directory_payload():
-    """Directory banks for the setup page — requestable, not connectable yet."""
+    """Directory entries for the setup page — requestable, not connectable yet."""
     live = {key for key in PROVIDERS}
     return [
         {**b, "description": "", "available": False, "requestable": True,

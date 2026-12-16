@@ -40,5 +40,5 @@ def tenant_brand():
             "color": _hex(profile.brand_primary_color),
         }
     except Exception:
-        logger.exception("Failed to load OrganizationProfile for email branding — using LendPoint's")
+        logger.exception("Failed to load OrganizationProfile for email branding — using the platform's")
         return None

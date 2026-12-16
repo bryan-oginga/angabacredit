@@ -54,10 +54,10 @@ const AllGroups = () => {
 
       {groups && groups.length > 0 && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 rounded-2xl border border-border bg-card p-4">
-          <div><p className="text-[11px] uppercase tracking-wide text-muted-foreground">Groups</p><p className="text-lg font-bold">{groups.length}</p></div>
-          <div><p className="text-[11px] uppercase tracking-wide text-muted-foreground">Savings held</p><p className="text-lg font-bold">{fmt(sum("savings"))}</p></div>
-          <div><p className="text-[11px] uppercase tracking-wide text-muted-foreground">Outstanding</p><p className="text-lg font-bold">{fmt(sum("outstanding"))}</p></div>
-          <div><p className="text-[11px] uppercase tracking-wide text-muted-foreground">Overdue</p><p className={`text-lg font-bold ${sum("overdue") > 0 ? "text-destructive" : ""}`}>{fmt(sum("overdue"))}</p></div>
+          <div><p className="text-[11px] capitalize tracking-wide text-muted-foreground">Groups</p><p className="text-lg font-bold">{groups.length}</p></div>
+          <div><p className="text-[11px] capitalize tracking-wide text-muted-foreground">Savings held</p><p className="text-lg font-bold">{fmt(sum("savings"))}</p></div>
+          <div><p className="text-[11px] capitalize tracking-wide text-muted-foreground">Outstanding</p><p className="text-lg font-bold">{fmt(sum("outstanding"))}</p></div>
+          <div><p className="text-[11px] capitalize tracking-wide text-muted-foreground">Overdue</p><p className={`text-lg font-bold ${sum("overdue") > 0 ? "text-destructive" : ""}`}>{fmt(sum("overdue"))}</p></div>
         </div>
       )}
 

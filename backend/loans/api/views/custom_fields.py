@@ -162,6 +162,7 @@ def product_form(product):
         "collateral_type": ctype,
         "collateral_required": product.collateral_required,
         "collateral_cap": product.collateral_cap,
+        "payee_options": product.payee_options or ["borrower", "supplier", "individual"],
         "lending_pct": CollateralType.percentages().get(ctype, (None, None))[1],
         "collateral": {**cf.collateral_spec(ctype),
                        "custom_fields": _fields_for_form("collateral", product, ctype)} if ctype else None,
@@ -250,7 +251,7 @@ class LoanPayeeView(APIView):
         if loan.loan_status not in ("Pending", "Approved"):
             raise ValidationError({"payee": "The loan has already been paid out — the payee can't change now."})
         try:
-            values = clean_payee(request.data.get("payee"))
+            values = clean_payee(request.data.get("payee"), loan.loan_product)
         except ValueError as exc:
             raise ValidationError({"payee": str(exc)})
         LoanApplication.objects.filter(pk=loan.pk).update(**values)

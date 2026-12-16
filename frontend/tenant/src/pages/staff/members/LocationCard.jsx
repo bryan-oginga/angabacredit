@@ -46,7 +46,7 @@ export default function LocationCard({ member, canEdit, onSaved }) {
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
               className={`flex w-full items-center gap-2 px-4 py-3 bg-muted/70 text-left ${open ? "border-b border-border" : ""}`}>
         <MapPin className="h-3.5 w-3.5 text-brand-primary" />
-        <p className="text-xs font-bold text-muted-foreground uppercase tracking-wide">Location</p>
+        <p className="text-xs font-bold text-muted-foreground capitalize tracking-wide">Location</p>
         <ChevronDown className={`ml-auto h-4 w-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (

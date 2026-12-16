@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Loader2, AlertCircle, Handshake, Wallet, CheckCircle2, Users, Target, Gift, Share2, UserPlus, BadgeCheck } from "lucide-react";
+import { Loader2, AlertCircle, Handshake, Wallet, CheckCircle2, Users, Target, Gift, Share2, UserPlus, BadgeCheck, Coins } from "lucide-react";
 import { useCurrency } from "@/hooks/useCurrency";
 import { InviteLinkCard, StatTile, StatusPill, fmtDate, monthLabel } from "./CommissionParts";
 
@@ -24,7 +24,7 @@ function EarnBanner({ amount, isStaff, trigger, perTarget }) {
     <div className="rounded-2xl bg-gradient-to-br from-brand-primary to-brand-accent px-5 py-4 text-white shadow-sm sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="space-y-0.5">
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-brand-secondary">
+          <p className="flex items-center gap-1.5 text-[11px] font-bold capitalize text-brand-secondary">
             <Gift className="h-3.5 w-3.5" /> Invite &amp; earn
           </p>
           <h2 className="text-base font-bold sm:text-lg">
@@ -80,6 +80,7 @@ export default function OwnCommissions({ load, audience }) {
   // staff the separate loan-cleared commission. Either can be on alone.
   const enabled = isStaff ? s.staff_enabled : s.client_enabled;
   const clearedOn = isStaff && !!s.loan_cleared_enabled;
+  const interestOn = isStaff && !!s.interest_enabled && Number(s.interest_percent) > 0;
   const perLoanLabel = s.loan_cleared_type === "percent"
     ? `${Number(s.loan_cleared_amount)}% of the loan`
     : money(s.loan_cleared_amount);
@@ -108,7 +109,7 @@ export default function OwnCommissions({ load, audience }) {
           trigger={s.trigger}
           perTarget={perTarget}
         />
-      ) : !clearedOn && (
+      ) : !clearedOn && !interestOn && (
         <p className="text-sm text-muted-foreground">Commissions are switched off right now. What you already earned is below.</p>
       )}
 
@@ -122,6 +123,22 @@ export default function OwnCommissions({ load, audience }) {
               </p>
               <p className="text-xs text-muted-foreground">
                 Follow up the loans assigned to you. When the client fully repays, the commission is yours.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {interestOn && (
+        <Card className="border-border shadow-sm">
+          <CardContent className="flex items-center gap-3 py-4">
+            <Coins className="h-6 w-6 shrink-0 text-brand-primary dark:text-brand-secondary" />
+            <div>
+              <p className="text-sm font-semibold text-foreground">
+                Earn {Number(s.interest_percent)}% of the interest your loans collect
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Every time a client on a loan assigned to you pays, your share of the interest is credited to you at once.
               </p>
             </div>
           </CardContent>
@@ -238,6 +255,7 @@ export default function OwnCommissions({ load, audience }) {
                         {c.kind === "target_bonus" || c.kind === "referral_target" ? c.note || c.kind_display : c.referred_member?.name}
                         {c.kind === "referral" && Number(c.amount) === 0 && c.note && <span className="ml-1 text-[11px] text-muted-foreground">· {c.note.toLowerCase()}</span>}
                         {c.kind === "loan_cleared" && <span className="ml-1 text-[11px] text-muted-foreground">· loan cleared</span>}
+                        {c.kind === "interest" && <span className="ml-1 text-[11px] text-muted-foreground">· {c.note || "interest collected"}</span>}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">{money(c.amount)}</TableCell>
                       <TableCell className="text-right tabular-nums">{money(c.paid_amount)}</TableCell>

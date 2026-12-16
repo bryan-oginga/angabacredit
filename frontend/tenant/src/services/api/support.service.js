@@ -2,33 +2,37 @@ import apiClient from '@/services/api/apiClient';
 
 const SupportService = {
 
-    // GET /api/support/tickets/
-    // Returns all tickets for the logged-in user
-    getTickets: async () => {
-        const response = await apiClient.get('support/tickets/');
+    // ── Customer inquiries (website contact form) — the Support page ──
+
+    // GET support/inquiries/?status=new|open|replied|closed|all&q=
+    // → { counts: {new, open, replied, closed, all}, results: [...] }
+    getInquiries: async (params = {}) => {
+        const response = await apiClient.get('support/inquiries/', { params });
         return response.data;
     },
 
-    // POST /api/support/tickets/
-    // Creates a new ticket and triggers a Slack notification
+    // GET support/inquiries/<id>/ — with replies; opening a new one marks it read
+    getInquiry: async (id) => {
+        const response = await apiClient.get(`support/inquiries/${id}/`);
+        return response.data;
+    },
+
+    // PATCH support/inquiries/<id>/ — status "closed" or "open" (reopen)
+    setInquiryStatus: async (id, status) => {
+        const response = await apiClient.patch(`support/inquiries/${id}/`, { status });
+        return response.data;
+    },
+
+    // POST support/inquiries/<id>/reply/ — emails the customer from the support address
+    replyToInquiry: async (id, body) => {
+        const response = await apiClient.post(`support/inquiries/${id}/reply/`, { body });
+        return response.data;
+    },
+
+    // ── Platform support ticket (Slack) — only Integrations' bank-connection request ──
+
     createTicket: async (data) => {
         const response = await apiClient.post('support/tickets/', data);
-        return response.data;
-    },
-
-    // GET /api/support/tickets/<ticket_number>/
-    // e.g. getTicket('TKT-00001')
-    getTicket: async (ticketNumber) => {
-        const response = await apiClient.get(`support/tickets/${ticketNumber}/`);
-        return response.data;
-    },
-
-    // PATCH /api/support/tickets/<ticket_number>/
-    // e.g. updateTicketStatus('TKT-00001', 'resolved')
-    updateTicketStatus: async (ticketNumber, newStatus) => {
-        const response = await apiClient.patch(`support/tickets/${ticketNumber}/`, {
-            status: newStatus,
-        });
         return response.data;
     },
 

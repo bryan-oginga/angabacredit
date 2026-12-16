@@ -259,7 +259,7 @@ const IdentityInsight = () => {
                 <CardContent className="pt-5 pb-4">
                   <div className="flex items-center gap-2 mb-1.5">
                     <IdCard className="h-4 w-4 text-muted-foreground" />
-                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Document Type</p>
+                    <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">Document Type</p>
                   </div>
                   <p className="text-lg font-bold text-foreground">{analysis.documentType}</p>
                 </CardContent>
@@ -269,7 +269,7 @@ const IdentityInsight = () => {
                 <CardContent className="pt-5 pb-4">
                   <div className="flex items-center gap-2 mb-1.5">
                     <FileText className="h-4 w-4 text-muted-foreground" />
-                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Issue Date</p>
+                    <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">Issue Date</p>
                   </div>
                   <p className="text-lg font-bold text-foreground">{analysis.issueDate}</p>
                 </CardContent>
@@ -279,7 +279,7 @@ const IdentityInsight = () => {
                 <CardContent className="pt-5 pb-4">
                   <div className="flex items-center gap-2 mb-1.5">
                     <AlertCircle className="h-4 w-4 text-muted-foreground" />
-                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Expiry Date</p>
+                    <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">Expiry Date</p>
                   </div>
                   <p className="text-lg font-bold text-foreground">{analysis.expiryDate}</p>
                 </CardContent>

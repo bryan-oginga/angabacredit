@@ -250,6 +250,7 @@ const AddLoanProduct = () => {
       // Collateral, check-off, settlement and agreement are product columns — they go in with the create.
       Object.entries({ ...fieldsDraft.rule, ...fieldsDraft.checkoff, ...fieldsDraft.settle })
         .forEach(([key, value]) => formData.append(key, value));
+      (fieldsDraft.payee?.payee_options || []).forEach((k) => formData.append("payee_options", k));
       formData.append("agreement_terms", agreementDraft);
       formData.append("in_duplum", inDuplumApplies ? inDuplum : "off");
 

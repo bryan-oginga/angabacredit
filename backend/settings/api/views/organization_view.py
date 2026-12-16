@@ -54,7 +54,11 @@ class OrganizationSettingsView(APIView):
         # GET is public — anyone (including unauthenticated SPA) can read settings
         if self.request.method == "GET":
             return [AllowAny()]
-        return [IsAuthenticated()]  # PATCH/PUT still require authentication
+        # Changing settings is admin-only (role_policy.ADMIN_ONLY_AREAS): they
+        # include commission rates staff would earn from.
+        from tenant_accounts.permissions.common import HasTenantProfile
+        from tenant_accounts.permissions.staff import IsBusinessAdmin
+        return [IsAuthenticated(), HasTenantProfile(), IsBusinessAdmin()]
 
     def _get_or_create_all(self):
         """

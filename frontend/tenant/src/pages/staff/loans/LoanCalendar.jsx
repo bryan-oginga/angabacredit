@@ -179,7 +179,7 @@ export default function LoanCalendar() {
         <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
           {/* Grid */}
           <div className="overflow-x-auto rounded-xl border border-border bg-card">
-            <div className="grid min-w-[640px] grid-cols-7 border-b border-border bg-muted/50 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            <div className="grid min-w-[640px] grid-cols-7 border-b border-border bg-muted/50 text-[11px] font-semibold capitalize tracking-wide text-muted-foreground">
               {days.slice(0, 7).map((d) => <div key={iso(d)} className="px-2 py-2">{format(d, "EEE")}</div>)}
             </div>
             <div className="grid min-w-[640px] grid-cols-7">

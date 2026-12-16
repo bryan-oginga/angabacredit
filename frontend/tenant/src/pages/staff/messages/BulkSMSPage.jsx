@@ -295,7 +295,7 @@ export default function BulkSMSPage() {
 
                 <div className="space-y-2">
                   <Textarea ref={textRef} rows={6} value={message} onChange={(e) => setMessage(e.target.value)}
-                            placeholder={`Hi {first_name}, your loan payment of ${sym} {amount_due} is due on {due_date}. Pay via paybill {paybill}, account {account_number}.`}
+                            placeholder={`Hi {first_name}, your loan payment of ${sym} {amount_due} is due on {due_date}. Pay via mobile money to {paybill}, reference {account_number}.`}
                             className="text-sm" />
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
                     <span className={cn(seg.parts > 1 && "text-amber-700 dark:text-amber-400")}>
@@ -309,7 +309,7 @@ export default function BulkSMSPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Insert</p>
+                  <p className="text-[11px] font-bold capitalize text-muted-foreground">Insert</p>
                   <div className="flex flex-wrap gap-1.5">
                     {(options?.placeholders ?? []).map((p) => (
                       <button key={p.key} type="button" title={p.description} onClick={() => insertPlaceholder(p.key)}
@@ -367,7 +367,7 @@ export default function BulkSMSPage() {
                     )}
                     {preview.samples?.length > 0 ? (
                       <div className="flex min-h-0 flex-1 flex-col gap-2">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                        <p className="text-[11px] font-bold capitalize text-muted-foreground">
                           How it reads{count > preview.samples.length ? ` · ${preview.samples.length} of ${count.toLocaleString()}` : ""}
                         </p>
                         {/* Only the samples scroll, so the card never outgrows the form. */}

@@ -7,7 +7,9 @@ amount ONCE for that client, when the client is activated or when their first
 loan is disbursed (GovernanceSettings.commission_trigger). A staff member who
 meets the monthly client target also earns a one-off bonus for that month.
 The staff member who owns a loan earns a loan-cleared commission, once per
-loan, when it is fully repaid (GovernanceSettings.loan_cleared_commission_*).
+loan, when it is fully repaid (GovernanceSettings.loan_cleared_commission_*),
+and a % of the interest in every repayment on it, as each payment comes in
+(GovernanceSettings.interest_commission_*).
 
 Amounts are snapshots: changing the organization's amounts later never rewrites
 what was already earned. Commissions are paid outside the system (M-Pesa, cash,
@@ -36,6 +38,8 @@ class Commission(models.Model):
         # With a referral target on, each new client is recorded as a REFERRAL
         # of 0 (it counts toward the target) and every full target earns one of these.
         REFERRAL_TARGET = "referral_target", "Referral target reached"
+        # A % of the interest one repayment collected, earned as it comes in.
+        INTEREST = "interest", "Interest collected"
 
     class Status(models.TextChoices):
         PENDING = "pending", "Pending"
@@ -67,6 +71,13 @@ class Commission(models.Model):
     loan = models.ForeignKey(
         "loans.LoanApplication", on_delete=models.SET_NULL, null=True, blank=True, related_name="+",
     )
+
+    # Interest commissions: the repayment that earned it, and the interest
+    # it collected (what the % was taken of).
+    ledger_entry = models.ForeignKey(
+        "finance.GeneralLedger", on_delete=models.SET_NULL, null=True, blank=True, related_name="+",
+    )
+    base_amount = models.DecimalField(max_digits=14, decimal_places=2, null=True, blank=True)
 
     # First day of the (tenant-local) month it was earned in. Month-end pay
     # runs and the staff target count by this.
@@ -108,6 +119,12 @@ class Commission(models.Model):
                 fields=["loan"],
                 condition=Q(kind="loan_cleared"),
                 name="commission_once_per_cleared_loan",
+            ),
+            # One interest commission per repayment.
+            models.UniqueConstraint(
+                fields=["ledger_entry"],
+                condition=Q(kind="interest"),
+                name="commission_once_per_repayment",
             ),
             models.UniqueConstraint(
                 fields=["staff", "period"],

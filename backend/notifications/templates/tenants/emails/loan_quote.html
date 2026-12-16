@@ -15,18 +15,18 @@
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="lp-stack" style="border-collapse:separate; border-spacing:0;">
   <tr>
     <td width="33%" style="background:{{ c }}; border-radius:6px; padding:12px 14px; vertical-align:top;">
-      <div style="font-size:10px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#ffffff; opacity:0.75;">You receive</div>
+      <div style="font-size:10px; font-weight:700; text-transform: capitalize; color:#ffffff; opacity:0.75;">You receive</div>
       <div style="font-size:18px; font-weight:700; color:#ffffff; margin-top:2px;">{{ receives }}</div>
       <div style="font-size:11px; color:#ffffff; opacity:0.75;">on {{ start_date }}</div>
     </td>
     <td width="8" style="font-size:0;">&nbsp;</td>
     <td width="33%" style="border:1px solid #dde6e0; border-radius:6px; padding:12px 14px; vertical-align:top;">
-      <div style="font-size:10px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#6b8578;">{{ installment_label }}</div>
+      <div style="font-size:10px; font-weight:700; text-transform: capitalize; color:#6b8578;">{{ installment_label }}</div>
       <div style="font-size:18px; font-weight:700; color:#0f2b22; margin-top:2px;">{{ installment_value }}</div>
     </td>
     <td width="8" style="font-size:0;">&nbsp;</td>
     <td width="33%" style="border:1px solid #dde6e0; border-radius:6px; padding:12px 14px; vertical-align:top;">
-      <div style="font-size:10px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#6b8578;">Total to repay</div>
+      <div style="font-size:10px; font-weight:700; text-transform: capitalize; color:#6b8578;">Total to repay</div>
       <div style="font-size:18px; font-weight:700; color:#0f2b22; margin-top:2px;">{{ total_repayment }}</div>
       {% if apr %}<div style="font-size:11px; color:#6b8578;">APR {{ apr }}</div>{% endif %}
     </td>
@@ -35,7 +35,7 @@
 
 <!-- Breakdown -->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px; font-size:14px;">
-  <tr><td colspan="2" style="padding:0 0 6px; font-size:11px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#6b8578;">Loan breakdown</td></tr>
+  <tr><td colspan="2" style="padding:0 0 6px; font-size:11px; font-weight:700; text-transform: capitalize; color:#6b8578;">Loan breakdown</td></tr>
   <tr><td style="padding:5px 0; color:#3d5a4d;">Loan amount</td><td align="right" style="padding:5px 0; color:#0f2b22;">{{ principal }}</td></tr>
   <tr><td style="padding:5px 0; color:#3d5a4d;">Interest <span style="font-size:12px; color:#6b8578;">({{ rate }})</span></td><td align="right" style="padding:5px 0; color:#0f2b22;">{{ interest }}</td></tr>
   {% for ch in charges %}
@@ -51,7 +51,7 @@
 
 <!-- Schedule -->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px; font-size:12px; border-collapse:collapse;">
-  <tr><td colspan="{% if has_fees %}6{% else %}5{% endif %}" style="padding:0 0 6px; font-size:11px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:#6b8578;">Repayment schedule</td></tr>
+  <tr><td colspan="{% if has_fees %}6{% else %}5{% endif %}" style="padding:0 0 6px; font-size:11px; font-weight:700; text-transform: capitalize; color:#6b8578;">Repayment schedule</td></tr>
   <tr style="background:{{ c }}; color:#ffffff;">
     <th align="left" style="padding:7px 8px; font-weight:600;">#</th>
     <th align="left" style="padding:7px 8px; font-weight:600;">Due date</th>

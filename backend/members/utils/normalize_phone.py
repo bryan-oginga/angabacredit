@@ -4,7 +4,7 @@ import re
 from django.db import connection
 from django_tenants.utils import get_public_schema_name
 
-_DEFAULT_DIAL_CODE = "254"  # Kenya — used when no tenant context is available
+_DEFAULT_DIAL_CODE = "256"  # Uganda — used when no tenant context is available
 
 
 def _known_dial_codes() -> list:
@@ -54,7 +54,7 @@ def normalize_phone(phone: str, dial_code: str = None) -> str:
 
     Bare local-format numbers (0712345678, 712345678) carry no country code,
     so they're expanded using the current tenant's configured
-    LocalizationSettings.phone_country_code (defaults to Kenya +254 when
+    LocalizationSettings.phone_country_code (defaults to Uganda +256 when
     there's no tenant context, e.g. the USSD global entry point), or with
     `dial_code` when the caller knows the country (e.g. the signup form's
     country picker, which runs in the public schema).

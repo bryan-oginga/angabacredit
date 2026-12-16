@@ -38,14 +38,14 @@ function BigStat({ label, value, sub, icon: Icon, accent, onClick, linkLabel }) 
           <Icon className={cn("h-4 w-4 shrink-0", accent ? "text-white/75" : "text-brand-primary")} />
           {linkLabel && (
             <span className={cn(
-              "inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider cursor-pointer",
+              "inline-flex items-center gap-1 text-[10px] font-bold capitalize cursor-pointer",
               accent ? "text-white/45" : "text-muted-foreground"
             )}>
               {linkLabel} <ArrowRight className="h-2.5 w-2.5" />
             </span>
           )}
         </div>
-        <p className={cn("text-[10px] font-bold uppercase tracking-wider mb-1", accent ? "text-white/50" : "text-muted-foreground")}>
+        <p className={cn("text-[10px] font-bold capitalize mb-1", accent ? "text-white/50" : "text-muted-foreground")}>
           {label}
         </p>
         <p className={cn("text-xl font-bold tracking-tight", accent ? "text-white" : "text-foreground")}>
@@ -65,7 +65,7 @@ function BigStat({ label, value, sub, icon: Icon, accent, onClick, linkLabel }) 
 function PARCard({ label, value, symbol, desc }) {
   return (
     <div className="rounded-xl border border-border bg-card px-4 py-3">
-      <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">{label}</p>
+      <p className="text-[10px] font-bold capitalize text-muted-foreground mb-1">{label}</p>
       <p className="text-xl font-bold text-foreground">{fmtMoney(value, symbol)}</p>
       <p className="text-xs text-muted-foreground mt-0.5">{desc}</p>
     </div>
@@ -261,7 +261,7 @@ export default function ReportsOverview() {
 
           {/* ── PAR strip ── */}
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
+            <h2 className="text-xs font-bold capitalize text-muted-foreground mb-3">
               Portfolio at Risk (PAR)
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -290,7 +290,7 @@ export default function ReportsOverview() {
 
       {/* ── Quick links to detailed reports ── */}
       <div>
-        <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
+        <h2 className="text-xs font-bold capitalize text-muted-foreground mb-3">
           Detailed Reports
         </h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  Search, ChevronLeft, Trash2, Smartphone, Wallet, Landmark, CircleCheck, Info, X,
+  Search, ChevronLeft, Trash2, Smartphone, Wallet, Landmark, CircleCheck, Info, X, Layers,
 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -15,20 +15,21 @@ import { useCountries } from "@/hooks/useCountries";
 
 const ACCOUNT_TYPES = [
   { value: "merchant", label: "Merchant code" },
-  { value: "till", label: "Till number" },
-  { value: "paybill", label: "Paybill" },
   { value: "phone", label: "Phone number" },
   { value: "bank_account", label: "Account number" },
 ];
 
 const GROUPS = [
   { kind: "mobile_money", label: "Mobile money", icon: Smartphone },
+  { kind: "bank", label: "Banks", icon: Landmark },
+  { kind: "aggregator", label: "Payment aggregators", icon: Layers },
   { kind: "wallet", label: "Wallets", icon: Wallet },
-  { kind: "bank", label: "Other", icon: Landmark },
+  { kind: "other", label: "Other", icon: Landmark },
 ];
-// Catch-alls ("Other mobile money") sit under Other. Banks are under Bank Integration.
-const groupOf = (p) => (!p.countries.length ? "bank" : p.kind);
-const iconOf = (p) => (p.kind === "bank" ? Landmark : p.kind === "wallet" ? Wallet : Smartphone);
+// Catch-alls ("Other mobile money") sit under Other. Banks, mobile money APIs and
+// aggregators with a setup_route open Integrations → Bank (live) or a request to connect them.
+const groupOf = (p) => (!p.countries.length ? "other" : p.kind);
+const iconOf = (p) => (p.kind === "bank" ? Landmark : p.kind === "wallet" ? Wallet : p.kind === "aggregator" ? Layers : Smartphone);
 
 const selectCls = "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm";
 
@@ -43,7 +44,7 @@ export default function PaymentProviderDialog({ open, onClose, existing = null, 
   const countries = useCountries();
   const [catalogue, setCatalogue] = useState([]);
   const [picked, setPicked] = useState(null);       // catalogue entry
-  const [scope, setScope] = useState("all");        // "all" | "mine" (workspace country)
+  const [scope, setScope] = useState("mine");       // "all" | "mine" (workspace country)
   const [query, setQuery] = useState("");
   const [form, setForm] = useState({});
   const [saving, setSaving] = useState(false);
@@ -51,7 +52,7 @@ export default function PaymentProviderDialog({ open, onClose, existing = null, 
 
   useEffect(() => {
     if (!open) return;
-    setError(null); setQuery(""); setScope("all");
+    setError(null); setQuery(""); setScope(countryCode ? "mine" : "all");
     IntegrationsService.getProviderCatalogue().then(setCatalogue).catch(() => setCatalogue([]));
     if (existing) {
       setForm({ ...existing });
@@ -151,7 +152,7 @@ export default function PaymentProviderDialog({ open, onClose, existing = null, 
               </DialogTitle>
               <DialogDescription className="mt-0.5 text-xs">
                 {choosing
-                  ? "Choose the mobile money or wallet your clients pay into."
+                  ? "Choose how clients pay you: mobile money, a bank or a payment aggregator."
                   : "Enter the account clients pay to. It's quoted in their payment reminders."}
               </DialogDescription>
             </div>
@@ -167,7 +168,7 @@ export default function PaymentProviderDialog({ open, onClose, existing = null, 
             <div className="flex flex-col gap-2 border-b border-border px-6 py-3 sm:flex-row sm:items-center">
               <div className="relative min-w-0 flex-1">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <Input autoFocus className="h-9 pl-9" placeholder="Search MTN, Airtel, Orange, Wave…" value={query} onChange={(e) => setQuery(e.target.value)} />
+                <Input autoFocus className="h-9 pl-9" placeholder="Search MTN, Airtel, Centenary, Stanbic…" value={query} onChange={(e) => setQuery(e.target.value)} />
               </div>
               <div className="inline-flex shrink-0 rounded-md border border-border p-0.5 text-xs font-medium">
                 {[["all", "All countries"], ["mine", countryName || "My country"]].map(([value, label]) => (
@@ -184,7 +185,7 @@ export default function PaymentProviderDialog({ open, onClose, existing = null, 
             <div className="max-h-[26rem] min-w-0 space-y-5 overflow-y-auto px-6 py-4">
               {grouped.map((g) => (
                 <section key={g.kind} className="space-y-2">
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{g.label}</h3>
+                  <h3 className="text-[11px] font-semibold capitalize tracking-wide text-muted-foreground">{g.label}</h3>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {g.items.map((p) => {
                       const Icon = iconOf(p);
@@ -196,7 +197,9 @@ export default function PaymentProviderDialog({ open, onClose, existing = null, 
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-sm font-medium text-foreground">
                               {p.name}
-                              {p.setup_route && <span className="ml-1.5 text-[10px] font-semibold uppercase tracking-wide text-brand-primary dark:text-brand-secondary">Live link</span>}
+                              {p.setup_route && (p.live
+                                ? <span className="ml-1.5 text-[10px] font-semibold capitalize tracking-wide text-brand-primary dark:text-brand-secondary">Live link</span>
+                                : <span className="ml-1.5 text-[10px] font-medium text-muted-foreground">We connect it</span>)}
                             </p>
                             <p className="truncate text-xs text-muted-foreground">
                               {!p.countries.length ? "Any country"
@@ -254,7 +257,7 @@ export default function PaymentProviderDialog({ open, onClose, existing = null, 
 
             {preview && form.is_primary && (
               <div className="rounded-lg border border-dashed border-border px-4 py-3">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Clients will read</p>
+                <p className="text-[11px] font-semibold capitalize tracking-wide text-muted-foreground">Clients will read</p>
                 <p className="mt-1 text-sm text-foreground">“…{preview}{form.account_type === "paybill" ? " Account: <their ID number>." : ""}”</p>
               </div>
             )}

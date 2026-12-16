@@ -196,6 +196,9 @@ class LoanApplication(models.Model):
     # for now and recorded as a manual disbursement with the payment reference;
     # automatic B2C is refused for these loans (it can only pay the borrower).
     class PayeeChannel(models.TextChoices):
+        MTN     = "mtn",     "MTN Mobile Money"
+        AIRTEL  = "airtel",  "Airtel Money"
+        CASH    = "cash",    "Cash"
         PAYBILL = "paybill", "M-Pesa paybill"
         TILL    = "till",    "M-Pesa till"
         BANK    = "bank",    "Bank transfer"
@@ -203,10 +206,12 @@ class LoanApplication(models.Model):
 
     payee_type      = models.CharField(max_length=12, blank=True, default="",
                                        help_text="blank = the borrower; third_party = school / supplier")
+    payee_kind      = models.CharField(max_length=12, blank=True, default="",
+                                       help_text="third_party only: supplier or individual (another person)")
     payee_name      = models.CharField(max_length=150, blank=True, default="")
     payee_channel   = models.CharField(max_length=10, choices=PayeeChannel.choices, blank=True, default="")
     payee_account   = models.CharField(max_length=60, blank=True, default="",
-                                       help_text="Paybill / till number, or bank account number.")
+                                       help_text="Mobile money number, paybill / till number, or bank account number.")
     payee_reference = models.CharField(max_length=60, blank=True, default="",
                                        help_text="Account reference, e.g. the student's admission number.")
     payee_bank      = models.CharField(max_length=100, blank=True, default="", help_text="Bank and branch.")

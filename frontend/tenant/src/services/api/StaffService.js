@@ -8,6 +8,7 @@ const StaffService = {
     updateStaff:       async (id, data) => (await apiClient.put(`staff/${id}/update/`, data)).data,
     deleteStaff:       async (id)       => (await apiClient.delete(`staff/${id}/delete/`)).data,
     toggleSuspend:     async (id, data) => (await apiClient.patch(`staff/${id}/update/`, data)).data,
+    update:            async (id, data) => (await apiClient.patch(`staff/${id}/update/`, data)).data,
     resendCredentials: async (id)       => (await apiClient.post(`staff/${id}/resend-credentials/`)).data,
     myPermissions:     async ()         => (await apiClient.get('staff/my-permissions/')).data,
     getLoanOfficers:   async (params)   => (await apiClient.get('staff/loan-officers/', { params })).data,

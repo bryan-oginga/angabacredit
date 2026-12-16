@@ -19,24 +19,26 @@ def _sha(text):
 
 class PhoneFromReferenceTests(_ReconFixture):
 
-    def test_kenyan_formats(self):
-        for ref in ("0712345678", "254712345678", "+254712345678", "0712 345 678", " +254 712 345678 "):
-            self.assertEqual(phone_from_reference(ref), "712345678", ref)
-        self.assertEqual(phone_from_reference("0112345678"), "112345678")
-        self.assertEqual(phone_from_reference("254112345678"), "112345678")
+    def test_ugandan_formats(self):
+        for ref in ("0772123456", "256772123456", "+256772123456", "0772 123 456", " +256 772 123456 "):
+            self.assertEqual(phone_from_reference(ref), "772123456", ref)
+        self.assertEqual(phone_from_reference("0701234567"), "701234567")
+        self.assertEqual(phone_from_reference("256701234567"), "701234567")
+        # Kenyan numbers are no longer read as phones.
+        self.assertIsNone(phone_from_reference("254712345678"))
 
     def test_phone_with_a_letter_tag(self):
-        # Twins Capital's old system told clients to pay with "<phone>LN".
-        for ref in ("0712345678LN", "0712345678ln", "0712345678 LN", "0712345678-LN", "254712345678LN"):
-            self.assertEqual(phone_from_reference(ref), "712345678", ref)
-        # Not phones: 9 digits (an ID) with a tag, or letters in the middle.
-        for ref in ("712345678LN", "0712LN345678", "LN0712345678X9"):
+        for ref in ("0772123456LN", "0772123456ln", "0772123456 LN", "0772123456-LN", "256772123456LN"):
+            self.assertEqual(phone_from_reference(ref), "772123456", ref)
+        # Not phones: 9 digits with a tag, or letters in the middle.
+        for ref in ("772123456LN", "0772LN123456", "LN0772123456X9"):
             self.assertIsNone(phone_from_reference(ref), ref)
 
     def test_not_phones(self):
-        # A bare 9-digit number is a Maisha Namba ID, not a phone.
-        for ref in ("712345678", "12345678", "LN26006", "PR0001", "07123456789", "0712-ABC-678", ""):
+        # A bare 9-digit number is not treated as a phone.
+        for ref in ("772123456", "12345678", "LN26006", "PR0001", "07721234567", "0772-ABC-456", ""):
             self.assertIsNone(phone_from_reference(ref), ref)
+
 
 
 class OpenLoanForPaymentTests(_ReconFixture):
@@ -67,7 +69,7 @@ class OpenLoanForPaymentTests(_ReconFixture):
         self.assertEqual(self._match(self.member.membership_number.lower()), (self.loan, "membership_number"))
 
     def test_phone_typed_as_account_any_format(self):
-        for ref in ("0700000091", "254700000091", "+254700000091", "0700 000 091"):
+        for ref in ("0700000091", "256700000091", "+256700000091", "0700 000 091"):
             self.assertEqual(self._match(ref), (self.loan, "phone"), ref)
 
     def test_phone_with_letter_tag_matches(self):
@@ -76,23 +78,23 @@ class OpenLoanForPaymentTests(_ReconFixture):
 
     def test_phone_stored_in_local_format_still_matches(self):
         TenantUser.objects.filter(pk=self.member.tenant_user_id).update(phone_number="0700000091")
-        self.assertEqual(self._match("+254700000091"), (self.loan, "phone"))
+        self.assertEqual(self._match("+256700000091"), (self.loan, "phone"))
 
     def test_real_msisdn(self):
-        for msisdn in ("254700000091", "+254700000091", "0700000091"):
+        for msisdn in ("256700000091", "+256700000091", "0700000091"):
             self.assertEqual(self._match("junk", msisdn), (self.loan, "msisdn"), msisdn)
 
     def test_hashed_msisdn(self):
-        for form in ("254700000091", "+254700000091", "0700000091"):
+        for form in ("256700000091", "+256700000091", "0700000091"):
             self.assertEqual(self._match("junk", _sha(form)), (self.loan, "msisdn_hash"), form)
-        self.assertEqual(self._match("", _sha("254700000091").upper()), (self.loan, "msisdn_hash"))
+        self.assertEqual(self._match("", _sha("256700000091").upper()), (self.loan, "msisdn_hash"))
 
     def test_hash_of_someone_else(self):
-        self.assertEqual(self._match("junk", _sha("254799999999")), (None, None))
+        self.assertEqual(self._match("junk", _sha("256799999999")), (None, None))
 
     def test_account_number_wins_over_payer(self):
         # Account names Grace (no open loan); paid from the borrower's phone → not guessed.
-        self.assertEqual(self._match("12345678", _sha("254700000091")), (None, "id_number"))
+        self.assertEqual(self._match("12345678", _sha("256700000091")), (None, "id_number"))
 
     def test_member_without_open_loan(self):
         self.assertEqual(self._match("0700000092"), (None, "phone"))
@@ -103,9 +105,9 @@ class OpenLoanForPaymentTests(_ReconFixture):
         self.assertEqual(self._match("30111222"), (None, "id_number"))
 
     def test_shared_phone_is_left_unmatched(self):
-        TenantUser.objects.filter(pk=self.other.tenant_user_id).update(phone_number="+254700000091")
+        TenantUser.objects.filter(pk=self.other.tenant_user_id).update(phone_number="+256700000091")
         self.assertEqual(self._match("0700000091"), (None, "phone"))
-        self.assertEqual(self._match("junk", _sha("254700000091")), (None, "msisdn_hash"))
+        self.assertEqual(self._match("junk", _sha("256700000091")), (None, "msisdn_hash"))
 
     def test_bare_nine_digits_is_not_a_phone(self):
         self.assertEqual(self._match("700000091"), (None, None))

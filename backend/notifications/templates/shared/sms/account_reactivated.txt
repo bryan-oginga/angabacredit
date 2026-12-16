@@ -1,1 +1,1 @@
-Dear {{ contact_name }}, your account has been reactivated. Log in to explore. — The Lendpoint Team
+Dear {{ contact_name }}, your account has been reactivated. Log in to explore. — The {{ platform_name }} Team

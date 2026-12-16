@@ -163,22 +163,25 @@ function Holidays({ canChange }) {
 function General({ canChange }) {
   const [s, setS] = useState(null);
   const [criteria, setCriteria] = useState("");
+  const [departments, setDepartments] = useState("");
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState(null);
   useEffect(() => {
-    HrService.options().then((o) => { setS(o.settings); setCriteria((o.review_criteria || []).join("\n")); }).catch((err) => setError(errText(err)));
+    HrService.options().then((o) => { setS(o.settings); setCriteria((o.review_criteria || []).join("\n")); setDepartments((o.settings?.departments || []).join("\n")); }).catch((err) => setError(errText(err)));
   }, []);
   const save = async () => {
     setError(null); setSaved(false);
     try {
-      const r = await HrService.saveSettings({ saturday_is_workday: s.saturday_is_workday, review_criteria: criteria.split("\n").map((x) => x.trim()).filter(Boolean) });
-      setS(r); setSaved(true);
+      const lines = (text) => text.split("\n").map((x) => x.trim()).filter(Boolean);
+      const r = await HrService.saveSettings({ saturday_is_workday: s.saturday_is_workday, review_criteria: lines(criteria),
+                                               departments: lines(departments) });
+      setS(r); setDepartments((r.departments || []).join("\n")); setSaved(true);
     } catch (err) { setError(errText(err)); }
   };
   if (!s) return error ? <ErrorLine>{error}</ErrorLine> : <Loading />;
   return (
     <Card className="border-border shadow-sm"><CardContent className="space-y-4 pt-5">
-      <h2 className="text-sm font-semibold">Working week & reviews</h2>
+      <h2 className="text-sm font-semibold">Working week, departments & reviews</h2>
       <label className="flex items-center gap-2 text-sm">
         <Checkbox disabled={!canChange} checked={s.saturday_is_workday} onCheckedChange={(v) => setS((x) => ({ ...x, saturday_is_workday: !!v }))} />
         Saturday is a working day (counts as a leave day)
@@ -188,6 +191,12 @@ function General({ canChange }) {
         <textarea className="min-h-[140px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm" disabled={!canChange}
                   value={criteria} onChange={(e) => setCriteria(e.target.value)} />
         <p className="text-[11px] text-muted-foreground">New reviews start with these. Reviews already started keep theirs.</p>
+      </div>
+      <div className="space-y-1.5">
+        <Label>Departments (one per line)</Label>
+        <textarea className="min-h-[160px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm" disabled={!canChange}
+                  value={departments} onChange={(e) => setDepartments(e.target.value)} />
+        <p className="text-[11px] text-muted-foreground">The Department dropdown on staff and employee forms lists these. Renaming one here doesn't change people already in it.</p>
       </div>
       <ErrorLine>{error}</ErrorLine>
       {canChange && <div className="flex items-center gap-3"><Button className={brandButton} onClick={save}>Save</Button>{saved && <span className="text-xs text-brand-primary">Saved</span>}</div>}
@@ -201,7 +210,7 @@ export default function HrSettingsPage() {
   return (
     <div className="min-h-screen bg-background p-4 sm:p-6">
       <div className="mx-auto max-w-4xl space-y-5">
-        <PageHeader icon={Settings} title="HR settings" subtitle="Leave types, public holidays and performance reviews" />
+        <PageHeader icon={Settings} title="HR settings" subtitle="Leave types, public holidays, departments and performance reviews" />
         <LeaveTypes canChange={canChange} />
         <Holidays canChange={canChange} />
         <General canChange={canChange} />

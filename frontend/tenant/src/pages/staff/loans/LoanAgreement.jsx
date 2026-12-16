@@ -16,7 +16,7 @@ import { TAX_ID_LABEL } from "@/utils/localization";
 import { ArrowLeft, Loader2, Printer } from "lucide-react";
 
 const fmtDate = (v) =>
-  v ? new Date(v).toLocaleDateString("en-KE", { day: "numeric", month: "long", year: "numeric" }) : "—";
+  v ? new Date(v).toLocaleDateString("en-UG", { day: "numeric", month: "long", year: "numeric" }) : "—";
 
 // Printing shows only the agreement, whatever layout surrounds the page.
 const PRINT_CSS = `
@@ -31,7 +31,7 @@ const PRINT_CSS = `
 function Section({ title, children }) {
   return (
     <section className="agreement-avoid-break mt-6">
-      <h2 className="mb-2 border-b border-neutral-300 pb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-neutral-600">{title}</h2>
+      <h2 className="mb-2 border-b border-neutral-300 pb-1 text-[11px] font-bold capitalize text-neutral-600">{title}</h2>
       {children}
     </section>
   );
@@ -73,7 +73,7 @@ export default function LoanAgreementPage() {
   if (!data) return <div className="flex justify-center p-12"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
 
   const { organisation: org, loan, borrower, schedule, collateral, guarantors, currency } = data;
-  const money = (v) => (v == null ? "—" : `${currency} ${Number(v).toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+  const money = (v) => (v == null ? "—" : `${currency} ${Number(v).toLocaleString("en-UG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
   const totals = schedule.reduce((t, r) => ({
     principal: t.principal + Number(r.principal || 0), interest: t.interest + Number(r.interest || 0),
     fee: t.fee + Number(r.fee || 0), amount: t.amount + Number(r.amount || 0),
@@ -104,7 +104,7 @@ export default function LoanAgreementPage() {
             </div>
           </div>
           <div className="text-right">
-            <p className="text-xl font-bold uppercase tracking-wide">Loan agreement</p>
+            <p className="text-xl font-bold capitalize tracking-wide">Loan agreement</p>
             <p className="text-[12px] text-neutral-600">Loan no. <b>{loan.ref}</b></p>
             <p className="text-[12px] text-neutral-600">Date: {fmtDate(data.date)}</p>
           </div>

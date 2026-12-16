@@ -12,11 +12,14 @@ a new client earns nothing by itself: it is recorded as a 0 commission that
 counts toward the target, and every full target (all-time) earns the amount once.
 When a loan is fully repaid, the staff member who owns it earns the loan-cleared
 commission, once per loan (a flat amount, or a % of that loan's principal).
+On every repayment, the loan's staff owner earns a % of the interest that payment
+collected, there and then (on_repayment); reversing the repayment cancels it
+while it is still unpaid (on_repayment_reversed).
 
 Paying: staff record what they paid an earner, anything up to what is owed, and
 it is applied to that earner's unpaid commissions oldest first.
 
-The hooks (on_member_activated / on_loan_disbursed / on_loan_cleared) never raise: a commission
+The hooks (on_member_activated / on_loan_disbursed / on_loan_cleared / on_repayment) never raise: a commission
 problem must not stop an activation or a disbursement.
 """
 import logging
@@ -72,6 +75,7 @@ def settings_summary(gov=None) -> dict:
             "staff_target": 0, "staff_target_bonus": ZERO,
             "client_per_target": 0, "staff_per_target": 0,
             "loan_cleared_enabled": False, "loan_cleared_amount": ZERO, "loan_cleared_type": "flat",
+            "interest_enabled": False, "interest_percent": ZERO,
         }
     return {
         "trigger": gov.commission_trigger,
@@ -89,6 +93,8 @@ def settings_summary(gov=None) -> dict:
         "loan_cleared_enabled": gov.loan_cleared_commission_enabled,
         "loan_cleared_amount": gov.loan_cleared_commission_amount,
         "loan_cleared_type": gov.loan_cleared_commission_type,
+        "interest_enabled": gov.interest_commission_enabled,
+        "interest_percent": gov.interest_commission_percent,
     }
 
 
@@ -129,6 +135,28 @@ def loan_owner(loan):
         return loan.assigned_officer
     member = loan.applicant
     return member.account_manager or member.registered_by
+
+
+def interest_paid_to_date(loan, *, less=ZERO) -> Decimal:
+    """
+    The interest the loan's repayments have covered so far, by the schedule's
+    own split. `less`: as if that much had not been paid (taken back off the
+    newest installments, as a reversal does), to see what one payment covered.
+    """
+    from finance.services import accounting_math as am
+    from finance.services.accounting_service import _row_state, ensure_components
+    rows = ensure_components(loan)
+    if not rows:
+        return ZERO
+    state = _row_state(rows)
+    left = am.q(less)
+    for r in reversed(state):
+        if left <= ZERO:
+            break
+        take = min(am.q(r["paid"]), left)
+        r["paid"] = am.q(r["paid"]) - take
+        left -= take
+    return am.paid_components(state)["interest"]
 
 
 class CommissionService:
@@ -196,6 +224,92 @@ class CommissionService:
             return None   # raced with another close of the same loan
         logger.info("[Commission] staff %s earned KES %s for loan %s cleared", staff.pk, amount, loan.pk)
         return c
+
+    # Repayments that aren't new money in: loans brought over with their history.
+    NO_INTEREST_COMMISSION_ORIGINS = ("bulk_import",)
+
+    @classmethod
+    def on_repayment(cls, entry):
+        """
+        Called for every repayment (GeneralLedgerService.record_repayment), after
+        the schedule has taken it. The loan's staff owner earns the organization's
+        % of the interest this payment collected, straight away.
+        """
+        gov = _governance()
+        if not gov or not gov.interest_commission_enabled or gov.interest_commission_percent <= 0:
+            return
+        if entry.loan_application_id is None or entry.ledger_origin in cls.NO_INTEREST_COMMISSION_ORIGINS:
+            return
+        try:
+            with transaction.atomic():
+                c = cls.accrue_interest(entry, gov=gov)
+        except Exception:
+            logger.exception("[Commission] could not accrue interest commission for repayment %s", entry.pk)
+            return
+        if c:
+            transaction.on_commit(lambda: cls._notify(c))
+
+    @classmethod
+    def accrue_interest(cls, entry, *, gov):
+        """
+        The interest commission for repayment `entry`, or None. The interest it
+        collected is the loan's interest paid to date (from the schedule) less the
+        interest earlier commissions were already worked out on, so a payment
+        that was reversed and paid again never earns twice.
+        """
+        loan = entry.loan_application
+        staff = loan_owner(loan)
+        if staff is None or staff.role == "member":
+            return None
+        if Commission.objects.filter(kind=Commission.Kind.INTEREST, ledger_entry=entry).exists():
+            return None
+        # Lock the loan's commissions so two payments at once can't count the same interest.
+        earlier = Commission.objects.select_for_update().filter(kind=Commission.Kind.INTEREST, loan=loan)
+        counted = sum((c.base_amount or ZERO for c in earlier if c.status != S.REVERSED), ZERO)
+        now = interest_paid_to_date(loan)
+        # What this payment itself covered: caps it when commissions were switched
+        # on mid-loan, so interest collected before then doesn't count.
+        this_payment = now - interest_paid_to_date(loan, less=entry.amount)
+        interest = min(now - counted, this_payment)
+        if interest <= ZERO:
+            return None
+        amount = (interest * gov.interest_commission_percent / Decimal("100")).quantize(CENT, rounding=ROUND_HALF_UP)
+        if amount <= ZERO:
+            return None
+        try:
+            with transaction.atomic():
+                c = Commission.objects.create(
+                    kind=Commission.Kind.INTEREST, earner_type=EarnerType.STAFF, staff=staff,
+                    referred_member=loan.applicant, loan=loan, ledger_entry=entry,
+                    base_amount=interest, amount=amount, period=current_period(entry.transaction_date),
+                    note=f"{gov.interest_commission_percent.normalize():f}% of {_sym()} {interest:,.2f} interest",
+                )
+        except IntegrityError:
+            return None
+        logger.info("[Commission] staff %s earned %s on %s interest (repayment %s, loan %s)",
+                    staff.pk, amount, interest, entry.pk, loan.pk)
+        return c
+
+    @staticmethod
+    def on_repayment_reversed(entry):
+        """A repayment was taken off its loan: cancel its interest commission if none of it is paid yet."""
+        try:
+            with transaction.atomic():
+                for c in Commission.objects.select_for_update().filter(
+                    kind=Commission.Kind.INTEREST, ledger_entry=entry,
+                ).exclude(status=S.REVERSED):
+                    if c.paid_amount > ZERO:
+                        # Already paid out: it stays, and it still counts, so the
+                        # same interest paid again earns nothing more.
+                        logger.warning("[Commission] repayment %s reversed but commission %s is already paid",
+                                       entry.pk, c.pk)
+                        continue
+                    c.status = S.REVERSED
+                    c.reversed_at = timezone.now()
+                    c.note = (c.note + " · repayment reversed")[:255]
+                    c.save(update_fields=["status", "reversed_at", "note"])
+        except Exception:
+            logger.exception("[Commission] could not cancel interest commission for repayment %s", entry.pk)
 
     @classmethod
     def _safe_accrue(cls, member, *, gov, loan=None):
@@ -347,6 +461,11 @@ class CommissionService:
                 title, message = "Target reached", f"You earned {_sym()} {c.amount:,.2f}. {c.note}."
             elif c.kind == Commission.Kind.TARGET_BONUS:
                 title, message = "Target met", f"You earned a bonus of {_sym()} {c.amount:,.2f}. {c.note}."
+            elif c.kind == Commission.Kind.INTEREST:
+                title = "Commission earned"
+                ref = f" ({c.loan.application_ref})" if c.loan and c.loan.application_ref else ""
+                message = (f"You earned {_sym()} {c.amount:,.2f}: "
+                           f"{c.referred_member.full_name} paid {_sym()} {c.base_amount:,.2f} interest{ref}.")
             elif c.kind == Commission.Kind.LOAN_CLEARED:
                 title = "Commission earned"
                 ref = f" ({c.loan.application_ref})" if c.loan and c.loan.application_ref else ""
@@ -467,6 +586,7 @@ class CommissionService:
             count=Count("id", filter=Q(kind=Commission.Kind.REFERRAL)),
             cleared=Count("id", filter=Q(kind=Commission.Kind.LOAN_CLEARED)),
             bonuses=Sum("amount", filter=Q(kind=Commission.Kind.TARGET_BONUS)),
+            interest=Sum("amount", filter=Q(kind=Commission.Kind.INTEREST)),
         )
         earned = agg["earned"] or ZERO
         paid = agg["paid"] or ZERO
@@ -477,4 +597,5 @@ class CommissionService:
             "clients": agg["count"] or 0,
             "loans_cleared": agg["cleared"] or 0,
             "bonuses": agg["bonuses"] or ZERO,
+            "interest": agg["interest"] or ZERO,
         }

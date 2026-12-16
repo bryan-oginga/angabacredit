@@ -382,6 +382,10 @@ class GeneralLedgerService:
             from finance.services import accounting_service
             accounting_service.hook_repayment(entry)
 
+            # Staff commission on the interest this payment collected (never raises).
+            from commissions.services.commission_service import CommissionService
+            CommissionService.on_repayment(entry)
+
         if not notify:
             return entry
 

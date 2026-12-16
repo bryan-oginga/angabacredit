@@ -26,7 +26,7 @@ export function StatTile({ label, value, icon: Icon, hint, tone = "default" }) {
     <div className="rounded-xl border border-border bg-card px-4 py-3.5">
       <div className="mb-1.5 flex items-center gap-2">
         {Icon && <Icon className="h-3.5 w-3.5 text-brand-primary dark:text-brand-secondary" />}
-        <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">{label}</p>
+        <p className="text-[11px] font-bold capitalize tracking-wide text-muted-foreground">{label}</p>
       </div>
       <p className={cn("text-xl font-bold tabular-nums",
         tone === "amber" ? "text-amber-600" : tone === "brand" ? "text-brand-primary dark:text-brand-secondary" : "text-foreground")}>

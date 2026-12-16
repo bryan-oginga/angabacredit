@@ -28,7 +28,7 @@
               </table>
               <div style="padding: 36px 40px 32px;">
 
-                <p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #6b8c7a; text-transform: uppercase; letter-spacing: 1.5px;">Account activated</p>
+                <p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #6b8c7a; text-transform: capitalize;">Account activated</p>
                 <h1 style="margin: 0 0 20px; font-size: 24px; font-weight: 700; color: #0f1f1a; line-height: 1.3;">
                   Hello {{ member_full_name }}, you're verified and active
                 </h1>
@@ -39,7 +39,7 @@
                   <a href="{{ sign_in_url }}" style="color: #194335; font-weight: 700;">{{ sign_in_url }}</a>
                   with your phone number{% if ussd_code %}, or use the USSD code
                   <strong style="color: #0f1f1a;">{{ ussd_code }}</strong>{% endif %}.{% elif show_app %} You can now follow
-                  your loans on the <strong style="color: #0f1f1a;">LendPoint app</strong>{% if ussd_code %} or through the USSD code
+                  your loans on the <strong style="color: #0f1f1a;">mobile app</strong>{% if ussd_code %} or through the USSD code
                   <strong style="color: #0f1f1a;">{{ ussd_code }}</strong>{% endif %} &mdash; details below.{% elif ussd_code %} You can
                   now access services through the USSD code <strong style="color: #0f1f1a;">{{ ussd_code }}</strong>.{% endif %}
                 </p>
@@ -48,7 +48,7 @@
                 <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color: #f7faf7; border: 1px solid #d4e6d4; border-radius: 6px; margin: 0 0 8px;">
                   <tr>
                     <td style="padding: 16px 20px;">
-                      <p style="margin: 0; font-size: 12px; font-weight: 700; color: #194335; text-transform: uppercase; letter-spacing: 1px;">Your Password</p>
+                      <p style="margin: 0; font-size: 12px; font-weight: 700; color: #194335; text-transform: capitalize;">Your Password</p>
                       <p style="margin: 8px 0 0;">
                         <span style="font-family: 'Courier New', monospace; font-size: 15px; font-weight: 700; color: #194335; background-color: #e8f2e8; padding: 4px 10px; border-radius: 3px; letter-spacing: 1px;">{{ raw_password }}</span>
                       </p>

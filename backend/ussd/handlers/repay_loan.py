@@ -230,6 +230,6 @@ def repay_loan_handler(request, session_id, phone_number, text, member) -> HttpR
     label = "Full repayment" if is_full else "Repayment"
     return _end(
         f"{label} of {_cur()} {repay_amount:,.2f} initiated.\n"
-        "Please check your phone for an M-Pesa prompt and enter your "
-        "M-Pesa PIN to complete payment."
+        "Please check your phone for a mobile money prompt and enter your "
+        "PIN to complete payment."
     )

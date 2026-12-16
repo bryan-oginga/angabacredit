@@ -1,1 +1,1 @@
-{% autoescape off %}{{ actor_name }} {{ how }} {{ new_admin_name }} ({{ new_admin_phone }}) an admin on {{ org_name }} LendPoint. Not expected? Sign in now, remove them and change your password.{% endautoescape %}
+{% autoescape off %}{{ actor_name }} {{ how }} {{ new_admin_name }} ({{ new_admin_phone }}) an admin on {{ org_name }}. Not expected? Sign in now, remove them and change your password.{% endautoescape %}

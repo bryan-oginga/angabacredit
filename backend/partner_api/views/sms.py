@@ -28,14 +28,14 @@ MAX_LENGTH = 160
 # (requests, seconds) allowed per phone number per organisation.
 PHONE_LIMITS = [(3, 10 * 60), (10, 24 * 60 * 60)]
 
-# 07xx / 01xx, with 0, 254 or +254 in front.
-_KE_MOBILE = re.compile(r"^(?:\+?254|0)?([17]\d{8})$")
+# 07xx, with 0, 256 or +256 in front.
+_UG_MOBILE = re.compile(r"^(?:\+?256|0)?(7\d{8})$")
 
 
-def kenyan_mobile(raw):
-    """'+2547XXXXXXXX' for a Kenyan mobile number in any usual spelling, else None."""
-    m = _KE_MOBILE.match(re.sub(r"[\s\-()]", "", str(raw or "")))
-    return f"+254{m.group(1)}" if m else None
+def ugandan_mobile(raw):
+    """'+2567XXXXXXXX' for a Ugandan mobile number in any usual spelling, else None."""
+    m = _UG_MOBILE.match(re.sub(r"[\s\-()]", "", str(raw or "")))
+    return f"+256{m.group(1)}" if m else None
 
 
 class SmsSerializer(serializers.Serializer):
@@ -43,9 +43,9 @@ class SmsSerializer(serializers.Serializer):
     message = serializers.CharField(max_length=MAX_LENGTH, trim_whitespace=True)
 
     def validate_phone(self, value):
-        phone = kenyan_mobile(value)
+        phone = ugandan_mobile(value)
         if phone is None:
-            raise serializers.ValidationError("Send a Kenyan mobile number, e.g. +254712345678 or 0712345678.")
+            raise serializers.ValidationError("Send a Ugandan mobile number, e.g. +256772123456 or 0772123456.")
         return phone
 
 

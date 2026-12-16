@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, Loader2, Printer } from "lucide-react";
 
 const fmtDateTime = (v) =>
-  v ? new Date(v).toLocaleString("en-KE", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
+  v ? new Date(v).toLocaleString("en-UG", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
 
 const PRINT_CSS = `
 @media print {
@@ -51,7 +51,7 @@ export default function PaymentReceiptPage() {
   if (!data) return <div className="flex justify-center p-12"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
 
   const { organisation: org, borrower, loan, fee, currency } = data;
-  const money = (v) => `${currency} ${Number(v ?? 0).toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const money = (v) => `${currency} ${Number(v ?? 0).toLocaleString("en-UG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   return (
     <div className="min-h-screen bg-muted/40 px-4 py-6">
@@ -72,13 +72,13 @@ export default function PaymentReceiptPage() {
           <p className="text-base font-bold">{org.legal_name || org.name}</p>
           {org.address && <p className="text-[11px] text-neutral-600">{org.address}</p>}
           <p className="text-[11px] text-neutral-600">{[org.phone, org.email].filter(Boolean).join(" · ")}</p>
-          <p className="mt-3 text-sm font-bold uppercase tracking-[0.2em]">Payment receipt</p>
+          <p className="mt-3 text-sm font-bold capitalize">Payment receipt</p>
           <p className="text-[12px] text-neutral-600">{data.receipt_number}</p>
         </header>
 
         <div className="my-4 border-t border-dashed border-neutral-400" />
 
-        <Line label="Date" value={fee ? new Date(data.date).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" }) : fmtDateTime(data.date)} />
+        <Line label="Date" value={fee ? new Date(data.date).toLocaleDateString("en-UG", { day: "numeric", month: "short", year: "numeric" }) : fmtDateTime(data.date)} />
         <Line label="Received from" value={borrower.name} />
         {borrower.phone && <Line label="Phone" value={borrower.phone} />}
         {fee && borrower.membership_number && <Line label="Client no." value={borrower.membership_number} />}
@@ -93,7 +93,7 @@ export default function PaymentReceiptPage() {
         {loan && <>
           <Line label="Total payable on this loan" value={money(loan.total_repayment)} />
           <Line label="Paid to date (incl. this payment)" value={money(data.paid_to_date)} />
-          <Line label={`Loan balance as at ${new Date().toLocaleDateString("en-KE")}`} value={money(loan.outstanding_balance)} />
+          <Line label={`Loan balance as at ${new Date().toLocaleDateString("en-UG")}`} value={money(loan.outstanding_balance)} />
         </>}
         {fee && <>
           {fee.amount != null && <Line label="Registration fee" value={money(fee.amount)} />}

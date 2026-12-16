@@ -4,10 +4,10 @@ by country. A lender adds the ones it uses (integrations.PaymentProvider) with
 its own merchant code / till / paybill / number; the primary one is quoted in
 client messages ("Please pay via MTN MoMo merchant code 123456").
 
-These are payment instructions only: LendPoint has no API connection to these
-providers yet, so payments on them are recorded by staff or uploaded from a
-statement. M-Pesa (Kenya) and bank feeds have their own live integrations
-on their own cards; Kopo Kopo is listed here but opens its own setup page.
+These are payment instructions only: no API connection, so payments on them
+are recorded by staff or uploaded from a statement. Live API links (M-Pesa,
+Kopo Kopo, and the banking app's providers such as the MTN MoMo API and
+Centenary) are listed alongside and open their own setup page.
 
     countries — ISO codes (settings.models.localization_settings.COUNTRIES);
                 empty means every country.
@@ -78,6 +78,26 @@ LINKED_INTEGRATIONS = [
 ]
 
 
+def banking_links():
+    """
+    Banks, mobile money APIs and aggregators from the banking app (Bank
+    Integration), so they can be found from the same list: live ones (MTN
+    MoMo API) open their setup form, the rest a request to connect them.
+    """
+    from banking.providers.registry import BANK_DIRECTORY, PROVIDERS
+
+    entries = [{"key": cls.key, "name": cls.name, "countries": list(cls.countries), "kind": cls.kind,
+                "live": cls.available} for cls in PROVIDERS.values()]
+    entries += [{"key": b["key"], "name": b["name"], "countries": b["countries"], "kind": b["kind"], "live": False}
+                for b in BANK_DIRECTORY if b["key"] not in PROVIDERS]
+    return [
+        {"key": f"bank:{e['key']}", "name": e["name"], "countries": e["countries"], "account": "bank_account",
+         "kind": e["kind"], "custom_name": False, "live": e["live"],
+         "setup_route": f"/integrations/bank-config?provider={e['key']}"}
+        for e in entries
+    ]
+
+
 def providers_payload():
     return [
         {"key": key, "name": p["name"], "countries": p["countries"], "account": p["account"], "kind": p["kind"],
@@ -86,4 +106,4 @@ def providers_payload():
          # who already saved a bank account can still edit it.
          "hidden": p["kind"] == "bank"}
         for key, p in PAYMENT_PROVIDERS.items()
-    ] + LINKED_INTEGRATIONS
+    ] + [{**i, "live": True} for i in LINKED_INTEGRATIONS] + banking_links()

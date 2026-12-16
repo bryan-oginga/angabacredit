@@ -11,8 +11,8 @@ import { Loader2, ChevronUp, ChevronDown, ChevronsUpDown, BarChart3, TrendingUp,
 import { cn } from "@/lib/utils";
 
 // ── Format helpers ─────────────────────────────────────────────────────────────
-export const fmtMoney = (n, symbol = "KSh") =>
-  `${symbol} ${Number(n || 0).toLocaleString("en-KE", {
+export const fmtMoney = (n, symbol = "USh") =>
+  `${symbol} ${Number(n || 0).toLocaleString("en-UG", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
@@ -24,26 +24,26 @@ export const fmtMoney = (n, symbol = "KSh") =>
 // wrong day for anyone not physically in that timezone. Callers with access
 // to useLocalization() should pass its `timezone`; this default covers the
 // common case (and every call site that hasn't been updated yet).
-export const fmtDate = (d, timeZone = "Africa/Nairobi") =>
-  d ? new Date(d).toLocaleDateString("en-KE", {
+export const fmtDate = (d, timeZone = "Africa/Kampala") =>
+  d ? new Date(d).toLocaleDateString("en-UG", {
     day: "numeric", month: "short", year: "numeric", timeZone,
   }) : "—";
 
 export const fmtNum = (n) =>
-  Number(n || 0).toLocaleString("en-KE");
+  Number(n || 0).toLocaleString("en-UG");
 
 // ── Sortable table header ──────────────────────────────────────────────────────
 // Dark-green header row + header cell, shared by report and finance tables so
 // every data table in the app looks the same.
 export const HEAD_ROW = "bg-brand-primary hover:bg-brand-primary border-b-0 [&>th]:text-white [&>th:hover]:text-brand-secondary";
-export const TH = "px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap";
+export const TH = "px-4 py-3 text-left text-[11px] font-semibold capitalize whitespace-nowrap";
 
 export function SortTh({ label, field, sortField, sortDir, onSort }) {
   const active = sortField === field;
   return (
     <TableHead
       onClick={() => onSort(field)}
-      className="cursor-pointer select-none whitespace-nowrap px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-white hover:text-brand-secondary transition-colors"
+      className="cursor-pointer select-none whitespace-nowrap px-4 py-3 text-[11px] font-semibold capitalize text-white hover:text-brand-secondary transition-colors"
     >
       <span className="flex items-center gap-1">
         {label}
@@ -66,7 +66,7 @@ export function StatCard({ label, value, sub, icon: Icon, accent = false }) {
     )}>
       <CardContent className="pt-5 pb-4">
         <Icon className={cn("h-4 w-4 mb-3", accent ? "text-white/70" : "text-brand-primary")} />
-        <p className={cn("text-[10px] font-bold uppercase tracking-wider mb-1", accent ? "text-white/50" : "text-muted-foreground")}>
+        <p className={cn("text-[10px] font-bold capitalize mb-1", accent ? "text-white/50" : "text-muted-foreground")}>
           {label}
         </p>
         <p className={cn("text-xl font-bold tracking-tight", accent ? "text-white" : "text-foreground")}>

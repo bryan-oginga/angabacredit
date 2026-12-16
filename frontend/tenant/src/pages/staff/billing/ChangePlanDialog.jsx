@@ -112,7 +112,7 @@ const ChangePlanDialog = ({ open, onClose, onChanged, payment }) => {
   };
 
   const formatDate = (d) =>
-    d ? new Date(d).toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" }) : "—";
+    d ? new Date(d).toLocaleDateString("en-UG", { day: "numeric", month: "short", year: "numeric" }) : "—";
 
   return (
     <Dialog open={open} onOpenChange={() => !submitting && onClose()}>

@@ -77,7 +77,7 @@ function StatCard({ label, value, icon: Icon, accent = false }) {
       <CardContent className="pt-4 pb-3.5">
         <div className="flex items-center gap-3 mb-2.5">
           <Icon className={cn('h-4 w-4 shrink-0', accent ? 'text-white/75' : 'text-brand-primary dark:text-brand-secondary')} />
-          <p className={cn('text-xs font-semibold uppercase tracking-wide', accent ? 'text-white/60' : 'text-muted-foreground')}>
+          <p className={cn('text-xs font-semibold capitalize tracking-wide', accent ? 'text-white/60' : 'text-muted-foreground')}>
             {label}
           </p>
         </div>
@@ -223,7 +223,7 @@ export default function AuditLog() {
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
-                    <TableRow className="bg-brand-primary hover:bg-brand-primary border-b-0 [&>th]:text-white [&>th]:font-semibold [&>th]:uppercase [&>th]:tracking-wide">
+                    <TableRow className="bg-brand-primary hover:bg-brand-primary border-b-0 [&>th]:text-white [&>th]:font-semibold [&>th]:capitalize [&>th]:tracking-wide">
                       <TableHead className="text-xs px-4 py-3 pl-6 w-[190px]">Time</TableHead>
                       <TableHead className="text-xs px-4 py-3">User</TableHead>
                       <TableHead className="text-xs px-4 py-3 w-[130px]">Action</TableHead>

@@ -103,7 +103,7 @@ const TimePicker = ({ value, onChange }) => {
         <div className="absolute z-[200] mt-1 w-full rounded-xl border border-border bg-card shadow-xl overflow-hidden">
           <div className="p-3 space-y-3">
             <div>
-              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Hour</p>
+              <p className="text-[10px] font-bold text-muted-foreground capitalize mb-2">Hour</p>
               <div className="grid grid-cols-6 gap-1">
                 {HOURS.map((hr) => (
                   <button key={hr} type="button" onClick={() => onChange(`${hr}:${m}`)}
@@ -115,7 +115,7 @@ const TimePicker = ({ value, onChange }) => {
               </div>
             </div>
             <div>
-              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Minute</p>
+              <p className="text-[10px] font-bold text-muted-foreground capitalize mb-2">Minute</p>
               <div className="grid grid-cols-4 gap-1.5">
                 {MINUTES.map((mn) => (
                   <button key={mn} type="button"
@@ -167,7 +167,7 @@ const DayOfMonthPicker = ({ value, onChange }) => {
       </button>
       {open && (
         <div className="absolute z-[200] mt-1 w-full rounded-xl border border-border bg-card shadow-xl p-3">
-          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Day (max 28)</p>
+          <p className="text-[10px] font-bold text-muted-foreground capitalize mb-2">Day (max 28)</p>
           <div className="grid grid-cols-7 gap-1">
             {days.map((d) => (
               <button key={d} type="button" onClick={() => { onChange(d); setOpen(false); }}
@@ -272,7 +272,7 @@ const FieldRenderer = ({ f, taskKey, control }) => f.type === "toggle" ? (
     )} />
 ) : (
   <div className={cn("space-y-1", f.full && "col-span-2")}>
-    <p className="flex items-center gap-1 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+    <p className="flex items-center gap-1 text-[10px] font-semibold text-muted-foreground capitalize">
       {f.icon && <f.icon className="h-2.5 w-2.5" />}{f.label}
     </p>
     <Controller name={`${taskKey}_${f.name}`} control={control}
@@ -341,7 +341,7 @@ const RunOrder = ({ watch, lastRuns }) => {
     .sort((a, b) => a.time.localeCompare(b.time));
   return (
     <div className="rounded-xl border border-border p-3 space-y-2">
-      <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+      <p className="flex items-center gap-1.5 text-[10px] font-semibold capitalize text-muted-foreground">
         <Clock className="h-3 w-3 text-brand-primary dark:text-brand-secondary" /> Each day, in this order
       </p>
       {jobs.length === 0 ? (

@@ -10,12 +10,12 @@ import { Hash, Loader2, Plus, X } from "lucide-react";
    Matching: backend loans/services/repayment_allocation + payment_accounts. */
 
 const BUILTINS = [
-  { key: "id_number", label: "ID number", example: "22835019 · also 22835019LN" },
-  { key: "phone", label: "Phone number", example: "0712345678 · also 0712345678LN" },
+  { key: "id_number", label: "ID number", example: "CM90010100ABCD · also CM90010100ABCDLN" },
+  { key: "phone", label: "Phone number", example: "0772123456 · also 0772123456LN" },
   { key: "loan_ref", label: "Loan number", example: "LN26006" },
   { key: "membership_number", label: "Membership number", example: "PR0012" },
 ];
-const SAMPLES = { id: "22835019", phone: "0712345678", loan: "LN26006", member: "PR0012" };
+const SAMPLES = { id: "CM90010100ABCD", phone: "0772123456", loan: "LN26006", member: "PR0012" };
 const PLACEHOLDERS = ["{id}", "{phone}", "{loan}", "{member}"];
 const squash = (t) => (t || "").replace(/\s+/g, "");
 const example = (t) => squash(t).replace(/\{(\w+)\}/g, (m, k) => SAMPLES[k] || m);
@@ -103,13 +103,13 @@ export default function PaymentAccountsCard() {
       </CardHeader>
       <CardContent className="space-y-5">
         <p className="text-sm text-muted-foreground">
-          What clients type as the account number when they pay by paybill or bank. A payment that fits one of
+          What clients type as the account number when they pay by mobile money or bank. A payment that fits one of
           these goes straight to the client's loan. Anything else, or one that fits more than one client, waits in
           Reconciliation. If nothing fits, the number they paid from is tried.
         </p>
 
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Built-in</p>
+          <p className="text-xs font-semibold capitalize tracking-wide text-muted-foreground">Built-in</p>
           <div className="grid gap-2 sm:grid-cols-2">
             {BUILTINS.map((b) => (
               <label key={b.key} className="flex items-start gap-2 rounded-lg border border-border px-3 py-2 text-sm cursor-pointer hover:bg-muted/40">
@@ -124,7 +124,7 @@ export default function PaymentAccountsCard() {
         </div>
 
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Your own formats</p>
+          <p className="text-xs font-semibold capitalize tracking-wide text-muted-foreground">Your own formats</p>
           {custom.length > 0 && (
             <div className="divide-y divide-border rounded-lg border border-border">
               {custom.map((t) => (
@@ -162,7 +162,7 @@ export default function PaymentAccountsCard() {
         </div>
 
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Tell clients to pay with</p>
+          <p className="text-xs font-semibold capitalize tracking-wide text-muted-foreground">Tell clients to pay with</p>
           <select value={display} onChange={(e) => setDisplay(e.target.value)}
             className="h-9 w-full max-w-md rounded-md border border-input bg-background px-2 text-sm">
             {!displayOk && <option value={display}>Choose a format</option>}

@@ -64,7 +64,7 @@ from tenant_accounts.permissions.base import can
 
 class PayrollEnabled(BasePermission):
     """Payroll is an add-on: unlike most features it must be switched on explicitly (no fail-open)."""
-    message = "Payroll isn't switched on for your organisation. Contact LendPoint support to turn it on."
+    message = "Payroll isn't switched on for your organisation. Contact support to turn it on."
 
     def has_permission(self, request, view):
         from settings.models.tenant_features import TenantFeatures

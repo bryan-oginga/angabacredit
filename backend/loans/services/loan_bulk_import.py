@@ -172,7 +172,7 @@ COLUMNS_BY_KIND = {"loans": LOAN_COLUMNS, "schedules": SCHEDULE_COLUMNS, "repaym
 
 SAMPLE_ROWS = {
     "loans": {
-        "loan_number": "1000001", "borrower_phone": "0712345678", "borrower_number": "",
+        "loan_number": "1000001", "borrower_phone": "0772123456", "borrower_number": "",
         "borrower_id": "", "borrower_name": "Jane Doe", "loan_product": "Business Loan",
         "principal": 20000, "release_date": "2026-08-01", "maturity_date": "2026-10-31",
         "interest_rate": 10, "interest_amount": 2000, "fees": 500, "penalty": 0, "total_due": 22500,
@@ -185,7 +185,7 @@ SAMPLE_ROWS = {
     },
     "repayments": {
         "loan_number": "1000001", "amount": 7500, "payment_date": "2026-09-01",
-        "method": "M-Pesa", "reference": "SFK12AB34C",
+        "method": "MTN", "reference": "12345678901",
     },
 }
 

@@ -125,6 +125,26 @@ class HRApiTests(_HRFixture):
                         action="approve")
         self.assertEqual(ok.data["status"], "approved")
 
+    def test_departments_list_is_read_by_any_staff_and_edited_in_settings(self):
+        from hrm.api.views import DepartmentsView, SettingsView
+        from tenant_accounts.models.tenant_user import TenantUser
+
+        officer = TenantUser.objects.create_loan_officer(
+            first_name="Dee", last_name="Dept", phone_number="+254700000096", email="dee@example.com",
+            password="TestPass123!")
+        res = self._call(DepartmentsView, officer.user)
+        self.assertEqual(res.status_code, 200)
+        self.assertIn("Recovery", res.data["departments"])
+        self.assertIn("Collections", res.data["departments"])
+
+        self.assertEqual(self._call(SettingsView, officer.user, "put", {"departments": ["X"]}).status_code, 403)
+        bad = self._call(SettingsView, self.admin.user, "put", {"departments": ["  ", ""]})
+        self.assertEqual(bad.status_code, 400)
+        ok = self._call(SettingsView, self.admin.user, "put",
+                        {"departments": [" Recovery ", "recovery", "Legal"]})
+        self.assertEqual(ok.data["departments"], ["Recovery", "Legal"])
+        self.assertEqual(self._call(DepartmentsView, officer.user).data["departments"], ["Recovery", "Legal"])
+
     def test_review_completes_only_when_every_item_is_rated(self):
         from hrm.api.views import ReviewCompleteView, ReviewDetailView, ReviewListView
         res = self._call(ReviewListView, self.admin.user, "post", {

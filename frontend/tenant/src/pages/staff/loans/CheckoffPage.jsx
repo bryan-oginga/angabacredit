@@ -50,7 +50,7 @@ function Box({ title, icon: Icon, action, children }) {
   return (
     <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
       <div className="flex min-h-[3.25rem] flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-brand-primary">
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-white flex items-center gap-2">
+        <p className="text-[11px] font-bold capitalize text-white flex items-center gap-2">
           <Icon className="h-3.5 w-3.5 text-white/80" /> {title}
         </p>
         {action}
@@ -132,7 +132,7 @@ function RemittanceSplit({ remittanceId, fmt, onDone, canRepay }) {
 export default function CheckoffPage() {
   const localization = useLocalization();
   const { hasPermission } = usePermissions();
-  const currency = localization?.currencySymbol || "KES";
+  const currency = localization?.currencySymbol || "UGX";
   const fmt = (n) => `${currency} ${Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const canChange = hasPermission("loans.change");
   const canRepay = hasPermission("loans.repay");
@@ -218,7 +218,7 @@ export default function CheckoffPage() {
             {newEmployer && (
               <div className="p-3 space-y-2 border-b">
                 <Input placeholder="Employer name" value={newEmployer.name} onChange={(e) => setNewEmployer({ ...newEmployer, name: e.target.value })} />
-                <Input placeholder="Paybill account code, e.g. EMP-KPLC" value={newEmployer.code} onChange={(e) => setNewEmployer({ ...newEmployer, code: e.target.value })} />
+                <Input placeholder="Payment reference code, e.g. EMP-UMEME" value={newEmployer.code} onChange={(e) => setNewEmployer({ ...newEmployer, code: e.target.value })} />
                 <Input placeholder="Pay day (1–31)" type="number" value={newEmployer.pay_day} onChange={(e) => setNewEmployer({ ...newEmployer, pay_day: e.target.value || null })} />
                 <div className="flex justify-end gap-2">
                   <Button size="sm" variant="ghost" onClick={() => setNewEmployer(null)}>Cancel</Button>
@@ -271,7 +271,7 @@ export default function CheckoffPage() {
                       <table className="w-full text-xs">
                         <thead className="bg-brand-primary text-white"><tr>
                           {["Payroll no.", "Borrower", "Loan", "Arrears", "This month", "To deduct", "Split", "Short"].map((h) =>
-                            <th key={h} className={`px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wide ${["Payroll no.", "Borrower", "Loan"].includes(h) ? "text-left" : "text-right"}`}>{h}</th>)}
+                            <th key={h} className={`px-3 py-2.5 text-[11px] font-semibold capitalize tracking-wide ${["Payroll no.", "Borrower", "Loan"].includes(h) ? "text-left" : "text-right"}`}>{h}</th>)}
                         </tr></thead>
                         <tbody>
                           {data.lines.map((l) => (
@@ -317,7 +317,7 @@ export default function CheckoffPage() {
                 )}
                 {(data?.remittances || []).length === 0 && !newRemittance ? (
                   <p className="px-4 py-6 text-xs text-muted-foreground text-center">
-                    Nothing received for this month. Payments to the paybill or a connected bank account with reference{" "}
+                    Nothing received for this month. Payments to your mobile money account or a connected bank account with reference{" "}
                     <b>{emp.code}</b> appear at the top of this page — record anything else with Bank / cash remittance.
                   </p>
                 ) : (

@@ -199,11 +199,11 @@ def html(summary, title="Daily report") -> str:
         for k, v in rows)
     return (
         "<div style='font-family:Arial,sans-serif;max-width:560px;margin:0 auto'>"
-        f"<h2 style='color:#0b5d3b;margin-bottom:4px'>{escape(name)}: {escape(title.lower())}</h2>"
+        f"<h2 style='color:#0b5d3b;margin-bottom:4px'>{escape(name)}: {escape(title)}</h2>"
         f"<p style='color:#6b7280;margin-top:0'>{_span(summary)}</p>"
         f"<table style='width:100%;border-collapse:collapse;font-size:14px'>{body}</table>"
         "<p style='color:#6b7280;font-size:12px;margin-top:16px'>The attached Excel file lists the period's collections "
-        "and disbursements, and every loan in arrears. Sent by LendPoint; change it under Settings → "
+        "and disbursements, and every loan in arrears. Sent automatically; change it under Settings → "
         "Automations → Manage Schedules → Reports.</p></div>"
     )
 

@@ -1,1 +1,1 @@
-Hi {{ first_name }}, friendly reminder: your Lendpoint payment of {{ currency|default:"KES" }} {{ amount_due }} is due today. Please pay by {{ pay_by }} under Billing. Thank you!
+Hi {{ first_name }}, friendly reminder: your {{ platform_name }} payment of {{ currency|default:"KES" }} {{ amount_due }} is due today. Please pay by {{ pay_by }} under Billing. Thank you!

@@ -1,7 +1,7 @@
 {% extends "shared/emails/_branded_layout.html" %}
 {% block body %}
 <h1 style="margin:0 0 14px; font-size:26px; line-height:1.25; font-weight:600; color:#0f1f1a;">Part payment received</h1>
-<p style="margin:0 0 16px;">Thank you, {{ client_name }}. We've received a part payment on invoice <strong style="color:#0f1f1a;">{{ invoice_number }}</strong> for {{ organization_name }}'s LendPoint subscription. The updated invoice is attached.</p>
+<p style="margin:0 0 16px;">Thank you, {{ client_name }}. We've received a part payment on invoice <strong style="color:#0f1f1a;">{{ invoice_number }}</strong> for {{ organization_name }}'s {{ platform_name }} subscription. The updated invoice is attached.</p>
 {% include "shared/emails/_field.html" with label="Amount received" value=amount money=1 %}
 {% include "shared/emails/_field.html" with label="Invoice total" value=invoice_total money=1 %}
 {% include "shared/emails/_field.html" with label="Paid so far" value=total_paid money=1 %}

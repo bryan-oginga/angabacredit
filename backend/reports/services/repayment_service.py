@@ -78,10 +78,10 @@ class LoanRepaymentReportService:
             amount=Sum("amount")
         )
 
-        # M-Pesa (STK/C2B) repayments are REPAYMENT entries; staff-recorded
-        # cash/bank ones are MANUAL_REPAYMENT.
+        # Automatic mobile-money repayments (callbacks) are REPAYMENT entries;
+        # staff-recorded ones are MANUAL_REPAYMENT.
         channel_labels = {
-            GeneralLedger.TransactionType.REPAYMENT: "M-Pesa",
+            GeneralLedger.TransactionType.REPAYMENT: "Mobile money",
             GeneralLedger.TransactionType.MANUAL_REPAYMENT: "Manual",
         }
         by_channel = [

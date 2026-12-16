@@ -1,4 +1,5 @@
 # staff/api/views/collection_target_views.py
+from django.conf import settings
 from decimal import Decimal, InvalidOperation
 
 from rest_framework.views import APIView
@@ -128,7 +129,7 @@ def _notify_officers_of_new_target(month_date, org_target_amount, officer_count,
     from settings.models.organization_profile import OrganizationProfile
 
     profile = OrganizationProfile.objects.filter(id=1).first()
-    organization_name = (profile.trading_name or profile.organization_name) if profile else "Lendpoint"
+    organization_name = (profile.trading_name or profile.organization_name) if profile else settings.PLATFORM_NAME
     month_label = month_date.strftime("%B %Y")
     brand_signature = get_brand_signature()
 

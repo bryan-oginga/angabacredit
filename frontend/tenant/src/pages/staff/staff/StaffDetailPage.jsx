@@ -74,6 +74,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DetailTabs, useTabParam } from "@/components/detail/DetailTabs";
+import WorkingHoursCard from "./WorkingHoursCard";
 
 const ROLE_CONFIG = {
   business_admin: { label: "Business Admin", className: "bg-brand-primary/10 text-brand-primary border-brand-primary/20", icon: Shield },
@@ -109,7 +110,7 @@ function fmtDate(dt, opts) {
   }
 }
 
-function formatMoney(amount, sym = "KSh") {
+function formatMoney(amount, sym = "USh") {
   if (amount === null || amount === undefined) return "—";
   const n = Number(amount);
   if (Number.isNaN(n)) return "—";
@@ -134,7 +135,7 @@ const NotSet = () => <span className="text-xs italic text-muted-foreground">Not 
 function DetailField({ label, icon: Icon, children }) {
   return (
     <div className="space-y-1">
-      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{label}</p>
+      <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">{label}</p>
       <div className="flex items-center gap-2">
         <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
         <div className="text-sm text-foreground">{children}</div>
@@ -185,7 +186,7 @@ function StatBlock({ label, value, icon: Icon, tone = "default" }) {
     <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3">
       <Icon className="h-4 w-4 shrink-0 text-brand-primary" />
       <div className="min-w-0">
-        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{label}</p>
+        <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">{label}</p>
         <p className={cn("text-lg font-bold tabular-nums", toneClass)}>{value}</p>
       </div>
     </div>
@@ -267,7 +268,7 @@ function CollectionTargetBlock({ cp, fmt, onEdit }) {
       {/* Trend */}
       {cp.trend?.length > 0 && (
         <div className="border-t border-border px-5 py-4">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Last 6 months</p>
+          <p className="mb-3 text-[11px] font-semibold capitalize text-muted-foreground">Last 6 months</p>
           <div className="grid grid-cols-6 gap-3">
             {cp.trend.map((t) => {
               const tRate = Number(t.collection_rate ?? 0);
@@ -304,6 +305,7 @@ export default function StaffDetailPage() {
   const [resending, setResending] = useState(false);
   const [suspendDialog, setSuspendDialog] = useState(false);
   const [suspending, setSuspending] = useState(false);
+  const [togglingLogin, setTogglingLogin] = useState(false);
   const [permOptions, setPermOptions] = useState(null);
   const { isFeatureEnabled } = useFeatures();
   const [tab, setTab] = useTabParam("overview");
@@ -425,6 +427,26 @@ export default function StaffDetailPage() {
     }
   };
 
+  // Sign-in only (web and app). Unlike suspension the account stays active:
+  // loans, payroll and commissions carry on.
+  const handleToggleLogin = async () => {
+    const enable = staff.login_enabled === false;
+    setTogglingLogin(true);
+    try {
+      const updated = await StaffService.toggleSuspend(id, { login_enabled: enable });
+      setStaff((prev) => ({ ...prev, ...updated }));
+      showToast("success", enable
+        ? `${staff.first_name} can sign in again.`
+        : `${staff.first_name} can no longer sign in to the web or the app. Their account is otherwise unchanged.`);
+    } catch (err) {
+      console.error("Failed to change sign-in:", err);
+      const data = err?.response?.data;
+      showToast("error", [].concat(data?.login_enabled || [])[0] || apiError(err, "Failed to change sign-in"));
+    } finally {
+      setTogglingLogin(false);
+    }
+  };
+
   const handleUnassign = async (loanId) => {
     setReassignLoading(loanId);
     try {
@@ -524,6 +546,11 @@ export default function StaffDetailPage() {
                     {staff.is_suspended
                       ? <BadgeX className="h-6 w-6 shrink-0 fill-red-600 text-white" aria-label="Suspended" />
                       : <BadgeCheck className="h-6 w-6 shrink-0 fill-brand-primary text-white" aria-label="Active" />}
+                    {!staff.is_suspended && staff.login_enabled === false && (
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-400">
+                        <Lock className="h-3.5 w-3.5" /> Sign-in off
+                      </span>
+                    )}
                   </h2>
                   <p className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                     <span className="font-semibold text-brand-primary">
@@ -563,7 +590,12 @@ export default function StaffDetailPage() {
                     <MoreVertical className="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-44">
+                <DropdownMenuContent align="end" className="w-48">
+                  <DropdownMenuItem onClick={handleToggleLogin} disabled={togglingLogin}
+                    className={staff.login_enabled === false ? "text-brand-primary" : "text-amber-700 dark:text-amber-400"}>
+                    {staff.login_enabled === false ? <KeyRound className="h-4 w-4 mr-2" /> : <Lock className="h-4 w-4 mr-2" />}
+                    {staff.login_enabled === false ? "Allow sign-in" : "Turn off sign-in"}
+                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setSuspendDialog(true)}
                     className={staff.is_suspended ? "text-brand-primary" : "text-amber-700 dark:text-amber-400"}>
                     {staff.is_suspended ? <UserCheck className="h-4 w-4 mr-2" /> : <Ban className="h-4 w-4 mr-2" />}
@@ -604,7 +636,7 @@ export default function StaffDetailPage() {
             </CardHeader>
             <CardContent className="pt-4 space-y-4">
               <div className="space-y-1">
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                   Phone Number
                 </p>
                 <div className="flex items-center gap-2">
@@ -616,7 +648,7 @@ export default function StaffDetailPage() {
               </div>
 
               <div className="space-y-1">
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                   Email Address
                 </p>
                 <div className="flex items-center gap-2">
@@ -649,7 +681,7 @@ export default function StaffDetailPage() {
             </CardHeader>
             <CardContent className="pt-4 space-y-4">
               <div className="space-y-1">
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                   Job Title
                 </p>
                 <div className="flex items-center gap-2">
@@ -661,7 +693,7 @@ export default function StaffDetailPage() {
               </div>
 
               <div className="space-y-1">
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                   Department
                 </p>
                 <div className="flex items-center gap-2">
@@ -672,7 +704,7 @@ export default function StaffDetailPage() {
 
               {staff.branch_name && (
                 <div className="space-y-1">
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                  <p className="text-xs font-medium text-muted-foreground capitalize tracking-wide">
                     Branch
                   </p>
                   <div className="flex items-center gap-2">
@@ -683,6 +715,9 @@ export default function StaffDetailPage() {
               )}
             </CardContent>
           </Card>
+
+          <WorkingHoursCard staff={staff} staffId={id} canEdit={staff.can_manage !== false}
+            onSaved={(updated) => setStaff((prev) => ({ ...prev, ...updated }))} showToast={showToast} />
 
           </div>
         )}

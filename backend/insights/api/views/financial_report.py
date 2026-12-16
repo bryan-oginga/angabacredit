@@ -483,7 +483,7 @@ def build_pdf(analysis_obj, org_config=None):
 
   .member-row {{ display: flex; align-items: center; gap: 16px; }}
   .member-grid {{ display: grid; grid-template-columns: 1.15fr 0.95fr 1.25fr; gap: 10px 20px; flex: 1; }}
-  .info-label {{ font-size: 6.5pt; font-weight: 700; color: {C_SUBTLE}; text-transform: uppercase; letter-spacing: 0.03em; margin: 0; white-space: nowrap; }}
+  .info-label {{ font-size: 6.5pt; font-weight: 700; color: {C_SUBTLE}; text-transform: capitalize; margin: 0; white-space: nowrap; }}
   .info-value {{ font-size: 8.5pt; color: {C_DARK}; margin: 1px 0 0 0; white-space: nowrap; }}
   .info-value-strong {{ font-weight: 700; font-size: 9.5pt; }}
 
@@ -503,7 +503,7 @@ def build_pdf(analysis_obj, org_config=None):
   .kpi-strip {{ display: flex; border: 0.75pt solid {C_BORDER}; border-radius: 4px; overflow: hidden; }}
   .kpi-cell {{ flex: 1; padding: 8px 10px; border-right: 0.75pt solid {C_BORDER}; }}
   .kpi-cell:last-child {{ border-right: none; }}
-  .kpi-label {{ font-size: 6.5pt; font-weight: 700; color: {C_SUBTLE}; text-transform: uppercase; letter-spacing: 0.03em; margin: 0; }}
+  .kpi-label {{ font-size: 6.5pt; font-weight: 700; color: {C_SUBTLE}; text-transform: capitalize; margin: 0; }}
   .kpi-value {{ font-size: 9.5pt; font-weight: 700; color: {C_DARK}; margin: 3px 0 2px 0; }}
   .kpi-note {{ font-size: 7pt; color: {C_MUTED}; margin: 0; }}
 

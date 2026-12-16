@@ -1,6 +1,8 @@
-WELCOME_MESSAGE_NEW_USER = "CON Welcome to Lendpoint. Please select an option:\n1. Register"
+from django.conf import settings
+
+WELCOME_MESSAGE_NEW_USER = f"CON Welcome to {settings.PLATFORM_NAME}. Please select an option:\n1. Register"
 WELCOME_MESSAGE_REGISTERED_USER = (
-    "CON Welcome back to Lendpoint.\n"
+    f"CON Welcome back to {settings.PLATFORM_NAME}.\n"
     "1. Apply  Loan\n"
     "2. Repay Loan\n"
     "3. Check Loan Limit\n"
@@ -23,7 +25,7 @@ STATEMENT_PERIOD_PROMPT = (
 )
 
 # Exit and error messages
-EXIT_MESSAGE = "END Thank you for using Lendpoint."
+EXIT_MESSAGE = f"END Thank you for using {settings.PLATFORM_NAME}."
 INVALID_OPTION = "END Invalid option. Please try again."
 # constants.py
 

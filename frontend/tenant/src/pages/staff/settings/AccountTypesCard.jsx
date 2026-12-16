@@ -87,7 +87,7 @@ export default function AccountTypesCard() {
         <div>
           <p className="font-semibold text-foreground">Client accounts</p>
           <p className="text-sm text-muted-foreground">
-            Accounts besides loans, e.g. Repossession. Clients pay through your paybill with the account
+            Accounts besides loans, e.g. Repossession. Clients pay with the reference
             number <span className="font-mono">IDNUMBER#CODE</span>, and the money is held in that account until you
             move it in Reconciliation. A plain ID number still pays their loan. Every client also has
             a <span className="font-medium text-foreground">Client balance</span>, where overpayments go.
@@ -112,7 +112,7 @@ export default function AccountTypesCard() {
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-foreground">
                   {t.name} <span className="ml-1 font-mono text-xs text-brand-primary dark:text-brand-secondary">#{t.code}</span>
-                  {!t.is_active && <span className="ml-2 text-xs font-normal text-muted-foreground">(switched off: the paybill no longer routes to it)</span>}
+                  {!t.is_active && <span className="ml-2 text-xs font-normal text-muted-foreground">(switched off: payments no longer route to it)</span>}
                 </p>
                 <p className="truncate text-xs text-muted-foreground">
                   {t.description ? `${t.description} · ` : ""}{t.accounts} client{t.accounts === 1 ? "" : "s"} · {money(t.total_balance)} held

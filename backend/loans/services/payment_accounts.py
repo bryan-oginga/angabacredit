@@ -6,7 +6,7 @@ Built-in formats, each switchable (GovernanceSettings.payment_account_formats):
     loan_ref           LN26006
     id_number          22835019, or with a short tag: 22835019LN, 22835019-ln
     membership_number  PR0012
-    phone              0712345678, 254712345678, or with a short tag: 0712345678LN
+    phone              0772123456, 256772123456, or with a short tag: 0772123456LN
 
 Custom formats (GovernanceSettings.payment_account_custom) are templates with
 placeholders, matched ignoring case and spaces:
@@ -108,7 +108,7 @@ def match_template(template, reference):
 
 def example(template) -> str:
     """What a client would type for this template, for the settings screen."""
-    samples = {"id": "22835019", "phone": "0712345678", "loan": "LN26006", "member": "PR0012"}
+    samples = {"id": "CM90010100ABCD", "phone": "0772123456", "loan": "LN26006", "member": "PR0012"}
     return _PLACEHOLDER.sub(lambda m: samples.get(m.group(1), m.group(0)), _squash(template))
 
 
@@ -117,7 +117,8 @@ def example(template) -> str:
 def _local_phone(member) -> str:
     phone = getattr(getattr(member, "tenant_user", None), "phone_number", "") or ""
     digits = re.sub(r"\D", "", phone)
-    if len(digits) >= 9 and phone.startswith("+254"):
+    # +256772123456 → 0772123456: clients type the local form.
+    if phone.startswith("+") and len(digits) == 12:
         return "0" + digits[-9:]
     return phone
 

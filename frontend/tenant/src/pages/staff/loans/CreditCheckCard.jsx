@@ -28,7 +28,7 @@ function Card({ title, icon: Icon, action, children }) {
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-border bg-muted/70">
         <div className="flex items-center gap-2">
           <Icon className="h-3.5 w-3.5 text-brand-primary dark:text-brand-secondary" />
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">{title}</p>
+          <p className="text-[11px] font-bold capitalize text-muted-foreground">{title}</p>
         </div>
         {action}
       </div>
@@ -77,7 +77,7 @@ function LatestResult({ check, fmt, fmtDate }) {
           <div className="grid grid-cols-2 sm:grid-cols-5 rounded-lg border border-border divide-x divide-border">
             {cells.map((c) => (
               <div key={c.label} className="px-3 py-2.5">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{c.label}</p>
+                <p className="text-[10px] font-bold capitalize text-muted-foreground">{c.label}</p>
                 <p className={cn("mt-1 font-bold text-foreground", c.big ? "text-xl text-brand-primary dark:text-brand-secondary" : "text-sm")}>{c.value}</p>
               </div>
             ))}

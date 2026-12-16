@@ -1,6 +1,6 @@
 """
 POST /api/v1/partner/sms/: a lender's website texting sign-in codes to people
-who aren't clients yet. Kenyan mobiles only, length cap, per-number limit,
+who aren't clients yet. Ugandan mobiles only, length cap, per-number limit,
 charged and logged like any other SMS on the organisation's setup.
 """
 from datetime import timedelta
@@ -13,7 +13,7 @@ from django.utils import timezone
 from clients.models import Client as Tenant, PlatformSMSUsage
 from partner_api.models import ApiKey, ApiRequestLog, PartnerSms
 from partner_api.tests.test_partner_api import _PartnerFixture
-from partner_api.views.sms import MAX_LENGTH, kenyan_mobile
+from partner_api.views.sms import MAX_LENGTH, ugandan_mobile
 from settings.models.tenant_features import TenantFeatures
 
 GATEWAY = "notifications.services.sms_service.SMSService._dispatch"
@@ -42,7 +42,7 @@ class PartnerSmsTests(_PartnerFixture):
         Tenant.objects.filter(pk=self.tenant_row.pk).update(
             trial_ends_at=timezone.now() + timedelta(days=7), platform_sms_limit=50)
 
-    def send(self, phone="+254712345678", message=CODE, **kw):
+    def send(self, phone="+256772123456", message=CODE, **kw):
         return self.call("post", "/sms/", {"phone": phone, "message": message}, **kw)
 
     def units_used(self):
@@ -54,13 +54,13 @@ class PartnerSmsTests(_PartnerFixture):
         with mock.patch(GATEWAY, return_value={"transaction_id": "t1"}) as gw, mock.patch(NOTIFY):
             r = self.send()
         self.assertEqual(r.status_code, 202, r.content)
-        self.assertEqual(r.json()["phone"], "+254712345678")
+        self.assertEqual(r.json()["phone"], "+256772123456")
         self.assertEqual(gw.call_count, 1)
-        self.assertEqual(gw.call_args.args[1:3], ("+254712345678", CODE))
+        self.assertEqual(gw.call_args.args[1:3], ("+256772123456", CODE))
         self.assertEqual(self.units_used(), 1)
 
         log = PartnerSms.objects.get()
-        self.assertEqual((log.api_key, log.phone, log.status, log.units), (self.key, "+254712345678", "sent", 1))
+        self.assertEqual((log.api_key, log.phone, log.status, log.units), (self.key, "+256772123456", "sent", 1))
         self.assertNotIn("482913", log.preview)
         self.assertEqual(ApiRequestLog.objects.get().status_code, 202)
 
@@ -71,17 +71,17 @@ class PartnerSmsTests(_PartnerFixture):
         self.assertEqual(r.json()["units"], 2)
         self.assertEqual(self.units_used(), 2)
 
-    def test_kenyan_spellings_are_accepted_and_normalised(self):
-        for raw, want in [("0712345678", "+254712345678"), ("254712345678", "+254712345678"),
-                          ("+254 712 345 678", "+254712345678"), ("0110-123-456", "+254110123456"),
-                          ("712345678", "+254712345678")]:
-            self.assertEqual(kenyan_mobile(raw), want, raw)
+    def test_ugandan_spellings_are_accepted_and_normalised(self):
+        for raw, want in [("0772123456", "+256772123456"), ("256772123456", "+256772123456"),
+                          ("+256 772 123 456", "+256772123456"), ("0701-234-567", "+256701234567"),
+                          ("772123456", "+256772123456")]:
+            self.assertEqual(ugandan_mobile(raw), want, raw)
 
     # ── validation ──
 
-    def test_rejects_non_kenyan_and_malformed_numbers(self):
+    def test_rejects_non_ugandan_and_malformed_numbers(self):
         with mock.patch(GATEWAY) as gw:
-            for phone in ["+256772123456", "0202123456", "07123", "+2547123456789", "hello", ""]:
+            for phone in ["+254712345678", "0414123456", "07123", "+2567721234567", "hello", ""]:
                 r = self.send(phone=phone)
                 self.assertEqual(r.status_code, 400, phone)
                 self.assertIn("phone", r.json())
@@ -115,7 +115,7 @@ class PartnerSmsTests(_PartnerFixture):
     def test_per_number_limit(self):
         with mock.patch(GATEWAY, return_value={"transaction_id": "t"}) as gw, mock.patch(NOTIFY):
             codes = [self.send().status_code for _ in range(4)]
-            other = self.send(phone="0722000111").status_code
+            other = self.send(phone="0752000111").status_code
         self.assertEqual(codes, [202, 202, 202, 429])
         self.assertEqual(other, 202)                     # a different number isn't affected
         self.assertEqual(gw.call_count, 4)
@@ -123,9 +123,9 @@ class PartnerSmsTests(_PartnerFixture):
 
     def test_limit_counts_every_spelling_of_a_number_together(self):
         with mock.patch(GATEWAY, return_value={"transaction_id": "t"}), mock.patch(NOTIFY):
-            for phone in ("0712345678", "254712345678", "+254712345678"):
+            for phone in ("0772123456", "256772123456", "+256772123456"):
                 self.assertEqual(self.send(phone=phone).status_code, 202)
-            r = self.send(phone="712345678")
+            r = self.send(phone="772123456")
         self.assertEqual(r.status_code, 429)
         self.assertTrue(int(r["Retry-After"]) > 0)
 

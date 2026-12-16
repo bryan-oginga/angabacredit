@@ -10,7 +10,7 @@ from django.contrib.auth.models import update_last_login
 from accounts.api.serializers.login import TenantTokenObtainPairSerializer
 
 # The institution hasn't been switched on for the app (Client.mobile_app_enabled).
-MOBILE_APP_DISABLED = ("Your institution doesn't use the LendPoint app. "
+MOBILE_APP_DISABLED = ("Your institution doesn't use the mobile app. "
                        "Please use its web portal or contact your institution.")
 PENDING_APPROVAL = ("Your registration is waiting for approval by your institution. "
                     "Your login details will arrive by SMS once it's approved.")
@@ -26,6 +26,13 @@ def access_error(serializer, user, tenant, channel="MOBILE"):
     if channel == "MOBILE" and not tenant.mobile_app_enabled:
         serializer._log_attempt("login", success=False, user=user, metadata={"reason": "mobile_app_disabled"})
         return MOBILE_APP_DISABLED
+
+    tenant_user = getattr(user, "tenant_profile", None)
+    blocked = tenant_user.sign_in_block_message() if tenant_user is not None else None
+    if blocked:
+        reason = "login_disabled" if tenant_user.login_blocked else "outside_working_hours"
+        serializer._log_attempt("login", success=False, user=user, metadata={"reason": reason})
+        return blocked
 
     member_profile = serializer._get_member_profile(user)
     if member_profile is not None:

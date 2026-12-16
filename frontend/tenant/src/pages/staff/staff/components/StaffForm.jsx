@@ -4,6 +4,7 @@ import { usePhoneExample } from "@/hooks/usePhoneExample";
 import { useForm, Controller } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import StaffService from "@/services/api/StaffService";
+import DepartmentSelect from "@/components/hrm/DepartmentSelect";
 import BranchService from "@/services/api/BranchService";
 import { useFeatures } from "@/contexts/features/FeaturesContext";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -834,7 +835,11 @@ export default function StaffForm({ staffId = null }) {
                       <Building className="h-4 w-4" />
                       Department
                     </Label>
-                    <Input id="department" placeholder="e.g. Lending" {...register("department")} />
+                    <Controller
+                      name="department"
+                      control={control}
+                      render={({ field }) => <DepartmentSelect id="department" value={field.value} onChange={field.onChange} />}
+                    />
                   </div>
                 </div>
               </CardContent>

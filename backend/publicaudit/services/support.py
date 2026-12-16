@@ -335,7 +335,7 @@ def _delivery_dict(d, names=None):
         "recipient": d.recipient, "subject": d.subject, "preview": d.preview, "provider": d.provider,
         "sender": d.sender, "provider_ref": d.provider_ref, "error": d.error, "created_at": d.created_at,
         "schema": d.schema_name,
-        "organization": (names or {}).get(d.schema_name) if d.schema_name else "LendPoint (platform)",
+        "organization": (names or {}).get(d.schema_name) if d.schema_name else f"{settings.PLATFORM_NAME} (platform)",
     }
 
 
@@ -386,7 +386,7 @@ def deliveries(q="", channel="", status="", schema="", limit=50, offset=0):
     return {"results": [_delivery_dict(r, names) for r in rows], "count": total, "summary": summary}
 
 
-TEST_SMS = "LendPoint test message: if you can read this, our SMS reaches your number. No reply needed."
+TEST_SMS = f"{settings.PLATFORM_NAME} test message: if you can read this, our SMS reaches your number. No reply needed."
 
 
 def _latest_delivery(channel, recipient_hint):
@@ -416,8 +416,8 @@ def send_test_email(email):
     error = None
     try:
         EmailService().send_raw(
-            subject="LendPoint test email",
-            body="<p>This is a test from LendPoint support. If you can read it, our emails reach this inbox "
+            subject=f"{settings.PLATFORM_NAME} test email",
+            body=f"<p>This is a test from {settings.PLATFORM_NAME} support. If you can read it, our emails reach this inbox "
                  "(check that it didn't land in Spam).</p>",
             to_email=email,
         )

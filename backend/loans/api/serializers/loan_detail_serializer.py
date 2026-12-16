@@ -142,7 +142,7 @@ class LoanApplicationDetailSerializer(serializers.ModelSerializer):
             'loan_penalty', 'written_off_on', 'written_off_amount', 'needs_review', 'sub_status', 'sub_status_set_on', 'product_changeable', 'owed', 'display_status', 'days_past_due', 'in_duplum', 'penalty_terms',
             'imported_from', 'imported_on', 'external_ref', 'source_status', 'import_discrepancies',
             'custom_fields', 'custom_field_definitions', 'product_category', 'disbursement_reference',
-            'payee_type', 'payee_name', 'payee_channel', 'payee_account', 'payee_reference', 'payee_bank',
+            'payee_type', 'payee_kind', 'payee_name', 'payee_channel', 'payee_account', 'payee_reference', 'payee_bank',
         ]
 
     # Money fields that are only stored at approval.

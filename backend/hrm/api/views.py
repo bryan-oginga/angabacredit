@@ -5,6 +5,8 @@
     GET               summary/                       on leave today, waiting requests, expiring documents
     GET               options/                       leave types, employees, choices, review criteria
     GET/PUT           settings/
+    GET               departments/                   the department list, for any signed-in staff (Staff and
+                                                     Payroll forms); edited in settings/
     GET/POST          leave-types/                   POST load-defaults/ for the Uganda set
     PATCH/DELETE      leave-types/<id>/
     GET/POST          holidays/?year=                POST holidays/load-fixed/ {year}
@@ -49,8 +51,10 @@ from hrm.api.serializers import (
 )
 from hrm.models import (
     DisciplinaryRecord, EmployeeDocument, HRSettings, LeaveAdjustment, LeaveRequest, LeaveType, PerformanceReview,
-    PublicHoliday,
+    PublicHoliday, default_departments,
 )
+from lendpoint.common.permissions.base import HasTenantProfile
+from lendpoint.common.permissions.base import IsAuthenticated as StaffIsAuthenticated
 from payroll.api.views import PayrollEnabled
 from payroll.models import Employee
 from tenant_accounts.permissions.base import can
@@ -147,6 +151,15 @@ class SettingsView(APIView):
         ser.save()
         _log("hr_settings", "Changed the HR settings", "HRSettings", 1)
         return Response(ser.data)
+
+
+class DepartmentsView(APIView):
+    """The department names for the Staff and Employee forms. Any staff member may read them,
+    whether or not payroll is on: the Staff form uses them too."""
+    permission_classes = [StaffIsAuthenticated, HasTenantProfile]
+
+    def get(self, request):
+        return Response({"departments": HRSettings.get().departments or default_departments()})
 
 
 # ─── Leave types & holidays ──────────────────────────────────────────────────

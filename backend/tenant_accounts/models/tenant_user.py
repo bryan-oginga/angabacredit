@@ -1,3 +1,4 @@
+import datetime
 from django.db import models, transaction, connection
 from django.utils import timezone
 from django.core.exceptions import ValidationError
@@ -19,6 +20,11 @@ def tenant_staff_upload_path(instance, filename):
     ext = os.path.splitext(filename)[1]
     unique_name = f"{uuid.uuid4()}{ext}"
     return tenant_prefixed_path(schema, "staff", unique_name)
+
+
+def default_shift_days():
+    """Monday to Saturday."""
+    return [0, 1, 2, 3, 4, 5]
 
 
 class TenantUser(models.Model):
@@ -95,6 +101,21 @@ class TenantUser(models.Model):
     is_active         = models.BooleanField(default=True)
     is_email_verified = models.BooleanField(default=False)
     is_phone_verified = models.BooleanField(default=False)
+    # Staff only: may this person sign in (web, app)? Off locks them out
+    # without suspending them: the account stays active, so they keep their
+    # loans, payroll and commissions. Checked at every login and on every
+    # API call (accounts.authentication.tenant_jwt), so it takes effect at once.
+    login_enabled     = models.BooleanField(default=True)
+
+    # Working hours: when a staff member (not a business admin) may be signed
+    # in, in the workspace's local time. Outside them they can't sign in, and
+    # a session that runs past the end stops. Set per staff member by an admin;
+    # shift_enabled off = any time. An end before the start runs past midnight.
+    # Days: 0 = Monday … 6 = Sunday.
+    shift_enabled = models.BooleanField(default=True)
+    shift_start   = models.TimeField(default=datetime.time(8, 0))
+    shift_end     = models.TimeField(default=datetime.time(18, 0))
+    shift_days    = ArrayField(models.PositiveSmallIntegerField(), default=default_shift_days, blank=True)
 
     # ── PIN auth ──────────────────────────────────────────────────────
     pin_hash        = models.CharField(max_length=128, blank=True, null=True)
@@ -130,6 +151,47 @@ class TenantUser(models.Model):
     created_by = models.CharField(max_length=150, null=True, blank=True)
 
     objects = TenantUserManager()
+
+    LOGIN_DISABLED_MESSAGE = "Sign-in has been switched off for your account. Contact your administrator."
+
+    @property
+    def shift_applies(self) -> bool:
+        return self.role not in ("member", "business_admin") and self.shift_enabled
+
+    def outside_shift_message(self, now=None):
+        """Why this staff member can't be signed in right now (outside their working hours), or None."""
+        if not self.shift_applies or not getattr(settings, "STAFF_WORKING_HOURS_ENFORCED", True):
+            return None
+        from zoneinfo import ZoneInfo
+
+        from django.utils import timezone as dj_timezone
+
+        from settings.utils import get_tenant_timezone_name
+        local = dj_timezone.localtime(now or dj_timezone.now(), timezone=ZoneInfo(get_tenant_timezone_name()))
+        days = set(self.shift_days or [])
+        start, end, t = self.shift_start, self.shift_end, local.time()
+        if start <= end:
+            on = local.weekday() in days and start <= t < end
+        else:   # overnight: the part after midnight belongs to the day it started
+            on = ((t >= start and local.weekday() in days)
+                  or (t < end and (local.weekday() - 1) % 7 in days))
+        if on:
+            return None
+        names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+        day_text = ", ".join(names[d] for d in sorted(days) if 0 <= d <= 6) or "no days"
+        return (f"You're outside your working hours ({day_text}, {start:%H:%M}–{end:%H:%M}). "
+                "You can sign in during those hours. Ask your administrator if you need access now.")
+
+    @property
+    def login_blocked(self) -> bool:
+        """A staff member whose sign-in has been switched off (clients use their channel switches)."""
+        return self.role != "member" and not self.login_enabled
+
+    def sign_in_block_message(self):
+        """Why this staff member may not be signed in right now (sign-in off, outside working hours), or None."""
+        if self.login_blocked:
+            return self.LOGIN_DISABLED_MESSAGE
+        return self.outside_shift_message()
 
     class Meta:
         db_table = "tenant_users"

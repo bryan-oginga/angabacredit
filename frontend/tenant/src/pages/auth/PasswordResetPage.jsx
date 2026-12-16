@@ -19,7 +19,7 @@ export default function PasswordResetPage() {
           <Building2 className="w-8 h-8 text-[#c81e21] dark:text-[#ff9a9c]" />
           <div className="text-left">
             <h1 className="text-xl font-bold text-foreground">Angaba Credit</h1>
-            <p className="text-muted-foreground text-[10px] uppercase font-bold tracking-widest">Management Suite</p>
+            <p className="text-muted-foreground text-[10px] capitalize font-bold">Management Suite</p>
           </div>
         </div>
 

@@ -50,6 +50,7 @@ _FEE_FIELDS = [
     'rollover_charge_percent',
     'stop_charges_after_days',
     'in_duplum',
+    'payee_options',
 ]
 
 
@@ -93,6 +94,7 @@ class _FeeFieldsMixin(serializers.ModelSerializer):
     term_unit_label = serializers.CharField(read_only=True)
     installment_rounding = serializers.DecimalField(max_digits=10, decimal_places=2, min_value=0, required=False)
     charges = serializers.JSONField(required=False)
+    payee_options = _BlankDroppingListField(child=serializers.CharField(), required=False)
     other_cycles = _BlankDroppingListField(
         child=serializers.ChoiceField(choices=[c for c in LoanProduct.RepaymentCycle.values if c]),
         required=False, allow_empty=True,
@@ -102,6 +104,13 @@ class _FeeFieldsMixin(serializers.ModelSerializer):
         from loans.services.product_charges import validate_product_charges
         try:
             return validate_product_charges(value)
+        except ValueError as exc:
+            raise serializers.ValidationError(str(exc))
+
+    def validate_payee_options(self, value):
+        from loans.services.payee import clean_payee_options
+        try:
+            return clean_payee_options(value)
         except ValueError as exc:
             raise serializers.ValidationError(str(exc))
 

@@ -124,7 +124,7 @@ export default function CollateralItemEditor({ value, onChange, typesData, onRem
         <button type="button" onClick={onRemove} title="Remove"
           className="absolute top-3 right-3 text-muted-foreground hover:text-red-500 transition-colors"><X className="h-4 w-4" /></button>
       )}
-      {title && <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{title}</p>}
+      {title && <p className="text-xs font-semibold text-muted-foreground capitalize tracking-wide">{title}</p>}
 
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Type">

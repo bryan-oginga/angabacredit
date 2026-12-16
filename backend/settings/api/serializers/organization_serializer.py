@@ -232,6 +232,8 @@ class GovernanceSettingsSerializer(serializers.ModelSerializer):
             'loan_cleared_commission_enabled',
             'loan_cleared_commission_type',
             'loan_cleared_commission_amount',
+            'interest_commission_enabled',
+            'interest_commission_percent',
             'payment_account_formats',
             'payment_account_custom',
             'payment_account_display',

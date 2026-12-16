@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /* Shared look for the sign-in, verification and password-reset cards. */
@@ -41,6 +41,29 @@ export function ErrorBox({ children }) {
       <span>{children}</span>
     </div>
   );
+}
+
+export const WARNING_BOX =
+  "flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900 " +
+  "dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200";
+
+// Sign-in refused because of the staff member's working hours or a switched-off
+// sign-in: a warning, not an error (nothing they typed was wrong).
+export const isAccessWarning = (msg) => typeof msg === "string"
+  && /outside your working hours|sign-in has been switched off/i.test(msg);
+
+export function WarningBox({ children }) {
+  return (
+    <div role="alert" className={WARNING_BOX}>
+      <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+      <span>{children}</span>
+    </div>
+  );
+}
+
+/** ErrorBox, or WarningBox for an access warning. */
+export function AuthMessage({ children }) {
+  return isAccessWarning(children) ? <WarningBox>{children}</WarningBox> : <ErrorBox>{children}</ErrorBox>;
 }
 
 /**

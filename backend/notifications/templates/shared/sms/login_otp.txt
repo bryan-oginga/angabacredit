@@ -1,1 +1,1 @@
-Your Lendpoint login verification code is {{ otp_code }}. Expires in 10 minutes. If this wasn't you, ignore this message and change your password.
+Your {{ platform_name }} login verification code is {{ otp_code }}. Expires in 10 minutes. If this wasn't you, ignore this message and change your password.

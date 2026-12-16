@@ -14,6 +14,7 @@ twice.
 """
 import logging
 import secrets
+from datetime import timedelta
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
@@ -48,15 +49,16 @@ def clean_destination(loan, conn, destination):
     caps = conn.provider_class.capabilities
     channel = (destination.get("channel") or "mobile").strip()
     name = (destination.get("name") or "").strip()
+    wallet = conn.provider_class.wallet_name
     if channel == BankPayout.Channel.MOBILE:
         if "payout_mobile" not in caps:
-            raise ValidationError(f"{conn.display_name} can't send to M-Pesa.")
+            raise ValidationError(f"{conn.display_name} can't send to mobile money.")
         if loan.payee_type == "third_party":
             raise ValidationError("This loan is paid to a third party — send it to their bank account instead.")
         phone = (destination.get("phone") or loan.applicant.phone_number or "").strip()
         digits = "".join(c for c in phone if c.isdigit())
         if len(digits) < 9:
-            raise ValidationError("Enter the M-Pesa number to send to.")
+            raise ValidationError(f"Enter the {wallet} number to send to.")
         return {"channel": channel, "destination_phone": phone[:20],
                 "destination_name": (name or loan.applicant.full_name or "Borrower")[:150]}
     if channel == BankPayout.Channel.BANK:
@@ -72,7 +74,7 @@ def clean_destination(loan, conn, destination):
             raise ValidationError("Enter the account holder's name exactly as the bank has it.")
         return {"channel": channel, "destination_bank_code": bank_code, "destination_account": account[:40],
                 "destination_name": name[:150]}
-    raise ValidationError("Choose where to send the money: M-Pesa or a bank account.")
+    raise ValidationError(f"Choose where to send the money: {wallet} or a bank account.")
 
 
 def queue_payout(loan, conn, destination_fields, requested_by=None):
@@ -150,6 +152,32 @@ def apply_result(payout_id, result, *, from_callback):
         else:
             logger.info("[Payout] %s accepted by the bank — waiting for the result", payout.reference)
     return payout
+
+
+def refresh_open(conn, older_than=timedelta(minutes=2)):
+    """
+    Ask the provider about payouts still waiting (sent, no result yet, or
+    unconfirmed after a timeout) — for providers that can be asked
+    (check_payout, e.g. MTN MoMo). Returns how many were settled.
+    """
+    client = conn.client()
+    settled = 0
+    cutoff = timezone.now() - older_than
+    waiting = BankPayout.objects.filter(
+        connection=conn, status__in=(BankPayout.Status.PROCESSING, BankPayout.Status.UNCONFIRMED), sent_at__lte=cutoff,
+    ).select_related("loan")
+    for payout in waiting:
+        try:
+            result = client.check_payout(payout)
+        except Exception as e:
+            logger.warning("[Payout] Couldn't check %s: %s", payout.reference, e)
+            continue
+        if result is None:
+            return settled          # this provider can't be asked
+        if result.status != result.PROCESSING:
+            apply_result(payout.pk, result, from_callback=False)
+            settled += 1
+    return settled
 
 
 def mark_unconfirmed(payout, code, message):

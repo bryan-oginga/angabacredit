@@ -2,7 +2,7 @@
  * Localization utilities for the tenant dashboard.
  *
  * All formatters accept a `localization` object from `useLocalization()`.
- * They degrade gracefully to KES / en-KE defaults when the context is not yet loaded.
+ * They degrade gracefully to UGX / en-UG defaults when the context is not yet loaded.
  */
 
 // ── Per-country phone patterns ────────────────────────────────────────────────
@@ -124,7 +124,7 @@ const PHONE_PROFILES = {
  * instead of holding it to Kenya's format.
  */
 function genericProfile(code) {
-  const cc = /^\+\d{1,4}$/.test(code || "") ? code : "+254";
+  const cc = /^\+\d{1,4}$/.test(code || "") ? code : "+256";
   const digits = cc.slice(1);
   return {
     regex:       new RegExp(`^(\\+${digits}\\d{7,10}|0\\d{7,10})$`),
@@ -182,13 +182,13 @@ export function timezoneLabel(tz) {
  * @param {number|string} value
  * @param {object} localization  — from useLocalization()
  * @param {object} options       — override minimumFractionDigits etc.
- * @returns {string}  e.g. "KSh 12,500.00"
+ * @returns {string}  e.g. "USh 12,500.00"
  */
 export function formatCurrency(value, localization = {}, options = {}) {
   const {
-    currencyCode   = "KES",
-    currencySymbol = "KSh",
-    locale         = "en-KE",
+    currencyCode   = "UGX",
+    currencySymbol = "USh",
+    locale         = "en-UG",
   } = localization;
 
   const n = Number(value ?? 0);
@@ -205,10 +205,10 @@ export function formatCurrency(value, localization = {}, options = {}) {
 
 /**
  * Format a number as a compact currency (no decimals, with K/M suffix).
- * e.g. 1250000 → "KSh 1.25M"
+ * e.g. 1250000 → "USh 1.25M"
  */
 export function formatCurrencyCompact(value, localization = {}) {
-  const { currencySymbol = "KSh", locale = "en-KE" } = localization;
+  const { currencySymbol = "USh", locale = "en-UG" } = localization;
   const n = Number(value ?? 0);
   if (Number.isNaN(n)) return `${currencySymbol} —`;
   const formatted = n.toLocaleString(locale, { notation: "compact", maximumFractionDigits: 2 });
@@ -220,9 +220,9 @@ export function formatCurrencyCompact(value, localization = {}) {
 
 /**
  * Normalize a phone number to E.164 format using the workspace country code.
- * e.g. "0712345678" + "+254" → "+254712345678"
+ * e.g. "0772123456" + "+256" → "+256772123456"
  */
-export function normalizePhone(value, phoneCountryCode = "+254") {
+export function normalizePhone(value, phoneCountryCode = "+256") {
   if (!value) return value;
   const profile = getPhoneProfile(phoneCountryCode);
   return profile.normalize(value.trim().replace(/\s+/g, ""));
@@ -256,11 +256,11 @@ export function phoneRegisterOptions(localization = {}, { required = true } = {}
  * toLocaleDateString() resolves the calendar day using the *viewer's*
  * browser/OS timezone, which silently renders the wrong day whenever the
  * viewer isn't in the workspace's own timezone. Always pin `timeZone` to
- * `localization.timezone` (falls back to the workspace default, Africa/Nairobi).
+ * `localization.timezone` (falls back to the workspace default, Africa/Kampala).
  */
 export function formatDate(iso, localization = {}, options = { day: "numeric", month: "short", year: "numeric" }) {
   if (!iso) return "—";
-  const { locale = "en-KE", timezone = "Africa/Nairobi" } = localization;
+  const { locale = "en-UG", timezone = "Africa/Kampala" } = localization;
   try {
     return new Date(iso).toLocaleDateString(locale, { ...options, timeZone: timezone });
   } catch {
@@ -279,7 +279,7 @@ export function formatDateTime(iso, localization = {}) {
  */
 export function formatTransactionDate(iso, localization = {}) {
   if (!iso) return { date: "—", time: null };
-  const { locale = "en-KE", timezone = "Africa/Nairobi" } = localization;
+  const { locale = "en-UG", timezone = "Africa/Kampala" } = localization;
   try {
     const d = new Date(iso);
     const parts = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: timezone }).format(d);

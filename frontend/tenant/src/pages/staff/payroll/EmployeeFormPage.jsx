@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ArrowLeft, Loader2, UserPlus, UserCog, X } from "lucide-react";
 import PayrollService from "@/services/api/PayrollService";
+import DepartmentSelect from "@/components/hrm/DepartmentSelect";
 import MemberService from "@/services/api/MemberService";
 import { ErrorLine, Loading, PageHeader, errText, selectClass } from "@/components/payroll/PayrollParts";
 import { AmountInput } from "@/components/ui/amount-input";
@@ -194,7 +195,7 @@ export default function EmployeeFormPage() {
         <Section title="Job & pay">
           <div className="grid gap-3 sm:grid-cols-3">
             <Field label="Job title"><Input value={form.job_title} onChange={set("job_title")} maxLength={120} /></Field>
-            <Field label="Department"><Input value={form.department} onChange={set("department")} maxLength={120} /></Field>
+            <Field label="Department"><DepartmentSelect value={form.department} onChange={set("department")} /></Field>
             <Field label="Branch">
               <select className={selectClass} value={form.branch || ""} onChange={(e) => set("branch")(e.target.value || null)}>
                 <option value="">—</option>

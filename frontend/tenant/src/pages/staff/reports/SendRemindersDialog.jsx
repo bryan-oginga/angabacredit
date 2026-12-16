@@ -117,7 +117,7 @@ export default function SendRemindersDialog({ open, onClose, sheet, loanIds, dat
 
             {preview.samples.length > 0 && (
               <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <p className="text-xs font-semibold capitalize text-muted-foreground">
                   Message preview{count > preview.samples.length ? ` · ${preview.samples.length} of ${count}` : ""}
                 </p>
                 {preview.samples.map((s, i) => <SmsBubble key={i} sample={s} />)}

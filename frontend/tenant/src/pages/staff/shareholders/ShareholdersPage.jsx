@@ -34,10 +34,15 @@ function SettingsDialog({ onClose, onSaved }) {
         {!form ? <Loading /> : (
           <form onSubmit={save} className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1.5"><Label>Value of one share</Label><Input type="number" step="0.01" min="0" value={form.par_value} onChange={set("par_value")} /></div>
-              <div className="space-y-1.5"><Label>Authorised shares <span className="font-normal text-muted-foreground">(optional)</span></Label>
-                <Input type="number" min="0" value={form.authorised_shares ?? ""} onChange={set("authorised_shares")} /></div>
+              <div className="space-y-1.5"><Label>Total shares</Label>
+                <Input type="number" min="0" step="1" value={form.authorised_shares ?? ""} onChange={set("authorised_shares")} placeholder="No limit" /></div>
+              <div className="space-y-1.5"><Label>Minimum purchase</Label>
+                <Input type="number" min="0" step="1" value={form.min_purchase} onChange={set("min_purchase")} required /></div>
             </div>
+            <div className="space-y-1.5"><Label>Price per share</Label><Input type="number" step="0.01" min="0" value={form.par_value} onChange={set("par_value")} required /></div>
+            <p className="text-[11px] text-muted-foreground">
+              Shares can't be issued past the total, or fewer than the minimum at a time (0: no minimum). The price is the default for new issues.
+            </p>
             <div className="space-y-1.5"><Label>New shareholders are paid</Label>
               <select className={selectClass} value={form.default_frequency} onChange={set("default_frequency")}>
                 {options.frequencies.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}
@@ -187,7 +192,8 @@ export default function ShareholdersPage() {
           <SummaryStrip items={[
             { label: "Shareholders", value: summary.holders, icon: Users },
             { label: "Shares issued", value: shares(summary.total_shares), icon: PieChart,
-              hint: summary.authorised_shares ? `of ${shares(summary.authorised_shares)} authorised` : `${money(summary.par_value)} each` },
+              hint: (summary.authorised_shares ? `of ${shares(summary.authorised_shares)} · ${shares(Math.max(summary.authorised_shares - summary.total_shares, 0))} left · ` : "")
+                + `${money(summary.par_value)} each` },
             { label: "Capital paid in", value: money(summary.paid_in_capital), icon: Landmark },
             { label: "Dividends owed", value: money(summary.owed_total), icon: Coins, tone: "brand",
               hint: summary.due_now.count ? `${summary.due_now.count} due now: ${money(summary.due_now.amount)}` : "nothing due now" },

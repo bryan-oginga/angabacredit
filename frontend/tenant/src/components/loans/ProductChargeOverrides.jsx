@@ -55,7 +55,7 @@ export default function ProductChargeOverrides({ charges, values, onChange, curr
                 <div className="flex items-center gap-2">
                   <p className={cn("text-sm font-medium truncate", waived && "text-muted-foreground")}>{c.name}</p>
                   {waived && (
-                    <span className="rounded-full border border-border px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <span className="rounded-full border border-border px-1.5 py-px text-[10px] font-semibold capitalize tracking-wide text-muted-foreground">
                       Waived
                     </span>
                   )}
