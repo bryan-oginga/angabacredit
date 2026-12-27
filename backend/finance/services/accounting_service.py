@@ -874,14 +874,28 @@ def post_capital(*, date, cash_code, amount, kind="capital", memo="", reference=
                 source_id=new_manual_source_id(), reference=reference, branch_id=branch_id, created_by=created_by)
 
 
-def reverse_staff_entry(entry, *, created_by=None, memo=None):
+def reverse_staff_entry(entry, *, created_by=None, memo=None, on_original_date=False):
+    """
+    on_original_date: date the reversal the same day as the entry, so the pair
+    cancels in every report for every period: the entry is, in effect, deleted.
+    Otherwise the reversal is dated today (a correction made now).
+    """
     if entry.source_type not in STAFF_SOURCES:
         raise EntryError("Automatic entries can't be reversed here — correct the repayment, expense or loan instead.")
     if entry.reversal_of_id:
         raise EntryError("This entry is itself a reversal.")
     if entry.is_reversed:
         raise EntryError("This entry has already been reversed.")
-    return reverse(entry, memo=memo, created_by=created_by)
+    return reverse(entry, date=entry.date if on_original_date else None, memo=memo, created_by=created_by)
+
+
+def replace_staff_entry(entry, *, date, memo, lines, reference="", branch_id=None, created_by=None):
+    """Edit a staff entry: delete it (reversal on its own date) and post the corrected one, all or nothing."""
+    with transaction.atomic():
+        reverse_staff_entry(entry, created_by=created_by, on_original_date=True,
+                            memo=f"Edited: {entry.memo}"[:255])
+        return post_manual_entry(date=date, memo=memo, lines=lines, reference=reference,
+                                 branch_id=branch_id, created_by=created_by)
 
 
 # ── Chart of accounts maintenance ─────────────────────────────────────────────

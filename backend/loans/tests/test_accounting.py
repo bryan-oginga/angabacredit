@@ -9,6 +9,7 @@ schedule writes. The rest check the books on an enabled tenant: they always
 balance, loan principal on the books tracks the schedule, and a failing
 posting never blocks the money movement itself.
 """
+import datetime
 from decimal import Decimal
 from unittest import mock
 
@@ -345,6 +346,35 @@ class BooksWriteApiTests(AccountingApiTests):
         self.assertEqual(rev.status_code, 201, rev.content)
         self.assertEqual(_balance("1030"), Decimal("0.00"))
         self.assertEqual(self._send("post", f"journal/{res.json()['id']}/reverse/", {}).status_code, 400)
+        self._assert_balanced()
+
+    def test_delete_cancels_on_the_entrys_own_date(self):
+        past = (datetime.date.fromisoformat(self.today) - datetime.timedelta(days=40)).isoformat()
+        res = self._send("post", "journal/manual/", {"date": past, "memo": "Opening cash", "lines": [
+            {"account": "1010", "debit": "2100000"}, {"account": "3090", "credit": "2100000"}]})
+        self.assertEqual(res.status_code, 201, res.content)
+        rev = self._send("post", f"journal/{res.json()['id']}/reverse/", {"on_original_date": True})
+        self.assertEqual(rev.status_code, 201, rev.content)
+        self.assertEqual(str(JournalEntry.objects.get(pk=rev.json()["id"]).date), past)
+        self.assertEqual(_balance("1010"), Decimal("0.00"))
+        self._assert_balanced()
+
+    def test_edit_replaces_the_entry(self):
+        res = self._send("post", "journal/manual/", {"date": self.today, "memo": "Opening cash", "lines": [
+            {"account": "1010", "debit": "2100000"}, {"account": "3090", "credit": "2100000"}]})
+        old_id = res.json()["id"]
+        edit = self._send("post", "journal/manual/", {"date": self.today, "memo": "Capital introduced", "replaces": old_id,
+                                                       "lines": [{"account": "1010", "debit": "2100000"},
+                                                                 {"account": "3010", "credit": "2100000"}]})
+        self.assertEqual(edit.status_code, 201, edit.content)
+        self.assertTrue(JournalEntry.objects.get(pk=old_id).is_reversed)
+        self.assertEqual(_balance("3090"), Decimal("0.00"))
+        self.assertEqual(-_balance("3010"), Decimal("2100000.00"))
+        # A bad edit changes nothing: the old entry stays live.
+        again = self._send("post", "journal/manual/", {"date": self.today, "memo": "x", "replaces": edit.json()["id"],
+                                                        "lines": [{"account": "1010", "debit": "1"}]})
+        self.assertEqual(again.status_code, 400)
+        self.assertFalse(JournalEntry.objects.get(pk=edit.json()["id"]).is_reversed)
         self._assert_balanced()
 
     def test_unbalanced_or_single_line_rejected(self):

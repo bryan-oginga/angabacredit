@@ -248,29 +248,43 @@ class AccountDetailView(_BooksWriteView):
 
 
 class ManualJournalView(_BooksWriteView):
-    """POST /accounting/journal/manual/  {date, memo, reference?, branch_id?, lines: [{account, debit, credit, memo}]}"""
+    """
+    POST /accounting/journal/manual/  {date, memo, reference?, branch_id?, lines: [{account, debit, credit, memo}],
+                                       replaces?: <entry id>}
+    With replaces, the entry is an edit: the old staff entry is reversed on its own date and this one posted.
+    """
 
     def post(self, request):
         def create():
+            from finance.models.accounting import JournalEntry
             lines = request.data.get("lines")
             if not isinstance(lines, list):
                 raise accounting_service.EntryError("Add the entry's lines.")
-            entry = accounting_service.post_manual_entry(
-                date=self.entry_date(), memo=request.data.get("memo") or "", lines=lines,
-                reference=request.data.get("reference") or "", branch_id=self.branch_id(), created_by=self.me,
-            )
+            kwargs = dict(date=self.entry_date(), memo=request.data.get("memo") or "", lines=lines,
+                          reference=request.data.get("reference") or "", branch_id=self.branch_id(), created_by=self.me)
+            replaces = request.data.get("replaces")
+            if replaces:
+                old = get_object_or_404(JournalEntry, pk=int(replaces) if str(replaces).isdigit() else 0)
+                entry = accounting_service.replace_staff_entry(old, **kwargs)
+            else:
+                entry = accounting_service.post_manual_entry(**kwargs)
             return Response(_entry_json(entry), status=201)
         return self.dispatch_write(create)
 
 
 class ReverseEntryView(_BooksWriteView):
-    """POST /accounting/journal/<id>/reverse/  {memo?} — manual, transfer and capital entries only."""
+    """
+    POST /accounting/journal/<id>/reverse/  {memo?, on_original_date?} — manual, transfer and capital entries only.
+    on_original_date: true deletes the entry in effect (the reversal cancels it in every period).
+    """
 
     def post(self, request, pk):
         def run():
             from finance.models.accounting import JournalEntry
             entry = get_object_or_404(JournalEntry, pk=pk)
-            rev = accounting_service.reverse_staff_entry(entry, created_by=self.me, memo=request.data.get("memo") or None)
+            rev = accounting_service.reverse_staff_entry(
+                entry, created_by=self.me, memo=request.data.get("memo") or None,
+                on_original_date=str(request.data.get("on_original_date")).lower() in ("true", "1"))
             return Response(_entry_json(rev), status=201)
         return self.dispatch_write(run)
 

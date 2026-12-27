@@ -13,7 +13,7 @@
  *   /accounting/books/journal             All entries
  */
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import ReportService from "@/services/api/ReportService";
 import { useLocalization } from "@/contexts/localization/LocalizationContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -481,11 +481,17 @@ export function BooksJournal() {
   const { data, loading, error, reload } = useStatement("journal", params);
   const isAdmin = useIsBooksAdmin();
   const [actionError, setActionError] = useState(null);
-  const reverseEntry = async (e) => {
-    if (!window.confirm(`Reverse JE${e.id} "${e.memo}"? A mirror-image entry will be posted; the original stays for the record.`)) return;
+  const navigate = useNavigate();
+  // Delete: a reversal on the entry's own date, so it drops out of every report and balance.
+  // Reverse: a reversal dated today (the entry stays in the books up to today).
+  const reverseEntry = async (e, deleting) => {
+    const ask = deleting
+      ? `Delete JE${e.id} "${e.memo}"? It will be cancelled on its own date (${fmtDate(e.date)}) and no longer count in any report or balance.`
+      : `Reverse JE${e.id} "${e.memo}" as of today? A mirror-image entry dated today will be posted; the original stays for the record.`;
+    if (!window.confirm(ask)) return;
     setActionError(null);
-    try { await ReportService.sendBooks("post", `journal/${e.id}/reverse/`); reload(); }
-    catch (err) { setActionError(err?.response?.data?.detail || "Could not reverse the entry."); }
+    try { await ReportService.sendBooks("post", `journal/${e.id}/reverse/`, deleting ? { on_original_date: true } : {}); reload(); }
+    catch (err) { setActionError(err?.response?.data?.detail || "Could not change the entry."); }
   };
   return (
     <RangeLayout title="Journal" icon={ScrollText} dates={dates} exportProps={useExport("journal", params)} onRefresh={reload}
@@ -508,7 +514,12 @@ export function BooksJournal() {
                 <span className="text-xs text-muted-foreground">
                   {SOURCE_LABELS[e.source_type] || e.source_type}{e.reversal_of ? " · reversal" : ""}{e.is_reversed ? " · reversed" : ""} · JE{e.id}
                   {isAdmin && STAFF_SOURCES.has(e.source_type) && !e.reversal_of && !e.is_reversed && (
-                    <button className="ml-3 text-destructive hover:underline" onClick={() => reverseEntry(e)}>Reverse</button>
+                    <>
+                      <button className="ml-3 text-brand-primary hover:underline"
+                        onClick={() => navigate("/accounting/books/manual-journal", { state: { edit: e } })}>Edit</button>
+                      <button className="ml-3 text-destructive hover:underline" onClick={() => reverseEntry(e, true)}>Delete</button>
+                      <button className="ml-3 text-muted-foreground hover:underline" onClick={() => reverseEntry(e, false)}>Reverse</button>
+                    </>
                   )}
                 </span>
               </CardHeader>

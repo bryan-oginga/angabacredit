@@ -15,7 +15,7 @@ import useAddressOptions from "@/hooks/useAddressOptions";
 import AddressLevelInput from "@/components/members/AddressLevelInput";
 import { useLocalization } from "@/contexts/localization/LocalizationContext";
 import { TAX_ID_LABEL } from "@/utils/localization";
-import { useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -723,7 +723,7 @@ export default function UpdateMember() {
                   <div className="space-y-1.5">
                     <Label className="text-sm font-medium text-muted-foreground">Phone Number</Label>
                     <Input value={personalFields.phone} disabled className="h-10 bg-muted text-muted-foreground cursor-not-allowed" />
-                    <p className="text-xs text-muted-foreground">Change it from the client's profile.</p>
+                    <p className="text-xs text-muted-foreground">To change it, open the <Link to={`/members/${id}/detail`} className="text-brand-primary underline">client's profile</Link> and use “Change Phone/Email”.</p>
                   </div>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -783,7 +783,7 @@ export default function UpdateMember() {
                 <CardContent className="space-y-4">
                   <Field label="Email Address">
                     <Input type="email" disabled {...register("email")} className="h-10 bg-muted text-muted-foreground cursor-not-allowed" />
-                    <p className="text-xs text-muted-foreground mt-1">Change it from the client's profile.</p>
+                    <p className="text-xs text-muted-foreground mt-1">To change it, open the <Link to={`/members/${id}/detail`} className="text-brand-primary underline">client's profile</Link> and use “Change Phone/Email”.</p>
                   </Field>
                 </CardContent>
               </Card>

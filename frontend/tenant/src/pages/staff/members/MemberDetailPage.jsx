@@ -190,23 +190,6 @@ function ActivationStatusModal({ member, onSuccess }) {
 
   if (!mode) return null; // never-activated member — use the Activate flow on the list page
 
-  // Admin fixes a wrong number/email without a code (audit-logged server-side).
-  const handleAdminChange = async () => {
-    const what = field === "phone_number" ? "phone number" : "email address";
-    if (!window.confirm(`Change ${member.full_name}'s ${what} to ${value} without a verification code? This is recorded in the audit log.`)) return;
-    setLoading(true);
-    try {
-      const res = await MemberService.adminContactChange(member.id, field, value, "Corrected by admin");
-      setResult({ type: "success", msg: res.message || "Updated." });
-      setStage("done");
-      onSuccess?.();
-    } catch (e) {
-      setResult({ type: "error", msg: e.response?.data?.error || "Failed to update." });
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleConfirm = async () => {
     setLoading(true);
     try {
@@ -329,6 +312,23 @@ function ContactChangeModal({ member, onSuccess }) {
   const reset = () => {
     setField(null); setValue(""); setCode(""); setStage("pick");
     setResult(null); setMaskedTarget("");
+  };
+
+  // Admin fixes a wrong number/email without a code (audit-logged server-side).
+  const handleAdminChange = async () => {
+    const what = field === "phone_number" ? "phone number" : "email address";
+    if (!window.confirm(`Change ${member.full_name}'s ${what} to ${value} without a verification code? This is recorded in the audit log.`)) return;
+    setLoading(true);
+    try {
+      const res = await MemberService.adminContactChange(member.id, field, value, "Corrected by admin");
+      setResult({ type: "success", msg: res.message || "Updated." });
+      setStage("done");
+      onSuccess?.();
+    } catch (e) {
+      setResult({ type: "error", msg: e.response?.data?.error || "Failed to update." });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleRequest = async () => {

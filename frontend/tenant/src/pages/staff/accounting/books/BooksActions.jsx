@@ -7,7 +7,7 @@
  * plus the dialogs the Chart of Accounts page uses to add / rename accounts.
  */
 import { useCallback, useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import ReportService from "@/services/api/ReportService";
 import { useLocalization } from "@/contexts/localization/LocalizationContext";
 import { Button } from "@/components/ui/button";
@@ -162,11 +162,18 @@ const emptyLine = () => ({ account: "", debit: "", credit: "", memo: "" });
 
 export function ManualJournalPage() {
   const navigate = useNavigate();
+  // Opened from the journal's "Edit": prefill from that entry; posting replaces it.
+  const editing = useLocation().state?.edit || null;
+  const amt = (v) => (Number(v) ? String(Number(v)) : "");
   const { currencySymbol } = useLocalization();
   const isAdmin = useIsBooksAdmin();
   const { accounts, error: loadError } = useAccounts();
-  const [form, setForm] = useState({ date: today(), memo: "", reference: "" });
-  const [lines, setLines] = useState([emptyLine(), emptyLine()]);
+  const [form, setForm] = useState(() => editing
+    ? { date: String(editing.date).slice(0, 10), memo: editing.memo || "", reference: editing.reference || "" }
+    : { date: today(), memo: "", reference: "" });
+  const [lines, setLines] = useState(() => editing?.lines?.length
+    ? editing.lines.map((l) => ({ account: l.code, debit: amt(l.debit), credit: amt(l.credit), memo: l.memo || "" }))
+    : [emptyLine(), emptyLine()]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
   const [saved, setSaved] = useState(null);
@@ -191,7 +198,9 @@ export function ManualJournalPage() {
       const entry = await ReportService.sendBooks("post", "journal/manual/", {
         ...form, lines: lines.filter((l) => l.account && (num(l.debit) || num(l.credit)))
           .map((l) => ({ ...l, debit: num(l.debit), credit: num(l.credit) })),
+        ...(editing ? { replaces: editing.id } : {}),
       });
+      if (editing) { navigate("/accounting/books/journal", { replace: true }); return; }
       setSaved(entry);
       setForm({ date: today(), memo: "", reference: "" });
       setLines([emptyLine(), emptyLine()]);
@@ -205,10 +214,12 @@ export function ManualJournalPage() {
     <div className="min-h-screen bg-background py-6 px-4 sm:px-6 lg:px-16 xl:px-28">
       <div className="max-w-5xl mx-auto space-y-4">
         <h1 className="text-2xl font-bold text-brand-primary flex items-center gap-2.5">
-          New Journal Entry
+          {editing ? `Edit JE${editing.id}` : "New Journal Entry"}
         </h1>
         <p className="text-sm text-muted-foreground">
-          For adjustments the system doesn't post itself. Loan, repayment and expense entries are automatic — correct those at the source.
+          {editing
+            ? "Change the date, accounts or amounts and save. The old entry is cancelled on its own date and this one replaces it."
+            : "For adjustments the system doesn't post itself. Loan, repayment and expense entries are automatic — correct those at the source."}
         </p>
         <ErrorLine error={loadError || error} />
         {saved && (
@@ -270,7 +281,7 @@ export function ManualJournalPage() {
                 {balanced ? "Balanced — ready to post" : `Debits and credits must be equal${totalDr || totalCr ? ` (difference ${fmtMoney(Math.abs(totalDr - totalCr), currencySymbol)})` : ""}`}
               </span>
               <Button onClick={submit} disabled={!balanced || !form.memo.trim() || saving}>
-                {saving && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />} Post entry
+                {saving && <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />} {editing ? "Save changes" : "Post entry"}
               </Button>
             </div>
           </CardContent>
