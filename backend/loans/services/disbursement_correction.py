@@ -11,6 +11,8 @@ from zoneinfo import ZoneInfo
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.db.models import F, ProtectedError, Q
+from django.utils import timezone
 
 from finance.models.accounting import JournalEntry
 from finance.models.general_ledger import GeneralLedger
@@ -135,3 +137,95 @@ def _repost(entry, old_date):
     books.reverse(old, date=old_date, memo=f"Corrected: {old.memo}")
     entry.refresh_from_db()
     books.hook_disbursement(entry)
+
+
+def undo(loan, *, reason="", undone_by=""):
+    """
+    Take back a payout recorded by mistake (wrong client, wrong loan, never paid):
+    the loan goes back to Approved, as if it had never been paid out, ready to be
+    disbursed properly or rejected. Only while nothing has happened on it since
+    (same rule as moving the date) and only for a payout recorded by hand.
+
+    The disbursement ledger row is removed, so every disbursement report stops
+    counting it; the double-entry posting is reversed on its own date. The loan's
+    audit log keeps the full record: amount, date, reference and reason.
+    """
+    from commissions.models import Commission
+    from finance.services import accounting_service as books
+    from members.models import Member
+    from members.services import registration_fee
+
+    reason = (reason or "").strip()
+    if not reason:
+        raise ValidationError("Say why the disbursement is being undone.")
+
+    with transaction.atomic():
+        loan = LoanApplication.objects.select_for_update().get(pk=loan.pk)
+        if loan.loan_status not in (S.ACTIVE, S.DISBURSED):
+            raise ValidationError("Only a running loan's disbursement can be undone.")
+        entry = _ledger_entry(loan)
+        tz = ZoneInfo(get_tenant_timezone_name())
+        old_date = entry.transaction_date.astimezone(tz).date()
+        why = _date_blocker(loan, old_date)
+        if why:
+            raise ValidationError(f"The disbursement can't be undone: {why}.")
+        if GeneralLedger.objects.filter(loan_application=loan,
+                                        transaction_type=GeneralLedger.TransactionType.DISBURSEMENT).count() > 1:
+            raise ValidationError("The disbursement can't be undone: it was paid out in more than one part.")
+
+        earned = list(Commission.objects.select_for_update().filter(loan=loan)
+                      .exclude(status=Commission.Status.REVERSED))
+        if any(c.paid_amount > 0 for c in earned):
+            raise ValidationError("A commission earned on this loan has been paid. Void that payment first "
+                                  "(Commissions), then undo the disbursement.")
+
+        amount, reference, entry_id = entry.amount, entry.payment_reference, entry.pk
+
+        # Books: cancel the payout posting, and a processing fee booked as income at payout, on their own dates.
+        if books.is_enabled():
+            postings = JournalEntry.objects.filter(is_reversed=False, reversal_of__isnull=True).filter(
+                Q(source_type="disbursement", source_id=str(entry.pk))
+                | Q(source_type="upfront_fee", source_id__startswith=f"fee-{loan.pk}-"))
+            for je in postings:
+                books.reverse(je, date=je.date, memo=f"Disbursement undone: {je.memo}")
+        loan.upfront_fee_payments.filter(settled_at__isnull=False).update(settled_at=None)
+
+        # A registration fee taken out of this payout isn't paid after all.
+        fee = registration_fee._entry(loan)
+        if fee and fee.get("deduct"):
+            Member.objects.filter(pk=loan.applicant_id, registration_fee_loan=loan).update(registration_fee_paid=False)
+
+        for c in earned:
+            c.status = Commission.Status.REVERSED
+            c.reversed_at = timezone.now()
+            c.save(update_fields=["status", "reversed_at"])
+
+        # Ledger: drop the row and close the gap in the client's running balance.
+        member = Member.objects.select_for_update().get(pk=loan.applicant_id)
+        (GeneralLedger.objects.filter(member=member, id__gt=entry.pk)
+         .exclude(transaction_type__in=[GeneralLedger.TransactionType.WALLET_CREDIT,
+                                        GeneralLedger.TransactionType.WALLET_DEBIT])
+         .update(balance_before=F("balance_before") + amount, balance_after=F("balance_after") + amount))
+        member.account_balance = (member.account_balance or 0) + amount
+        member.save(update_fields=["account_balance"])
+        try:
+            entry.delete()
+        except ProtectedError:
+            raise ValidationError("The disbursement can't be undone: other records point to this payment.")
+
+        loan.repayment_schedule.all().delete()
+        loan.loan_status = S.APPROVED
+        loan.disbursement_date = None
+        loan.disbursement_reference = None
+        loan.due_date = None
+        loan.is_overdue = False
+        loan.save(update_fields=["loan_status", "disbursement_date", "disbursement_reference", "due_date", "is_overdue"])
+
+        LoanAuditLog.record(
+            loan=loan, event_type=LoanAuditLog.EventType.STATUS_CHANGED, performed_by=undone_by, amount=amount,
+            description=(f"Disbursement undone — loan back to Approved. Was paid out {old_date:%d/%m/%Y}, "
+                         f"amount {amount}{', reference ' + reference if reference else ''}. Reason: {reason}"),
+            metadata={"disbursement_undone": {"date": str(old_date), "amount": str(amount),
+                                              "reference": reference, "ledger_entry": entry_id}, "reason": reason})
+    return loan
+

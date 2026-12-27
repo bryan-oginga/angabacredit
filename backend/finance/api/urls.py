@@ -14,7 +14,8 @@ from finance.api.views.member_account_views import (
 from finance.api.views.accounting_views import (
     AccountingStatusView, AccountLedgerView, BalanceSheetView, CashFlowView, ChartOfAccountsView,
     IncomeStatementView, JournalView, TrialBalanceView,
-    AccountCreateView, AccountDetailView, CapitalView, ManualJournalView, ReverseEntryView, TransferView,
+    AccountCreateView, AccountDetailView, CapitalView, ManualJournalView, PostingFailuresView, ReverseEntryView,
+    TransferView,
 )
 
 
@@ -51,6 +52,8 @@ urlpatterns = [
     path("accounting/journal/", JournalView.as_view(), name="accounting-journal"),
     path("accounting/journal/manual/", ManualJournalView.as_view(), name="accounting-journal-manual"),
     path("accounting/journal/<int:pk>/reverse/", ReverseEntryView.as_view(), name="accounting-journal-reverse"),
+    path("accounting/posting-failures/", PostingFailuresView.as_view(), name="accounting-posting-failures"),
+    path("accounting/posting-failures/retry/", PostingFailuresView.as_view(), name="accounting-posting-failures-retry"),
     path("accounting/accounts/new/", AccountCreateView.as_view(), name="accounting-account-create"),
     path("accounting/accounts/<str:code>/", AccountDetailView.as_view(), name="accounting-account-detail"),
     path("accounting/transfers/", TransferView.as_view(), name="accounting-transfer"),

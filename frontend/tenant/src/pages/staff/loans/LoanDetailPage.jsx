@@ -1417,6 +1417,22 @@ export default function LoanApplicationDetailPage() {
       showToast("error", apiErrorMessage(e, "Couldn't correct the disbursement."));
     } finally { setCorrectionSaving(false); }
   };
+  // A payout recorded by mistake: back to Approved, as if never paid out (business admin).
+  const undoDisbursement = async () => {
+    const reason = window.prompt(
+      "Undo this disbursement? The loan goes back to Approved and the payout is removed from the books and reports. "
+      + "Only possible while no payment has been recorded on it.\n\nWhy is it being undone?");
+    if (reason === null) return;
+    if (!reason.trim()) { showToast("error", "Give a reason to undo the disbursement."); return; }
+    setActionLoading(true);
+    try {
+      await LoanService.undoDisbursement(id, reason.trim());
+      await reloadLoan();
+      showToast("success", "Disbursement undone. The loan is back to Approved.");
+    } catch (e) {
+      showToast("error", apiErrorMessage(e, "Couldn't undo the disbursement."));
+    } finally { setActionLoading(false); }
+  };
   // Processing fee not yet paid on an "upfront" product: the officer may still disburse, deliberately.
   const [unpaidFee, setUnpaidFee] = useState(null);   // { message, retry }
   const disburseWithoutFee = async () => {
@@ -2355,6 +2371,12 @@ export default function LoanApplicationDetailPage() {
                   {userRole === "business_admin" && ["Active", "Disbursed"].includes(loan_status) && (
                     <DropdownMenuItem onClick={openCorrection} disabled={actionLoading} className="gap-2">
                       <Undo2 className="h-4 w-4" /> Correct disbursement
+                    </DropdownMenuItem>
+                  )}
+                  {userRole === "business_admin" && ["Active", "Disbursed"].includes(loan_status) && (
+                    <DropdownMenuItem onClick={undoDisbursement} disabled={actionLoading}
+                      className="gap-2 text-red-600 focus:bg-red-50 focus:text-red-700">
+                      <Undo2 className="h-4 w-4" /> Undo disbursement
                     </DropdownMenuItem>
                   )}
                   {hasPermission("loans.change") && ["Active", "Disbursed"].includes(loan_status) && (

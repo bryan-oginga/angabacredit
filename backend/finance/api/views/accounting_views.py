@@ -315,3 +315,31 @@ class CapitalView(_BooksWriteView):
             )
             return Response(_entry_json(entry), status=201)
         return self.dispatch_write(run)
+
+
+_FAILURE_LABELS = {"disbursement": "Loan payout", "repayment": "Repayment", "write_off": "Write-off",
+                   "loan_close": "Loan close-out", "rollover": "Rollover", "expense": "Expense", "payroll": "Payroll"}
+
+
+class PostingFailuresView(_BooksWriteView):
+    """
+    GET  /accounting/posting-failures/        automatic entries that couldn't be recorded in the books
+    POST /accounting/posting-failures/retry/  record them again
+    """
+
+    def get(self, request):
+        from finance.models.accounting import PostingFailure
+        if not accounting_service.is_enabled():
+            return Response({"failures": []})
+        rows = PostingFailure.objects.filter(resolved_at__isnull=True).order_by("-created_at")[:200]
+        return Response({"failures": [
+            {"id": f.pk, "kind": _FAILURE_LABELS.get(f.source_type, f.source_type), "source_id": f.source_id,
+             "error": f.error[:300], "created_at": f.created_at} for f in rows]})
+
+    def post(self, request):
+        def run():
+            posted, failing = accounting_service.retry_failed_postings()
+            return Response({"posted": posted, "still_failing": [
+                {"kind": _FAILURE_LABELS.get(f.source_type, f.source_type), "source_id": f.source_id, "error": msg[:300]}
+                for f, msg in failing]})
+        return self.dispatch_write(run)

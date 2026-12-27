@@ -473,6 +473,45 @@ const SOURCE_LABELS = {
 };
 const STAFF_SOURCES = new Set(["manual", "transfer", "capital"]);
 
+// Automatic entries (payouts, repayments, expenses…) the books couldn't record, with a button to record them again.
+function PostingFailuresBanner({ onDone }) {
+  const [failures, setFailures] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState(null);
+  const load = useCallback(async () => {
+    try { setFailures((await ReportService.getBooksStatement("posting-failures")).failures || []); }
+    catch { setFailures([]); }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+  if (!failures.length && !message) return null;
+  const retry = async () => {
+    setBusy(true); setMessage(null);
+    try {
+      const res = await ReportService.sendBooks("post", "posting-failures/retry/");
+      setMessage(res.still_failing.length
+        ? `${res.posted} recorded. ${res.still_failing.length} still can't be: ${res.still_failing.map((f) => `${f.kind} #${f.source_id} (${f.error})`).join("; ")}`
+        : `Done: ${res.posted} recorded in the books.`);
+      await load(); onDone?.();
+    } catch (e) { setMessage(e?.response?.data?.detail || "Could not record them."); }
+    finally { setBusy(false); }
+  };
+  return (
+    <div className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+      {failures.length > 0 && (
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="flex-1">
+            {failures.length} automatic {failures.length === 1 ? "entry" : "entries"} couldn't be recorded in the books
+            ({[...new Set(failures.map((f) => f.kind))].join(", ")}).
+          </span>
+          <button className="rounded-md bg-amber-600 px-3 py-1 text-xs font-semibold text-white hover:bg-amber-700 disabled:opacity-50"
+            onClick={retry} disabled={busy}>{busy ? "Recording…" : "Record them now"}</button>
+        </div>
+      )}
+      {message && <p className="mt-1 text-xs">{message}</p>}
+    </div>
+  );
+}
+
 export function BooksJournal() {
   const fmt = useMoney();
   const dates = useReportDates("month");
@@ -501,6 +540,7 @@ export function BooksJournal() {
         <option value="">All entry types</option>
         {Object.entries(SOURCE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
       </select>
+      {isAdmin && <PostingFailuresBanner onDone={reload} />}
       <StatusMessage error={error || actionError} />
       {loading ? <ReportLoading /> : data && (data.entries.length === 0 ? <EmptyState /> : (
         <div className="space-y-3">

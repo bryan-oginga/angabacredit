@@ -949,3 +949,54 @@ def delete_account(acct):
 def next_code(prefix_start, prefix_end):
     used = set(Account.objects.values_list("code", flat=True))
     return next((str(c) for c in range(prefix_start, prefix_end) if str(c) not in used), None)
+
+
+# ── Failed automatic postings ─────────────────────────────────────────────────
+
+def retry_failed_postings():
+    """
+    Post again every automatic posting that failed (PostingFailure). Postings are
+    idempotent per source, so one that has since gone through is harmless.
+    Returns (posted, still_failing) where still_failing is [(failure, message)].
+    """
+    from django.utils import timezone
+    from expenses.models import Expense
+    from finance.models.general_ledger import GeneralLedger
+    from loans.models.loan_application import LoanApplication
+    from loans.models.loan_rollover import LoanRollover
+
+    def retry(f):
+        if f.source_type == "disbursement":
+            post_disbursement(GeneralLedger.objects.get(pk=f.source_id))
+        elif f.source_type == "repayment":
+            post_repayment(GeneralLedger.objects.get(pk=f.source_id))
+        elif f.source_type == "write_off":
+            post_write_off(LoanApplication.objects.get(pk=f.source_id))
+        elif f.source_type == "loan_close":
+            post_loan_closed(LoanApplication.objects.get(pk=f.source_id))
+        elif f.source_type == "rollover":
+            r = LoanRollover.objects.get(new_loan_id=f.source_id)
+            post_rollover(r.original_loan, r.new_loan)
+        elif f.source_type == "expense":
+            expense = Expense.objects.filter(pk=f.source_id).first()
+            reverse_source("expense", f.source_id, memo="Expense re-posted")
+            if expense is not None:
+                post_expense(expense)
+        elif f.source_type == "payroll":
+            from payroll.models import PayrollRun
+            from payroll.services.payroll_service import post_payroll
+            post_payroll(PayrollRun.objects.get(pk=f.source_id))
+        else:
+            raise ValueError(f"unknown entry type {f.source_type}")
+
+    posted, failing = 0, []
+    for f in PostingFailure.objects.filter(resolved_at__isnull=True).order_by("created_at"):
+        try:
+            with transaction.atomic():
+                retry(f)
+                f.resolved_at = timezone.now()
+                f.save(update_fields=["resolved_at"])
+            posted += 1
+        except Exception as exc:  # noqa: BLE001 — reported back, the rest still run
+            failing.append((f, str(exc)))
+    return posted, failing

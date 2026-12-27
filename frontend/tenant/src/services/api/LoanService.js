@@ -131,6 +131,12 @@ const LoanService = {
     return res.data;
   },
 
+  /** Business admin: take back a payout recorded by mistake; the loan goes back to Approved. */
+  undoDisbursement: async (id, reason) => {
+    const res = await apiClient.post(`loans/loan-applications/${id}/disbursement/undo/`, { reason });
+    return res.data;
+  },
+
   /** Processing fee paid before disbursement: { amount, receipt, method } → the loan's upfront_fee status. */
   recordUpfrontFee: async (id, data) => {
     const res = await apiClient.post(`loans/loan-applications/${id}/upfront-fee/`, data);

@@ -2,7 +2,7 @@ from loans.api.views.collateral_actions import (
     BuyBackDecisionView, BuyBackListView, CollateralBuyBackQuoteView, CollateralBuyBackRequestView,
     CollateralRepossessView, CollateralSellView,
 )
-from loans.api.views.disbursement_correction import CorrectDisbursementView
+from loans.api.views.disbursement_correction import CorrectDisbursementView, UndoDisbursementView
 from loans.api.views.loan_maturity import LoanMaturityActionView
 from django.urls import path
 from loans.api.views.loan_products import AddLoanProductCreateView
@@ -110,6 +110,7 @@ urlpatterns = [
     path('sub-statuses/', LoanSubStatusListView.as_view(), name='loan-sub-status-list'),
     path('sub-statuses/<int:pk>/', LoanSubStatusDetailView.as_view(), name='loan-sub-status-detail'),
     path('loan-applications/<int:pk>/disbursement/', CorrectDisbursementView.as_view(), name='loan-correct-disbursement'),
+    path('loan-applications/<int:pk>/disbursement/undo/', UndoDisbursementView.as_view(), name='loan-undo-disbursement'),
     path('loan-applications/<int:pk>/maturity-action/', LoanMaturityActionView.as_view(), name='loan-maturity-action'),
     path('loan-applications/<int:pk>/flag-review/', FlagLoanForReviewAPIView.as_view(), name='loan-application-flag-review'),
     path('loan-applications/<int:pk>/assign-officer/', AssignLoanOfficerAPIView.as_view(), name='loan-application-assign-officer'),
